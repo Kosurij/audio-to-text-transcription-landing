@@ -1,107 +1,220 @@
 <template>
-  <section class="cta">
-    <div class="cta-container">
-      <h2 class="cta-title">Ready to transcribe your audio?</h2>
-      <p class="cta-subtitle">
-        Join thousands of professionals and students using Audio to Text Transcription every day.
-      </p>
-      <InstallButton placement="bottom" class="cta-button">
-        + Add to Chrome
-      </InstallButton>
-      <p class="cta-hint">Works in Chrome</p>
+  <section ref="section" :id="props.sectionId" class="cta" :aria-labelledby="props.sectionId + '-title'">
+    <video
+      v-for="theme in themes"
+      :key="theme"
+      :class="['cta-video', 'cta-video--' + theme]"
+      :data-cta-theme="theme"
+      :data-video-src="'/videos/cta-ribbons-' + theme + '.mp4'"
+      :data-compact-src="'/videos/cta-ribbons-' + theme + '-compact.mp4'"
+      :data-high-src="'/videos/cta-ribbons-' + theme + '-high.mp4'"
+      :poster="'/videos/cta-ribbons-' + theme + '.webp'"
+      aria-hidden="true"
+      tabindex="-1"
+      muted
+      loop
+      playsinline
+      preload="none"
+    />
+    <div class="cta-content">
+      <h2 :id="props.sectionId + '-title'" class="cta-title">Start now, it’s free</h2>
+      <p class="cta-description">Record audio from a Chrome tab or upload a file.</p>
+      <InstallButton :page="props.page" placement="bottom" class="cta-button">Add to Chrome</InstallButton>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import InstallButton from './InstallButton.vue';
+
+const props = withDefaults(defineProps<{
+  page?: string;
+  sectionId?: string;
+}>(), {
+  page: 'home',
+  sectionId: 'home-cta',
+});
+
+const themes = ['light', 'dark'] as const;
+const section = ref<HTMLElement | null>(null);
+let disposePlayback: (() => void) | undefined;
+
+onMounted(() => {
+  const block = section.value;
+  if (!block) return;
+
+  const videos = block.querySelectorAll<HTMLVideoElement>('.cta-video');
+  const root = document.documentElement;
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let visible = false;
+
+  for (const video of videos) {
+    video.defaultPlaybackRate = 0.8;
+    video.playbackRate = video.defaultPlaybackRate;
+  }
+
+  const updatePlayback = () => {
+    const theme = root.dataset.theme === 'dark' ? 'dark' : 'light';
+    // Cap density at 2x to keep the download proportional on small, high-density screens.
+    const pixelWidth = block.clientWidth * Math.min(window.devicePixelRatio, 2);
+    let sourceKey = 'videoSrc';
+    if (pixelWidth <= 900) sourceKey = 'compactSrc';
+    else if (pixelWidth > 1850) sourceKey = 'highSrc';
+
+    for (const video of videos) {
+      if (!visible || reducedMotion.matches || video.dataset.ctaTheme !== theme) {
+        video.pause();
+        continue;
+      }
+
+      const source = video.dataset[sourceKey];
+      if (!source) continue;
+      const needsSource = video.getAttribute('src') !== source;
+      if (!needsSource && !video.paused) continue;
+      if (needsSource) video.src = source;
+      video.play().catch(() => {});
+    }
+  };
+
+  const visibility = new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    updatePlayback();
+  }, { threshold: 0.15 });
+  visibility.observe(block);
+
+  const themeObserver = new MutationObserver(updatePlayback);
+  themeObserver.observe(root, { attributes: true, attributeFilter: ['data-theme'] });
+  reducedMotion.addEventListener('change', updatePlayback);
+  window.addEventListener('resize', updatePlayback);
+
+  disposePlayback = () => {
+    visibility.disconnect();
+    themeObserver.disconnect();
+    reducedMotion.removeEventListener('change', updatePlayback);
+    window.removeEventListener('resize', updatePlayback);
+    for (const video of videos) video.pause();
+  };
+});
+
+onBeforeUnmount(() => disposePlayback?.());
 </script>
 
 <style scoped>
 .cta {
-  padding: var(--section-padding) 0;
-  background: var(--accent-primary);
-  text-align: center;
+  --cta-surface: #eef5ff;
+  --cta-heading: #14213a;
+  --cta-description: #40536e;
+  --cta-scrim: 246 250 255;
+  --cta-video-opacity: .96;
+  --cta-video-saturation: 1;
+  --cta-scrim-center: .48;
+  --cta-scrim-mid: .21;
+  --cta-scrim-base: .08;
+  --cta-scrim-mobile: .42;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: clamp(2.5rem, 6vw, 5rem) 1rem;
+  scroll-margin-top: 104px;
+  background: var(--cta-surface);
 }
 
 html[data-theme='dark'] .cta {
-  background: var(--color-surface); /* в dark mode — поверхность, чтобы выделяться на #0F172A фоне */
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
+  --cta-surface: #0d172c;
+  --cta-heading: #fff;
+  --cta-description: #d8e4f7;
+  --cta-scrim: 8 15 31;
+  --cta-video-opacity: .74;
+  --cta-video-saturation: .86;
+  --cta-scrim-center: .76;
+  --cta-scrim-mid: .38;
+  --cta-scrim-base: .14;
+  --cta-scrim-mobile: .61;
 }
 
-.cta-container {
-  max-width: 680px;
+.cta-content {
+  display: grid;
+  justify-items: center;
+  gap: .85rem;
+  max-width: 740px;
   margin: 0 auto;
-  padding: 0 24px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 20px;
+  text-align: center;
 }
 
-.cta-title {
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
-  font-weight: 800;
-  letter-spacing: -0.03em;
-  color: #FFFFFF;
+.cta-video {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: var(--cta-video-opacity);
+  filter: saturate(var(--cta-video-saturation));
+  pointer-events: none;
+}
+
+.cta-video--dark,
+html[data-theme='dark'] .cta-video--light {
+  display: none;
+}
+
+html[data-theme='dark'] .cta-video--dark {
+  display: block;
+}
+
+.cta::before {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at center, rgb(var(--cta-scrim) / var(--cta-scrim-center)), rgb(var(--cta-scrim) / var(--cta-scrim-mid)) 68%, transparent),
+    rgb(var(--cta-scrim) / var(--cta-scrim-base));
+  pointer-events: none;
+  content: '';
+}
+
+.cta .cta-title {
   margin: 0;
+  color: var(--cta-heading);
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  font-weight: 750;
+  line-height: 1.2;
 }
 
-html[data-theme='dark'] .cta-title {
-  color: var(--color-text);
-}
-
-.cta-subtitle {
-  font-size: 1.125rem;
-  color: #ffffff;
-  line-height: 1.6;
-  max-width: 480px;
+.cta .cta-description {
+  max-width: 32rem;
   margin: 0;
+  color: var(--cta-description);
 }
 
-html[data-theme='dark'] .cta-subtitle {
-  color: var(--color-text-secondary);
-}
-
-.cta-container .cta-button {
-  font-size: 18px;
+.cta .cta-button {
+  height: auto;
+  min-height: 48px;
+  margin-top: .3rem;
+  padding: .7rem 1.35rem;
+  border-radius: 8px;
+  background: #fff;
+  color: #1d4ed8;
   font-weight: 700;
-  padding: 18px 40px;
-  border-radius: 10px;
-  height: auto; /* override InstallButton's internal height: 36px */
-  background: #FFFFFF;
-  color: var(--accent-primary);
+  text-decoration: none;
+  box-shadow: none;
+  animation: none;
 }
 
-.cta-container .cta-button :deep(.icon) {
-  width: 22px;
-  height: 22px;
+.cta .cta-button:hover {
+  background: #eaf2ff;
+  box-shadow: none;
 }
 
-html[data-theme='dark'] .cta-container .cta-button {
-  background: var(--accent-primary);
-  color: #FFFFFF;
+.cta .cta-button:focus-visible {
+  outline: 2px solid var(--cta-heading);
+  outline-offset: 4px;
 }
 
-.cta-hint {
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0;
-}
-
-html[data-theme='dark'] .cta-hint {
-  color: var(--color-text-muted);
-}
-
-@media (max-width: 600px) {
-  .cta {
-    padding: var(--section-padding) 0;
-  }
-
-  .cta-container .cta-button {
-    width: 100%;
-    max-width: 320px;
+@media (max-width: 480px) {
+  .cta::before {
+    background: rgb(var(--cta-scrim) / var(--cta-scrim-mobile));
   }
 }
 </style>

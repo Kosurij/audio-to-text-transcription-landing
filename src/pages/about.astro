@@ -1,0 +1,47 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NavigationBar from '../components/NavigationBar.vue';
+import AppFooter from '../components/AppFooter.vue';
+import CTASection from '../components/CTASection.vue';
+import { Content } from '../../docs/content/about-us.md';
+
+const title = 'About Us - Audio To Text Transcription';
+const description = 'Meet the developer behind Audio to Text Transcription and learn why it was built to transcribe audio from browser tabs.';
+---
+
+<Layout title={title} description={description}>
+  <NavigationBar page="about" client:load />
+  <main>
+    <article class="about-story"><Content /></article>
+    <CTASection page="about" sectionId="about-cta" client:visible />
+  </main>
+  <AppFooter client:visible />
+</Layout>
+
+<style>
+  .about-story {
+    width: min(100% - 2rem, 740px);
+    margin: 0 auto;
+    padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(2.25rem, 6vw, 3.5rem);
+    font-size: 1.0625rem;
+    line-height: 1.65;
+  }
+
+  .about-story :global(h1) {
+    margin: 0 0 1.5rem;
+    font-size: clamp(2rem, 6vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.12;
+  }
+
+  .about-story :global(h2) {
+    margin: 2rem 0 .75rem;
+    font-size: clamp(1.35rem, 4vw, 1.65rem);
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .about-story :global(p + p) {
+    margin-top: 1rem;
+  }
+</style>

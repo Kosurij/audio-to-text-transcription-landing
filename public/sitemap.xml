@@ -30,4 +30,8 @@
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
+  <url>
+    <loc>https://audio-to-text-transcription.com/about/</loc>
+    <lastmod>2026-11-29</lastmod>
+  </url>
 </urlset>
