@@ -86,3 +86,122 @@ test('API error codes survive upload and the demo limit has no reset-time suffix
     }
   } finally {globalThis.XMLHttpRequest=original;}
 });
+
+test('video preview only selects supported video formats and rechecks after config loads', async () => {
+  const video = { name: 'clip.MP4', size: 100, type: 'video/mp4' };
+  const c = createPreviewController({
+    videoOnly: true,
+    getConfig: async () => ({ ...config, supportedExtensions: ['mov', 'wav'] }),
+    transcribe: async () => assert.fail('An unsupported file must not be uploaded'),
+  });
+
+  c.select(file);
+  assert.equal(c.state.file, null);
+  assert.match(c.state.error, /choose a video file/i);
+  c.select({ ...video, name: 'mp4' });
+  assert.equal(c.state.file, null);
+  c.select({ ...video, type: 'audio/mp4' });
+  assert.equal(c.state.file, null);
+  c.select(video);
+  assert.equal(c.state.file, video);
+  await c.init();
+  await c.submit();
+  assert.match(c.state.error, /format/i);
+  c.select({ ...video, name: 'clip.mov', type: '' });
+  assert.equal(c.state.file.name, 'clip.mov');
+  c.select(file);
+  assert.equal(c.state.file, null);
+});
+
+test('only the supported Video to Text formats get the 500 MB limit', () => {
+  const mb = 1024 * 1024;
+  const previewConfig = { ...config, maxFileBytes: 100 * mb, supportedExtensions: ['mp4', 'mov', 'webm', 'm4v', 'mpeg', 'mp3'] };
+
+  for (const extension of ['MP4', 'mov', 'webm', 'm4v']) {
+    const video = { name: `clip.${extension}`, size: 500 * mb };
+    assert.equal(validatePreviewFile(video, previewConfig, true), '');
+    assert.match(validatePreviewFile({ ...video, size: video.size + 1 }, previewConfig, true), /500 MB/);
+    assert.match(validatePreviewFile(video, previewConfig), /100 MB/);
+  }
+
+  const mpeg = { name: 'clip.MPEG', size: 100 * mb, type: 'video/mpeg' };
+  assert.equal(validatePreviewFile(mpeg, previewConfig, true), '');
+  assert.match(validatePreviewFile({ ...mpeg, size: mpeg.size + 1 }, previewConfig, true), /100 MB.*MP4/);
+  assert.doesNotMatch(validatePreviewFile({ ...mpeg, size: mpeg.size + 1 }, previewConfig), /MP4/);
+
+  const tool = createPreviewController({ videoOnly: true });
+  tool.select({ ...mpeg, size: 500 * mb });
+  assert.equal(tool.state.file, null);
+  assert.equal(tool.state.errorCode, 'MPEG_EXTENSION_OPTION');
+  tool.select({ ...mpeg, size: 500 * mb + 1 });
+  assert.equal(tool.state.errorCode, '');
+  tool.select(mpeg);
+  assert.equal(tool.state.file, mpeg);
+  assert.equal(tool.state.errorCode, '');
+
+  const audio = { name: 'clip.mp3', size: 500 * mb };
+  assert.match(validatePreviewFile(audio, previewConfig, true), /100 MB/);
+});
+
+test('only a video over 100 MB is prepared and its audio is uploaded instead of the video', async () => {
+  const mb = 1024 * 1024;
+  const video = { name: 'clip.mp4', size: 100 * mb };
+  const audio = { name: 'audio.ogg', size: mb };
+  const uploaded = [];
+  const prepared = [];
+  const c = createPreviewController({
+    videoOnly: true,
+    prepareVideo: async (file) => {
+      assert.equal(c.state.status, 'preparing');
+      prepared.push(file);
+      return audio;
+    },
+    transcribe: async (file) => {
+      assert.equal(c.state.status, 'uploading');
+      uploaded.push(file);
+      return result;
+    },
+  });
+
+  c.select(video);
+  await c.submit();
+  assert.deepEqual(prepared, []);
+  assert.deepEqual(uploaded, [video]);
+
+  const largeVideo = { ...video, size: video.size + 1 };
+  c.select(largeVideo);
+  await c.submit();
+  assert.deepEqual(prepared, [largeVideo]);
+  assert.deepEqual(uploaded, [video, audio]);
+});
+
+test('preparation errors and cancellation prevent uploading a large video', async () => {
+  const video = { name: 'clip.mp4', size: 200 * 1024 * 1024 };
+  const transcribe = async () => assert.fail('No file should be uploaded');
+  const failed = createPreviewController({
+    videoOnly: true,
+    transcribe,
+    prepareVideo: async () => { throw new Error('Audio could not be extracted'); },
+  });
+  failed.select(video);
+  await failed.submit();
+  assert.equal(failed.state.error, 'Audio could not be extracted');
+
+  let finish;
+  let signal;
+  const cancelled = createPreviewController({
+    videoOnly: true,
+    transcribe,
+    prepareVideo: async (_file, abortSignal) => {
+      signal = abortSignal;
+      return new Promise(resolve => { finish = resolve; });
+    },
+  });
+  cancelled.select(video);
+  const pending = cancelled.submit();
+  cancelled.dispose();
+  assert.ok(signal.aborted);
+  finish({ name: 'audio.ogg', size: 1024 });
+  await pending;
+  assert.equal(cancelled.state.result, null);
+});

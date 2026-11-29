@@ -23,6 +23,7 @@ import { storeInstallLink } from '../lib/storeInstall'
 const props = withDefaults(defineProps<{
   placement: string
   page?: string
+  medium?: string
   variant?: 'primary' | 'outline'
   showIcon?: boolean
 }>(), {
@@ -30,7 +31,7 @@ const props = withDefaults(defineProps<{
   showIcon: true,
 })
 
-const chromeStoreLink = computed(() => storeInstallLink(props.placement, props.page))
+const chromeStoreLink = computed(() => storeInstallLink(props.placement, props.page, props.medium))
 </script>
 
 <style scoped>

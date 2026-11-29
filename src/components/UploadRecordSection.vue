@@ -1,7 +1,8 @@
 <template>
-  <section id="try-transcription" class="preview-section" aria-labelledby="preview-title">
+  <slot name="banner" :mpegExtensionOption="mpegExtensionOption" />
+  <section id="try-transcription" class="preview-section" :class="{ 'preview-section--embedded': videoOnly }" :aria-labelledby="videoOnly ? 'video-to-text-title' : 'preview-title'">
     <div class="preview-container">
-      <div class="section-heading">
+      <div v-if="!videoOnly" class="section-heading">
         <h2 id="preview-title">Turn your audio into text</h2>
         <p>Try it free. No account or installation needed.</p>
       </div>
@@ -10,33 +11,43 @@
         <div class="preview-content">
         <noscript><p>Enable JavaScript to select a file and use the demo.</p></noscript>
         <form @submit.prevent="submit" :aria-busy="busy">
-          <input ref="fileInput" class="sr-only" tabindex="-1" type="file" :accept="accept" aria-label="Select an audio or video file" @change="choose" />
+          <input ref="fileInput" class="sr-only" tabindex="-1" type="file" :accept="accept" aria-hidden="true" @change="choose" />
           <div class="file-area" :class="{'has-file': state.file, 'is-dragging': dragging}" @dragover.prevent @drop.prevent>
             <div class="file-track">
-              <button ref="dropArea" type="button" class="file-pane drop-pane" :inert="!!state.file" :aria-hidden="state.file ? 'true' : undefined" aria-label="Select an audio or video file" @click="openFileDialog" @dragover.prevent="dragging = canChoose && !state.file" @dragleave.prevent="dragging = false" @drop.prevent.stop="drop">
+              <button ref="dropArea" type="button" class="file-pane drop-pane" :inert="!!state.file" :aria-hidden="state.file ? 'true' : undefined" :aria-label="filePickerLabel" aria-describedby="preview-file-limits" @click="openFileDialog" @dragover.prevent="dragging = canChoose && !state.file" @dragleave.prevent="dragging = false" @drop.prevent.stop="drop">
                 <svg class="upload-icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" /></svg>
-                <span class="drop-heading">Drop your audio or video here</span>
-                <span class="drop-sub">or click to choose a file</span>
-                <span class="size-badge">Max {{ maxSize }} MB</span>
+                <span class="drop-heading">{{ videoOnly ? 'Drop your video here' : 'Drop your audio or video here' }}</span>
+                <span class="primary-link choose-file">{{ filePickerLabel }}</span>
+                <span v-if="videoOnly && extensions.length" id="preview-file-limits" class="size-badge video-limits">
+                  <span v-if="videoFormats">{{ videoFormats }} up to {{ videoMaxSize }} MB</span>
+                  <span v-if="extensions.includes('mpeg')" class="mpeg-limit" :class="{ 'mpeg-limit--active': mpegExtensionOption }">
+                    MPEG up to {{ mpegMaxSize }} MB
+                  </span>
+                </span>
+                <span v-else id="preview-file-limits" class="size-badge">Max {{ maxSize }} MB</span>
               </button>
               <div class="file-pane selected-pane" :inert="!state.file" :aria-hidden="state.file ? undefined : 'true'">
                 <button class="remove-file" type="button" :disabled="busy" aria-label="Remove file" @click="remove">
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" d="m6 6 12 12M6 18 18 6" /></svg>
                 </button>
-                <div class="file-icon" aria-hidden="true">
-                  <svg viewBox="0 0 40 48" fill="none"><path d="M8 2h17l12 12v28a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Z" stroke="currentColor" stroke-width="1.8"/><path d="M25 2v9a4 4 0 0 0 4 4h8" stroke="currentColor" stroke-width="1.8"/></svg>
-                  <span>{{ fileExtension }}</span>
-                </div>
-                <div class="file-info">
-                  <p class="file-name" :title="displayFile?.name">{{ displayFile?.name }}</p>
-                  <p class="file-size">{{ displayFile ? formatSize(displayFile.size) : '' }}<template v-if="!readingDuration"> · {{ shownDuration }}</template></p>
+                <div class="file-summary">
+                  <div class="file-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 48" fill="none"><path d="M8 2h17l12 12v28a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4Z" stroke="currentColor" stroke-width="1.8"/><path d="M25 2v9a4 4 0 0 0 4 4h8" stroke="currentColor" stroke-width="1.8"/></svg>
+                    <span>{{ fileExtension }}</span>
+                  </div>
+                  <div class="file-info">
+                    <p class="file-name" :title="displayFile?.name">{{ displayFile?.name }}</p>
+                    <p class="file-size">{{ displayFile ? formatSize(displayFile.size) : '' }}<template v-if="!readingDuration"> · {{ shownDuration }}</template></p>
+                  </div>
                 </div>
                 <div class="file-actions">
                   <div v-if="state.status === 'uploading'" class="upload-progress">
                     <span class="progress-label" role="status" aria-live="polite">Uploading your file… {{ state.progress }}%</span>
                     <div class="progress-track" role="progressbar" aria-label="File upload progress" :aria-valuenow="state.progress" aria-valuemin="0" aria-valuemax="100"><span class="progress-fill" :style="{width: `${state.progress}%`}"></span></div>
                   </div>
-                  <div v-else-if="state.status === 'processing' || (state.file && readingDuration)" class="processing-status" role="status" aria-live="polite"><span class="spinner" aria-hidden="true"></span>{{ state.status === 'processing' ? 'Transcribing your recording…' : 'Reading your file…' }}</div>
+                  <div v-else-if="processingMessage" class="processing-status" role="status" aria-live="polite">
+                    <span class="spinner" aria-hidden="true"></span>{{ processingMessage }}
+                  </div>
                   <div v-else-if="state.errorCode === 'DAILY_PREVIEW_LIMIT'" class="demo-limit" role="status">
                     <p class="limit-heading">Keep transcribing in Chrome</p>
                     <p class="limit-description">You’ve reached the free demo limit. Continue in the Chrome extension.</p>
@@ -44,7 +55,8 @@
                   </div>
                   <template v-else-if="state.error && state.file">
                     <p class="error-message" role="alert"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v6m0 3v1"/></svg><span>{{ state.error }}</span></p>
-                    <button class="retry-button" type="submit">Try again</button>
+                    <button v-if="state.errorCode === 'PREVIEW_TOOLS_LOAD_FAILED'" class="retry-button" type="button" @click="reloadPage">Reload page</button>
+                    <button v-else class="retry-button" type="submit">Try again</button>
                   </template>
                   <span v-else-if="state.result" class="success-status" role="status">✓ Transcript ready</span>
                   <button v-else class="primary-link transcribe-button" type="submit">Transcribe</button>
@@ -52,7 +64,10 @@
               </div>
             </div>
           </div>
-          <p v-if="state.error && !state.file" class="error-message validation-error" role="alert">{{ state.error }}</p>
+          <p v-if="mpegExtensionOption && $slots.banner" class="mpeg-alternative">
+            You can also export your video as MP4 and upload it here.
+          </p>
+          <p v-else-if="state.error && !state.file" class="error-message validation-error" role="alert">{{ state.error }}</p>
         </form>
 
         <div v-if="state.result" class="result" role="region" aria-label="Transcript">
@@ -86,10 +101,14 @@
 
 <script setup>
 import {computed,onMounted,onBeforeUnmount,reactive,ref,watch,nextTick} from 'vue'
-import {createPreviewController,initialPreviewState,previewFileDefaults} from '../lib/transcriptionPreview.mjs'
+import {createPreviewController,getMpegPreviewFileLimit,getPreviewExtensions,initialPreviewState,previewFileDefaults,videoPreviewMaxBytes} from '../lib/transcriptionPreview.mjs'
 import {storeInstallLink} from '../lib/storeInstall'
+const props = defineProps({
+  videoOnly: Boolean,
+  page: { type: String, default: 'home' },
+})
 const state=reactive(initialPreviewState())
-const controller=createPreviewController({state})
+const controller=createPreviewController({ state, videoOnly: props.videoOnly })
 const dropArea=ref(null)
 const fileInput=ref(null), dragging=ref(false), actionStatus=ref(''),copyError=ref(false)
 const duration=ref(null), readingDuration=ref(false)
@@ -128,17 +147,32 @@ watch(()=>state.file,(file,previous,onCleanup)=>{
   onCleanup(()=>finish(null))
   media.src=url
 })
-const busy=computed(()=>['uploading','processing'].includes(state.status))
+const busy = computed(() => controller.busy)
+const processingMessage = computed(() => {
+  if (state.status === 'preparing') return 'Extracting audio from your video…'
+  if (state.status === 'processing') return 'Transcribing your recording…'
+  return state.file && readingDuration.value ? 'Reading your file…' : ''
+})
 const canChoose=computed(()=>!busy.value)
 const maxSize=computed(()=>Math.round((state.config?.maxFileBytes||previewFileDefaults.maxFileBytes)/1024/1024))
-const accept=computed(()=>(state.config?.supportedExtensions||previewFileDefaults.supportedExtensions).map(value=>`.${value}`).join(','))
-const resultStoreLink = storeInstallLink('preview_result', 'home', 'referral')
-const limitStoreLink = storeInstallLink('preview_limit', 'home', 'referral')
+const extensions = computed(() => getPreviewExtensions(state.config, props.videoOnly))
+const accept = computed(() => extensions.value.map(extension => `.${extension}`).join(','))
+const videoMaxSize = videoPreviewMaxBytes / 1024 / 1024
+const mpegMaxSize = computed(() => Math.round(getMpegPreviewFileLimit(state.config ?? undefined) / 1024 / 1024))
+const videoFormats = computed(() => extensions.value
+  .filter(extension => extension !== 'mpeg')
+  .map(extension => extension === 'webm' ? 'WebM' : extension.toUpperCase())
+  .join(', '))
+const filePickerLabel = computed(() => props.videoOnly ? 'Choose a video' : 'Choose a file')
+const resultStoreLink = storeInstallLink('preview_result', props.page, 'referral')
+const limitStoreLink = storeInstallLink('preview_limit', props.page, 'referral')
+const mpegExtensionOption = computed(() => state.errorCode === 'MPEG_EXTENSION_OPTION')
 function track(event) { try { if(typeof window.ym==='function') window.ym(105283733,'reachGoal',event) } catch { /* Analytics must never interrupt transcription. */ } }
 function select(file) { controller.select(file); if(state.file) track('preview_file_selected') }
 function choose(event) { const file=event.target.files?.[0];if(file)select(file);event.target.value='' }
-function drop(event) { dragging.value=false; if(canChoose.value && !state.file) { if(event.dataTransfer.files.length!==1) {state.error='Choose one file at a time.';return} select(event.dataTransfer.files[0]) } }
+function drop(event) { dragging.value=false; if(canChoose.value && !state.file) { if(event.dataTransfer.files.length!==1) {state.errorCode='';state.error='Choose one file at a time.';return} select(event.dataTransfer.files[0]) } }
 function openFileDialog() { if(canChoose.value && !state.file) fileInput.value?.click() }
+function reloadPage() { window.location.reload() }
 async function remove() { if(busy.value)return;lastDuration.value=durationLabel.value;controller.select(null);await nextTick();dropArea.value?.focus({preventScroll:true}) }
 async function submit() { if(busy.value||readingDuration.value||!state.file)return; track('preview_started');await controller.submit();track(state.status==='success'?'preview_succeeded':'preview_failed') }
 function formatSize(bytes) {return bytes<1024*1024?`${Math.ceil(bytes/1024)} KB`:`${(bytes/1024/1024).toFixed(1)} MB`}
@@ -153,31 +187,42 @@ onBeforeUnmount(()=>{controller.dispose();clearTimeout(notificationTimer)})
 .section-heading{text-align:center;margin-bottom:var(--section-heading-gap)}
 h2{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--color-text);margin:12px 0}
 .section-heading p{font-size:1.125rem;line-height:1.6;color:var(--color-text-secondary);margin:0}
-.preview-panel{max-width:820px;margin:0 auto}
+.preview-panel{max-width:740px;margin:0 auto}
 .preview-panel button,.preview-panel input{font-family:inherit}
-.file-area{height:164px;box-sizing:border-box;overflow:hidden;border:2px dashed var(--color-border);border-radius:16px;background:var(--color-surface);transition:border-color .2s,background .2s}
+.file-area{box-sizing:border-box;overflow:hidden;border:2px dashed var(--color-border);border-radius:16px;background:var(--color-surface);transition:border-color .2s,background .2s}
 .file-area.has-file{border-style:solid;background:var(--color-surface-elevated)}
 .file-area:not(.has-file):hover,.file-area.is-dragging{border-color:var(--accent-primary);background:color-mix(in srgb,var(--accent-primary) 6%,var(--color-surface))}
 .file-area:has(.drop-pane:focus-visible){outline:3px solid var(--accent-primary);outline-offset:4px}
 .file-track{display:flex;width:200%;transform:translateX(0);transition:transform .52s cubic-bezier(.22,1,.36,1)}
 .has-file .file-track{transform:translateX(-50%)}
-.file-pane{box-sizing:border-box;width:50%;height:160px;padding:16px;flex-shrink:0;color:var(--color-text)}
-.drop-pane{display:flex;flex-direction:column;justify-content:center;align-items:center;border:0;background:transparent;cursor:pointer;outline:none;text-align:center}
-.upload-icon{flex-shrink:0;color:var(--accent-primary);margin-bottom:10px}
-.drop-heading{font-size:18px;font-weight:500;line-height:1.3;letter-spacing:-.2px}
-.drop-sub{font-size:14px;line-height:1.3;color:var(--color-text-secondary);margin:6px 0 10px}
+.file-pane{box-sizing:border-box;width:50%;min-height:clamp(196px,calc(27vw - 4px),232px);padding:16px;flex-shrink:0;color:var(--color-text)}
+.drop-pane {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(.875rem, 1.5vw, 1.375rem);
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  outline: none;
+  text-align: center;
+}
+.upload-icon{flex-shrink:0;color:var(--accent-primary)}
+.drop-heading{font-size:20px;font-weight:650;line-height:1.3;letter-spacing:-.2px}
 .size-badge{font-size:12px;line-height:1.3;color:var(--color-text-secondary)}
-.selected-pane{position:relative;display:grid;grid-template-columns:42px minmax(0,max-content);grid-template-rows:auto auto;align-content:center;align-items:center;justify-content:center;gap:14px 12px;text-align:center}
-.file-icon{position:relative;width:42px;height:48px;color:var(--color-border-strong)}
+.selected-pane{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center}
+.file-summary{display:flex;align-items:center;gap:12px;max-width:100%;padding:0 22px}
+.file-icon{position:relative;flex:none;width:42px;height:48px;color:var(--color-border-strong)}
 .file-icon svg{width:40px;height:48px}
 .file-icon span{position:absolute;left:-3px;bottom:7px;padding:5px 4px;min-width:30px;box-sizing:border-box;border-radius:3px;background:#2563eb;color:#fff;font-size:10px;font-weight:700;line-height:1;letter-spacing:.2px}
-.file-info{min-width:0}
+.file-info{min-width:0;text-align:left}
 .file-name{max-width:min(420px,calc(100vw - 170px));margin:0;font-size:16px;font-weight:500;line-height:1.4;color:var(--color-text);white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
 .file-size{margin:4px 0 0;font-size:13px;line-height:1.4;color:var(--color-text-secondary)}
 .remove-file{position:absolute;right:10px;top:10px;display:grid;place-items:center;width:28px;height:28px;border:0;border-radius:8px;background:transparent;color:var(--color-text-secondary);cursor:pointer}
 .remove-file:hover:not(:disabled){background:var(--color-border);color:var(--color-text)}
 .remove-file:disabled{opacity:.4;cursor:default}
-.file-actions{grid-column:1 / -1;justify-self:center;width:100%;max-width:520px;min-width:0;text-align:center}
+.file-actions{width:100%;max-width:520px;min-width:0;text-align:center}
 .primary-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:200px;max-width:100%;min-height:40px;padding:10px 24px;border:0;border-radius:11px;background:#2563eb;color:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s,box-shadow .15s}
 .primary-link:hover{background:#1d4ed8;box-shadow:0 3px 12px #2563eb24}
 .primary-link:active{box-shadow:none}
@@ -188,9 +233,10 @@ h2{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;letter-spacing:-.03em;li
 .progress-label{font-size:13px;line-height:1.5;color:var(--color-text-secondary)}
 .progress-track{height:6px;margin-top:10px;border-radius:10px;overflow:hidden;background:var(--color-border)}
 .progress-fill{display:block;height:100%;border-radius:inherit;background:var(--accent-primary);transition:width .2s}
-.error-message{display:flex;align-items:flex-start;justify-content:center;gap:7px;margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--color-text-secondary);text-align:center}
-.error-message svg{width:17px;height:17px;flex-shrink:0;color:var(--color-error);margin-top:1px}
-.error-message span{max-height:40px;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin}
+.error-message{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--color-text-secondary);text-align:center}
+.file-actions .error-message{display:flex;align-items:flex-start;gap:7px;width:fit-content;max-width:min(100%,45ch);margin-inline:auto;text-align:left}
+.error-message svg{width:17px;height:17px;flex:none;color:var(--color-error);margin-top:1px}
+.error-message span{min-width:0;max-height:6em;overflow-y:auto;overflow-wrap:anywhere;scrollbar-width:thin}
 .retry-button{min-height:24px;padding:0;border:0;border-radius:4px;background:transparent;color:var(--accent-primary);font-size:13px;font-weight:500;cursor:pointer}
 .retry-button:hover{text-decoration:underline}
 .demo-limit{text-align:center}
@@ -226,6 +272,60 @@ h2{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;letter-spacing:-.03em;li
 .copy-notification span{white-space:nowrap}
 button:focus-visible,a:focus-visible,.transcript-scroll:focus-visible{outline:3px solid var(--accent-primary);outline-offset:4px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-@media(max-width:640px){.preview-section{padding:56px 0}.preview-container{padding:0 16px}.file-area{height:184px}.file-pane{height:180px}.selected-pane{grid-template-columns:36px minmax(0,max-content);gap:14px 10px}.file-icon{width:36px}.file-icon svg{width:36px}.file-name{font-size:15px}.remove-file{right:8px;top:8px}.transcript-scroll{max-height:260px;padding:16px}.transcript-text{font-size:14px}.complete-note{flex-direction:column;align-items:stretch;gap:18px;padding:20px}.extension-cta{width:100%}}
+@media(max-width:640px){.preview-section{padding:56px 0}.preview-container{padding:0 16px}.file-summary{gap:10px}.file-icon{width:36px}.file-icon svg{width:36px}.file-name{font-size:15px}.remove-file{right:8px;top:8px}.transcript-scroll{max-height:260px;padding:16px}.transcript-text{font-size:14px}.complete-note{flex-direction:column;align-items:stretch;gap:18px;padding:20px}.extension-cta{width:100%}}
+.preview-section--embedded {
+  padding: 0;
+  background: transparent;
+}
+.preview-section--embedded .preview-container {
+  padding: 0;
+}
+
+.choose-file {
+  width: auto;
+}
+
+.drop-pane:hover .choose-file {
+  background: #1d4ed8;
+}
+
+.video-limits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .25rem 1.25rem;
+}
+
+.mpeg-alternative {
+  margin: .75rem 0 0;
+  color: var(--color-text-secondary);
+  font-size: .875rem;
+  text-align: center;
+}
+
+.mpeg-limit--active {
+  border-radius: .25rem;
+  background: color-mix(in srgb, var(--accent-primary) 14%, transparent);
+  box-shadow: 0 0 0 .1875rem color-mix(in srgb, var(--accent-primary) 14%, transparent);
+  color: var(--color-text);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mpeg-limit--active {
+    animation: highlight-mpeg-limit 760ms ease-out;
+  }
+}
+
+@keyframes highlight-mpeg-limit {
+  0%, 25% {
+    background: color-mix(in srgb, var(--accent-primary) 26%, transparent);
+    box-shadow: 0 0 0 .3125rem color-mix(in srgb, var(--accent-primary) 26%, transparent);
+  }
+}
+@media (max-width: 480px) {
+  .video-limits {
+    flex-direction: column;
+  }
+}
 @media(prefers-reduced-motion:reduce){.file-track,.file-area,.progress-fill,.primary-link,.result-actions button,.copy-notification,.extension-cta{transition:none}.spinner{animation:none}.extension-cta::before{animation:none;display:none}}
 </style>

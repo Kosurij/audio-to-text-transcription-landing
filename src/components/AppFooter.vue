@@ -64,7 +64,14 @@
           </ul>
         </div>
 
-        <!-- Колонка 3: Company -->
+        <div class="footer-col">
+          <h3 class="footer-col-title">Tools</h3>
+          <ul class="footer-links">
+            <li><a href="/tools/video-to-text/">Video to Text</a></li>
+          </ul>
+        </div>
+
+        <!-- Company -->
         <div class="footer-col">
           <h3 class="footer-col-title">Company</h3>
           <ul class="footer-links">
@@ -73,7 +80,7 @@
           </ul>
         </div>
 
-        <!-- Колонка 4: Documents -->
+        <!-- Documents -->
         <div class="footer-col">
           <h3 class="footer-col-title">Documents</h3>
           <ul class="footer-links">
@@ -120,7 +127,7 @@ const currentYear = new Date().getFullYear();
 
 .footer-main {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr repeat(4, 1fr);
   gap: 48px;
   margin-bottom: 48px;
 }

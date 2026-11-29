@@ -7,6 +7,7 @@ export default defineConfig({
   output: 'static',
   site: 'https://audio-to-text-transcription.com',
   vite: {
+    optimizeDeps: { include: ['mediabunny'] },
     resolve: {
       alias: {
         '@': new URL('./src', import.meta.url).pathname,

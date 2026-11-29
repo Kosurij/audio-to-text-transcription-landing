@@ -25,6 +25,38 @@ test('inner pages describe their own content instead of repeating the landing pa
   }
 });
 
+test('Video to Text connects its canonical page, web app, and social preview', async () => {
+  const { html, graph } = await readPage('tools/video-to-text');
+  const url = `${origin}/tools/video-to-text/`;
+  const head = html.slice(0, html.indexOf('</head>'));
+  const page = graph.find(x => x['@type'] === 'WebPage');
+  const app = graph.find(x => x['@type'] === 'WebApplication');
+  const org = graph.find(x => x['@type'] === 'Organization');
+  const breadcrumbs = graph.find(x => x['@type'] === 'BreadcrumbList');
+
+  assert.ok(app);
+  assert.ok(head.includes(`<link rel="canonical" href="${url}">`));
+  assert.ok(head.includes(`<meta property="og:url" content="${url}">`));
+  assert.match(head, /<meta name="robots" content="index, follow">/);
+  assert.ok(head.includes(`<meta name="description" content="${app.description}">`));
+  assert.match(app.description, /500 MB, or MPEG up to 100 MB/);
+  assert.equal(page.url, url);
+  assert.equal(app.url, url);
+  assert.equal(page.mainEntity['@id'], app['@id']);
+  assert.equal(app.publisher['@id'], org['@id']);
+  assert.equal(app.offers.price, 0);
+  assert.equal(app.aggregateRating, undefined);
+  assert.equal(page.breadcrumb['@id'], breadcrumbs['@id']);
+  assert.deepEqual(breadcrumbs.itemListElement.map(x => x.item), [`${origin}/`, url]);
+
+  const image = new URL('/og-video-to-text.jpg', origin);
+  assert.ok(head.includes(`<meta property="og:image" content="${image.href}">`));
+  assert.ok(head.includes(`<meta name="twitter:image" content="${image.href}">`));
+  assert.match(head, /<meta property="og:image:width" content="1200">/);
+  assert.match(head, /<meta property="og:image:height" content="630">/);
+  await access(new URL(`../dist${image.pathname}`, import.meta.url));
+});
+
 test('FAQ structured data exactly matches the rendered questions and answers', async () => {
   const { html, graph } = await readPage();
   const faq = graph.find(x => x['@type'] === 'FAQPage');
