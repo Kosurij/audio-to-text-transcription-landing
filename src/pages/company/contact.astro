@@ -1,8 +1,10 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import NavigationBar from '../components/NavigationBar.vue';
-import AppFooter from '../components/AppFooter.vue';
-import ContactSection from '../components/ContactSection.vue';
+import Layout from '../../layouts/Layout.astro';
+import NavigationBar from '../../components/NavigationBar.vue';
+import AppFooter from '../../components/AppFooter.vue';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTASection from '../../components/CTASection.vue';
+import ContactSection from '../../components/ContactSection.vue';
 
 const title = 'Contact Us - Audio To Text Transcription';
 const description = 'Get in touch with the Audio To Text Transcription team. Ask a question, report a bug, or share feedback.';
@@ -16,7 +18,9 @@ const description = 'Get in touch with the Audio To Text Transcription team. Ask
       <p>Have a question or feedback? We'd love to hear from you</p>
     </header>
     <ContactSection client:load />
+    <Breadcrumbs wide />
   </main>
+  <CTASection page="contact" sectionId="contact-cta" client:visible />
   <AppFooter client:load />
 </Layout>
 
@@ -25,7 +29,7 @@ const description = 'Get in touch with the Audio To Text Transcription team. Ask
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 48px 16px 120px;
+    padding: 48px 16px 24px;
     gap: 32px;
     background: var(--gradient-bg);
   }

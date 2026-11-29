@@ -1,7 +1,9 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import NavigationBar from '../components/NavigationBar.vue';
-import AppFooter from '../components/AppFooter.vue';
+import Layout from '../../layouts/Layout.astro';
+import NavigationBar from '../../components/NavigationBar.vue';
+import AppFooter from '../../components/AppFooter.vue';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTASection from '../../components/CTASection.vue';
 
 const title = 'Refund Policy - Audio To Text Transcription';
 const description = '14-day money-back guarantee and refund process for Audio To Text Transcription.';
@@ -57,7 +59,9 @@ const description = '14-day money-back guarantee and refund process for Audio To
         <p>Questions about this Refund Policy can be directed to: <a href="mailto:support@audio-to-text-transcription.com">support@audio-to-text-transcription.com</a></p>
       </section>
     </article>
+    <Breadcrumbs wide />
   </main>
+  <CTASection page="refund" sectionId="refund-cta" client:visible />
   <AppFooter client:load />
 </Layout>
 
@@ -66,7 +70,7 @@ const description = '14-day money-back guarantee and refund process for Audio To
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 48px 16px 120px;
+    padding: 48px 16px 24px;
     gap: 32px;
     background: var(--gradient-bg);
   }

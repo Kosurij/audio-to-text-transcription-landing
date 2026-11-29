@@ -1,7 +1,9 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import NavigationBar from '../components/NavigationBar.vue';
-import AppFooter from '../components/AppFooter.vue';
+import Layout from '../../layouts/Layout.astro';
+import NavigationBar from '../../components/NavigationBar.vue';
+import AppFooter from '../../components/AppFooter.vue';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTASection from '../../components/CTASection.vue';
 
 const title = 'Privacy Policy - Audio To Text Transcription';
 const description = 'Learn how Audio To Text Transcription collects, uses, and protects your data.';
@@ -189,8 +191,7 @@ const description = 'Learn how Audio To Text Transcription collects, uses, and p
           associated with your account, subject to applicable law and necessary legal or security exceptions.
         </p>
         <p>
-          To make a privacy request, email
-          <a href="mailto:support@audio-to-text-transcription.com">support@audio-to-text-transcription.com</a>.
+          To make a privacy request, email <a href="mailto:support@audio-to-text-transcription.com">support@audio-to-text-transcription.com</a>.
         </p>
         <h3>European Economic Area (GDPR)</h3>
         <p>
@@ -201,8 +202,7 @@ const description = 'Learn how Audio To Text Transcription collects, uses, and p
         <h3>California Residents (CCPA)</h3>
         <p>
           California residents have the right to know what personal information is collected, request its deletion, and
-          opt out of its sale. We do not sell personal information. To exercise these rights, contact us at
-          <a href="mailto:support@audio-to-text-transcription.com">support@audio-to-text-transcription.com</a>.
+          opt out of its sale. We do not sell personal information. To exercise these rights, contact us at <a href="mailto:support@audio-to-text-transcription.com">support@audio-to-text-transcription.com</a>.
         </p>
       </section>
 
@@ -247,12 +247,13 @@ const description = 'Learn how Audio To Text Transcription collects, uses, and p
       <section>
         <h2>Contact Us</h2>
         <p>
-          Questions or privacy requests can be sent to
-          <a href="mailto:support@audio-to-text-transcription.com">support@audio-to-text-transcription.com</a>.
+          Questions or privacy requests can be sent to <a href="mailto:support@audio-to-text-transcription.com">support@audio-to-text-transcription.com</a>.
         </p>
       </section>
     </article>
+    <Breadcrumbs wide />
   </main>
+  <CTASection page="privacy" sectionId="privacy-cta" client:visible />
   <AppFooter client:load />
 </Layout>
 
@@ -261,7 +262,7 @@ const description = 'Learn how Audio To Text Transcription collects, uses, and p
     display: flex;
     flex-direction: column;
     align-items: center;
-    padding: 48px 16px 120px;
+    padding: 48px 16px 24px;
     gap: 32px;
     background: var(--gradient-bg);
   }

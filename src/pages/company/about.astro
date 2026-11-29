@@ -1,9 +1,10 @@
 ---
-import Layout from '../layouts/Layout.astro';
-import NavigationBar from '../components/NavigationBar.vue';
-import AppFooter from '../components/AppFooter.vue';
-import CTASection from '../components/CTASection.vue';
-import { Content } from '../../docs/content/about-us.md';
+import Layout from '../../layouts/Layout.astro';
+import NavigationBar from '../../components/NavigationBar.vue';
+import AppFooter from '../../components/AppFooter.vue';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import CTASection from '../../components/CTASection.vue';
+import { Content } from '../../../docs/content/about-us.md';
 
 const title = 'About Us - Audio To Text Transcription';
 const description = 'Meet the developer behind Audio to Text Transcription and learn why it was built to transcribe audio from browser tabs.';
@@ -13,15 +14,20 @@ const description = 'Meet the developer behind Audio to Text Transcription and l
   <NavigationBar page="about" client:load />
   <main>
     <article class="about-story"><Content /></article>
+    <div class="about-breadcrumbs"><Breadcrumbs /></div>
     <CTASection page="about" sectionId="about-cta" client:visible />
   </main>
   <AppFooter client:visible />
 </Layout>
 
 <style>
-  .about-story {
+  .about-story,
+  .about-breadcrumbs {
     width: min(100% - 2rem, 740px);
     margin: 0 auto;
+  }
+
+  .about-story {
     padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(2.25rem, 6vw, 3.5rem);
     font-size: 1.0625rem;
     line-height: 1.65;
@@ -43,5 +49,9 @@ const description = 'Meet the developer behind Audio to Text Transcription and l
 
   .about-story :global(p + p) {
     margin-top: 1rem;
+  }
+
+  .about-breadcrumbs {
+    padding-bottom: 1.5rem;
   }
 </style>

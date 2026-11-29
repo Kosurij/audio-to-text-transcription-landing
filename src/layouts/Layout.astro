@@ -2,13 +2,13 @@
 import 'modern-normalize/modern-normalize.css';
 import { faqs, steps } from '../data/landingContent';
 import { planOffers } from '../data/pricing';
+import { getBreadcrumbs } from '../data/siteSections';
 
 interface Props {
   title: string;
   description: string;
   image?: { src: string; type: string; width: number; height: number; alt: string };
   noindex?: boolean;
-  breadcrumbName?: string;
   mainEntity?: { '@id': string; '@type': string; [property: string]: unknown };
 }
 
@@ -25,7 +25,7 @@ const imageURL = new URL(image.src, Astro.site);
 const siteUrl = new URL(Astro.site!).origin;
 const isHome = Astro.url.pathname === '/';
 const pageUrl = canonicalURL.href;
-const pageName = Astro.props.breadcrumbName ?? title.replace(' - Audio To Text Transcription', '');
+const breadcrumbs = getBreadcrumbs(Astro.url.pathname, title.replace(' - Audio To Text Transcription', ''));
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -64,7 +64,7 @@ const jsonLd = {
       }
     },
     {
-      "@type": Astro.url.pathname === '/contact/' ? "ContactPage" : "WebPage",
+      "@type": Astro.url.pathname === '/company/contact/' ? "ContactPage" : "WebPage",
       "@id": `${pageUrl}#webpage`,
       "url": pageUrl,
       "name": title,
@@ -129,10 +129,12 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
-        { "@type": "ListItem", "position": 2, "name": pageName, "item": pageUrl }
-      ]
+      "itemListElement": breadcrumbs.map(({ name, href }, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": name,
+        "item": new URL(href, Astro.site).href
+      }))
     },
     ...(mainEntity ? [mainEntity] : [])
     ])

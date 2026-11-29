@@ -15,9 +15,9 @@ test('footer shows the Kobaltstack LLC entity, not a previous entity', () => {
   assert.doesNotMatch(footer, /SHIFT LLC|Argel|Kotayk/);
 });
 
-test('footer support column links to Terms of Service and Refund Policy', () => {
-  assert.match(footer, /<a href="\/terms\/"[^>]*>Terms of Service<\/a>/);
-  assert.match(footer, /<a href="\/refund\/"[^>]*>Refund Policy<\/a>/);
+test('footer links to Terms of Service and Refund Policy in Legal', () => {
+  assert.match(footer, /<a href="\/legal\/terms\/"[^>]*>Terms of Service<\/a>/);
+  assert.match(footer, /<a href="\/legal\/refund\/"[^>]*>Refund Policy<\/a>/);
 });
 
 test('footer publishes the general information email address', () => {
@@ -46,7 +46,7 @@ test('global Organization JSON-LD uses the Kobaltstack LLC entity and US address
   assert.equal(org.founder, undefined);
 });
 
-const privacy = await readFile(new URL('../dist/privacy/index.html', import.meta.url), 'utf8');
+const privacy = await readFile(new URL('../dist/legal/privacy/index.html', import.meta.url), 'utf8');
 
 test('privacy page names Kobaltstack LLC as the operating entity', () => {
   assert.match(
@@ -58,9 +58,10 @@ test('privacy page names Kobaltstack LLC as the operating entity', () => {
   assert.match(privacy, /Cookies and Similar Technologies/);
   assert.match(privacy, /Chrome Web Store Limited Use Disclosure/);
   assert.match(privacy, /We do not retain recordings or completed transcripts on our servers/);
+  assert.doesNotMatch(privacy, /\S<a href="mailto:support@audio-to-text-transcription\.com"/);
 });
 
-const terms = await readFile(new URL('../dist/terms/index.html', import.meta.url), 'utf8');
+const terms = await readFile(new URL('../dist/legal/terms/index.html', import.meta.url), 'utf8');
 
 test('terms page covers the Kobaltstack LLC entity, service description, and drops Promotions', () => {
   assert.match(terms, /<h1[^>]*>Terms of Service<\/h1>/);
@@ -74,7 +75,7 @@ test('terms page covers the Kobaltstack LLC entity, service description, and dro
   assert.match(terms, /If unresolved within 60 days/);
 });
 
-const refund = await readFile(new URL('../dist/refund/index.html', import.meta.url), 'utf8');
+const refund = await readFile(new URL('../dist/legal/refund/index.html', import.meta.url), 'utf8');
 
 test('refund page promises a 14-day guarantee and 7-business-day processing', () => {
   assert.match(refund, /<h1[^>]*>Refund Policy<\/h1>/);
@@ -94,23 +95,36 @@ const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 
 const llmsTxt = await readFile(new URL('../dist/llms.txt', import.meta.url), 'utf8');
 
 test('sitemap lists only canonical trailing-slash URLs for indexable pages', () => {
-  for (const path of ['privacy', 'terms', 'refund', 'contact']) {
-    assert.match(sitemap, new RegExp(`<loc>https://audio-to-text-transcription\\.com/${path}/</loc>`));
-    assert.doesNotMatch(sitemap, new RegExp(`<loc>https://audio-to-text-transcription\\.com/${path}</loc>`));
+  const origin = 'https://audio-to-text-transcription.com';
+  for (const path of ['legal/privacy', 'legal/terms', 'legal/refund', 'company/contact', 'company/about']) {
+    assert.ok(sitemap.includes(`<loc>${origin}/${path}/</loc>`));
+    assert.ok(!sitemap.includes(`<loc>${origin}/${path}</loc>`));
+    assert.ok(!sitemap.includes(`<loc>${origin}/${path.split('/').at(-1)}/</loc>`));
   }
 
-  const privacyBlock = sitemap.match(/<url>\s*<loc>https:\/\/audio-to-text-transcription\.com\/privacy\/<\/loc>[\s\S]*?<\/url>/)[0];
+  const privacyBlock = sitemap.match(/<url>\s*<loc>https:\/\/audio-to-text-transcription\.com\/legal\/privacy\/<\/loc>[\s\S]*?<\/url>/)[0];
   assert.match(privacyBlock, /<lastmod>2026-09-15<\/lastmod>/);
 });
 
 test('rendered internal links do not advertise redirecting page URLs', () => {
   for (const page of [home, refund]) {
-    assert.doesNotMatch(page, /href="\/(?:privacy|terms|refund|contact)"/);
+    assert.doesNotMatch(page, /href="\/(?:about|contact|privacy|terms|refund)\/?"/);
   }
 });
 
 test('llms.txt lists Terms of Service and Refund Policy under Legal', () => {
   const legalSection = llmsTxt.slice(llmsTxt.indexOf('## Legal'), llmsTxt.indexOf('## Support'));
-  assert.match(legalSection, /\[Terms of Service\]\(https:\/\/audio-to-text-transcription\.com\/terms\/\)/);
-  assert.match(legalSection, /\[Refund Policy\]\(https:\/\/audio-to-text-transcription\.com\/refund\/\)/);
+  assert.match(legalSection, /\[Terms of Service\]\(https:\/\/audio-to-text-transcription\.com\/legal\/terms\/\)/);
+  assert.match(legalSection, /\[Refund Policy\]\(https:\/\/audio-to-text-transcription\.com\/legal\/refund\/\)/);
+});
+
+test('legacy pages have direct permanent Netlify redirects to nested destinations', async () => {
+  const redirects = await readFile(new URL('../dist/_redirects', import.meta.url), 'utf8');
+  assert.deepEqual(redirects.trim().split('\n').map(line => line.split(/\s+/)), [
+    ['/about', '/company/about/', '301'],
+    ['/contact', '/company/contact/', '301'],
+    ['/privacy', '/legal/privacy/', '301'],
+    ['/terms', '/legal/terms/', '301'],
+    ['/refund', '/legal/refund/', '301'],
+  ]);
 });

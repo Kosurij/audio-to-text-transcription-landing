@@ -11,14 +11,18 @@ async function storeLinks(path) {
 test('every rendered install link identifies the page and placement', async () => {
   const pages = {
     '': ['header', 'hero', 'pricing_free', 'pricing_basic', 'pricing_pro', 'pricing_max', 'bottom'],
-    'contact/': ['header'],
-    'privacy/': ['header'],
-    'refund/': ['header'],
-    'terms/': ['header'],
+    'company/': ['header', 'bottom'],
+    'company/about/': ['header', 'bottom'],
+    'company/contact/': ['header', 'bottom'],
+    'legal/': ['header', 'bottom'],
+    'legal/privacy/': ['header', 'bottom'],
+    'legal/refund/': ['header', 'bottom'],
+    'legal/terms/': ['header', 'bottom'],
+    'tools/': ['header', 'bottom'],
   };
 
   for (const [path, expectedPlacements] of Object.entries(pages)) {
-    const page = path.replace(/\/$/, '') || 'home';
+    const page = path.split('/').at(-2) || 'home';
     const links = await storeLinks(path);
     assert.equal(links.length, expectedPlacements.length, path || '/');
     const placements = links.map(([anchor]) => {

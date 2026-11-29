@@ -7,12 +7,15 @@
 - [Chrome Web Store listing](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd): Install the extension
 
 ## Tools
+- [Tools](https://audio-to-text-transcription.com/tools/): Online transcription tools
 - [Video to Text](https://audio-to-text-transcription.com/tools/video-to-text/): Upload a video and copy its transcript. The web tool is free up to its daily limit and requires no account or extension. MP4, MOV, WebM, and M4V files can be up to 500 MB, and MPEG files up to 100 MB.
 
 ## Legal
-- [Privacy Policy](https://audio-to-text-transcription.com/privacy/): Data handling and privacy practices
-- [Terms of Service](https://audio-to-text-transcription.com/terms/): Terms governing use of the service
-- [Refund Policy](https://audio-to-text-transcription.com/refund/): 14-day money-back guarantee details
+- [Legal](https://audio-to-text-transcription.com/legal/): Privacy, terms, and refund information
+- [Privacy Policy](https://audio-to-text-transcription.com/legal/privacy/): Data handling and privacy practices
+- [Terms of Service](https://audio-to-text-transcription.com/legal/terms/): Terms governing use of the service
+- [Refund Policy](https://audio-to-text-transcription.com/legal/refund/): 14-day money-back guarantee details
 
 ## Support
-- [Contact Us](https://audio-to-text-transcription.com/contact/): Get in touch with the team via a contact form
+- [Company](https://audio-to-text-transcription.com/company/): About the project and how to get in touch
+- [Contact Us](https://audio-to-text-transcription.com/company/contact/): Get in touch with the team via a contact form
