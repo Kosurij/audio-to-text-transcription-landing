@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import test from 'node:test';
+
+async function storeLinks(path) {
+  const html = await readFile(new URL(`../dist/${path}index.html`, import.meta.url), 'utf8');
+  return [...html.matchAll(/<a\s[^>]*>/g)].filter(([anchor]) =>
+    /href="https:\/\/chromewebstore\.google\.com\/detail\/[^"]*pkfoaaglghblmjjjpbniicjcpehfbmgd\?/.test(anchor));
+}
+
+test('every rendered install link identifies the page and placement', async () => {
+  const pages = {
+    '': ['header', 'hero', 'pricing_free', 'pricing_basic', 'pricing_pro', 'pricing_max', 'bottom'],
+    'contact/': ['header'],
+    'privacy/': ['header'],
+    'refund/': ['header'],
+    'terms/': ['header'],
+  };
+
+  for (const [path, expectedPlacements] of Object.entries(pages)) {
+    const page = path.replace(/\/$/, '') || 'home';
+    const links = await storeLinks(path);
+    assert.equal(links.length, expectedPlacements.length, path || '/');
+    const placements = links.map(([anchor]) => {
+      const placement = anchor.match(/data-cws-placement="([^"]+)"/)?.[1];
+      assert.ok(placement, `missing placement on ${path || '/'}`);
+      assert.ok(anchor.includes(`data-cws-page="${page}"`));
+      assert.ok(anchor.includes('target="_blank"'));
+      const url = new URL(anchor.match(/href="([^"]+)"/)[1].replaceAll('&amp;', '&'));
+      assert.equal(url.searchParams.get('utm_source'), 'site');
+      assert.equal(url.searchParams.get('utm_medium'), 'cpc');
+      assert.equal(url.searchParams.get('utm_campaign'), `install_${page}`);
+      assert.equal(url.searchParams.get('utm_content'), placement);
+      return placement;
+    });
+    assert.deepEqual(placements, expectedPlacements);
+  }
+});

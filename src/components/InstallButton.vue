@@ -1,6 +1,6 @@
 <template>
   <a
-    :href="chromeStoreUrl"
+    v-bind="chromeStoreLink"
     target="_blank"
     rel="noopener noreferrer"
     :class="['install-button', props.variant]"
@@ -17,7 +17,12 @@
 </template>
 
 <script setup lang="ts">
+import { computed } from 'vue'
+import { storeInstallLink } from '../lib/storeInstall'
+
 const props = withDefaults(defineProps<{
+  placement: string
+  page?: string
   variant?: 'primary' | 'outline'
   showIcon?: boolean
 }>(), {
@@ -25,16 +30,7 @@ const props = withDefaults(defineProps<{
   showIcon: true,
 })
 
-const baseUrl = 'https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=en'
-
-const buildChromeStoreUrl = (): string => {
-  const url = new URL(baseUrl)
-  url.searchParams.set('utm_source', 'site')
-  url.searchParams.set('utm_medium', 'cpc')
-  return url.href
-}
-
-const chromeStoreUrl = buildChromeStoreUrl()
+const chromeStoreLink = computed(() => storeInstallLink(props.placement, props.page))
 </script>
 
 <style scoped>

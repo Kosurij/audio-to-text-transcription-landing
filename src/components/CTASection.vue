@@ -5,7 +5,7 @@
       <p class="cta-subtitle">
         Join thousands of professionals and students using Audio to Text Transcription every day.
       </p>
-      <InstallButton class="cta-button">
+      <InstallButton placement="bottom" class="cta-button">
         + Add to Chrome
       </InstallButton>
       <p class="cta-hint">Works in Chrome</p>

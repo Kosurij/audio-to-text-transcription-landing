@@ -327,6 +327,12 @@ const jsonLd = {
         });
       </script>
     )}
+    <script>
+      import { trackStoreInstall } from '../lib/storeInstall';
+
+      document.addEventListener('click', trackStoreInstall, { capture: true });
+      document.addEventListener('auxclick', trackStoreInstall, { capture: true });
+    </script>
   </body>
 </html>
 

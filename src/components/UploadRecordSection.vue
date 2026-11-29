@@ -40,7 +40,7 @@
                   <div v-else-if="state.errorCode === 'DAILY_PREVIEW_LIMIT'" class="demo-limit" role="status">
                     <p class="limit-heading">Keep transcribing in Chrome</p>
                     <p class="limit-description">You’ve reached the free demo limit. Continue in the Chrome extension.</p>
-                    <a :href="storeUrl" target="_blank" rel="noopener noreferrer" class="extension-cta limit-cta" @click="track('preview_limit_extension_click')"><span class="cta-label">Add to Chrome</span></a>
+                    <a v-bind="limitStoreLink" target="_blank" rel="noopener noreferrer" class="extension-cta limit-cta" @click="track('preview_limit_extension_click')"><span class="cta-label">Add to Chrome</span></a>
                   </div>
                   <template v-else-if="state.error && state.file">
                     <p class="error-message" role="alert"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v6m0 3v1"/></svg><span>{{ state.error }}</span></p>
@@ -74,7 +74,7 @@
                 <li>Get automatic timestamps</li>
               </ul>
             </div>
-            <a :href="storeUrl" target="_blank" rel="noopener noreferrer" class="extension-cta" @click="track('preview_extension_click')"><span class="cta-label">Add to Chrome</span></a>
+            <a v-bind="resultStoreLink" target="_blank" rel="noopener noreferrer" class="extension-cta" @click="track('preview_extension_click')"><span class="cta-label">Add to Chrome</span></a>
           </div>
         </div>
         </div>
@@ -87,6 +87,7 @@
 <script setup>
 import {computed,onMounted,onBeforeUnmount,reactive,ref,watch,nextTick} from 'vue'
 import {createPreviewController,initialPreviewState,previewFileDefaults} from '../lib/transcriptionPreview.mjs'
+import {storeInstallLink} from '../lib/storeInstall'
 const state=reactive(initialPreviewState())
 const controller=createPreviewController({state})
 const dropArea=ref(null)
@@ -131,7 +132,8 @@ const busy=computed(()=>['uploading','processing'].includes(state.status))
 const canChoose=computed(()=>!busy.value)
 const maxSize=computed(()=>Math.round((state.config?.maxFileBytes||previewFileDefaults.maxFileBytes)/1024/1024))
 const accept=computed(()=>(state.config?.supportedExtensions||previewFileDefaults.supportedExtensions).map(value=>`.${value}`).join(','))
-const storeUrl='https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=en&utm_source=site&utm_medium=referral&utm_content=web_preview'
+const resultStoreLink = storeInstallLink('preview_result', 'home', 'referral')
+const limitStoreLink = storeInstallLink('preview_limit', 'home', 'referral')
 function track(event) { try { if(typeof window.ym==='function') window.ym(105283733,'reachGoal',event) } catch { /* Analytics must never interrupt transcription. */ } }
 function select(file) { controller.select(file); if(state.file) track('preview_file_selected') }
 function choose(event) { const file=event.target.files?.[0];if(file)select(file);event.target.value='' }

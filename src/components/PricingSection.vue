@@ -33,6 +33,7 @@
           <p class="plan-limit">{{ plan.minutes }} minutes / {{ plan.minutesPeriod }}</p>
           <p class="plan-charge">{{ plan.charge || 'No payment required' }}</p>
           <InstallButton
+            :placement="`pricing_${plan.name.toLowerCase()}`"
             :variant="plan.popular ? 'primary' : 'outline'"
             :show-icon="false"
             class="plan-button"
