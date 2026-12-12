@@ -1,96 +1,95 @@
-import { AuthClient } from '@monetize.software/sdk/core';
-import { BillingApi, createAuthFetch } from './subscriptionFlow.mjs';
+import { onUnmounted, ref } from 'vue';
+import type { PaywallUI, PaywallPrice } from '@monetize.software/sdk';
+import type { Plan } from '../data/pricing';
 
-export interface BillingPlan {
-  id: string;
+type Interval = 'month' | 'year';
+type CatalogPrice = Pick<PaywallPrice, 'id' | 'amount' | 'currency' | 'interval'> & {
   name: string;
   minutes: number;
-  amount: number;
-  currency: string;
-  localAmount: number | null;
-  localCurrency: string | null;
-  interval: 'month' | 'year';
-}
-export interface BillingContext {
-  email: string;
-  account: {
-    plan: string | null;
-    planInterval: 'month' | 'year' | null;
-    planPriceId: string | null;
-    planExpiresAt: string | null;
-    planCancelled: boolean;
-    paymentIssue: string | null;
-    forcePaywall: boolean;
-    canPurchase: boolean;
-  };
-  plans: BillingPlan[];
-  version: string;
-  blockedReason: string | null;
-  pendingIntent: { id: string; url: string | null } | null;
-}
+};
 
-export const webBillingEnabled =
-  import.meta.env.PUBLIC_WEB_BILLING_ENABLED !== 'false';
-export const billingApiOrigin = (
-  import.meta.env.PUBLIC_BILLING_API_URL ||
-  'https://api.audio-to-text-transcription.com'
-).replace(/\/$/, '');
+const api = (import.meta.env.PUBLIC_BILLING_API_URL || 'https://api.audio-to-text-transcription.com').replace(/\/$/, '');
+const paywallId = import.meta.env.PUBLIC_MONETIZE_PAYWALL_ID || '860';
+const apiOrigin = import.meta.env.PUBLIC_MONETIZE_API_ORIGIN || 'https://platform.audio-to-text-transcription.com';
+const retry = 'We couldn’t open checkout. Please try again.';
 
-export async function createWebBilling() {
-  const publicApi = new BillingApi(billingApiOrigin, async () => null);
-  const config = await publicApi.request('/config', { authenticated: false });
-  if (!config.paywallId || !config.apiOrigin) return null;
-  if (new URL(config.apiOrigin).protocol !== 'https:')
-    throw new Error('Invalid billing configuration');
-  const auth = new AuthClient({
-    paywallId: config.paywallId,
-    apiOrigin: config.apiOrigin,
-    edgeFallback: false,
-    fetch: createAuthFetch(
-      billingApiOrigin,
-      config.apiOrigin,
-      config.paywallId,
-    ),
+// Prices may be recreated in Monetize. Never select by position or amount alone.
+async function findPrice(plan: Plan, interval: Interval, signal: AbortSignal) {
+  const response = await fetch(api + '/transcribe/plan-prices', {
+    signal, cache: 'no-store', credentials: 'omit',
   });
-  await auth.ready();
-  return {
-    auth,
-    api: new BillingApi(billingApiOrigin, () => auth.getAccessToken()),
-    checkoutEnabled: config.enabled === true,
-  };
+  if (!response.ok) throw new Error('Catalog unavailable');
+  const { plans }: { plans: CatalogPrice[] } = await response.json();
+  const product = plan.name === 'Basic' ? 'starter' : plan.name.toLowerCase();
+  const matches = plans.filter(p => p.name === product && p.interval === interval);
+  const price = matches[0];
+  const amount = interval === 'year' ? plan.annualPrice : plan.monthlyPrice;
+  if (matches.length !== 1 || typeof price.id !== 'string' || !/^\d+$/.test(price.id) ||
+      price.currency.toUpperCase() !== 'USD' || price.amount !== amount ||
+      price.minutes !== Number(plan.minutes.replaceAll(',', ''))) return null;
+  return price;
 }
 
-export function billingMessage(error: unknown): string {
-  const code = (error as { code?: string })?.code;
-  const messages: Record<string, string> = {
-    unauthorized: 'Sign in again to check your subscription.',
-    verification_required:
-      'Verify your email with a new code before continuing to payment.',
-    unavailable:
-      'We could not check your subscription. Please try again. You have not been asked to pay again.',
-    not_eligible:
-      'This plan change is not available for your account. Check your current subscription below.',
-    offer_changed:
-      'Your plan or price has changed. Review the updated details before continuing.',
-    checkout_pending:
-      'You already have a payment in progress. Resume it below instead of starting another payment.',
-    manual_review:
-      'We need to check your subscription. Please contact support before making another payment.',
-    not_found:
-      'This payment is not linked to the signed-in account. Sign in with the email you used to buy your subscription.',
-    sign_in_required:
-      'Please sign in to check or manage your subscription before making another payment.',
-    invalid_otp:
-      'That code is invalid or has expired. Check the code or request a new one.',
-    otp_expired: 'That code has expired. Request a new code.',
-    over_email_send_rate_limit:
-      'Please wait a minute before requesting another code.',
-    rate_limited: 'Too many attempts. Please wait a minute and try again.',
-  };
-  if ((error as { status?: number })?.status === 429)
-    return messages.rate_limited;
-  return (
-    messages[code || ''] ||
-    'Something went wrong. Please try again or contact support.'
-  );
+export function usePlanCheckout() {
+  const pending = ref('');
+  const feedback = ref('');
+  const selected = ref('');
+  const lifetime = new AbortController();
+  let ui: PaywallUI | undefined;
+
+  function finish(message = '') {
+    pending.value = '';
+    feedback.value = message;
+  }
+
+  async function getPaywall() {
+    if (ui) return ui;
+    const { PaywallUI } = await import('@monetize.software/sdk');
+    lifetime.signal.throwIfAborted();
+    const host = document.createElement('div');
+    host.className = 'ym-hide-content';
+    ui = new PaywallUI({
+      paywallId, apiOrigin, host, auth: true, autoDetectReturn: false,
+      shadowMode: import.meta.env.DEV ? 'open' : 'closed',
+    });
+    ui.on('close', () => { pending.value = ''; });
+    ui.on('error', () => finish(retry));
+    ui.on('visibility_blocked', () => finish('This subscription is unavailable in your region.'));
+    ui.on('trial_blocked', () => finish('Your trial is still active. You can subscribe when it ends.'));
+    ui.on('purchase_failed', () => finish('Payment was not completed. You can try again.'));
+    ui.on('purchase_completed', ({ restored }) => finish(restored
+      ? 'You already have a subscription. Sign in to the Chrome extension to manage it.'
+      : 'Open the Chrome extension and sign in with the same account to check your minutes.'));
+    return ui;
+  }
+
+  async function buy(plan: Plan, interval: Interval) {
+    if (!plan.monthlyPrice || pending.value || ui?.getState().open || ui?.getState().processing) return;
+    selected.value = pending.value = plan.name;
+    feedback.value = '';
+    try {
+      const signal = AbortSignal.any([lifetime.signal, AbortSignal.timeout(15000)]);
+      const [price, paywall] = await Promise.all([findPrice(plan, interval, signal), getPaywall()]);
+      if (!price) return finish('This offer is unavailable. Refresh the page to check current prices.');
+      await paywall.auth?.ready();
+      const { prices } = await paywall.billing.bootstrap({ force: true, signal });
+      signal.throwIfAborted();
+      const offer = prices.find(p => p.id === price.id);
+      if (!offer || offer.interval !== interval || (offer.interval_count ?? 1) !== 1 ||
+          offer.amount !== price.amount || offer.currency.toUpperCase() !== 'USD') {
+        return finish('This offer has changed. Refresh the page to check current prices.');
+      }
+      // Managed sign-in resumes this specific price. Keep the SDK's targeting,
+      // existing-subscription check and popup-blocked recovery intact.
+      paywall.checkout(price.id);
+    } catch {
+      if (!lifetime.signal.aborted) finish(retry);
+    }
+  }
+
+  onUnmounted(() => {
+    lifetime.abort();
+    ui?.destroy();
+  });
+  return { buy, pending, feedback, selected };
 }

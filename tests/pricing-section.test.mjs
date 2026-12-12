@@ -40,10 +40,9 @@ test('pricing section exposes every approved plan and benefit', () => {
   } else {
     assert.equal((pricing.match(/chromewebstore\.google\.com/g) ?? []).length, 1);
     assert.match(pricing, /Add to Chrome/);
-    for (const [label, plan] of [['Basic', 'starter'], ['Pro', 'pro'], ['Max', 'max']]) {
-      assert.ok(pricing.replaceAll('&amp;', '&').includes(`href="/subscribe/?plan=${plan}&interval=year"`));
-      assert.ok(pricing.includes(`Get ${label}`));
-    }
+    assert.doesNotMatch(pricing, /href="\/subscribe\//);
+    assert.equal((pricing.match(/<button[^>]+checkout-button/g) ?? []).length, 3);
+    for (const label of ['Basic', 'Pro', 'Max']) assert.ok(pricing.includes(`Get ${label}`));
   }
   assert.doesNotMatch(pricing, /class="icon"/);
 });
@@ -58,12 +57,10 @@ test('rendered home page exposes pricing in the approved order and navigation', 
   assert.equal((html.match(/href="\/#pricing"/g) ?? []).length, 1);
 });
 
-test('billing pages keep account details out of search and session replay', async () => {
-  for (const page of ['subscribe', 'subscription-result']) {
-    const source = await readFile(new URL('../dist/'+page+'/index.html', import.meta.url), 'utf8');
-    assert.match(source, /noindex, nofollow/);
-    assert.match(source, /name="referrer" content="no-referrer"/);
-    assert.doesNotMatch(source, /mc\.yandex|webvisor/);
-  }
-  assert.match(html, /mc\.yandex/);
+test('the public payment return explains sign-in without claiming payment confirmation', async () => {
+  const source = await readFile(new URL('../dist/payment-success.html', import.meta.url), 'utf8');
+  assert.match(source, /noindex, nofollow/);
+  assert.match(source, /same account you used at checkout/);
+  assert.match(source, /chromewebstore\.google\.com/);
+  assert.doesNotMatch(source, /Payment received|mc\.yandex|webvisor/);
 });

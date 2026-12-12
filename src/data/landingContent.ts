@@ -41,7 +41,7 @@ export const faqs = [
   },
   {
     question: 'How do I use a subscription purchased on this website?',
-    answer: 'Choose Basic, Pro or Max and enter your email at checkout. After payment, install the Chrome extension on your computer and sign in with that same email. Your plan and minutes will appear in your account. The website demo keeps its separate limit.'
+    answer: 'Choose Basic, Pro or Max, then sign in if prompted and complete payment in the new tab. Install the Chrome extension on your computer and sign in with the same account. Your plan and minutes will appear in your account. The website demo keeps its separate limit.'
   },
   {
     question: 'Can I pay yearly?',

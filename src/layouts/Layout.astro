@@ -9,7 +9,6 @@ interface Props {
   description: string;
   image?: { src: string; type: string; width: number; height: number; alt: string };
   noindex?: boolean;
-  privatePage?: boolean;
   mainEntity?: { '@id': string; '@type': string; [property: string]: unknown };
 }
 
@@ -293,8 +292,6 @@ const jsonLd = {
       });
     </script>
 
-    {Astro.props.privatePage && <meta name="referrer" content="no-referrer" />}
-    {!Astro.props.privatePage && <>
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript" is:inline>
       (function (m, e, t, r, i, k, a) {
@@ -323,7 +320,6 @@ const jsonLd = {
       </div>
     </noscript>
     <!-- /Yandex.Metrika counter -->
-    </>}
   </head>
   <body>
     <slot />
