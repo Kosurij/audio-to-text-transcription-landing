@@ -13,6 +13,7 @@ export interface Plan {
 }
 
 const paidBenefits = [
+  'Full 30-day allowance upfront',
   'Priority processing',
   'Priority support',
 ];
@@ -22,10 +23,10 @@ const discountedAccuracyBenefit = 'High Accuracy uses 33% fewer minutes';
 export const plans: Plan[] = [
   {
     name: 'Free',
-    description: 'Everything you need to start transcribing',
+    description: 'Your refill schedule depends on your region.',
     monthlyPrice: 0,
-    minutes: '200',
-    minutesPeriod: 'week',
+    minutes: '100',
+    minutesPeriod: 'day or week',
     cta: 'Get started',
     benefitHeading: 'What you can do:',
     benefits: [
@@ -45,8 +46,8 @@ export const plans: Plan[] = [
     minutes: '2,400',
     minutesPeriod: '30 days',
     cta: 'Get started',
-    benefitHeading: 'Everything in Free, plus:',
-    benefits: ['3× the minutes', ...paidBenefits],
+    benefitHeading: 'All Free features, plus:',
+    benefits: paidBenefits,
     guarantee: true,
   },
   {
@@ -57,8 +58,8 @@ export const plans: Plan[] = [
     minutes: '7,200',
     minutesPeriod: '30 days',
     cta: 'Get started',
-    benefitHeading: 'Everything in Free, plus:',
-    benefits: ['9× the minutes', discountedAccuracyBenefit, ...paidBenefits],
+    benefitHeading: 'All Free features, plus:',
+    benefits: [...paidBenefits, discountedAccuracyBenefit],
     popular: true,
     guarantee: true,
   },
@@ -70,8 +71,8 @@ export const plans: Plan[] = [
     minutes: '14,000',
     minutesPeriod: '30 days',
     cta: 'Get started',
-    benefitHeading: 'Everything in Free, plus:',
-    benefits: ['17.5× the minutes', discountedAccuracyBenefit, ...paidBenefits],
+    benefitHeading: 'All Free features, plus:',
+    benefits: [...paidBenefits, discountedAccuracyBenefit],
     guarantee: true,
   },
 ];

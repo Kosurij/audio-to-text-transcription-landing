@@ -33,7 +33,7 @@ export const faqs = [
   },
   {
     question: 'Is Audio To Text Transcription free to use?',
-    answer: 'The Chrome extension Free plan includes 200 minutes per week. Optional monthly or yearly subscriptions provide a larger allowance, priority processing and priority support. You can also try a limited free demo on this website before installing.'
+    answer: 'Yes. Sign in to the Chrome extension to get 100 minutes every 24 hours or every 7 days, depending on your region. Check your account in the extension for your balance and next refill date. The free demo on this website has a separate limit.'
   },
   {
     question: 'How do paid plan minute allowances work?',
@@ -45,15 +45,15 @@ export const faqs = [
   },
   {
     question: 'What happens when I upgrade?',
-    answer: 'A paid plan gives you a larger monthly minute allowance upfront, priority processing and priority support. Pro and Max also use 33% fewer minutes in High Accuracy mode.'
+    answer: 'Your subscription replaces your free allowance. You can use your full 30-day allowance as soon as you upgrade. Paid plans include priority processing and priority support. Pro and Max also use 33% fewer minutes in High Accuracy mode.'
   },
   {
     question: 'What happens when I switch from monthly to yearly?',
     answer: 'You can switch to a yearly subscription for the same plan or a higher tier. The full annual payment is charged immediately, your old monthly subscription is cancelled, and your unused paid monthly minutes are added to Extra Minutes once. Your new plan allowance starts immediately and resets every 30 days.'
   },
   {
-    question: 'Can I buy extra minutes without a subscription?',
-    answer: 'Yes. In the extension, you can buy 500 Extra Minutes for $4.99 or 1,500 for $9.99 as a one-time purchase. These minutes are kept separately from your subscription allowance.'
+    question: 'How can I buy extra minutes?',
+    answer: 'With an active subscription, open your account in the extension to buy 500 Extra Minutes for $4.99 or 1,500 for $9.99 as a one-time purchase. These minutes are kept separately from your subscription allowance.'
   },
   {
     question: 'Can I cancel my subscription?',
