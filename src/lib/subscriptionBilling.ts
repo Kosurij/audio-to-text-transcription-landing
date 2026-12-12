@@ -30,7 +30,7 @@ export interface BillingContext {
 }
 
 export const webBillingEnabled =
-  import.meta.env.PUBLIC_WEB_BILLING_ENABLED === 'true';
+  import.meta.env.PUBLIC_WEB_BILLING_ENABLED !== 'false';
 export const billingApiOrigin = (
   import.meta.env.PUBLIC_BILLING_API_URL ||
   'https://api.audio-to-text-transcription.com'

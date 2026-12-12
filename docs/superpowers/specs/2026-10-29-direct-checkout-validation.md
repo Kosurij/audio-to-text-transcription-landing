@@ -1,4 +1,12 @@
-# Direct checkout verification and rollout
+# Website checkout verification
+
+## 2026-12-12 integration
+
+- 928 backend tests passed with isolated PostgreSQL 16, including 58 subscription lifecycle tests. TypeScript passed. A test provider returned a guest ID, a signed webhook credited the account, and a Tier 3 extension login read the paid plan and minutes. A duplicate delivery preserved spent minutes.
+- Landing builds and all 47 tests passed in both default and store-only modes. Billing type checking and 16 Chromium scenarios passed. Tests exercised all six plan and interval combinations using a simulated hosted checkout.
+- No live or sandbox payment was made during this integration. The provider checks below remain necessary before launch.
+
+## October validation record
 
 Date: 2026-10-29. Code is prepared for review; production checkout remains disabled.
 
@@ -18,7 +26,7 @@ Date: 2026-10-29. Code is prepared for review; production checkout remains disab
 
 1. Keep both flags off. Deploy backend additive schema and `/account/web-billing` first. Keep existing subscription price mappings and webhook processing even when hiding new offers.
 2. Configure server-only `MONETIZE_ORIGIN`, `MONETIZE_PAYWALL_ID`, `MONETIZE_API_KEY`, webhook secret and actual month/year price mappings. Set `WEB_BILLING_LANDING_ORIGIN` to the canonical site; list exact browser origins in `WEB_BILLING_ALLOWED_ORIGINS`.
-3. Build landing with `PUBLIC_BILLING_API_URL` pointing to this backend. `PUBLIC_WEB_BILLING_ENABLED` defaults false. No provider secret belongs in public environment variables.
+3. Build landing with `PUBLIC_BILLING_API_URL` pointing to this backend. `PUBLIC_WEB_BILLING_ENABLED=false` keeps store links during staging. The default build links to website checkout. No provider secret belongs in public environment variables.
 4. In a separate sandbox configuration and disposable database, complete a payment using a controlled mailbox, then login to the released extension using that email. Confirm provider ID, backend ID, plan/expiry/quota and paid Tier 3 UI. Test existing monthly/yearly, cancellation, failed payment, duplicate/delayed events and monthly-to-yearly replacement.
 5. Verify managed Polar parity, provider catalog/geo behavior and published extension compatibility. Stripe TEST session creation alone does not satisfy these checks.
 6. Only after those checks enable `WEB_BILLING_ENABLED=true` and rebuild landing with `PUBLIC_WEB_BILLING_ENABLED=true`. Annual offers additionally require `ANNUAL_PLANS_ENABLED=true`.

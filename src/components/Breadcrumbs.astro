@@ -1,0 +1,109 @@
+---
+import { getBreadcrumbs } from '../data/siteSections';
+
+interface Props {
+  wide?: boolean;
+}
+
+const { wide = false } = Astro.props;
+const [home, ...trail] = getBreadcrumbs(Astro.url.pathname);
+---
+
+{home && (
+  <nav class:list={['breadcrumbs', { wide }]} aria-label="Breadcrumb">
+    <ol role="list">
+      <li>
+        <a class="breadcrumb-home" href={home.href} aria-label={home.name}>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m3 10 9-7 9 7v10H15v-6H9v6H3z" />
+          </svg>
+        </a>
+      </li>
+      {trail.map(({ href, name }, index) => (
+        <li>
+          <span class="breadcrumb-chevron" aria-hidden="true"></span>
+          {index === trail.length - 1
+            ? <span aria-current="page">{name}</span>
+            : <a class="breadcrumb-section" href={href}>{name}</a>}
+        </li>
+      ))}
+    </ol>
+  </nav>
+)}
+
+<style>
+  .breadcrumbs {
+    width: 100%;
+    max-width: 740px;
+    margin-inline: auto;
+    border-block-start: 1px solid var(--color-border);
+    color: var(--color-text-secondary);
+    font-size: .875rem;
+    line-height: 1.4;
+  }
+
+  .breadcrumbs.wide {
+    max-width: 960px;
+  }
+
+  ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 .75rem;
+    min-height: 2.75rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    display: inline-flex;
+    align-items: center;
+    gap: .75rem;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .breadcrumb-home {
+    display: grid;
+    width: 2.75rem;
+    height: 2.75rem;
+    place-items: center;
+  }
+
+  .breadcrumb-home:is(:hover, :focus-visible) {
+    color: var(--accent-primary);
+  }
+
+  .breadcrumb-home:focus-visible {
+    outline: none;
+  }
+
+  .breadcrumb-home:focus-visible svg {
+    border-radius: .125rem;
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+
+  .breadcrumb-section {
+    padding-block: .5rem;
+    text-underline-offset: .18em;
+  }
+
+  .breadcrumb-section:is(:hover, :focus-visible) {
+    text-decoration: underline;
+  }
+
+  .breadcrumb-chevron {
+    width: .375rem;
+    height: .375rem;
+    flex: none;
+    border-block-start: 1px solid currentColor;
+    border-inline-end: 1px solid currentColor;
+    transform: rotate(45deg);
+  }
+</style>

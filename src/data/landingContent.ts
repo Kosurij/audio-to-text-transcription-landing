@@ -33,11 +33,15 @@ export const faqs = [
   },
   {
     question: 'Is Audio To Text Transcription free to use?',
-    answer: 'The Chrome extension Free plan includes 200 minutes per week. Optional monthly or yearly subscriptions provide a larger allowance, priority processing and priority support. You can also try a limited free demo on this website before installing.'
+    answer: 'Yes. Sign in to the Chrome extension to get 100 minutes every 24 hours or every 7 days, depending on your region. Check your account in the extension for your balance and next refill date. The free demo on this website has a separate limit.'
   },
   {
     question: 'How do paid plan minute allowances work?',
     answer: 'Both monthly and yearly plans include the same allowance: Basic gives you 2,400 minutes, Pro 7,200 and Max 14,000. Your allowance resets every 30 days while your subscription is active. Annual billing does not give you a full year of minutes at once. Unused minutes do not roll over into the next 30-day period; Extra Minutes are kept separately.'
+  },
+  {
+    question: 'How do I use a subscription purchased on this website?',
+    answer: 'Choose Basic, Pro or Max and enter your email at checkout. After payment, install the Chrome extension on your computer and sign in with that same email. Your plan and minutes will appear in your account. The website demo keeps its separate limit.'
   },
   {
     question: 'Can I pay yearly?',
@@ -45,15 +49,15 @@ export const faqs = [
   },
   {
     question: 'What happens when I upgrade?',
-    answer: 'A paid plan gives you a larger monthly minute allowance upfront, priority processing and priority support. Pro and Max also use 33% fewer minutes in High Accuracy mode.'
+    answer: 'Your subscription replaces your free allowance. You can use your full 30-day allowance as soon as you upgrade. Paid plans include priority processing and priority support. Pro and Max also use 33% fewer minutes in High Accuracy mode.'
   },
   {
     question: 'What happens when I switch from monthly to yearly?',
     answer: 'You can switch to a yearly subscription for the same plan or a higher tier. The full annual payment is charged immediately, your old monthly subscription is cancelled, and your unused paid monthly minutes are added to Extra Minutes once. Your new plan allowance starts immediately and resets every 30 days.'
   },
   {
-    question: 'Can I buy extra minutes without a subscription?',
-    answer: 'Yes. In the extension, you can buy 500 Extra Minutes for $4.99 or 1,500 for $9.99 as a one-time purchase. These minutes are kept separately from your subscription allowance.'
+    question: 'How can I buy extra minutes?',
+    answer: 'With an active subscription, open your account in the extension to buy 500 Extra Minutes for $4.99 or 1,500 for $9.99 as a one-time purchase. These minutes are kept separately from your subscription allowance.'
   },
   {
     question: 'Can I cancel my subscription?',

@@ -1,4 +1,5 @@
 User-agent: *
+# Keep public pages and their old redirecting URLs crawlable.
 Allow: /
 Disallow: /welcome
 Disallow: /uninstall

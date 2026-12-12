@@ -64,6 +64,8 @@ npm run build
 
 Первая покупка: `/subscribe/` → email без кода → hosted checkout. Вход по коду нужен для управления действующей подпиской; после оплаты пользователь входит в расширении с той же почтой. `/subscription-result/` не считает возврат подтверждением оплаты.
 
-Сборочные переменные: `PUBLIC_WEB_BILLING_ENABLED=false` (по умолчанию) и `PUBLIC_BILLING_API_URL=https://api.audio-to-text-transcription.com`. Секреты Monetize остаются на backend. Сначала развернуть backend `/account/web-billing`, затем лендинг. Полный sandbox путь оплата → вход в расширении и совместимость managed Polar обязательны перед включением обоих флагов. Подробности: [дизайн](docs/superpowers/specs/2026-10-29-direct-checkout-design.md).
+Платные кнопки ведут на страницу заказа по умолчанию. Сборка с `PUBLIC_WEB_BILLING_ENABLED=false` возвращает ссылки на Chrome Web Store. Переменная `PUBLIC_BILLING_API_URL` по умолчанию указывает на `https://api.audio-to-text-transcription.com`. Секреты Monetize остаются на сервере.
+
+Сначала разверните [бэкенд веб-оплаты](https://github.com/Kosurij/audio-to-text-transcription/pull/86). Проверьте тестовую оплату, вход с той же почтой в опубликованном расширении и обработку подписок Polar. Серверный флаг `WEB_BILLING_ENABLED` разрешает новые покупки. Для годовых тарифов также нужен `ANNUAL_PLANS_ENABLED`. Подробности в [описании интеграции](docs/superpowers/specs/2026-10-29-direct-checkout-design.md).
 
 Проверки: `npm test`, `npm run typecheck:billing`, `npm run test:billing`. Браузерные тесты поднимают отдельный локальный сервер на 4323 и подменяют API; настоящих оплат и email они не отправляют. Для Chromium один раз выполнить `npx playwright install chromium`.

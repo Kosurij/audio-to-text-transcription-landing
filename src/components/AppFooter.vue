@@ -64,21 +64,12 @@
           </ul>
         </div>
 
-        <!-- Колонка 3: Company -->
-        <div class="footer-col">
-          <h3 class="footer-col-title">Company</h3>
+        <div v-for="section in siteSections" :key="section.href" class="footer-col">
+          <h3 class="footer-col-title">{{ section.name }}</h3>
           <ul class="footer-links">
-            <li><a href="/contact/">Contact Us</a></li>
-          </ul>
-        </div>
-
-        <!-- Колонка 4: Documents -->
-        <div class="footer-col">
-          <h3 class="footer-col-title">Documents</h3>
-          <ul class="footer-links">
-            <li><a href="/privacy/">Privacy Policy</a></li>
-            <li><a href="/terms/">Terms of Service</a></li>
-            <li><a href="/refund/">Refund Policy</a></li>
+            <li v-for="page in section.pages" :key="page.href">
+              <a :href="page.href">{{ page.name }}</a>
+            </li>
           </ul>
         </div>
 
@@ -100,6 +91,7 @@
 
 <script setup lang="ts">
 import Logo from './Logo.vue';
+import { siteSections } from '../data/siteSections';
 // <Logo /> без prop compact — размер иконки будет 32px (vs 40px в старом AppFooter с compact=true)
 const currentYear = new Date().getFullYear();
 </script>
@@ -119,7 +111,7 @@ const currentYear = new Date().getFullYear();
 
 .footer-main {
   display: grid;
-  grid-template-columns: 2fr 1fr 1fr 1fr;
+  grid-template-columns: 2fr repeat(4, 1fr);
   gap: 48px;
   margin-bottom: 48px;
 }

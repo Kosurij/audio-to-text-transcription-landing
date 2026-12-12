@@ -2,19 +2,31 @@
 import 'modern-normalize/modern-normalize.css';
 import { faqs, steps } from '../data/landingContent';
 import { planOffers } from '../data/pricing';
+import { getBreadcrumbs } from '../data/siteSections';
+
 interface Props {
   title: string;
   description: string;
-  image?: string;
+  image?: { src: string; type: string; width: number; height: number; alt: string };
   noindex?: boolean;
+  privatePage?: boolean;
+  mainEntity?: { '@id': string; '@type': string; [property: string]: unknown };
 }
 
-const { title, description, image = '/og-image-neutral.jpg', noindex = false } = Astro.props;
+const defaultImage = {
+  src: '/og-image-neutral.jpg',
+  type: 'image/jpeg',
+  width: 1730,
+  height: 909,
+  alt: 'Audio to Text Transcription — Chrome extension. A transcript with timestamps beside an illustrated video call.'
+};
+const { title, description, image = defaultImage, noindex = false, mainEntity } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
+const imageURL = new URL(image.src, Astro.site);
 const siteUrl = new URL(Astro.site!).origin;
 const isHome = Astro.url.pathname === '/';
 const pageUrl = canonicalURL.href;
-const pageName = title.replace(' - Audio To Text Transcription', '');
+const breadcrumbs = getBreadcrumbs(Astro.url.pathname, title.replace(' - Audio To Text Transcription', ''));
 const jsonLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -53,7 +65,7 @@ const jsonLd = {
       }
     },
     {
-      "@type": Astro.url.pathname === '/contact/' ? "ContactPage" : "WebPage",
+      "@type": Astro.url.pathname === '/company/contact/' ? "ContactPage" : "WebPage",
       "@id": `${pageUrl}#webpage`,
       "url": pageUrl,
       "name": title,
@@ -62,7 +74,8 @@ const jsonLd = {
       "publisher": { "@id": `${siteUrl}/#organization` },
       "inLanguage": "en",
       ...(isHome ? { "mainEntity": { "@id": `${siteUrl}/#software` } } : {
-        "breadcrumb": { "@id": `${pageUrl}#breadcrumb` }
+        "breadcrumb": { "@id": `${pageUrl}#breadcrumb` },
+        ...(mainEntity && { "mainEntity": { "@id": mainEntity['@id'] } })
       })
     },
     ...(isHome ? [
@@ -117,11 +130,14 @@ const jsonLd = {
     {
       "@type": "BreadcrumbList",
       "@id": `${pageUrl}#breadcrumb`,
-      "itemListElement": [
-        { "@type": "ListItem", "position": 1, "name": "Home", "item": `${siteUrl}/` },
-        { "@type": "ListItem", "position": 2, "name": pageName, "item": pageUrl }
-      ]
-    }
+      "itemListElement": breadcrumbs.map(({ name, href }, index) => ({
+        "@type": "ListItem",
+        "position": index + 1,
+        "name": name,
+        "item": new URL(href, Astro.site).href
+      }))
+    },
+    ...(mainEntity ? [mainEntity] : [])
     ])
   ]
 };
@@ -157,23 +173,20 @@ const jsonLd = {
     <meta property="og:url" content={canonicalURL} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={new URL(image, Astro.site)} />
-    {image === '/og-image-neutral.jpg' && <>
-      <meta property="og:image:type" content="image/jpeg" />
-      <meta property="og:image:width" content="1730" />
-      <meta property="og:image:height" content="909" />
-      <meta property="og:image:alt" content="Audio to Text Transcription — Chrome extension. A transcript with timestamps beside an illustrated video call." />
-    </>}
+    <meta property="og:image" content={imageURL} />
+    <meta property="og:image:type" content={image.type} />
+    <meta property="og:image:width" content={String(image.width)} />
+    <meta property="og:image:height" content={String(image.height)} />
+    <meta property="og:image:alt" content={image.alt} />
     <meta property="og:site_name" content="Audio To Text Transcription" />
     <meta property="og:locale" content="en_US" />
     
     <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content={canonicalURL} />
-    <meta property="twitter:title" content={title} />
-    <meta property="twitter:description" content={description} />
-    <meta property="twitter:image" content={new URL(image, Astro.site)} />
-    {image === '/og-image-neutral.jpg' && <meta property="twitter:image:alt" content="Audio to Text Transcription — Chrome extension. A transcript with timestamps beside an illustrated video call." />}
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageURL} />
+    <meta name="twitter:image:alt" content={image.alt} />
     
     <!-- Additional SEO -->
     <meta name="application-name" content="Audio To Text Transcription" />
@@ -280,6 +293,8 @@ const jsonLd = {
       });
     </script>
 
+    {Astro.props.privatePage && <meta name="referrer" content="no-referrer" />}
+    {!Astro.props.privatePage && <>
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript" is:inline>
       (function (m, e, t, r, i, k, a) {
@@ -308,6 +323,7 @@ const jsonLd = {
       </div>
     </noscript>
     <!-- /Yandex.Metrika counter -->
+    </>}
   </head>
   <body>
     <slot />
@@ -327,6 +343,12 @@ const jsonLd = {
         });
       </script>
     )}
+    <script>
+      import { trackStoreInstall } from '../lib/storeInstall';
+
+      document.addEventListener('click', trackStoreInstall, { capture: true });
+      document.addEventListener('auxclick', trackStoreInstall, { capture: true });
+    </script>
   </body>
 </html>
 

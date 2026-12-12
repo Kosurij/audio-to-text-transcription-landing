@@ -13,16 +13,86 @@ const readPage = async (path = '') => {
 const text = (value) => value.replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 test('inner pages describe their own content instead of repeating the landing page schemas', async () => {
-  for (const path of ['privacy', 'terms', 'refund', 'contact', 'welcome', 'uninstall']) {
-    const { graph } = await readPage(path);
+  for (const path of ['legal/privacy', 'legal/terms', 'legal/refund', 'company/about', 'company/contact', 'welcome', 'uninstall']) {
+    const { html, graph } = await readPage(path);
     assert.ok(!graph.some(x => ['SoftwareApplication', 'FAQPage', 'HowTo'].includes(x['@type'])), path);
     const page = graph.find(x => ['WebPage', 'ContactPage'].includes(x['@type']));
     assert.equal(page.url, `${origin}/${path}/`);
-    assert.equal(page['@type'], path === 'contact' ? 'ContactPage' : 'WebPage');
+    assert.equal(page['@type'], path === 'company/contact' ? 'ContactPage' : 'WebPage');
+    assert.ok(html.includes(`<link rel="canonical" href="${page.url}">`));
     const crumbs = graph.find(x => x['@type'] === 'BreadcrumbList').itemListElement;
-    assert.equal(crumbs.length, 2);
-    assert.equal(crumbs[1].item, page.url);
+    assert.equal(crumbs.at(-1).item, page.url);
   }
+});
+
+test('section indexes link to their pages and match visible and structured breadcrumbs', async () => {
+  const sections = {
+    legal: ['privacy', 'terms', 'refund'],
+    company: ['about', 'contact'],
+    tools: ['video-to-text'],
+  };
+  const { html: home } = await readPage();
+  const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+  const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+
+  for (const [section, paths] of Object.entries(sections)) {
+    const sectionHref = `/${section}/`;
+    const { html: index } = await readPage(section);
+    const main = index.match(/<main\b[\s\S]*?<\/main>/)[0];
+    assert.ok(!footer.includes(`href="${sectionHref}"`));
+    assert.ok(sitemap.includes(`<loc>${origin}${sectionHref}</loc>`));
+    assert.match(index, /<meta name="robots" content="index, follow">/);
+
+    for (const path of [section, ...paths.map(path => `${section}/${path}`)]) {
+      const href = `/${path}/`;
+      const isIndex = path === section;
+      const { html, graph } = await readPage(path);
+      const breadcrumb = html.match(/<nav\b[^>]*aria-label="Breadcrumb"[^>]*>[\s\S]*?<\/nav>/)?.[0];
+      assert.ok(breadcrumb, path);
+      const crumbUrls = [...breadcrumb.matchAll(/href="([^"]+)"/g)].map(match => match[1]);
+      assert.deepEqual(crumbUrls, isIndex ? ['/'] : ['/', sectionHref]);
+      const crumbs = graph.find(x => x['@type'] === 'BreadcrumbList').itemListElement;
+      assert.deepEqual(crumbs.map(crumb => crumb.item), [...crumbUrls, href].map(url => `${origin}${url}`));
+      assert.ok(text(breadcrumb).endsWith(crumbs.at(-1).name), path);
+      assert.ok(sitemap.includes(`<loc>${origin}${href}</loc>`));
+      if (!isIndex) {
+        assert.ok(main.includes(`href="${href}"`));
+        assert.ok(footer.includes(`href="${href}"`));
+      }
+    }
+  }
+});
+
+test('Video to Text connects its canonical page, web app, and social preview', async () => {
+  const { html, graph } = await readPage('tools/video-to-text');
+  const url = `${origin}/tools/video-to-text/`;
+  const head = html.slice(0, html.indexOf('</head>'));
+  const page = graph.find(x => x['@type'] === 'WebPage');
+  const app = graph.find(x => x['@type'] === 'WebApplication');
+  const org = graph.find(x => x['@type'] === 'Organization');
+  const breadcrumbs = graph.find(x => x['@type'] === 'BreadcrumbList');
+
+  assert.ok(app);
+  assert.ok(head.includes(`<link rel="canonical" href="${url}">`));
+  assert.ok(head.includes(`<meta property="og:url" content="${url}">`));
+  assert.match(head, /<meta name="robots" content="index, follow">/);
+  assert.ok(head.includes(`<meta name="description" content="${app.description}">`));
+  assert.match(app.description, /500 MB, or MPEG up to 100 MB/);
+  assert.equal(page.url, url);
+  assert.equal(app.url, url);
+  assert.equal(page.mainEntity['@id'], app['@id']);
+  assert.equal(app.publisher['@id'], org['@id']);
+  assert.equal(app.offers.price, 0);
+  assert.equal(app.aggregateRating, undefined);
+  assert.equal(page.breadcrumb['@id'], breadcrumbs['@id']);
+  assert.deepEqual(breadcrumbs.itemListElement.map(x => x.item), [`${origin}/`, `${origin}/tools/`, url]);
+
+  const image = new URL('/og-video-to-text.jpg', origin);
+  assert.ok(head.includes(`<meta property="og:image" content="${image.href}">`));
+  assert.ok(head.includes(`<meta name="twitter:image" content="${image.href}">`));
+  assert.match(head, /<meta property="og:image:width" content="1200">/);
+  assert.match(head, /<meta property="og:image:height" content="630">/);
+  await access(new URL(`../dist${image.pathname}`, import.meta.url));
 });
 
 test('FAQ structured data exactly matches the rendered questions and answers', async () => {

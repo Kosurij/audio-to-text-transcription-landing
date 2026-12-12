@@ -1,6 +1,6 @@
 # Direct checkout implementation status
 
-Approved scope: first purchase with email and no OTP, optional authenticated subscription management, paid Tier 3 receives Tier 1/2 billing behavior through existing effective force_paywall.
+Approved scope: first purchase with email and no OTP, optional authenticated subscription management, website purchases include Tier 3 while the extension retains its version gates and operator-only override.
 
 Design: ../specs/2026-10-29-direct-checkout-design.md
 

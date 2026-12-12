@@ -42,12 +42,15 @@ async function fixture(
   page,
   {
     account = empty,
+    prices = [plan],
     status = 'pending',
     seeded = false,
     configEnabled = true,
     contextDelay = 0,
   } = {},
 ) {
+  // Keep the test local, including fonts, analytics and the unrelated upload demo.
+  await page.route('https://**/*', route => route.abort());
   const calls = [];
   if (seeded)
     await page.addInitScript(() =>
@@ -98,7 +101,7 @@ async function fixture(
         apiOrigin: 'https://platform.test',
       };
     else if (path.endsWith('/catalog'))
-      json = { plans: [plan], version: 'catalog-v1' };
+      json = { plans: prices, version: 'catalog-v1' };
     else if (path.endsWith('/auth/otp/send')) json = { ok: true };
     else if (path.endsWith('/auth/otp/verify'))
       json = {
@@ -133,7 +136,9 @@ test('first purchase submits email and selected annual plan without code or Auth
   page,
 }) => {
   const calls = await fixture(page);
-  await page.goto('/subscribe/?plan=pro&interval=year');
+  await page.goto('/#pricing');
+  await page.getByRole('link', {name:'Get Pro', exact:true}).click();
+  await expect(page).toHaveURL(/\/subscribe\/\?plan=pro&interval=year$/);
   await expect(page.getByLabel('Email for your subscription')).toBeVisible();
   await expect(page.getByLabel('Sign-in code', { exact: true })).toHaveCount(0);
   await expect(page.getByText('$119.99', { exact: true })).toBeVisible();
@@ -300,3 +305,60 @@ for (const width of [390, 1280])
       fullPage: true,
     });
   });
+
+test('pricing keeps Free in the store and carries each paid plan and interval through to the order', async ({page}) => {
+  await fixture(page, {prices: [plan, {...plan, id:'10736', name:'starter', amount:6.99, minutes:2400, interval:'month'}]});
+  await page.goto('/#pricing');
+  const section = page.locator('#pricing');
+  await section.scrollIntoViewIfNeeded();
+  await page.locator('astro-island:has(#pricing):not([ssr])').waitFor({ state: 'attached' });
+  await expect(section.getByRole('link', {name:'Add to Chrome'})).toHaveAttribute('href', /chromewebstore.*pricing_free/);
+  for (const interval of ['month', 'year']) {
+    await section.getByRole('button', {name: interval === 'month' ? 'Monthly' : 'Yearly'}).click();
+    for (const [name, plan] of [['Basic','starter'], ['Pro','pro'], ['Max','max']]) {
+      await expect(section.getByRole('link', {name:'Get '+name, exact:true}))
+        .toHaveAttribute('href', '/subscribe/?plan='+plan+'&interval='+interval);
+    }
+  }
+  await section.getByRole('button', {name:'Monthly'}).click();
+  await section.getByRole('link', {name:'Get Basic'}).click();
+  await expect(page.getByLabel('Plan', {exact:true})).toHaveValue('starter');
+  await expect(page.getByLabel('Billing period')).toHaveValue('month');
+  await expect(page.getByText('$6.99', {exact:true})).toBeVisible();
+  await expect(page.getByRole('link', {name:'Terms of Service'}).first()).toHaveAttribute('href', '/legal/terms/');
+});
+
+test('never substitutes Pro for a malformed plan or charges an unavailable offer', async ({page}) => {
+  const calls = await fixture(page);
+  await page.goto('/subscribe/?plan=bogus&interval=year');
+  await expect(page.getByRole('alert')).toContainText('This plan link is invalid');
+  await expect(page.getByRole('button', {name:'Continue to secure payment'})).toHaveCount(0);
+  await page.goto('/subscribe/?plan=starter&interval=year');
+  await expect(page.getByText('This plan is unavailable', {exact:false})).toBeVisible();
+  await expect(page.getByRole('button', {name:'Continue to secure payment'})).toBeDisabled();
+  expect(calls.some(c => c.method === 'POST')).toBe(false);
+});
+
+for (const [label, name, minutes, month, year] of [
+  ['Basic','starter',2400,6.99,74.99], ['Pro','pro',7200,12.99,119.99], ['Max','max',14000,19.99,189.99],
+]) {
+  for (const interval of ['month', 'year']) {
+    test(label+' '+interval+' submits the displayed offer to hosted checkout', async ({page}) => {
+      const amount = interval === 'year' ? year : month;
+      const calls = await fixture(page, {prices:[{...plan, name, minutes, amount, interval}]});
+      await page.goto('/#pricing');
+      const section = page.locator('#pricing');
+      await section.scrollIntoViewIfNeeded();
+      await page.locator('astro-island:has(#pricing):not([ssr])').waitFor({state:'attached'});
+      await section.getByRole('button', {name:interval === 'month' ? 'Monthly' : 'Yearly'}).click();
+      await section.getByRole('link',{name:'Get '+label, exact:true}).click();
+      await expect(page.locator('.order-total .amount')).toHaveText('$'+amount.toFixed(2));
+      await page.getByLabel('Email for your subscription').fill('buyer@example.com');
+      await page.getByRole('button',{name:'Continue to secure payment'}).click();
+      await expect(page).toHaveURL('https://checkout.test/payment');
+      const submits = calls.filter(c => c.path.endsWith('/guest-checkout') && c.method==='POST');
+      expect(submits).toHaveLength(1);
+      expect(submits[0].body).toMatchObject({plan:name, interval, email:'buyer@example.com'});
+    });
+  }
+}

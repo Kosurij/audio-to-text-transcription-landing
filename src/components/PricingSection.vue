@@ -32,8 +32,15 @@
           </div>
           <p class="plan-limit">{{ plan.minutes }} minutes / {{ plan.minutesPeriod }}</p>
           <p class="plan-charge">{{ plan.charge || 'No payment required' }}</p>
-          <a v-if="webCheckoutEnabled && plan.monthlyPrice" :href="subscriptionHref(plan.name, billingInterval)!" class="plan-button checkout-link" :class="{ primary: plan.popular }">Get {{ plan.name }}</a>
-          <InstallButton v-else
+          <a
+            v-if="webCheckoutEnabled && plan.monthlyPrice"
+            :href="subscriptionHref(plan.name, billingInterval)!"
+            class="plan-button checkout-link"
+            :class="{ primary: plan.popular }"
+          >Get {{ plan.name }}</a>
+          <InstallButton
+            v-else
+            :placement="`pricing_${plan.name.toLowerCase()}`"
             :variant="plan.popular ? 'primary' : 'outline'"
             :show-icon="false"
             class="plan-button"
@@ -63,7 +70,7 @@ import InstallButton from './InstallButton.vue';
 import { plans } from '../data/pricing';
 import { subscriptionHref } from '../lib/subscriptionFlow.mjs';
 
-const webCheckoutEnabled = import.meta.env.PUBLIC_WEB_BILLING_ENABLED === 'true';
+const webCheckoutEnabled = import.meta.env.PUBLIC_WEB_BILLING_ENABLED !== 'false';
 
 const billingInterval = ref<'month' | 'year'>('year');
 const displayedPlans = computed(() => plans.map(plan => ({
@@ -80,7 +87,8 @@ const displayedPlans = computed(() => plans.map(plan => ({
 <style scoped>
 .checkout-link { display: flex; align-items: center; justify-content: center; padding: 12px 20px; border: 1px solid var(--color-border); border-radius: 12px; text-decoration: none; color: var(--accent-primary); font-weight: 600; box-sizing: border-box; }
 .checkout-link.primary { background: var(--gradient-primary); color: #fff; }
-.checkout-link:focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 3px; }
+.checkout-link:hover { border-color: var(--accent-primary); }
+.checkout-link.primary:hover { background: var(--gradient-primary-hover); }
 .pricing {
   padding: var(--section-padding) 0;
   background: var(--color-background);
@@ -356,6 +364,12 @@ html[data-theme='dark'] .pricing-card {
 
 html[data-theme='dark'] .popular-badge {
   background: linear-gradient(135deg, #8B5CF6 0%, #F472B6 100%);
+}
+
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .pricing-card {
+    padding-inline: 16px;
+  }
 }
 
 @media (max-width: 1100px) {

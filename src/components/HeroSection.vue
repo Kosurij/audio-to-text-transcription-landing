@@ -20,7 +20,7 @@
 
         <div class="hero-cta">
           <div class="hero-cta-row">
-            <InstallButton class="hero-install-btn">
+            <InstallButton placement="hero" class="hero-install-btn">
               + Add to Chrome
             </InstallButton>
             <a href="#try-transcription" class="hero-preview-btn" @click="trackPreview">

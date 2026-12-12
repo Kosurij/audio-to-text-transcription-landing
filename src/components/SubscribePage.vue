@@ -4,7 +4,7 @@
     <header>
       <p class="eyebrow">Audio To Text Transcription</p>
       <h1>
-        {{ resultPage ? 'Your subscription' : 'Make more room for your words' }}
+        {{ resultPage ? 'Your subscription' : 'Review your subscription' }}
       </h1>
       <p class="intro">
         For the Chrome extension on your computer. This subscription does not
@@ -13,18 +13,24 @@
     </header>
 
     <div v-if="initializing" class="panel" role="status">Loading checkout…</div>
+    <section v-else-if="invalidSelection" class="panel" role="alert">
+      <h2>This plan link is invalid</h2>
+      <a href="/#pricing">Choose your plan</a>
+    </section>
     <section v-else-if="initializationFailed" class="panel" role="alert">
       <h2>Checkout is temporarily unavailable</h2>
       <p>{{ error }}</p>
+      <p>You can also choose a plan in the Chrome extension.</p>
+      <InstallButton page="subscribe" placement="billing_fallback">Add to Chrome</InstallButton>
       <AppButton @click="reload">Try again</AppButton
-      ><a class="secondary-link" href="/contact/">Contact support</a>
+      ><a class="secondary-link" href="/company/contact/">Contact support</a>
     </section>
     <section v-else-if="!enabled" class="panel">
       <h2>Subscribe in the extension</h2>
       <p>
         You can install Audio To Text Transcription and choose your plan there.
       </p>
-      <InstallButton>Add to Chrome</InstallButton>
+      <InstallButton :page="resultPage ? 'subscription-result' : 'subscribe'" placement="billing">Add to Chrome</InstallButton>
     </section>
     <div v-else class="checkout-layout">
       <section class="panel account-panel" aria-labelledby="account-title">
@@ -46,7 +52,7 @@
               with the email you used to pay. Your subscription will appear in
               your account.
             </p>
-            <InstallButton>Add to Chrome</InstallButton>
+            <InstallButton :page="resultPage ? 'subscription-result' : 'subscribe'" placement="billing">Add to Chrome</InstallButton>
             <p class="privacy-note">
               You can also sign in here to confirm your subscription or restore
               a purchase.
@@ -229,11 +235,11 @@
           </button>
         </template>
         <div v-if="error" class="error" role="alert">
-          {{ error }} <a href="/contact/">Contact support</a>
+          {{ error }} <a href="/company/contact/">Contact support</a>
         </div>
         <p class="privacy-note">
           Your payment details are handled by our payment provider.
-          <a href="/privacy/">Privacy policy</a>
+          <a href="/legal/privacy/">Privacy policy</a>
         </p>
       </section>
 
@@ -265,7 +271,7 @@
               minutes.
             </li>
           </ol>
-          <InstallButton>Add to Chrome</InstallButton>
+          <InstallButton :page="resultPage ? 'subscription-result' : 'subscribe'" placement="billing">Add to Chrome</InstallButton>
         </template>
         <template v-else>
           <p>
@@ -395,12 +401,15 @@
               >Check payment status</a
             >
           </div>
+          <p v-else-if="purchaseEnabled && !userId && catalog && !selectedPrice" role="status" class="notice">
+            This plan is unavailable for the selected billing period. Choose another period or plan.
+          </p>
           <p v-else-if="!purchaseEnabled" class="notice">
             New website purchases are not available right now. You can subscribe
             in the extension and manage an existing subscription here.
           </p>
           <AppButton
-            v-else
+            v-if="purchaseEnabled && !context?.pendingIntent"
             type="submit"
             :loading="busy === 'checkout'"
             :disabled="
@@ -414,8 +423,8 @@
           >
           <p class="terms">
             Cancel anytime ·
-            <a href="/refund/">14-day money-back guarantee</a>.<br />By
-            continuing, you agree to our <a href="/terms/">Terms of Service</a>.
+            <a href="/legal/refund/">14-day money-back guarantee</a>.<br />By
+            continuing, you agree to our <a href="/legal/terms/">Terms of Service</a>.
           </p>
         </form>
       </section>
@@ -465,6 +474,7 @@ const busy = ref(''),
 const context = ref<BillingContext | null>(null),
   intentId = ref<string | null>(null),
   upgradeConfirmed = ref(false);
+const invalidSelection = ref(false);
 const manageMode = ref(false),
   catalog = ref<{ plans: BillingPlan[]; version: string } | null>(null);
 const selection = reactive({
@@ -782,6 +792,11 @@ async function openPortal() {
 onMounted(async () => {
   mounted = true;
   const parsed = parseSelection(window.location.search);
+  if (!parsed && !props.resultPage) {
+    invalidSelection.value = true;
+    initializing.value = false;
+    return;
+  }
   if (parsed) Object.assign(selection, parsed);
   const ids = new URLSearchParams(window.location.search).getAll('intent');
   if (ids.length === 1 && /^[a-zA-Z0-9-]{1,80}$/.test(ids[0]))
@@ -797,7 +812,7 @@ onMounted(async () => {
     purchaseEnabled.value =
       webBillingEnabled && Boolean(client?.checkoutEnabled);
     if (billing) {
-      if (!props.resultPage) await loadCatalog();
+      if (!props.resultPage && purchaseEnabled.value) await loadCatalog();
       unsubscribe = billing.auth.onAuthChange((_event, session) => {
         if (!mounted) return;
         const id = session?.user?.id || null;

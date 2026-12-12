@@ -16,7 +16,7 @@
     </div>
 
     <div class="navbar-right">
-      <InstallButton class="navbar-cta">+ Add to Chrome</InstallButton>
+      <InstallButton :page="page" placement="header" class="navbar-cta">+ Add to Chrome</InstallButton>
 
       <button
         class="burger-button"
@@ -56,6 +56,8 @@
 import { ref, onMounted, onBeforeUnmount } from 'vue';
 import Logo from './Logo.vue';
 import InstallButton from './InstallButton.vue';
+
+defineProps<{ page: string }>();
 
 const isScrolled = ref(false);
 const isMenuOpen = ref(false);
