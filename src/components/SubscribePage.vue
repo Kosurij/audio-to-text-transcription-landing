@@ -401,6 +401,11 @@
               >Check payment status</a
             >
           </div>
+          <div v-else-if="purchaseEnabled && !userId && !manageMode && !catalog" class="notice">
+            <p role="status">We couldn’t load the current prices.</p>
+            <AppButton type="button" variant="secondary" :disabled="!!busy"
+              :loading="busy === 'catalog'" @click="loadCatalog">Retry loading prices</AppButton>
+          </div>
           <p v-else-if="purchaseEnabled && !userId && catalog && !selectedPrice" role="status" class="notice">
             This plan is unavailable for the selected billing period. Choose another period or plan.
           </p>
@@ -733,8 +738,10 @@ async function checkout() {
   }
 }
 async function loadCatalog() {
-  if (!billing) return;
+  if (!billing || busy.value) return;
   const op = scope.current();
+  busy.value = 'catalog';
+  error.value = '';
   try {
     const data = await billing.api.request('/catalog', {
       authenticated: false,
@@ -746,6 +753,8 @@ async function loadCatalog() {
       catalog.value = null;
       error.value = billingMessage(e);
     }
+  } finally {
+    if (op.isCurrent()) busy.value = '';
   }
 }
 async function resumePayment() {

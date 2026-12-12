@@ -362,3 +362,26 @@ for (const [label, name, minutes, month, year] of [
     });
   }
 }
+
+test('guest can retry a catalog failure without losing email or changing plan', async ({page}) => {
+  const calls = await fixture(page);
+  await page.route('https://billing.test/account/web-billing/catalog', route => route.fulfill({
+    status:503, headers:{'Access-Control-Allow-Origin':'http://127.0.0.1:4323'}, json:{code:'unavailable'},
+  }), {times:1});
+  await page.goto('/subscribe/?plan=starter&interval=month');
+  const pay = page.getByRole('button', {name:'Continue to secure payment'});
+  await expect(pay).toBeDisabled();
+  const email = page.getByLabel('Email for your subscription');
+  await email.fill('buyer@example.com');
+  await page.locator('#billing-plan').selectOption('pro');
+  await page.locator('#billing-interval').selectOption('year');
+  const retry = page.getByRole('button', {name:'Retry loading prices'});
+  await expect(retry).toBeVisible();
+  await retry.click();
+  await expect(retry).toHaveCount(0);
+  await expect(email).toHaveValue('buyer@example.com');
+  await expect(page.locator('#billing-plan')).toHaveValue('pro');
+  await expect(page.locator('#billing-interval')).toHaveValue('year');
+  await expect(pay).toBeEnabled();
+  expect(calls.filter(c=>c.method==='POST')).toHaveLength(0);
+});

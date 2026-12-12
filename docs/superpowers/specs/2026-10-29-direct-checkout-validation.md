@@ -2,8 +2,8 @@
 
 ## 2026-12-12 integration
 
-- 928 backend tests passed with isolated PostgreSQL 16, including 58 subscription lifecycle tests. TypeScript passed. A test provider returned a guest ID, a signed webhook credited the account, and a Tier 3 extension login read the paid plan and minutes. A duplicate delivery preserved spent minutes.
-- Landing builds and all 47 tests passed in both default and store-only modes. Billing type checking and 16 Chromium scenarios passed. Tests exercised all six plan and interval combinations using a simulated hosted checkout.
+- 929 backend tests passed with isolated PostgreSQL 16, including 59 subscription lifecycle tests. TypeScript passed. A test provider returned a guest ID, a signed webhook credited the account, and a Tier 3 extension login read the paid plan and minutes. A duplicate delivery preserved spent minutes. First sign-in can resume a guest checkout without starting another payment. A changed subscription still blocks resumption.
+- Landing builds and all 47 tests passed in both default and store-only modes. Billing type checking and 17 Chromium scenarios passed. Tests exercised all six plan and interval combinations using a simulated hosted checkout. A temporary catalog failure allows a retry with the same email and plan. Tier 3 targeting is configured in Monetize by the operator.
 - No live or sandbox payment was made during this integration. The provider checks below remain necessary before launch.
 
 ## October validation record

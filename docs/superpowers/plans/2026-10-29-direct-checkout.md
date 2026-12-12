@@ -12,7 +12,6 @@ Design: ../specs/2026-10-29-direct-checkout-design.md
 - [x] Sandbox 912 Stripe TEST: checkout creation returns provider user ID; same idempotency key returns same hosted URL. No payment performed.
 - [ ] Release gate: controlled mailbox, completed sandbox payment → extension same-email login, published extension compatibility and managed Polar parity. Production flags stay off pending these checks.
 
-Backend checkout: /private/tmp/audio-to-text-web-billing-20261029, branch codex/landing-web-billing, base 5c350c68.
-Landing branch: codex/landing-direct-checkout, base annual-pricing branch 64a7905.
+Paired changes are in [backend #86](https://github.com/Kosurij/audio-to-text-transcription/pull/86) and [landing #13](https://github.com/Kosurij/audio-to-text-transcription-landing/pull/13).
 
 Source implementation is complete; release verification is separate and incomplete. Do not infer paid access or identity equivalence from a checkout URL or the unauthenticated provider /user response.
