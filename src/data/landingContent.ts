@@ -40,6 +40,10 @@ export const faqs = [
     answer: 'Both monthly and yearly plans include the same allowance: Basic gives you 2,400 minutes, Pro 7,200 and Max 14,000. Your allowance resets every 30 days while your subscription is active. Annual billing does not give you a full year of minutes at once. Unused minutes do not roll over into the next 30-day period; Extra Minutes are kept separately.'
   },
   {
+    question: 'How do I use a subscription purchased on this website?',
+    answer: 'Choose Basic, Pro or Max, then sign in if prompted and complete payment in the new tab. Install the Chrome extension on your computer and sign in with the same account. Your plan and minutes will appear in your account. The website demo keeps its separate limit.'
+  },
+  {
     question: 'Can I pay yearly?',
     answer: 'Yes. Basic costs $74.99 per year, Pro $119.99 and Max $189.99. You pay for the full year upfront, and the subscription renews yearly. The monthly equivalent shown in the pricing cards is the yearly price divided by 12. Monthly billing is also available at $6.99, $12.99 and $19.99 respectively.'
   },

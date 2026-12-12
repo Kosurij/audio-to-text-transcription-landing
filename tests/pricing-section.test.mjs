@@ -34,8 +34,16 @@ test('pricing section exposes every approved plan and benefit', () => {
   assert.match(proCard, /High Accuracy uses 33% fewer minutes/);
   assert.match(maxCard, /High Accuracy uses 33% fewer minutes/);
   assert.doesNotMatch(pricing, /High Accuracy uses (?:2|3)×/);
-  assert.ok((pricing.match(/chromewebstore\.google\.com/g) ?? []).length >= 4);
-  assert.equal((pricing.match(/Get started/g) ?? []).length, 4);
+  if (process.env.PUBLIC_WEB_BILLING_ENABLED === 'false') {
+    assert.equal((pricing.match(/Get started/g) ?? []).length, 4);
+    assert.doesNotMatch(pricing, /\/subscribe\//);
+  } else {
+    assert.equal((pricing.match(/chromewebstore\.google\.com/g) ?? []).length, 1);
+    assert.match(pricing, /Add to Chrome/);
+    assert.doesNotMatch(pricing, /href="\/subscribe\//);
+    assert.equal((pricing.match(/<button[^>]+checkout-button/g) ?? []).length, 3);
+    for (const label of ['Basic', 'Pro', 'Max']) assert.ok(pricing.includes(`Get ${label}`));
+  }
   assert.doesNotMatch(pricing, /class="icon"/);
 });
 
@@ -47,4 +55,12 @@ test('rendered home page exposes pricing in the approved order and navigation', 
   assert.ok(testimonialsIndex >= 0 && testimonialsIndex < pricingIndex);
   assert.ok(pricingIndex < faqIndex);
   assert.equal((html.match(/href="\/#pricing"/g) ?? []).length, 1);
+});
+
+test('the public payment return explains sign-in without claiming payment confirmation', async () => {
+  const source = await readFile(new URL('../dist/payment-success.html', import.meta.url), 'utf8');
+  assert.match(source, /noindex, nofollow/);
+  assert.match(source, /same account you used at checkout/);
+  assert.match(source, /chromewebstore\.google\.com/);
+  assert.doesNotMatch(source, /Payment received|mc\.yandex|webvisor/);
 });

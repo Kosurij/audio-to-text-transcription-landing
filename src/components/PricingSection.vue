@@ -7,8 +7,8 @@
       </header>
 
       <div class="billing-control" :data-interval="billingInterval" role="group" aria-label="Billing period">
-        <button type="button" :aria-pressed="billingInterval === 'month'" @click="billingInterval = 'month'">Monthly</button>
-        <button type="button" :aria-pressed="billingInterval === 'year'" @click="billingInterval = 'year'">Yearly</button>
+        <button type="button" :disabled="!!pending" :aria-pressed="billingInterval === 'month'" @click="billingInterval = 'month'">Monthly</button>
+        <button type="button" :disabled="!!pending" :aria-pressed="billingInterval === 'year'" @click="billingInterval = 'year'">Yearly</button>
       </div>
 
       <div class="pricing-grid" aria-live="polite" aria-atomic="false">
@@ -32,14 +32,25 @@
           </div>
           <p class="plan-limit">{{ plan.minutes }} minutes / {{ plan.minutesPeriod }}</p>
           <p class="plan-charge">{{ plan.charge || 'No payment required' }}</p>
+          <AppButton
+            v-if="webCheckoutEnabled && plan.monthlyPrice"
+            type="button"
+            class="plan-button checkout-button"
+            :variant="plan.popular ? 'primary' : 'secondary'"
+            :disabled="!!pending"
+            :aria-busy="pending === plan.name"
+            @click="buy(plan, billingInterval)"
+          >{{ pending === plan.name ? 'Opening checkout…' : 'Get ' + plan.name }}</AppButton>
           <InstallButton
+            v-else
             :placement="`pricing_${plan.name.toLowerCase()}`"
             :variant="plan.popular ? 'primary' : 'outline'"
             :show-icon="false"
             class="plan-button"
           >
-            {{ plan.cta }}
+            {{ webCheckoutEnabled && !plan.monthlyPrice ? 'Add to Chrome' : plan.cta }}
           </InstallButton>
+          <p v-if="selected === plan.name && feedback" class="checkout-feedback" role="status">{{ feedback }}</p>
           <div class="plan-divider" />
           <p class="benefit-heading">{{ plan.benefitHeading }}</p>
           <ul class="benefit-list">
@@ -58,11 +69,18 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import AppButton from './AppButton.vue';
+import { computed, ref, watch } from 'vue';
 import InstallButton from './InstallButton.vue';
 import { plans } from '../data/pricing';
+import { usePlanCheckout } from '../lib/subscriptionBilling';
+
+const { buy, pending, feedback, selected } = usePlanCheckout();
+
+const webCheckoutEnabled = import.meta.env.PUBLIC_WEB_BILLING_ENABLED !== 'false';
 
 const billingInterval = ref<'month' | 'year'>('year');
+watch(billingInterval, () => { feedback.value = ''; });
 const displayedPlans = computed(() => plans.map(plan => ({
   ...plan,
   price: plan.monthlyPrice === 0 ? '$0' : `$${(billingInterval.value === 'year'
@@ -75,6 +93,8 @@ const displayedPlans = computed(() => plans.map(plan => ({
 </script>
 
 <style scoped>
+.plan-button.checkout-button { margin-top: 0; }
+.checkout-feedback { font-size: 0.9rem; line-height: 1.5; margin: 12px 0 0; color: var(--color-text); }
 .pricing {
   padding: var(--section-padding) 0;
   background: var(--color-background);

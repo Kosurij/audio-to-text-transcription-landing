@@ -59,3 +59,13 @@ npm run build
 - [ ] Добавить sitemap.xml
 - [ ] Добавить аналитику (если нужно)
 
+
+## Подписка на сайте
+
+Free ведёт в Chrome Web Store. При выборе Basic, Pro или Max сайт сверяет сумму и период с `/transcribe/plan-prices` и каталогом Monetize. Затем `PaywallUI.checkout(priceId)` открывает вход в Monetize, если он нужен, и оплату у провайдера. После покупки войдите в расширение с тем же аккаунтом. Страница `/payment-success.html` не подтверждает зачисление минут.
+
+Публичные параметры сборки — `PUBLIC_BILLING_API_URL` (по умолчанию `https://api.audio-to-text-transcription.com`), `PUBLIC_MONETIZE_API_ORIGIN` (`https://platform.audio-to-text-transcription.com`) и `PUBLIC_MONETIZE_PAYWALL_ID` (`860`). Сборка с `PUBLIC_WEB_BILLING_ENABLED=false` возвращает ссылки на Chrome Web Store.
+
+Сначала разверните [изменения бэкенда](https://github.com/Kosurij/audio-to-text-transcription/pull/86) с включённым `ANNUAL_PLANS_ENABLED`. Проверьте режим `preauth` и доступ Tier 3 в Monetize. Перед выпуском проверьте тестовую покупку и вход с той же почтой в расширении. Подробности в [описании интеграции](docs/superpowers/specs/2026-12-12-monetize-direct-design.md).
+
+Запустите `npm test`, `npm run typecheck:billing` и `npm run test:billing`. Браузерные тесты используют локальный сервер на порту 4323 и подменяют API. Оплаты и отправки писем нет. Для установки Chromium выполните `npx playwright install chromium`.
