@@ -6,7 +6,10 @@ const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf
 
 test('visible FAQ explains billing periods, quota refills, upgrades and cancellation', () => {
   assert.match(html, /Is Audio To Text Transcription free to use\?/);
-  assert.match(html, /200 minutes per week/);
+  assert.match(html, /100 minutes every 24 hours or every 7 days, depending on your region/);
+  assert.match(html, /With an active subscription, open your account/);
+  assert.match(html, /replaces your free allowance/);
+  assert.doesNotMatch(html, /200 minutes per week|larger monthly minute allowance/);
   assert.match(html, /How do paid plan minute allowances work\?/);
   assert.match(html, /Unused minutes do not roll over/);
   assert.match(html, /What happens when I upgrade\?/);
@@ -45,7 +48,10 @@ test('JSON-LD publishes both billing periods with full annual charge amounts', (
   }
   const faqText = JSON.stringify(faq);
   assert.match(faqText, /Is Audio To Text Transcription free to use\?/);
-  assert.match(faqText, /200 minutes per week/);
+  assert.match(faqText, /100 minutes every 24 hours or every 7 days, depending on your region/);
+  assert.match(faqText, /With an active subscription, open your account/);
+  assert.match(faqText, /replaces your free allowance/);
+  assert.doesNotMatch(faqText, /200 minutes per week|larger monthly minute allowance/);
   assert.match(faqText, /Unused minutes do not roll over/);
   assert.match(faqText, /Pro and Max also use 33% fewer minutes in High Accuracy mode/);
   assert.doesNotMatch(faqText, /The extension is free to install and use\./);

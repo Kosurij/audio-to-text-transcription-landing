@@ -352,6 +352,12 @@ html[data-theme='dark'] .popular-badge {
   background: linear-gradient(135deg, #8B5CF6 0%, #F472B6 100%);
 }
 
+@media (min-width: 1101px) and (max-width: 1240px) {
+  .pricing-card {
+    padding-inline: 16px;
+  }
+}
+
 @media (max-width: 1100px) {
   .pricing-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
