@@ -2,7 +2,9 @@ Sometimes you need the text from a video, such as a recorded lecture or a work c
 
 ## Quick instructions
 
-1. Click **Choose a video** or drag your file into the upload area.
+If you have a [YouTube link](#what-if-i-only-have-a-link-to-the-video), paste it above and click Transcribe. For a saved video, follow these steps.
+
+1. Select **Video file**. Click **Choose a video** or drag your file into the upload area.
 
    <figure class="video-guide-shot">
      <img class="video-guide-wide" src="/video-to-text-guide/choose-video.webp" data-light-src="/video-to-text-guide/choose-video.webp" data-dark-src="/video-to-text-guide/choose-video.dark.webp" alt="1. Drop your video. The sample MP4 is shown being dragged into the highlighted upload area." width="1400" height="478" loading="lazy" decoding="async" />

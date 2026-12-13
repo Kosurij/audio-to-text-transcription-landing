@@ -7,11 +7,11 @@ Upload the saved video above or [record the tab audio](#video-link) in Chrome on
 On your phone, open the link in the TikTok app. If the recipe came from Instagram, follow the [steps for Reels](/tools/instagram-transcript/#reels).
 
 1. Tap Share next to the video, then Save video. If you already have the file on your phone or computer, skip to the next step.
-2. Click Choose a video at the top of this page and select the saved file, such as an MP4.
+2. Select Video file, click Choose a video and open the saved file, such as an MP4.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/tiktok-transcript-guide/choose.webp" data-light-src="/tiktok-transcript-guide/choose.webp" data-dark-src="/tiktok-transcript-guide/choose.dark.webp" alt="Select the saved clip with Choose a video." width="1480" height="610" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/tiktok-transcript-guide/choose.mobile.webp" data-light-src="/tiktok-transcript-guide/choose.mobile.webp" data-dark-src="/tiktok-transcript-guide/choose.mobile.dark.webp" alt="Select the saved clip with Choose a video." width="716" height="554" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/tiktok-transcript-guide/choose.webp" data-light-src="/tiktok-transcript-guide/choose.webp" data-dark-src="/tiktok-transcript-guide/choose.dark.webp" alt="Select the saved clip with Choose a video." width="1480" height="618" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/tiktok-transcript-guide/choose.mobile.webp" data-light-src="/tiktok-transcript-guide/choose.mobile.webp" data-dark-src="/tiktok-transcript-guide/choose.mobile.dark.webp" alt="Select the saved clip with Choose a video." width="716" height="666" loading="lazy" decoding="async" />
      <figcaption>Select the saved clip with Choose a video.</figcaption>
    </figure>
 
@@ -61,9 +61,9 @@ If a friend sent you the recipe link, you can play it in Chrome on your computer
 1. Choose TikTok link above and paste the address of the video.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/tiktok-transcript-guide/link.webp" data-light-src="/tiktok-transcript-guide/link.webp" data-dark-src="/tiktok-transcript-guide/link.dark.webp" alt="The TikTok link tab has a Paste button for the video address." width="1480" height="590" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/tiktok-transcript-guide/link.mobile.webp" data-light-src="/tiktok-transcript-guide/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/link.mobile.dark.webp" alt="The TikTok link tab has a Paste button for the video address." width="716" height="564" loading="lazy" decoding="async" />
-     <figcaption>The TikTok link tab has a Paste button for the video address.</figcaption>
+     <img class="video-guide-wide" src="/tiktok-transcript-guide/link.webp" data-light-src="/tiktok-transcript-guide/link.webp" data-dark-src="/tiktok-transcript-guide/link.dark.webp" alt="Paste the video address into the TikTok video link box." width="1480" height="618" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/tiktok-transcript-guide/link.mobile.webp" data-light-src="/tiktok-transcript-guide/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/link.mobile.dark.webp" alt="Paste the video address into the TikTok video link box." width="716" height="666" loading="lazy" decoding="async" />
+     <figcaption>Paste the video address into the TikTok video link box.</figcaption>
    </figure>
 
 2. Click Open TikTok. Pause the video at the start, turn the sound on and come back to this tab.

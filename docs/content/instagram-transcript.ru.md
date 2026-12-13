@@ -4,11 +4,11 @@
 
 <h2 id="video-file">Краткая инструкция</h2>
 
-1. Нажмите Choose a video и выберите сохранённое видео на телефоне или компьютере. Подойдёт, например, MP4 или MOV.
+1. Откройте вкладку Video file, нажмите Choose a video и выберите сохранённое видео на телефоне или компьютере. Подойдёт, например, MP4 или MOV.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="../../public/instagram-transcript-guide/choose.webp" data-light-src="../../public/instagram-transcript-guide/choose.webp" data-dark-src="../../public/instagram-transcript-guide/choose.dark.webp" alt="Для ролика на телефоне или компьютере выбрана вкладка Video file." width="1480" height="610" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="../../public/instagram-transcript-guide/choose.mobile.webp" data-light-src="../../public/instagram-transcript-guide/choose.mobile.webp" data-dark-src="../../public/instagram-transcript-guide/choose.mobile.dark.webp" alt="Для ролика на телефоне или компьютере выбрана вкладка Video file." width="716" height="554" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="../../public/instagram-transcript-guide/choose.webp" data-light-src="../../public/instagram-transcript-guide/choose.webp" data-dark-src="../../public/instagram-transcript-guide/choose.dark.webp" alt="Для ролика на телефоне или компьютере выбрана вкладка Video file." width="1480" height="618" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="../../public/instagram-transcript-guide/choose.mobile.webp" data-light-src="../../public/instagram-transcript-guide/choose.mobile.webp" data-dark-src="../../public/instagram-transcript-guide/choose.mobile.dark.webp" alt="Для ролика на телефоне или компьютере выбрана вкладка Video file." width="716" height="666" loading="lazy" decoding="async" />
      <figcaption>Для ролика на телефоне или компьютере выбрана вкладка Video file.</figcaption>
    </figure>
 
@@ -29,9 +29,9 @@
 1. Выберите Instagram link и вставьте ссылку на ролик.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="../../public/instagram-transcript-guide/link.webp" data-light-src="../../public/instagram-transcript-guide/link.webp" data-dark-src="../../public/instagram-transcript-guide/link.dark.webp" alt="Во вкладке Instagram link можно вставить ссылку кнопкой Paste." width="1480" height="590" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="../../public/instagram-transcript-guide/link.mobile.webp" data-light-src="../../public/instagram-transcript-guide/link.mobile.webp" data-dark-src="../../public/instagram-transcript-guide/link.mobile.dark.webp" alt="Во вкладке Instagram link можно вставить ссылку кнопкой Paste." width="716" height="564" loading="lazy" decoding="async" />
-     <figcaption>Во вкладке Instagram link можно вставить ссылку кнопкой Paste.</figcaption>
+     <img class="video-guide-wide" src="../../public/instagram-transcript-guide/link.webp" data-light-src="../../public/instagram-transcript-guide/link.webp" data-dark-src="../../public/instagram-transcript-guide/link.dark.webp" alt="Вставьте адрес ролика в поле Instagram video link." width="1480" height="618" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="../../public/instagram-transcript-guide/link.mobile.webp" data-light-src="../../public/instagram-transcript-guide/link.mobile.webp" data-dark-src="../../public/instagram-transcript-guide/link.mobile.dark.webp" alt="Вставьте адрес ролика в поле Instagram video link." width="716" height="666" loading="lazy" decoding="async" />
+     <figcaption>Вставьте адрес ролика в поле Instagram video link.</figcaption>
    </figure>
 
 2. Нажмите Open Instagram, поставьте ролик на паузу в самом начале, включите звук и вернитесь сюда.

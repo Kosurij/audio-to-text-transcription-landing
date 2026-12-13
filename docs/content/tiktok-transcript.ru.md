@@ -7,11 +7,11 @@
 Если у вас только ссылка, откройте её в приложении TikTok.
 
 1. Нажмите «Поделиться» рядом с роликом и выберите «Сохранить видео». Если файл уже есть на телефоне или компьютере, переходите к следующему шагу.
-2. Нажмите Choose a video вверху страницы и выберите файл, например MP4.
+2. Откройте вкладку Video file, нажмите Choose a video и выберите файл, например MP4.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="../../public/tiktok-transcript-guide/choose.webp" data-light-src="../../public/tiktok-transcript-guide/choose.webp" data-dark-src="../../public/tiktok-transcript-guide/choose.dark.webp" alt="Кнопка Choose a video открывает список файлов на устройстве." width="1480" height="610" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="../../public/tiktok-transcript-guide/choose.mobile.webp" data-light-src="../../public/tiktok-transcript-guide/choose.mobile.webp" data-dark-src="../../public/tiktok-transcript-guide/choose.mobile.dark.webp" alt="Кнопка Choose a video открывает список файлов на устройстве." width="716" height="554" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="../../public/tiktok-transcript-guide/choose.webp" data-light-src="../../public/tiktok-transcript-guide/choose.webp" data-dark-src="../../public/tiktok-transcript-guide/choose.dark.webp" alt="Кнопка Choose a video открывает список файлов на устройстве." width="1480" height="618" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="../../public/tiktok-transcript-guide/choose.mobile.webp" data-light-src="../../public/tiktok-transcript-guide/choose.mobile.webp" data-dark-src="../../public/tiktok-transcript-guide/choose.mobile.dark.webp" alt="Кнопка Choose a video открывает список файлов на устройстве." width="716" height="666" loading="lazy" decoding="async" />
      <figcaption>Кнопка Choose a video открывает список файлов на устройстве.</figcaption>
    </figure>
 
@@ -61,9 +61,9 @@
 1. Выберите TikTok link и вставьте ссылку на ролик.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="../../public/tiktok-transcript-guide/link.webp" data-light-src="../../public/tiktok-transcript-guide/link.webp" data-dark-src="../../public/tiktok-transcript-guide/link.dark.webp" alt="Во вкладке TikTok link можно вставить ссылку кнопкой Paste." width="1480" height="590" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="../../public/tiktok-transcript-guide/link.mobile.webp" data-light-src="../../public/tiktok-transcript-guide/link.mobile.webp" data-dark-src="../../public/tiktok-transcript-guide/link.mobile.dark.webp" alt="Во вкладке TikTok link можно вставить ссылку кнопкой Paste." width="716" height="564" loading="lazy" decoding="async" />
-     <figcaption>Во вкладке TikTok link можно вставить ссылку кнопкой Paste.</figcaption>
+     <img class="video-guide-wide" src="../../public/tiktok-transcript-guide/link.webp" data-light-src="../../public/tiktok-transcript-guide/link.webp" data-dark-src="../../public/tiktok-transcript-guide/link.dark.webp" alt="Вставьте адрес ролика в поле TikTok video link." width="1480" height="618" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="../../public/tiktok-transcript-guide/link.mobile.webp" data-light-src="../../public/tiktok-transcript-guide/link.mobile.webp" data-dark-src="../../public/tiktok-transcript-guide/link.mobile.dark.webp" alt="Вставьте адрес ролика в поле TikTok video link." width="716" height="666" loading="lazy" decoding="async" />
+     <figcaption>Вставьте адрес ролика в поле TikTok video link.</figcaption>
    </figure>
 
 2. Нажмите Open TikTok, поставьте ролик на паузу в самом начале, включите звук и вернитесь сюда.

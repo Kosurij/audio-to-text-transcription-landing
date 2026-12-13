@@ -4,11 +4,11 @@ Upload your saved video above to get an Instagram video transcript. If you only 
 
 <h2 id="video-file">Quick instructions</h2>
 
-1. Click Choose a video and select a file from your phone or computer, such as an MP4 or MOV.
+1. Select Video file, then click Choose a video and select a file from your phone or computer, such as an MP4 or MOV.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/choose.webp" data-light-src="/instagram-transcript-guide/choose.webp" data-dark-src="/instagram-transcript-guide/choose.dark.webp" alt="Use Video file if the Reel is already on your phone or computer." width="1480" height="610" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/choose.mobile.webp" data-light-src="/instagram-transcript-guide/choose.mobile.webp" data-dark-src="/instagram-transcript-guide/choose.mobile.dark.webp" alt="Use Video file if the Reel is already on your phone or computer." width="716" height="554" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/choose.webp" data-light-src="/instagram-transcript-guide/choose.webp" data-dark-src="/instagram-transcript-guide/choose.dark.webp" alt="Use Video file if the Reel is already on your phone or computer." width="1480" height="618" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/choose.mobile.webp" data-light-src="/instagram-transcript-guide/choose.mobile.webp" data-dark-src="/instagram-transcript-guide/choose.mobile.dark.webp" alt="Use Video file if the Reel is already on your phone or computer." width="716" height="666" loading="lazy" decoding="async" />
      <figcaption>Use Video file if the Reel is already on your phone or computer.</figcaption>
    </figure>
 
@@ -29,9 +29,9 @@ Have the link but no video file? In Chrome on a computer you can record the soun
 1. Choose Instagram link above and paste the address of the Reel.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/link.webp" data-light-src="/instagram-transcript-guide/link.webp" data-dark-src="/instagram-transcript-guide/link.dark.webp" alt="The Instagram link tab has a Paste button for the video address." width="1480" height="590" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/link.mobile.webp" data-light-src="/instagram-transcript-guide/link.mobile.webp" data-dark-src="/instagram-transcript-guide/link.mobile.dark.webp" alt="The Instagram link tab has a Paste button for the video address." width="716" height="564" loading="lazy" decoding="async" />
-     <figcaption>The Instagram link tab has a Paste button for the video address.</figcaption>
+     <img class="video-guide-wide" src="/instagram-transcript-guide/link.webp" data-light-src="/instagram-transcript-guide/link.webp" data-dark-src="/instagram-transcript-guide/link.dark.webp" alt="Paste the Reel’s address into the Instagram video link box." width="1480" height="618" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/link.mobile.webp" data-light-src="/instagram-transcript-guide/link.mobile.webp" data-dark-src="/instagram-transcript-guide/link.mobile.dark.webp" alt="Paste the Reel’s address into the Instagram video link box." width="716" height="666" loading="lazy" decoding="async" />
+     <figcaption>Paste the Reel’s address into the Instagram video link box.</figcaption>
    </figure>
 
 2. Click Open Instagram. Pause the Reel at the start, turn the sound on and come back to this tab.

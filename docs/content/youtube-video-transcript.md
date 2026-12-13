@@ -24,7 +24,7 @@ Check Start at 5:35 and click Copy. If you just want to read the whole lesson, y
   <figcaption>The start time tells the search where to begin. You still get the text from the start of the video.</figcaption>
 </figure>
 
-Come back to this tab. Click Paste, or use Ctrl+V on Windows or Command+V on a Mac. Then click Transcribe.
+Come back to this tab and paste the link into the YouTube video link box. Use Ctrl+V on Windows or Command+V on a Mac. Then click Transcribe.
 
 <figure class="video-guide-shot">
   <img class="video-guide-wide" src="/youtube-video-transcript-guide/link.webp" data-light-src="/youtube-video-transcript-guide/link.webp" data-dark-src="/youtube-video-transcript-guide/link.dark.webp" alt="The short youtu.be link works just like the address in your browser." width="1480" height="618" loading="lazy" decoding="async" />

@@ -24,7 +24,7 @@
   <figcaption>Отметка подскажет, откуда начать поиск. Текст урока вы получите с самого начала.</figcaption>
 </figure>
 
-Вернитесь на эту вкладку. Нажмите Paste или вставьте ссылку сочетанием Ctrl+V в Windows или Command+V на Mac. Затем нажмите Transcribe.
+Вернитесь на эту вкладку и вставьте ссылку в поле YouTube video link. В Windows нажмите Ctrl+V, а на Mac — Command+V. Затем нажмите Transcribe.
 
 <figure class="video-guide-shot">
   <img class="video-guide-wide" src="../../public/youtube-video-transcript-guide/link.webp" data-light-src="../../public/youtube-video-transcript-guide/link.webp" data-dark-src="../../public/youtube-video-transcript-guide/link.dark.webp" alt="Подойдёт и короткая ссылка youtu.be, и адрес из строки браузера." width="1480" height="618" loading="lazy" decoding="async" />
