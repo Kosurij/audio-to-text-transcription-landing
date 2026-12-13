@@ -2,7 +2,7 @@
 
 Upload the video at the top of this page to get an Instagram video transcript. You can copy just the sentence with the date and opening hours into the chat.
 
-<h2 id="video-file">How to transcribe a saved Instagram video</h2>
+<h2 id="video-file">Quick instructions</h2>
 
 1. Click Choose a video and select a file from your phone or computer, such as an MP4 or MOV.
 

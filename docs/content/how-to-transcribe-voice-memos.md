@@ -2,7 +2,7 @@ A voice memo is a short audio note you record for yourself. You might be out for
 
 Want to share those next steps in your team chat? You don’t have to play back the whole recording and type it all out. Check your recorder app first. It may already have a transcript you can copy. If it doesn’t, upload the recording at the top of this page.
 
-<h2 id="quick-instructions">How to transcribe a voice memo online</h2>
+<h2 id="quick-instructions">Quick instructions</h2>
 
 1. Click “Choose a recording” and open your audio file. You can also drag it into the upload area. If your memo is still in your recorder app, see the instructions for iPhone, Android, and Mac below.
 

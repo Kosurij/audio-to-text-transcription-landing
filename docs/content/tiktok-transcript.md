@@ -2,7 +2,7 @@ You’ve just weighed out 150 grams of flour for those blueberry pancakes you sa
 
 Upload the saved video at the top of this page to get a TikTok transcript. You can look up both mentions of flour and check exactly what the cook said about that spoonful.
 
-<h2 id="saved-video">How to get a transcript of a TikTok video</h2>
+<h2 id="saved-video">Quick instructions</h2>
 
 On your phone, open the link in the TikTok app. If you’re on a computer, you can also record the tab audio. We’ll cover that below.
 

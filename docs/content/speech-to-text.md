@@ -8,7 +8,7 @@ You can use the same trick for a few other things, too.
 - A hotel review while you’re waiting for your flight home.
 - A grocery list as you poke around in the fridge.
 
-<h2 id="record-a-message">How to dictate an email</h2>
+<h2 id="record-a-message">Quick instructions</h2>
 
 Say Maya just sent you two cover designs. You like the second one, with the bigger photo, and you need a copy for the printer by Friday.
 
