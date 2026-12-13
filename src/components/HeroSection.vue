@@ -18,14 +18,26 @@
         </p>
 
         <div class="hero-cta">
-          <div class="hero-cta-row">
-            <InstallButton placement="hero" class="hero-install-btn">
-              + {{ t.install }}
-            </InstallButton>
-            <a href="#try-transcription" class="hero-preview-btn" @click="trackPreview">
-              {{ t.demo }}
-            </a>
-          </div>
+          <InstallButton placement="hero" class="hero-install-btn">
+            + {{ t.install }}
+          </InstallButton>
+          <component
+            :is="canPick ? 'button' : 'a'"
+            :href="canPick ? undefined : '#try-transcription'"
+            :type="canPick ? 'button' : undefined"
+            class="hero-preview-btn"
+            aria-describedby="hero-file-info"
+            @click="trackPreview"
+          >
+            <svg v-if="!uploader?.hasFile" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" />
+            </svg>
+            {{ uploader?.hasFile ? t.demo : upload.pick }}
+          </component>
+          <p id="hero-file-info">
+            {{ t.online }}
+            <span>{{ upload.max }} {{ uploader?.maxSize ?? defaultSize }} {{ upload.unit }}</span>
+          </p>
         </div>
 
         <div class="hero-stats">
@@ -64,9 +76,13 @@
 
     </div>
   </section>
+  <UploadRecordSection ref="uploader" :locale="locale" />
 </template>
 
 <script setup lang="ts">
+import { computed, ref } from 'vue';
+import UploadRecordSection from './UploadRecordSection.vue';
+import { previewFileDefaults } from '../lib/transcriptionPreview.mjs';
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
@@ -77,11 +93,18 @@ import { storeRating } from '../data/landingContent';
 
 const props = defineProps<{ locale: Locale }>();
 const locale = useLocale(props.locale);
-const { ui } = messages[locale];
+const { ui, upload } = messages[locale];
 const t = messages[locale].home;
 
 const analytics = previewAnalytics('home', locale, 'file');
-const trackPreview = () => analytics.track('preview_hero_click');
+const uploader = ref<InstanceType<typeof UploadRecordSection> | null>(null);
+const defaultSize = Math.round(previewFileDefaults.maxFileBytes / 1024 / 1024);
+const canPick = computed(() => !!uploader.value && !uploader.value.hasFile);
+
+function trackPreview() {
+  analytics.track('preview_hero_click');
+  if (canPick.value) uploader.value?.pickFromHero();
+}
 </script>
 
 <style scoped>
@@ -154,33 +177,45 @@ html[data-theme='dark'] .hero-badge {
 
 .hero-cta {
   display: flex;
-  flex-direction: column;
-  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
 }
 
-.hero-cta-row {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
+.hero-cta .hero-install-btn,
+.hero-preview-btn {
+  box-sizing: border-box;
+  min-height: 48px;
+  height: auto;
+  border-radius: 8px;
+  padding: 12px 20px;
+  font-size: 16px;
+  font-weight: 700;
 }
 
 .hero-preview-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 14px 24px;
-  border-radius: 8px;
-  background: transparent;
-  color: var(--color-text-secondary);
+  gap: 8px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-text);
   text-decoration: none;
-  font-weight: 700;
-  min-height: 48px;
+  cursor: pointer;
 }
-.hero-preview-btn:hover { color: var(--accent-primary); text-decoration: underline; }
+.hero-preview-btn svg { flex: none; color: var(--accent-primary); }
+.hero-preview-btn:hover { border-color: var(--accent-primary); }
 .hero-preview-btn:focus-visible { outline: 3px solid var(--accent-primary); outline-offset: 4px; }
-.hero-cta-row .hero-install-btn { min-height: 48px; height: auto; padding: 14px 28px; border-radius: 8px; font-size: 16px; font-weight: 700; }
 
+#hero-file-info {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--color-text-secondary);
+  font-size: .875rem;
+  line-height: 1.5;
+}
+#hero-file-info span { white-space: nowrap; font-weight: 600; }
 
 .hero-stats {
   display: flex;
@@ -280,20 +315,10 @@ html[data-theme='dark'] .hero-screenshot {
     width: auto;
   }
 
-  .hero-preview-btn, .hero-cta-row .hero-install-btn {
-    width: 100%;
-    max-width: 320px;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .hero-cta-row {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 12px;
-  }
-
-  .hero-left, .hero-cta, .hero-cta-row { width: 100%; }
+  .hero-left, .hero-cta { width: 100%; }
+  .hero-cta { flex-direction: column; align-items: stretch; max-width: 340px; }
+  .hero-cta .hero-install-btn { order: 1; justify-content: center; }
+  #hero-file-info { flex-basis: auto; text-align: center; }
 
   .hero-stats {
     display: flex;

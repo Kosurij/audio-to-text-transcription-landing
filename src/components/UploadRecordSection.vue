@@ -1,6 +1,6 @@
 <template>
   <slot name="banner" :mpegExtensionOption="mpegExtensionOption" />
-  <section id="try-transcription" class="preview-section" :class="{ 'preview-section--embedded': mode !== 'all' }" :aria-labelledby="titleId">
+  <section ref="section" id="try-transcription" class="preview-section" :class="{ 'preview-section--embedded': mode !== 'all' }" :aria-labelledby="titleId">
     <div class="preview-container">
       <div v-if="mode === 'all'" class="section-heading">
         <h2 id="preview-title">{{ t.title }}</h2>
@@ -13,7 +13,7 @@
         <slot name="source" :state="state" :busy="busy" />
         <slot v-if="mode === 'microphone'" name="recorder" :state="state" :select="select" :submit="submit" />
         <form v-else @submit.prevent="submit" :aria-busy="busy">
-          <input ref="fileInput" class="sr-only ym-disable-keys" tabindex="-1" type="file" :accept="accept" aria-hidden="true" @change="choose" />
+          <input ref="fileInput" class="sr-only ym-disable-keys" tabindex="-1" type="file" :accept="accept" aria-hidden="true" @change="choose" @cancel="fromHero = false" />
           <div class="file-area" :class="{'has-file': state.file, 'is-dragging': dragging}" @dragover.prevent @drop.prevent>
             <div class="file-track">
               <button ref="dropArea" type="button" class="file-pane drop-pane" :inert="!!state.file" :aria-hidden="state.file ? 'true' : undefined" :aria-label="filePickerLabel" aria-describedby="preview-file-limits" @click="openFileDialog" @dragover.prevent="dragging = canChoose && !state.file" @dragleave.prevent="dragging = false" @drop.prevent.stop="drop">
@@ -30,7 +30,7 @@
                   <template v-if="mode === 'audio' && commonFormats">{{ commonFormats }} · </template>{{ t.max }} {{ maxSize }} {{ t.unit }}
                 </span>
               </button>
-              <div class="file-pane selected-pane" :inert="!state.file" :aria-hidden="state.file ? undefined : 'true'">
+              <div ref="selectedPane" tabindex="-1" class="file-pane selected-pane" :inert="!state.file" :aria-hidden="state.file ? undefined : 'true'">
                 <button class="remove-file" type="button" :disabled="busy" :aria-label="t.remove" @click="remove">
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" d="m6 6 12 12M6 18 18 6" /></svg>
                 </button>
@@ -207,9 +207,35 @@ const mpegExtensionOption = computed(() => state.errorCode === 'MPEG_EXTENSION_O
 function track(event, kind) { analytics.value.track(event, kind) }
 function copyQuote() { track('preview_copy', 'quote') }
 function select(file) { controller.select(file); if(state.file) track('preview_file_selected') }
-function choose(event) { const file=event.target.files?.[0];if(file)select(file);event.target.value='' }
+const section = ref(null)
+const selectedPane = ref(null)
+let fromHero = false
+function pickFromHero() {
+  if (!fileInput.value || state.file || busy.value) return
+  fromHero = true
+  fileInput.value.click()
+}
+defineExpose({ pickFromHero, maxSize, hasFile: computed(() => !!state.file) })
+
+async function choose(event) {
+  const file = event.target.files?.[0]
+  event.target.value = ''
+  const reveal = fromHero
+  fromHero = false
+  if (!file) return
+  select(file)
+  if (reveal) {
+    await nextTick()
+    const target = state.file ? selectedPane.value : dropArea.value
+    target?.focus({ preventScroll: true })
+    section.value?.scrollIntoView({
+      block: 'center',
+      behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+    })
+  }
+}
 function drop(event) { dragging.value=false; if(canChoose.value && !state.file) { if(event.dataTransfer.files.length!==1) {state.errorCode='SINGLE_FILE';state.error=t.single;return} select(event.dataTransfer.files[0]) } }
-function openFileDialog() { if(canChoose.value && !state.file) fileInput.value?.click() }
+function openFileDialog() { fromHero = false; if(canChoose.value && !state.file) fileInput.value?.click() }
 function reloadPage() { window.location.reload() }
 async function remove() { if(busy.value)return;lastDuration.value=durationLabel.value;controller.select(null);await nextTick();dropArea.value?.focus({preventScroll:true}) }
 async function submit() {

@@ -4,7 +4,6 @@ import { localeFromPath } from '../i18n/locale';
 import Layout from '../layouts/Layout.astro';
 import NavigationBar from '../components/NavigationBar.vue';
 import HeroSection from '../components/HeroSection.vue';
-import UploadRecordSection from '../components/UploadRecordSection.vue';
 import DemoGuideSection from '../components/DemoGuideSection.astro';
 import TranscriptionUsesSection from '../components/TranscriptionUsesSection.astro';
 import BenefitsSection from '../components/BenefitsSection.vue';
@@ -25,7 +24,6 @@ const { title, description } = getMeta(locale).home;
   <NavigationBar {locale} path={Astro.url.pathname} page="home" client:load />
   <main class="landing-page">
     <HeroSection {locale} client:load />
-    <UploadRecordSection {locale} client:load />
     <DemoGuideSection />
     <TranscriptionUsesSection />
     <BenefitsSection {locale} client:visible />

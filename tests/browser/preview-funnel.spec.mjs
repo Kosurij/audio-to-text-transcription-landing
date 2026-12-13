@@ -153,3 +153,39 @@ test('link captions, successful quote copy and guide install have separate attri
     ['cws_install_click', {page:'video_to_text', placement:'guide', locale:'en'}],
   ]);
 });
+
+test('the first screen opens the same picker, respects live limits and never auto-uploads', async ({page}) => {
+  const calls = [];
+  await page.route('**/web/preview-config', route => route.fulfill({ json:{...config, maxFileBytes:52428800} }));
+  await page.route('**/web/transcribe-preview', route => {
+    calls.push(route.request().method());
+    return route.fulfill({json:transcript});
+  });
+  await page.emulateMedia({ reducedMotion:'reduce' });
+  await open(page);
+  const primary = page.locator('.hero-preview-btn');
+  await expect(primary).toHaveText('Choose a file');
+  await expect(page.locator('#hero-file-info')).toContainText('50 MB');
+  for (const [width, height] of [[1366,768],[390,844]]) {
+    await page.setViewportSize({width,height});
+    await expect(primary).toBeInViewport({ratio:1});
+  }
+  const chooser = page.waitForEvent('filechooser');
+  await primary.press('Enter');
+  await (await chooser).setFiles(file);
+  await expect(page.locator('.selected-pane')).toBeFocused();
+  await expect(page.locator('.transcribe-button')).toBeInViewport();
+  await expect(page.locator('#try-transcription input[type=file]')).toHaveCount(1);
+  expect(calls).toEqual([]);
+  await page.locator('.transcribe-button').click();
+  await expect(page.locator('.transcript-text')).toHaveText(transcript.text);
+  await expect(primary).toHaveAttribute('href','#try-transcription');
+  await primary.click();
+  await expect(page.locator('.transcript-text')).toHaveText(transcript.text);
+  expect(calls).toEqual(['POST']);
+  await page.locator('.remove-file').click();
+  await expect(primary).toHaveText('Choose a file');
+  expect((await goals(page)).map(([goal]) => goal)).toEqual([
+    'preview_hero_click','preview_file_selected','preview_started','preview_succeeded','preview_hero_click',
+  ]);
+});
