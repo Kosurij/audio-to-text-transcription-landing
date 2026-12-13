@@ -54,7 +54,7 @@ test('rendered home page exposes pricing in the approved order and navigation', 
 
   assert.ok(testimonialsIndex >= 0 && testimonialsIndex < pricingIndex);
   assert.ok(pricingIndex < faqIndex);
-  const nav = html.match(/<nav class="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  const nav = html.match(/<nav\b[^>]*aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/)[1];
   assert.equal((nav.match(/href="\/#pricing"/g) ?? []).length, 1);
 });
 

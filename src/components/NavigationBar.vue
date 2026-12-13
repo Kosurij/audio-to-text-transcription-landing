@@ -1,357 +1,358 @@
 <template>
-  <nav :class="['navbar', { scrolled: isScrolled }]">
-    <div class="navbar-left">
-      <a href="/" class="branding">
-        <Logo loading="eager" />
+  <nav class="navbar" :class="{ expanded: panel }" aria-label="Main" @keydown.esc="dismiss">
+    <div class="navbar-inner">
+      <a href="/" class="branding" aria-label="Audio To Text Transcription">
+        <Logo />
         <span class="product-name">Audio To Text Transcription</span>
       </a>
 
-      <nav class="desktop-nav">
-        <a href="/#try-transcription" class="nav-link">Demo</a>
-        <a href="/#features" class="nav-link">Features</a>
-        <a href="/#how-it-works" class="nav-link">How it works</a>
-        <a href="/#pricing" class="nav-link">Pricing</a>
-        <a href="/#faq" class="nav-link">FAQ</a>
-      </nav>
-    </div>
-
-    <div class="navbar-right">
-      <InstallButton :page="page" placement="header" class="navbar-cta">+ Add to Chrome</InstallButton>
-
-      <button
-        class="burger-button"
-        :class="{ open: isMenuOpen }"
-        @click="isMenuOpen = !isMenuOpen"
-        aria-label="Toggle navigation"
-        :aria-expanded="isMenuOpen"
-        aria-controls="mobile-navigation"
-      >
-        <span />
-        <span />
-        <span />
-      </button>
-    </div>
-
-    <transition name="fade">
-      <div v-if="isMenuOpen" id="mobile-navigation" class="mobile-menu">
-        <a href="/#try-transcription" class="mobile-link" @click="isMenuOpen = false">Demo</a>
-        <a href="/#features" class="mobile-link" @click="isMenuOpen = false">
-          Features
-        </a>
-        <a href="/#how-it-works" class="mobile-link" @click="isMenuOpen = false">
-          How it works
-        </a>
-        <a href="/#pricing" class="mobile-link" @click="isMenuOpen = false">
-          Pricing
-        </a>
-        <a href="/#faq" class="mobile-link" @click="isMenuOpen = false">
-          FAQ
-        </a>
+      <div ref="tools" class="tools">
+        <button
+          ref="toolsButton"
+          type="button"
+          class="nav-link tools-button"
+          :class="{ current: currentHref }"
+          aria-controls="tool-links"
+          :aria-expanded="panel === 'tools'"
+          @click="toggle('tools')"
+        >
+          {{ siteSections.tools.name }}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+        <div v-show="panel === 'tools'" id="tool-links" class="tools-panel">
+          <ToolLinks :current-href="currentHref" @select="close" />
+        </div>
       </div>
-    </transition>
+
+      <div ref="sections" class="sections">
+        <button
+          ref="menuButton"
+          type="button"
+          class="menu-button"
+          aria-label="Toggle navigation"
+          aria-controls="section-links"
+          :aria-expanded="panel === 'sections'"
+          @click="toggle('sections')"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path :d="panel === 'sections' ? 'M5 5l14 14M19 5 5 19' : 'M3 5h18M3 12h18M3 19h18'" />
+          </svg>
+        </button>
+        <div id="section-links" class="section-links" :class="{ open: panel === 'sections' }">
+          <div class="page-links">
+            <a v-for="link in links" :key="link.href" :href="link.href" class="nav-link" @click="close">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path :d="link.icon" />
+              </svg>
+              {{ link.label }}
+            </a>
+          </div>
+          <InstallButton :page="page" placement="header" class="navbar-cta" @click="close">Add to Chrome</InstallButton>
+        </div>
+      </div>
+    </div>
   </nav>
 </template>
 
 <script setup lang="ts">
-import { ref, onMounted, onBeforeUnmount } from 'vue';
+import { onBeforeUnmount, onMounted, ref } from 'vue';
+import { siteSections } from '../data/siteSections';
 import Logo from './Logo.vue';
 import InstallButton from './InstallButton.vue';
+import ToolLinks from './ToolLinks.vue';
 
-defineProps<{ page: string }>();
+const { page } = defineProps<{ page: string }>();
+const links = [
+  { label: 'Demo', href: '/#try-transcription', icon: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM10 8l6 4-6 4Z' },
+  { label: 'Features', href: '/#features', icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
+  { label: 'How it works', href: '/#how-it-works', icon: 'M3 6l1.5 1.5L7 4.5M3 12l1.5 1.5L7 10.5M3 18l1.5 1.5L7 16.5M11 6h10M11 12h10M11 18h10' },
+  { label: 'Pricing', href: '/#pricing', icon: 'M3 3h9l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9zM8 8h.1' },
+  { label: 'FAQ', href: '/#faq', icon: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01' },
+];
 
-const isScrolled = ref(false);
-const isMenuOpen = ref(false);
+const currentHref = page === 'tools'
+  ? siteSections.tools.href
+  : siteSections.tools.pages.find(tool => tool.href === `/tools/${page.replaceAll('_', '-')}/`)?.href;
 
-const handleScroll = () => {
-  isScrolled.value = window.scrollY > 8;
-};
+type Panel = 'tools' | 'sections';
+const panel = ref<Panel | null>(null);
+const tools = ref<HTMLElement>();
+const sections = ref<HTMLElement>();
+const toolsButton = ref<HTMLButtonElement>();
+const menuButton = ref<HTMLButtonElement>();
 
+function toggle(name: Panel) {
+  // Safari doesn't focus buttons on pointer clicks. Keep Escape and Tab inside the disclosure.
+  const trigger = name === 'tools' ? toolsButton : menuButton;
+  trigger.value?.focus({ preventScroll: true });
+  panel.value = panel.value === name ? null : name;
+}
+
+function close() {
+  panel.value = null;
+}
+
+function dismiss() {
+  if (!panel.value) return;
+  const trigger = panel.value === 'tools' ? toolsButton : menuButton;
+  close();
+  trigger.value?.focus();
+}
+
+function closeOutside(event: Event) {
+  if (!panel.value) return;
+  const container = panel.value === 'tools' ? tools : sections;
+  if (!container.value?.contains(event.target as Node)) close();
+}
+
+let compact: MediaQueryList;
 onMounted(() => {
-  window.addEventListener('scroll', handleScroll, { passive: true });
+  compact = window.matchMedia('(max-width: 62rem)');
+  compact.addEventListener('change', close);
+  document.addEventListener('pointerdown', closeOutside);
+  document.addEventListener('focusin', closeOutside);
 });
 
 onBeforeUnmount(() => {
-  window.removeEventListener('scroll', handleScroll);
+  compact.removeEventListener('change', close);
+  document.removeEventListener('pointerdown', closeOutside);
+  document.removeEventListener('focusin', closeOutside);
 });
 </script>
 
 <style scoped>
 .navbar {
+  --bar-height: 72px;
+  --nav-gap: clamp(6px, 5vw - 46px, 18px);
+  --nav-accent: var(--accent-primary-hover);
   position: sticky;
   top: 0;
   z-index: 100;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  min-height: 88px;
-  padding: 0 40px;
-  background: rgba(255, 255, 255, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
-  transition: background 0.2s ease;
+  background: color-mix(in srgb, var(--color-background) 94%, transparent);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--color-border);
 }
 
-html[data-theme='dark'] .navbar {
-  background: rgba(15, 23, 42, 0.88);
-  border-bottom: 1px solid rgba(51, 65, 85, 0.8);
+.sections,
+.section-links {
+  display: contents;
 }
 
-.navbar.scrolled {
-  box-shadow: var(--shadow-md);
-}
-
-.navbar-left,
-.navbar-right {
+.page-links {
   display: flex;
   align-items: center;
+  gap: var(--nav-gap);
 }
 
-.navbar-left {
-  gap: 32px;
-  flex: 1;
+.navbar-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
+  align-items: center;
+  gap: var(--nav-gap);
+  max-width: 80rem;
+  min-height: var(--bar-height);
+  margin-inline: auto;
+  padding-inline: 24px;
 }
 
 .branding {
   display: flex;
   align-items: center;
-  gap: 8px;
-  flex-shrink: 1;
-  min-width: 0;
+  gap: 9px;
+  margin-right: auto;
+  color: var(--color-text);
   text-decoration: none;
-  color: inherit;
-  transition: opacity 0.2s ease;
-}
-
-.branding:hover {
-  opacity: 0.9;
 }
 
 .product-name {
-  font-size: 24px;
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
   font-weight: 700;
-  color: var(--color-text);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
+  letter-spacing: -.025em;
+  line-height: 1.12;
 }
 
-.desktop-nav {
+button {
+  background: none;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.nav-link,
+.menu-button {
   display: flex;
   align-items: center;
-  gap: 32px;
+  min-height: 44px;
+  color: var(--color-text);
+  border-radius: 10px;
 }
 
 .nav-link {
-  position: relative;
-  font-size: 15px;
+  padding: 0 8px;
+  font-size: .95rem;
   font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
   text-decoration: none;
-  transition: color 0.2s ease, opacity 0.2s ease;
+  white-space: nowrap;
 }
 
-.nav-link::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: -10px;
-  width: 100%;
-  height: 2px;
-  background: var(--accent-primary);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform 0.2s ease;
-  opacity: 0.8;
+.nav-link:hover,
+.menu-button:hover,
+button[aria-expanded='true'],
+.tools-button.current {
+  background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
+  color: var(--nav-accent);
 }
 
-.nav-link:hover {
-  color: var(--accent-primary);
+.navbar :focus-visible {
+  outline: 2px solid var(--nav-accent);
+  outline-offset: 2px;
 }
 
-.nav-link:hover::after {
-  transform: scaleX(1);
-  opacity: 1;
+.tools-button {
+  gap: 5px;
+  padding-inline: 12px 9px;
 }
 
-.navbar-right {
-  justify-content: flex-end;
-  flex: 0 0 auto;
-  gap: 16px;
+.tools-button[aria-expanded='true'] svg {
+  transform: rotate(180deg);
 }
 
-.navbar-cta {
-  font-size: 14px;
-  font-weight: 600;
-  padding: 8px 20px;
-  height: 38px;
-  border-radius: 100px !important;
-}
-
-.burger-button {
-  position: relative;
-  width: 24px;
-  height: 18px;
+.menu-button {
   display: none;
-  flex-direction: column;
-  justify-content: space-between;
-  border: none;
-  background: none;
-  padding: 0;
-  margin-left: 0;
-  cursor: pointer;
+  width: 44px;
+  justify-content: center;
 }
 
-.burger-button span {
-  display: block;
-  height: 2px;
-  background: var(--accent-primary);
-  border-radius: 999px;
-  transition: transform 0.3s ease, opacity 0.3s ease;
-  transform-origin: center;
+.section-links .nav-link svg {
+  display: none;
 }
 
-.burger-button.open span:nth-child(1) {
-  transform: translateY(8px) rotate(45deg);
-}
-
-.burger-button.open span:nth-child(2) {
-  opacity: 0;
-}
-
-.burger-button.open span:nth-child(3) {
-  transform: translateY(-8px) rotate(-45deg);
-}
-
-.mobile-menu {
-  position: absolute;
-  top: 88px;
-  right: 0;
-  left: 0;
-  background: var(--color-background);
-  border-top: 1px solid var(--color-border);
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: var(--shadow-lg);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  z-index: 999;
-}
-
-.mobile-link {
-  font-size: 16px;
+.navbar-cta.install-button {
+  justify-self: end;
+  height: 42px;
+  border-radius: 100px;
+  padding-inline: 20px;
   font-weight: 600;
-  color: var(--color-text);
-  text-decoration: none;
-  padding: 18px 24px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
-  transition: background 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
+  box-shadow: 0 4px 12px rgba(26, 115, 232, .2);
 }
 
-html[data-theme='dark'] .mobile-link {
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+.tools-panel,
+.section-links.open {
+  position: absolute;
+  max-height: calc(100dvh - var(--bar-height) - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  box-shadow: var(--shadow-xl);
 }
 
-.mobile-link:last-child {
-  border-bottom: none;
+.tools-panel {
+  top: calc(100% + 6px);
+  left: 50%;
+  transform: translateX(-50%);
+  width: 35rem;
 }
 
-.mobile-link:hover {
-  background: rgba(37, 99, 235, 0.08);
-  color: var(--accent-primary);
-}
-
-html[data-theme='dark'] .mobile-link:hover {
-  background: rgba(59, 130, 246, 0.15);
-}
-
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.2s ease-in-out;
-}
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
-}
-
-@media (max-width: 1024px) {
-  .navbar-left {
-    gap: 32px;
+@media (min-width: 62rem) and (max-width: 70rem) {
+  .navbar-inner {
+    padding-inline: 16px;
   }
 
-  .desktop-nav {
-    gap: 24px;
+  .nav-link {
+    padding-inline: 5px;
   }
 }
 
-@media (max-width: 1280px) {
+@media (max-width: 62rem) {
   .navbar {
-    padding: 0 20px;
-    min-height: 56px;
+    --bar-height: 62px;
+    --nav-gap: 6px;
   }
 
-  .mobile-menu {
-    top: 56px;
+  .navbar-inner {
+    display: flex;
+    padding-inline: 16px 10px;
   }
 
-  .desktop-nav {
-    display: none;
+  .navbar.expanded::before {
+    content: '';
+    position: absolute;
+    inset: 100% 0 auto;
+    height: calc(100dvh - var(--bar-height));
+    background: rgb(9 20 43 / 28%);
   }
 
-  .burger-button {
+  .page-links {
+    display: contents;
+  }
+
+  .menu-button {
     display: flex;
   }
 
-  .product-name {
-    font-size: 18px;
-    white-space: normal;
+  .section-links {
+    display: none;
   }
 
-  .navbar-cta {
-    display: none !important;
+  .tools-panel,
+  .section-links.open {
+    top: calc(100% + 6px);
+    left: auto;
+    right: 8px;
+    transform: none;
+    max-width: calc(100% - 16px);
   }
 
-  .navbar-right {
+  .section-links.open {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 24rem;
+    padding: 12px;
     gap: 0;
   }
-}
 
-@media (max-width: 640px) {
-  .navbar {
-    padding: 0 16px;
+  .section-links .nav-link {
+    min-height: 48px;
+    padding-inline: 14px;
+    font-size: 1rem;
+    gap: 14px;
   }
 
-  .navbar-left {
-    gap: 16px;
+  .section-links .nav-link svg {
+    display: block;
+    color: var(--nav-accent);
   }
 
-  .branding {
-    gap: 6px;
-  }
-
-  .product-name {
-    font-size: 16px;
-    line-height: 1.25;
-  }
-
-  .navbar-right {
-    gap: 8px;
+  .navbar-cta.install-button {
+    margin: 12px 6px 6px;
+    height: 46px;
   }
 }
 
-@media (max-width: 480px) {
-  .branding {
-    gap: 10px;
+@media (max-width: 28rem) {
+  .navbar-inner {
+    padding-inline: 12px 6px;
+    gap: 2px;
   }
 
   .product-name {
-    font-size: 15px;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    max-width: 190px;
+    font-size: .9375rem;
+    max-width: 8rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .navbar-cta.install-button {
+    animation: none;
+    transition: none;
   }
 }
 </style>
