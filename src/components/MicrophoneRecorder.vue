@@ -18,7 +18,7 @@
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
           <rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/>
         </svg>
-        Start recording
+        {{ tabAudio ? 'Record tab audio' : 'Start recording' }}
       </button>
       <button v-else-if="phase === 'requesting'" type="button" class="secondary" @click="cancel">Cancel</button>
       <button v-else type="button" class="primary stop" :disabled="phase === 'stopping'" @click="stop">
@@ -50,13 +50,14 @@
 </template>
 
 <script setup>
-import { computed, onMounted, onBeforeUnmount, ref, shallowRef } from 'vue'
+import { computed, onMounted, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { createMicrophoneRecorder, recordingFormat } from '../lib/microphoneRecorder.mjs'
 
-const props = defineProps({ state: { type: Object, required: true } })
-const emit = defineEmits(['recorded', 'transcribe'])
+const props = defineProps({ state: { type: Object, required: true }, tabAudio: Boolean })
+const emit = defineEmits(['recorded', 'transcribe', 'capturing'])
 const player = ref(null)
 const phase = ref('idle')
+watch(phase, value => emit('capturing', !['idle','review'].includes(value)))
 const supported = ref(false)
 const recording = shallowRef(null)
 const url = ref('')
@@ -72,19 +73,24 @@ const time = computed(() => {
   return [Math.floor(count / 60), count % 60].map(n => String(n).padStart(2, '0')).join(':')
 })
 const title = computed(() => ({
-  idle: 'Speech to Text',
-  requesting: 'Waiting for microphone access',
-  recording: 'Recording',
+  idle: props.tabAudio ? 'Record from a browser tab' : 'Speech to Text',
+  requesting: props.tabAudio ? 'Choose the tab playing your video' : 'Waiting for microphone access',
+  recording: props.tabAudio ? 'Recording tab audio' : 'Recording',
   stopping: 'Finishing recording…',
   review: 'Your recording'
 })[phase.value])
 const hint = computed(() => {
+  if (props.tabAudio) {
+    if (phase.value === 'recording') return 'Play your video with sound, then stop before it repeats.'
+    return 'Choose the video tab and turn on Share tab audio. Only the sound is recorded.'
+  }
   if (phase.value === 'requesting') return 'Allow microphone access in your browser to start.'
   if (phase.value === 'recording') return 'Stop when you’re done to listen back.'
   return 'Your audio stays on this device until you click Transcribe.'
 })
 
 const recorder = createMicrophoneRecorder({
+  tabAudio: props.tabAudio,
   onStart() {
     phase.value = 'recording'
     bars.value = idleBars.map(() => 5)
@@ -150,8 +156,10 @@ function checkDuration({ target }) {
 }
 
 onMounted(() => {
-  supported.value = !!(navigator.mediaDevices?.getUserMedia && recordingFormat(null, window.MediaRecorder))
-  if (!supported.value) error.value = window.isSecureContext
+  const devices = navigator.mediaDevices
+  supported.value = !!((props.tabAudio ? devices?.getDisplayMedia : devices?.getUserMedia) && recordingFormat(null, window.MediaRecorder))
+  if (!supported.value && props.tabAudio) error.value = 'Use Chrome on a computer to share tab audio, or choose Video file.'
+  else if (!supported.value) error.value = window.isSecureContext
     ? 'This browser can’t record audio here. Try a different browser or upload an audio file on the home page.'
     : 'Open this page over HTTPS to use your microphone.'
   window.addEventListener('pagehide', cancel)

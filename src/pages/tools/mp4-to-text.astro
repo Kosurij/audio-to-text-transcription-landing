@@ -1,0 +1,26 @@
+---
+import TranscriptionToolLayout from '../../layouts/TranscriptionToolLayout.astro';
+import { Content, rawContent } from '../../../docs/content/mp4-to-text.md';
+
+const sections = Array.from(
+  rawContent().matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g),
+  ([, slug, text]) => ({ slug, text })
+);
+const image = {
+  src: '/og-mp4-to-text.jpg',
+  type: 'image/jpeg',
+  width: 1200,
+  height: 630,
+  alt: 'MP4 to Text with a highlighted sentence in the transcript.'
+};
+---
+
+<TranscriptionToolLayout
+  mode="video"
+  title="MP4 to Text – Transcribe and Search a Video Online"
+  heading="How to turn an MP4 into text"
+  description="Transcribe speech from an MP4 file up to 500 MB. Play the video, find a sentence and copy it into a reply without converting the video to MP3."
+  {image} {sections}
+>
+  <Content />
+</TranscriptionToolLayout>

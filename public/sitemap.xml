@@ -89,4 +89,49 @@
       <image:loc>https://audio-to-text-transcription.com/speech-to-text-guide/copy.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://audio-to-text-transcription.com/tools/instagram-transcript/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/instagram-transcript-guide/choose.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/instagram-transcript-guide/ready.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/instagram-transcript-guide/result.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/instagram-transcript-guide/link.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://audio-to-text-transcription.com/tools/mp4-to-text/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/mp4-to-text-guide/choose.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/mp4-to-text-guide/ready.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/mp4-to-text-guide/result.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://audio-to-text-transcription.com/tools/tiktok-transcript/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/tiktok-transcript-guide/choose.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/tiktok-transcript-guide/ready.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/tiktok-transcript-guide/result.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/tiktok-transcript-guide/link.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>

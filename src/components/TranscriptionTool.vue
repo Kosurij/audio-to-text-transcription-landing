@@ -1,7 +1,19 @@
 <template>
-  <UploadRecordSection :mode="mode" :title-id="titleId" :page="page">
-    <template v-if="mode === 'microphone'" #recorder="{ state, select, submit }">
-      <MicrophoneRecorder :state="state" @recorded="select" @transcribe="submit" />
+  <UploadRecordSection :key="inputMode" :mode="inputMode" :title-id="titleId" :page="page">
+    <template v-if="platform" #source="{ state, busy }">
+      <div class="source" role="group" aria-label="Video source">
+        <button type="button" :aria-pressed="!linkMode" :disabled="busy || capturing" @click="changeSource(false, state.file)">Video file</button>
+        <button type="button" :aria-pressed="linkMode" :disabled="busy || capturing" @click="changeSource(true, state.file)">{{ platform }} link</button>
+      </div>
+    </template>
+    <template v-if="inputMode === 'microphone'" #recorder="{ state, select, submit }">
+      <VideoLink v-if="platform" :platform="platform" :locked="capturing || !!state.file || !!state.error">
+        <MicrophoneRecorder tab-audio :state="state" @recorded="select" @transcribe="submit" @capturing="capturing = $event" />
+      </VideoLink>
+      <MicrophoneRecorder v-else :state="state" @recorded="select" @transcribe="submit" />
+    </template>
+    <template v-if="platform || page === 'mp4_to_text'" #transcript="{ text, file }">
+      <TranscriptSearch :text="text" :video="linkMode ? undefined : file" />
     </template>
     <template #banner="{ mpegExtensionOption }">
       <aside class="extension-banner" :class="{ 'extension-banner--mpeg': mpegExtensionOption }" aria-label="Chrome extension">
@@ -29,17 +41,52 @@
 </template>
 
 <script setup lang="ts">
-import { defineAsyncComponent } from 'vue'
+import { computed, defineAsyncComponent, ref } from 'vue'
 import InstallButton from './InstallButton.vue'
 import Logo from './Logo.vue'
 import UploadRecordSection from './UploadRecordSection.vue'
 
 const MicrophoneRecorder = defineAsyncComponent(() => import('./MicrophoneRecorder.vue'))
+const VideoLink = defineAsyncComponent(() => import('./VideoLink.vue'))
+const TranscriptSearch = defineAsyncComponent(() => import('./TranscriptSearch.vue'))
 defineOptions({ inheritAttrs: false })
-defineProps<{ page: string; mode: 'audio' | 'video' | 'microphone'; titleId: string }>()
+const props = defineProps<{ page: string; mode: 'audio' | 'video' | 'microphone'; titleId: string }>()
+const platform = computed(() => props.page === 'instagram_transcript' ? 'Instagram' : props.page === 'tiktok_transcript' ? 'TikTok' : '')
+const linkMode = ref(false)
+const capturing = ref(false)
+const inputMode = computed(() => linkMode.value ? 'microphone' : props.mode)
+
+function changeSource(useLink: boolean, file: File | null) {
+  if (useLink === linkMode.value || capturing.value) return
+  if (file && !window.confirm('Switching clears the current file and transcript from this page. Continue?')) return
+  linkMode.value = useLink
+}
 </script>
 
 <style scoped>
+  .source {
+    display:flex;
+    width:fit-content;
+    margin:0 auto 1rem;
+    padding:4px;
+    background:var(--color-surface);
+    border:1px solid var(--color-border);
+    border-radius:14px;
+  }
+  .source button {
+    border:0;
+    border-radius:10px;
+    background:none;
+    color:var(--color-text-secondary);
+    padding:.625rem clamp(.75rem, 3vw, 1.25rem);
+    font:inherit;
+    font-size:.9375rem;
+    font-weight:550;
+    cursor:pointer;
+  }
+  .source [aria-pressed=true] { background:#2563eb; color:#fff }
+  .source button:disabled { opacity:.7; cursor:default }
+
   .extension-banner {
     --banner-description-color: #42577b;
     --banner-button-border: #c7d7ff;

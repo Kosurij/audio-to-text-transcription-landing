@@ -1,0 +1,26 @@
+---
+import TranscriptionToolLayout from '../../layouts/TranscriptionToolLayout.astro';
+import { Content, rawContent } from '../../../docs/content/tiktok-transcript.md';
+
+const sections = Array.from(
+  rawContent().matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g),
+  ([, slug, text]) => ({ slug, text })
+);
+const image = {
+  src: '/og-tiktok-transcript.jpg',
+  type: 'image/jpeg',
+  width: 1200,
+  height: 630,
+  alt: 'TikTok Transcript with a highlighted sentence in the transcript.'
+};
+---
+
+<TranscriptionToolLayout
+  mode="video"
+  title="TikTok Transcript – Find and Copy a Line from a Video"
+  heading="How to get a TikTok transcript"
+  description="Upload a saved TikTok video or record tab audio on a computer. Find the words you heard, replay the clip and copy one sentence or the whole transcript."
+  {image} {sections}
+>
+  <Content />
+</TranscriptionToolLayout>

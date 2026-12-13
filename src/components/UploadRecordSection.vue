@@ -10,6 +10,7 @@
       <div class="preview-panel ym-hide-content">
         <div class="preview-content">
         <noscript>Enable JavaScript to use this tool.</noscript>
+        <slot name="source" :state="state" :busy="busy" />
         <slot v-if="mode === 'microphone'" name="recorder" :state="state" :select="select" :submit="submit" />
         <form v-else @submit.prevent="submit" :aria-busy="busy">
           <input ref="fileInput" class="sr-only" tabindex="-1" type="file" :accept="accept" aria-hidden="true" @change="choose" />
@@ -77,7 +78,9 @@
           <div class="result-heading">
             <div class="result-actions"><button type="button" @click="copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>{{ actionStatus ? 'Copied!' : 'Copy text' }}</button></div>
           </div>
-          <div class="transcript-scroll" tabindex="0" role="region" aria-label="Transcript text"><p class="transcript-text">{{ state.result.text }}</p></div>
+          <slot name="transcript" :text="state.result.text" :file="state.file">
+            <div class="transcript-scroll" tabindex="0" role="region" aria-label="Transcript text"><p class="transcript-text">{{ state.result.text }}</p></div>
+          </slot>
           <Teleport to="body"><div class="copy-notification" :class="{'is-visible': actionStatus}" role="status" aria-live="polite" aria-atomic="true"><span v-if="actionStatus"><span aria-hidden="true">✓</span> {{ actionStatus }}</span></div></Teleport>
           <p v-if="copyError" class="small-note" role="alert">Select the transcript above to copy it. Your browser could not access the clipboard.</p>
           <div class="complete-note">

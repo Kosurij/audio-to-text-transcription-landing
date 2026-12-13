@@ -37,7 +37,7 @@ test('recorded WebM goes to the preview only after submit, still excluded from V
   c.dispose();
 });
 
-function fixture(t) {
+function fixture(t, onFinish) {
   const track = { stopped: false, stop() { this.stopped = true; } };
   const stream = { getTracks: () => [track], getAudioTracks: () => [track] };
   const mediaDevices = { getUserMedia: async () => stream };
@@ -58,7 +58,7 @@ function fixture(t) {
   const recorder = createMicrophoneRecorder({
     onStart: () => events.push('started'),
     onError: message => events.push(message),
-    onFinish: file => events.push(file),
+    onFinish: onFinish ?? (file => events.push(file)),
     onTick: () => {}
   });
   Object.defineProperty(navigator, 'mediaDevices', {value:mediaDevices, configurable:true});
@@ -140,4 +140,54 @@ test('after a temporary upload failure the same recording can be submitted again
   assert.equal(preview.state.error, '');
   assert.equal(preview.state.result.text, 'Hi Maya');
   preview.dispose();
+});
+
+test('tab recording rejects windows and silent tabs without ever requesting a microphone', async t => {
+  const { mediaDevices } = fixture(t);
+  let mic = false;
+  mediaDevices.getUserMedia = async () => { mic = true; };
+  let report = '';
+  const tab = createMicrophoneRecorder({tabAudio:true, onError: message => {report=message;}});
+  for (const displaySurface of ['window','browser']) {
+    const video = { getSettings: () => ({displaySurface}), stop() { this.stopped = true; } };
+    mediaDevices.getDisplayMedia = async options => {
+      assert.equal(options.systemAudio, 'exclude');
+      return { getVideoTracks:()=>[video], getAudioTracks:()=>[], getTracks:()=>[video] };
+    };
+    await tab.start(config);
+    assert.match(report, /Share tab audio/);
+    assert.ok(video.stopped);
+  }
+  assert.equal(mic,false);
+});
+
+test('only warn about silence after enough samples from a running analyser', async t => {
+  const notices = [];
+  const { recorder } = fixture(t, (_file, _duration, message) => notices.push(message));
+  let state = 'running';
+  let amplitude = 0;
+  globalThis.AudioContext = class {
+    get state() { return state; }
+    createMediaStreamSource() { return { connect() {} }; }
+    createAnalyser() { return { getFloatTimeDomainData: data => data.fill(amplitude) }; }
+    async resume() {}
+    async close() {}
+  };
+  t.after(() => { delete globalThis.AudioContext; });
+  t.mock.timers.enable({ apis: ['setInterval'] });
+  async function record(ms) {
+    await recorder.start(config);
+    t.mock.timers.tick(ms);
+    recorder.stop();
+    await Promise.resolve();
+  }
+  await record(1000);
+  assert.match(notices[0], /No sound detected/);
+  await record(200);
+  state = 'suspended';
+  await record(1000);
+  state = 'running';
+  amplitude = 0.1;
+  await record(1000);
+  assert.deepEqual(notices.slice(1), ['', '', '']);
 });
