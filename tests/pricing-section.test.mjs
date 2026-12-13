@@ -54,7 +54,15 @@ test('rendered home page exposes pricing in the approved order and navigation', 
 
   assert.ok(testimonialsIndex >= 0 && testimonialsIndex < pricingIndex);
   assert.ok(pricingIndex < faqIndex);
-  assert.equal((html.match(/href="\/#pricing"/g) ?? []).length, 1);
+  const nav = html.match(/<nav class="desktop-nav"[^>]*>([\s\S]*?)<\/nav>/)[1];
+  assert.equal((nav.match(/href="\/#pricing"/g) ?? []).length, 1);
+});
+
+test('Product in the footer links to every landing page menu item and reviews', () => {
+  const product = html.match(/<footer\b[\s\S]*?>Product<\/h3>\s*<ul[^>]*>([\s\S]*?)<\/ul>/)[1];
+  const links = [...product.matchAll(/href="\/#([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(links, ['try-transcription', 'features', 'how-it-works', 'testimonials', 'pricing', 'faq']);
+  for (const id of links) assert.ok(html.includes(`id="${id}"`), `Missing target #${id}`);
 });
 
 test('the public payment return explains sign-in without claiming payment confirmation', async () => {

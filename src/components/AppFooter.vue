@@ -57,9 +57,11 @@
         <div class="footer-col">
           <h3 class="footer-col-title">Product</h3>
           <ul class="footer-links">
+            <li><a href="/#try-transcription">Demo</a></li>
             <li><a href="/#features">Features</a></li>
             <li><a href="/#how-it-works">How it works</a></li>
             <li><a href="/#testimonials">Reviews</a></li>
+            <li><a href="/#pricing">Pricing</a></li>
             <li><a href="/#faq">FAQ</a></li>
           </ul>
         </div>
