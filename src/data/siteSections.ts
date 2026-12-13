@@ -103,6 +103,11 @@ export const siteSections = {
   }
 };
 
+export const toolGroups = [...new Set(siteSections.tools.pages.map(tool => tool.group))].map(name => ({
+  name,
+  pages: siteSections.tools.pages.filter(tool => tool.group === name),
+}));
+
 export function getBreadcrumbs(pathname: string, fallbackName?: string) {
   const href = pathname.endsWith('/') ? pathname : `${pathname}/`;
   const home = { name: 'Home', href: '/' };

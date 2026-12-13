@@ -32,7 +32,33 @@ test('desktop links stay centered between the brand and install button', async (
   }
 });
 
-test('Tools matches the directory and supports keyboard navigation and outside dismissal', async ({ page }) => {
+test('the directory uses the same groups, links and icons as the Tools menu', async ({ page }) => {
+  const { nav, tools } = await openPage(page, '/tools/');
+  await tools.click();
+  const groups = nav.getByRole('group');
+  const directory = page.locator('main section');
+  const names = ['Files & recording', 'Platforms & podcasts'];
+  await expect(directory.locator('h2')).toHaveText(names);
+  await expect(groups).toHaveCount(names.length);
+  const entries = group => group.locator('a').evaluateAll(links => links.map(link => ({
+    href: link.pathname,
+    icon: link.querySelector('svg').innerHTML,
+  })));
+  for (const [index, name] of names.entries()) {
+    await expect(groups.nth(index)).toHaveAccessibleName(name);
+    expect(await entries(directory.nth(index))).toEqual(await entries(groups.nth(index)));
+  }
+  const first = directory.first();
+  const last = directory.last();
+  expect((await first.boundingBox()).y).toBe((await last.boundingBox()).y);
+  await page.setViewportSize({ width: 320, height: 640 });
+  const top = await first.boundingBox();
+  expect((await last.boundingBox()).y).toBeGreaterThan(top.y + top.height);
+  await first.getByText('Upload a video or paste a YouTube link', { exact: false }).click();
+  await expect(page).toHaveURL(/\/tools\/video-to-text\/$/);
+});
+
+test('Tools supports keyboard navigation and outside dismissal', async ({ page }) => {
   const { nav, tools, menu, allTools, pricing } = await openPage(page, '/tools/');
   await expect(menu).toBeHidden();
   await expect(pricing).toBeVisible();
@@ -40,9 +66,6 @@ test('Tools matches the directory and supports keyboard navigation and outside d
   await page.keyboard.press('Tab');
   await expect(nav.getByRole('link', { name: 'Video to Text' })).toBeFocused();
   await expect(allTools).toHaveAttribute('aria-current', 'page');
-  const hrefs = links => links.evaluateAll(items => items.map(item => item.pathname).sort());
-  const directory = await hrefs(page.locator('main a[href^="/tools/"]'));
-  expect(await hrefs(nav.locator('a[href^="/tools/"]'))).toEqual(['/tools/', ...directory]);
   await page.keyboard.press('Escape');
   await expect(tools).toBeFocused();
   await expect(allTools).toBeHidden();

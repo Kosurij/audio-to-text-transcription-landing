@@ -1,5 +1,122 @@
 ---
 import SectionIndex from '../../components/SectionIndex.astro';
+import ToolIcon from '../../components/ToolIcon.vue';
+import { toolGroups } from '../../data/siteSections';
+
+const rowCount = 1 + Math.max(...toolGroups.map(group => group.pages.length));
 ---
 
-<SectionIndex section="tools" />
+<SectionIndex section="tools">
+  <div class="directory" style={`--rows: ${rowCount}`}>
+    {toolGroups.map(group => (
+      <section>
+        <h2>{group.name}</h2>
+        {group.pages.map(tool => (
+          <a href={tool.href}>
+            <ToolIcon icon={tool.icon} size={25} />
+            <div>
+              <h3>{tool.name}</h3>
+              <p>{tool.description}</p>
+            </div>
+          </a>
+        ))}
+      </section>
+    ))}
+  </div>
+</SectionIndex>
+
+<style>
+  .directory {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: clamp(1rem, 3vw, 2.5rem);
+    padding: clamp(1rem, 2vw, 1.5rem);
+    margin-bottom: clamp(1.5rem, 4vw, 3rem);
+    border: 1px solid var(--color-border);
+    border-radius: 1.5rem;
+    background: var(--color-surface-elevated);
+    box-shadow: var(--shadow-sm);
+  }
+
+  @media (width > 48rem) {
+    .directory {
+      grid-template-rows: repeat(var(--rows), auto);
+    }
+
+    section {
+      grid-row: 1 / -1;
+      display: grid;
+      grid-template-rows: subgrid;
+    }
+  }
+
+  h2 {
+    margin: .5rem 1rem .75rem;
+    color: var(--color-text-secondary);
+    font-size: 1rem;
+    font-weight: 600;
+  }
+
+  a {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1rem;
+    border-radius: .875rem;
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  h3 {
+    color: inherit;
+    font-size: 1.1875rem;
+    font-weight: 600;
+    letter-spacing: -.015em;
+    line-height: 1.35;
+  }
+
+  p {
+    margin-top: .25rem;
+    color: var(--color-text-secondary);
+    font-size: .9375rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: var(--accent-primary-hover);
+    background: color-mix(in srgb, var(--accent-primary) 9%, transparent);
+  }
+
+  a:focus-visible {
+    outline: 2px solid var(--accent-primary-hover);
+    outline-offset: -2px;
+  }
+
+  @media (max-width: 48rem) {
+    .directory {
+      grid-template-columns: 1fr;
+      gap: .75rem;
+      padding: 1rem .5rem .5rem;
+    }
+
+    section + section {
+      border-top: 1px solid var(--color-border);
+      padding-top: 1rem;
+    }
+
+    h2 {
+      margin: .25rem .75rem .5rem;
+    }
+
+    a {
+      gap: .75rem;
+      padding: .875rem .75rem;
+    }
+
+    h3 {
+      font-size: 1.0625rem;
+    }
+  }
+</style>

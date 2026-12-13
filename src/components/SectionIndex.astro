@@ -16,20 +16,22 @@ const { name, description, pages } = siteSections[section];
 
 <Layout title={`${name} - Audio To Text Transcription`} description={description}>
   <NavigationBar page={section} client:load />
-  <main class="section-index">
+  <main class:list={['section-index', { 'tools-index': section === 'tools' }]}>
     <header>
       <h1>{name}</h1>
     </header>
 
-    <ul class="section-links" role="list">
-      {pages.map(page => (
-        <li>
-          <h2>{page.name}</h2>
-          <p>{page.description}</p>
-          <a href={page.href} aria-label={`See details for ${page.name}`}>See details</a>
-        </li>
-      ))}
-    </ul>
+    <slot>
+      <ul class="section-links" role="list">
+        {pages.map(page => (
+          <li>
+            <h2>{page.name}</h2>
+            <p>{page.description}</p>
+            <a href={page.href} aria-label={`See details for ${page.name}`}>See details</a>
+          </li>
+        ))}
+      </ul>
+    </slot>
 
     <Breadcrumbs />
   </main>
@@ -42,6 +44,10 @@ const { name, description, pages } = siteSections[section];
     width: min(100% - 2rem, 48rem);
     margin-inline: auto;
     padding-block: clamp(2rem, 5vw, 4rem) 1.5rem;
+  }
+
+  .tools-index {
+    width: min(100% - 2rem, 64rem);
   }
 
   header {
