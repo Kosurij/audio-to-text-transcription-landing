@@ -50,6 +50,8 @@ What do you want to save?
 - Click Copy quote to keep the highlighted words. To include the rest of the sentence, search for “taking a break from” first.
 - Click Copy all text for the whole transcript, including the first five minutes.
 
+Have another 30 seconds? Try the [BBC Learning English lesson on TikTok](/tools/tiktok-transcript/#video-link). Listen for two sentences that end with “work,” then search the transcript to see what changed.
+
 ## What if the transcript doesn’t appear?
 
 Open the video description on YouTube. If you see Show transcript, click it and copy the lines with their timestamps. Come back here, expand Use an existing YouTube transcript and paste them in. You can search those lines and copy links too.

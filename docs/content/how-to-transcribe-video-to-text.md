@@ -43,11 +43,13 @@ Click YouTube link, paste the address and click Transcribe. If a transcript is a
   <figcaption>Paste a YouTube link to find a quote without playing the whole video.</figcaption>
 </figure>
 
-Try it with the [English lesson in our YouTube transcript guide](/tools/youtube-video-transcript/). For videos on other sites, save a copy if downloads are available and choose Video file above.
+Try it with the [English lesson in our YouTube transcript guide](/tools/youtube-video-transcript/).
 
-For an [Instagram Reel](/tools/instagram-transcript/#reels) or a [TikTok video](/tools/tiktok-transcript/#video-link), you can record the sound from the browser tab in Chrome on a computer.
+Got an [Instagram Reel](/tools/instagram-transcript/) or a [TikTok video](/tools/tiktok-transcript/)? Open the matching tool, paste the link and click Transcribe. If the link doesn’t work, you can record the tab’s audio in Chrome on a computer.
 
 Watching a video podcast? You may be able to [find a transcript in the podcast feed](/tools/podcast-transcript/#episode-link) without downloading the video.
+
+For videos on other sites, save a copy if downloads are available and choose Video file above.
 
 ## What if the speech is hard to hear or there’s background noise?
 

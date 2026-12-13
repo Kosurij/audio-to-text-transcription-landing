@@ -65,24 +65,36 @@ test('section indexes link to their pages and match visible and structured bread
   }
 });
 
-test('YouTube transcript has a crawlable guide, app metadata and related tool links', async () => {
-  const path = '/tools/youtube-video-transcript/';
-  const url = origin + path;
-  const { html, graph } = await readPage('tools/youtube-video-transcript');
-  assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
-  assert.ok(html.includes(`<meta property="og:url" content="${url}">`));
-  assert.ok(html.includes('<meta name="robots" content="index, follow">'));
-  const app = graph.find(x => x['@type'] === 'WebApplication');
-  assert.equal(app.url, url);
-  assert.equal(graph.find(x => x['@type'] === 'WebPage').mainEntity['@id'], app['@id']);
-  assert.ok((await readFile(new URL('../dist/llms.txt', import.meta.url), 'utf8')).includes(url));
+test('all tools in the sitemap are crawlable and share a canonical URL across metadata and llms.txt', async () => {
+  const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
+  const llms = await readFile(new URL('../dist/llms.txt', import.meta.url), 'utf8');
   const robots = await readFile(new URL('../dist/robots.txt', import.meta.url), 'utf8');
   assert.ok(robots.includes('Sitemap: ' + origin + '/sitemap.xml'));
   assert.doesNotMatch(robots, /^Disallow:\s*\/(?:tools(?:\/.*)?)?\s*$/im);
-  for (const slug of ['video-to-text', 'mp4-to-text']) {
+  const paths = [...sitemap.matchAll(/<loc>[^<]+\/(tools\/[\w-]+)\/<\/loc>/g)].map(match => match[1]);
+  assert.ok(paths.includes('tools/tiktok-transcript'));
+  for (const path of paths) {
+    const url = `${origin}/${path}/`;
+    const { html, graph } = await readPage(path);
+    const head = html.split('</head>')[0];
+    assert.ok(head.includes(`<link rel="canonical" href="${url}">`), path);
+    assert.ok(head.includes(`<meta property="og:url" content="${url}">`), path);
+    assert.ok(head.includes('<meta name="robots" content="index, follow">'), path);
+    const app = graph.find(x => x['@type'] === 'WebApplication');
+    assert.equal(app.url, url);
+    assert.equal(graph.find(x => x['@type'] === 'WebPage').mainEntity['@id'], app['@id']);
+    assert.ok(llms.includes(`](${url})`), path);
+  }
+});
+
+test('YouTube and related guides link to each other in the article body', async () => {
+  const path = '/tools/youtube-video-transcript/';
+  const { html } = await readPage('tools/youtube-video-transcript');
+  for (const slug of ['video-to-text', 'mp4-to-text', 'tiktok-transcript']) {
     const related = await readPage('tools/' + slug);
     assert.ok(related.html.split('<article')[1].split('</article>')[0].includes(`href="${path}"`));
-    assert.ok(html.split('<article')[1].split('</article>')[0].includes(`href="/tools/${slug}/"`));
+    const anchor = slug === 'tiktok-transcript' ? '#video-link' : '';
+    assert.ok(html.split('<article')[1].split('</article>')[0].includes(`href="/tools/${slug}/${anchor}"`));
   }
 });
 
