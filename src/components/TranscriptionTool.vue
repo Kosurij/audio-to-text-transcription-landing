@@ -1,20 +1,21 @@
 <template>
   <UploadRecordSection :mode="inputMode" :title-id="titleId" :page="page">
     <template v-if="platform" #source="{ state, busy }">
-      <div class="source" role="group" aria-label="Video source">
+      <div class="source" role="group" :aria-label="podcast ? 'Podcast source' : 'Video source'">
         <button v-for="useLink in [true, false]" :key="String(useLink)" type="button"
           :aria-pressed="useLink === linkMode" :disabled="busy || capturing"
-          @click="changeSource(useLink, state.file)">{{ useLink ? platform + ' link' : 'Video file' }}</button>
+          @click="changeSource(useLink, state.file)">{{ useLink ? platform + ' link' : podcast ? 'Audio file' : 'Video file' }}</button>
       </div>
     </template>
     <template v-if="inputMode === 'microphone'" #recorder="{ state, select, submit }">
-      <VideoLink v-if="platform" :platform="platform" :locked="capturing || !!state.file || !!state.error">
+      <PodcastFinder v-if="podcast" />
+      <VideoLink v-else-if="platform" :platform="platform" :locked="capturing || !!state.file || !!state.error">
         <MicrophoneRecorder v-if="platform !== 'YouTube'" tab-audio :state="state" @recorded="select" @transcribe="submit" @capturing="capturing = $event" />
       </VideoLink>
       <MicrophoneRecorder v-else :state="state" @recorded="select" @transcribe="submit" />
     </template>
     <template v-if="platform || page === 'mp4_to_text'" #transcript="{ text, file }">
-      <TranscriptSearch :text="text" :video="linkMode ? undefined : file" />
+      <TranscriptSearch :text="text" :video="linkMode || podcast ? undefined : file" />
     </template>
     <template #banner="{ mpegExtensionOption }">
       <aside class="extension-banner" :class="{ 'extension-banner--mpeg': mpegExtensionOption }" aria-label="Chrome extension">
@@ -47,18 +48,21 @@ import InstallButton from './InstallButton.vue'
 import Logo from './Logo.vue'
 import UploadRecordSection from './UploadRecordSection.vue'
 import VideoLink from './VideoLink.vue'
+import PodcastFinder from './PodcastFinder.vue'
 
 const MicrophoneRecorder = defineAsyncComponent(() => import('./MicrophoneRecorder.vue'))
 const TranscriptSearch = defineAsyncComponent(() => import('./TranscriptSearch.vue'))
 defineOptions({ inheritAttrs: false })
 const props = defineProps<{ page: string; mode: 'audio' | 'video' | 'microphone'; titleId: string }>()
 const platforms: Record<string, string> = {
+  podcast_transcript: 'Podcast',
   instagram_transcript: 'Instagram',
   tiktok_transcript: 'TikTok',
   video_to_text: 'YouTube',
   youtube_video_transcript: 'YouTube',
 }
 const platform = computed(() => platforms[props.page] || '')
+const podcast = props.page === 'podcast_transcript'
 const linkMode = ref(Boolean(platform.value))
 const capturing = ref(false)
 const inputMode = computed(() => linkMode.value ? 'microphone' : props.mode)

@@ -19,7 +19,7 @@ test('WebVTT cue numbers and notes are ignored, seconds are rounded down', () =>
   assert.deepEqual(cueMatches(cues, 'one plus one'), [{first:0,last:1}]);
 });
 
-import { publicLink, podcastSource } from '../src/lib/podcastTranscript.mjs';
+import { publicLink, podcastSource, podcastLines } from '../src/lib/podcastTranscript.mjs';
 
 test('Buzzsprout episode links match an exact GUID and public RSS feeds keep their own URL', () => {
   const match = {feed:'https://rss.buzzsprout.com/1538779.rss', guid:'Buzzsprout-20223122'};
@@ -30,4 +30,12 @@ test('Buzzsprout episode links match an exact GUID and public RSS feeds keep the
   for (const bad of ['javascript:alert(1)', 'http://example.org/feed','https://user@example.com','https://localhost','https://10.0.0.2/','https://[::1]/']) {
     assert.equal(publicLink(bad),'');
   }
+});
+
+test('podcast transcripts preserve all SRT cues, text without timestamps and reject empty responses', () => {
+  const srt = '1\n00:06:10,560 --> 00:06:12,000\nOne plus\n\n2\n00:06:12,000 --> 00:06:14,000\none will equal three.';
+  assert.deepEqual(podcastLines(srt, 'application/x-subrip'), [{seconds:370,text:'One plus'},{seconds:372,text:'one will equal three.'}]);
+  assert.deepEqual(podcastLines('2026 was busy.\n\nGoodbye.', 'text/plain'), [{seconds:null,text:'2026 was busy.'},{seconds:null,text:'Goodbye.'}]);
+  assert.deepEqual(podcastLines('WEBVTT\n\nNOTE empty', 'text/vtt'), []);
+  assert.deepEqual(podcastLines('<html>Not found</html>', 'text/plain'), []);
 });

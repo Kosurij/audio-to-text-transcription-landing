@@ -313,7 +313,7 @@ test('YouTube and podcast tools ship their caption search guides', async () => {
     ['podcast-transcript',['lookup','episode','result']]
   ]) {
     const { html } = await readPage('tools/' + slug);
-    assert.ok(html.includes(slug === 'podcast-transcript' ? 'Find a podcast transcript' : 'YouTube link'));
+    assert.ok(html.includes(slug === 'podcast-transcript' ? 'Podcast link' : 'YouTube link'));
     for (const image of images) {
       for (const theme of ['', '.dark', '.mobile', '.mobile.dark']) {
         const path = '/' + slug + '-guide/' + image + theme + '.webp';

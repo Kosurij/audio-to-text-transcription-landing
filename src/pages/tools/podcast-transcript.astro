@@ -1,6 +1,5 @@
 ---
 import TranscriptionToolLayout from '../../layouts/TranscriptionToolLayout.astro';
-import PodcastFinder from '../../components/PodcastFinder.vue';
 import { Content, rawContent } from '../../../docs/content/podcast-transcript.md';
 
 const sections = Array.from(
@@ -12,7 +11,7 @@ const image = {
   type: 'image/jpeg',
   width: 1200,
   height: 630,
-  alt: 'Find a quote in podcast captions and see when it was said.'
+  alt: 'A quote highlighted at 6:10 in the full podcast transcript.'
 };
 ---
 
@@ -20,9 +19,8 @@ const image = {
   mode="audio"
   title="Podcast Transcript – Find a Quote or Transcribe an Episode"
   heading="How to get a podcast transcript"
-  description="Look for a transcript in a public podcast RSS feed or a Buzzsprout episode. Search published captions for a quote or upload your own recording."
+  description="Paste a Buzzsprout episode link or public RSS feed to read and search a published podcast transcript, or transcribe your own audio file."
   {image} {sections}
 >
-  <Fragment slot="finder"><PodcastFinder client:load /></Fragment>
   <Content />
 </TranscriptionToolLayout>

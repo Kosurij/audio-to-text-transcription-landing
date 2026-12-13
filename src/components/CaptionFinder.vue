@@ -9,14 +9,7 @@
         <button type="button" aria-label="Next match" @click="move(1)">↓</button>
       </template>
     </div>
-    <div v-if="podcastPreview" class="excerpt">
-      <p v-for="({ text, seconds }, i) in previewLines" :key="i"
-         :class="{ found: hit && i + previewStart >= hit.first && i + previewStart <= hit.last }">
-        <span v-if="seconds !== null" class="time">{{ timeLabel(seconds) }}</span>
-        {{ text }}
-      </p>
-    </div>
-    <div v-else class="transcript" ref="box" tabindex="0" role="region" aria-label="Full transcript">
+    <div class="transcript" ref="box" tabindex="0" role="region" aria-label="Full transcript">
       <p v-for="paragraph in paragraphs" :key="paragraph.first">
         <span v-for="(cue, i) in paragraph.lines" :key="i"
               :class="{ found: hit && paragraph.first + i >= hit.first && paragraph.first + i <= hit.last }"><span
@@ -26,7 +19,6 @@
     <div class="row">
       <a v-if="youtube && matchTime != null" :href="link(matchTime)" target="_blank" rel="noopener noreferrer">Play at {{ timeLabel(matchTime) }}</a>
       <button v-if="hit" type="button" @click="copy(selected, 'Quote copied')">Copy quote</button>
-      <button v-if="hit && podcastPreview" type="button" @click="context = !context">{{ context ? 'Hide context' : 'Show context' }}</button>
       <button v-if="youtube && matchTime != null" class="share" type="button"
               @click="copy(link(matchTime), 'Link copied')">Copy link to {{ timeLabel(matchTime) }}</button>
       <button type="button" @click="copy(fullText, 'Text copied')">Copy all text</button>
@@ -48,14 +40,6 @@ const index = ref(0)
 const status = ref('')
 const matches = computed(() => cueMatches(cues.value, query.value))
 const hit = computed(() => matches.value[index.value])
-// Pasted podcast transcripts retain the compact quote and context controls.
-const podcastPreview = computed(() => !props.youtube && !props.lines)
-const context = ref(false)
-const previewStart = computed(() => Math.max(0, (hit.value?.first ?? 0) - Number(context.value)))
-const previewLines = computed(() => {
-  if (!hit.value) return query.value.trim() ? [] : cues.value.slice(0, 3)
-  return cues.value.slice(previewStart.value, hit.value.last + 1 + Number(context.value))
-})
 const matchTime = computed(() => hit.value ? cues.value[hit.value.first].seconds : null)
 // Keep the original cue indices for search and links, but read YouTube text as prose.
 const paragraphs = computed(() => {
@@ -115,7 +99,6 @@ input { font-size:1rem; flex:1; min-width:min(100%,150px) }
 button { font-weight:550; cursor:pointer; min-width:38px }
 button:hover { border-color:var(--accent-primary) }
 .share { background:#2563eb; border-color:#2563eb; color:white }
-.excerpt p { margin:0; font-size:1rem; line-height:1.55; padding:7px 10px; border-radius:6px; overflow-wrap:anywhere }
 .transcript { max-height:clamp(16rem, 45vh, 30rem); overflow:auto; background:var(--color-background); border-radius:10px; padding:14px 16px; border:1px solid var(--color-border) }
 .transcript p { margin:0; font-size:1rem; line-height:1.6; overflow-wrap:anywhere }
 .transcript p + p { margin-top:.85em }

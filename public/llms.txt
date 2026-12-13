@@ -13,7 +13,7 @@
 - [Voice Memos to Text](https://audio-to-text-transcription.com/tools/voice-memos-to-text/): Transcribe a saved voice memo up to 100 MB, or copy an existing transcript on iPhone, Android, or Mac.
 - [Speech to Text](https://audio-to-text-transcription.com/tools/speech-to-text/): Record a message with your microphone, listen back, then transcribe it and copy the text into an email.
 - [TikTok Transcript](https://audio-to-text-transcription.com/tools/tiktok-transcript/): Upload a saved TikTok video or record tab audio on a computer. Find the words you heard, replay the clip and copy one sentence or the whole transcript.
-- [Podcast Transcript](https://audio-to-text-transcription.com/tools/podcast-transcript/): Look up a public podcast feed or Buzzsprout episode, search published WebVTT captions for a quote or transcribe your own audio file.
+- [Podcast Transcript](https://audio-to-text-transcription.com/tools/podcast-transcript/): Read, search and copy a published transcript from a Buzzsprout episode or public RSS feed, or transcribe your own audio file.
 - [MP4 to Text](https://audio-to-text-transcription.com/tools/mp4-to-text/): Transcribe speech from an MP4 file up to 500 MB. Play the video, find a sentence and copy it into a reply without converting the video to MP3.
 - [Instagram Transcript](https://audio-to-text-transcription.com/tools/instagram-transcript/): Upload a saved Instagram video or record a Reel from a browser tab. Search the transcript and copy a single sentence or the full text.
 

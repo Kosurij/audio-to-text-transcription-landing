@@ -1,3 +1,5 @@
+import { timedLines } from './timedTranscript.mjs';
+
 export function publicLink(value) {
   try {
     const url = new URL(value);
@@ -51,14 +53,27 @@ export function episodesFromRSS(xml) {
   return Array.from(doc.querySelectorAll('rss > channel > item'), item => {
     const links = Array.from(item.children)
       .filter(el => el.localName === 'transcript' && (el.prefix === 'podcast' || el.namespaceURI?.includes('podcastindex.org/namespace/')))
-      .map(el => ({url:publicLink(el.getAttribute('url')),type:el.getAttribute('type')?.split(';')[0]}))
+      .map(el => ({url:publicLink(el.getAttribute('url')),type:el.getAttribute('type')?.split(';')[0].trim().toLowerCase()}))
       .filter(link => link.url);
-    const vtt = links.find(link => link.type === 'text/vtt')?.url;
+    const sources = ['text/vtt', 'application/x-subrip', 'text/plain']
+      .map(type => links.find(link => link.type === type)).filter(Boolean);
     return {
       title: item.querySelector('title')?.textContent?.trim() || 'Untitled episode',
       guid: item.querySelector('guid')?.textContent?.trim(),
       original: links.find(link => link.type === 'text/html')?.url || links[0]?.url,
-      vtt
+      sources
     };
   });
+}
+
+export function podcastLines(text, type) {
+  const raw = text.trim();
+  if (!raw || /^\s*<(?:!doctype|html)\b/i.test(raw)) return [];
+  if (type === 'text/plain') {
+    return raw.split(/\r?\n/).map(line => line.trim()).filter(Boolean)
+      .map(text => ({text, seconds:null}));
+  }
+  // SRT uses the same cue blocks with comma-separated milliseconds.
+  if (type === 'application/x-subrip') return timedLines('WEBVTT\n\n' + raw);
+  return /^WEBVTT\b/.test(raw) ? timedLines(raw) : [];
 }
