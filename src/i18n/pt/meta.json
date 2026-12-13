@@ -1,0 +1,83 @@
+{
+  "home": {
+    "title": "Transcrever áudio para texto online",
+    "description": "Carregue um ficheiro de áudio ou vídeo e copie a transcrição gratuitamente, sem registo. Com a extensão para Chrome, grave o microfone e o áudio de um separador."
+  },
+  "welcome": {
+    "title": "Boas-vindas - Audio To Text Transcription",
+    "description": "Boas-vindas ao Audio To Text Transcription. Descubra como começar a utilizar a extensão para Chrome."
+  },
+  "uninstall": {
+    "title": "Desinstalar - Audio To Text Transcription",
+    "description": "Temos pena de o ver partir. Conte-nos porque decidiu desinstalar a extensão."
+  },
+  "voice-memos-to-text": {
+    "alt": "Nota de voz transcrita com o texto de um lembrete e o botão Copiar texto.",
+    "title": "Transcrever notas de voz no iPhone, Android e Mac",
+    "heading": "Como transcrever notas de voz",
+    "description": "Converta uma nota de voz em texto gratuitamente. Carregue um ficheiro M4A, MP3 ou WAV até 100 MB ou copie a transcrição do iPhone, telemóvel Android ou Mac."
+  },
+  "speech-to-text": {
+    "alt": "Gravador de voz com o botão Iniciar gravação por baixo do microfone.",
+    "title": "Voz para texto online com ditado por voz gratuito",
+    "heading": "Como converter voz em texto com o microfone",
+    "description": "Grave a sua voz no navegador, ouça a gravação e copie o texto para um e-mail ou uma nota. Experimente o ditado por voz gratuitamente e sem registo."
+  },
+  "mp4-to-text": {
+    "alt": "Uma frase realçada na transcrição de um vídeo MP4.",
+    "title": "Converter MP4 em texto e pesquisar na transcrição",
+    "heading": "Como converter MP4 em texto",
+    "description": "Transcreva um MP4 até 500 MB. Reproduza o vídeo, procure uma frase e copie-a para a sua resposta sem ter de converter o vídeo em MP3."
+  },
+  "tiktok-transcript": {
+    "alt": "Transcrição completa do vídeo da BBC Learning English no TikTok com a primeira ocorrência de «work» realçada.",
+    "title": "Transcrever vídeos do TikTok para texto online",
+    "heading": "Como transcrever um vídeo do TikTok",
+    "description": "Cole a ligação de um vídeo público do TikTok, carregue um ficheiro ou grave o áudio do separador. Pesquise na transcrição e copie uma frase ou todo o texto."
+  },
+  "podcast-transcript": {
+    "alt": "Citação realçada no minuto 6:10 da transcrição completa do podcast.",
+    "title": "Transcrever um podcast ou procurar uma citação",
+    "heading": "Como obter a transcrição de um podcast",
+    "description": "Cole uma ligação do Buzzsprout ou um feed RSS público para ler e pesquisar uma transcrição publicada ou transcreva o seu próprio ficheiro de áudio."
+  },
+  "instagram-transcript": {
+    "alt": "Uma frase realçada na transcrição de um vídeo do Instagram.",
+    "title": "Transcrever um vídeo ou reel do Instagram online",
+    "heading": "Como transcrever um vídeo do Instagram",
+    "description": "Cole a ligação de um reel público do Instagram, carregue um ficheiro ou grave o áudio do separador. Pesquise na transcrição e copie uma frase ou todo o texto."
+  },
+  "youtube-video-transcript": {
+    "alt": "Pesquisa de uma frase numa aula de inglês e opção para copiar uma ligação para o minuto 5:37.",
+    "title": "Transcrever um vídeo do YouTube e copiar o texto",
+    "heading": "Como obter a transcrição de um vídeo do YouTube",
+    "description": "Cole uma ligação do YouTube para ler e copiar a transcrição, se disponível. Procure uma frase, partilhe uma marca temporal ou carregue uma aula gravada gratuitamente."
+  },
+  "video-to-text": {
+    "title": "Transcrever vídeo para texto online gratuitamente",
+    "description": "Carregue um MP4, MOV, WebM ou M4V até 500 MB ou um MPEG até 100 MB. Transcreva o vídeo para texto gratuitamente e copie o resultado.",
+    "alt": "Exemplo de transcrição de um vídeo com o botão Copiar texto no Audio To Text Transcription.",
+    "heading": "Como transcrever um vídeo para texto"
+  },
+  "terms": {
+    "title": "Termos de utilização - Audio To Text Transcription",
+    "description": "Termos de utilização do Audio To Text Transcription, um serviço gerido pela Kobaltstack LLC."
+  },
+  "privacy": {
+    "title": "Política de privacidade - Audio To Text Transcription",
+    "description": "Saiba como o Audio To Text Transcription recolhe, utiliza e protege os seus dados."
+  },
+  "refund": {
+    "title": "Política de reembolso - Audio To Text Transcription",
+    "description": "Consulte a garantia de reembolso de 14 dias e saiba como pedir um reembolso no Audio To Text Transcription."
+  },
+  "about": {
+    "title": "Sobre nós - Audio To Text Transcription",
+    "description": "Conheça o programador do Audio To Text Transcription e saiba porque criou uma extensão para transcrever o áudio dos separadores do navegador."
+  },
+  "contact": {
+    "title": "Contactos - Audio To Text Transcription",
+    "description": "Contacte a equipa do Audio To Text Transcription para colocar uma questão, comunicar um erro ou dar a sua opinião.",
+    "intro": "Tem alguma dúvida ou sugestão? Gostaríamos de ouvir a sua opinião."
+  }
+}

@@ -1,0 +1,19 @@
+---
+import { locales } from '../../i18n/locale';
+
+export function getStaticPaths() {
+  const pages = import.meta.glob<{ default: typeof import('../index.astro').default }>(
+    ['../*.astro', '../tools/*.astro', '../company/*.astro', '../legal/*.astro'],
+  );
+  return locales.filter(locale => locale !== 'en').flatMap(locale =>
+    Object.entries(pages).map(([file, load]) => ({
+      params: { locale, path: file.slice(3, -6).replace(/(^|\/)index$/, '') || undefined },
+      props: { load },
+    })),
+  );
+}
+
+const { default: Page } = await Astro.props.load();
+---
+
+<Page />

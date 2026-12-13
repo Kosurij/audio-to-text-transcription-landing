@@ -1,7 +1,7 @@
 <template>
-  <nav class="navbar" :class="{ expanded: menuOpen }" aria-label="Main" @keydown.esc="dismiss">
+  <nav class="navbar" :class="{ expanded: menuOpen }" :aria-label="ui.main" @keydown.esc="dismiss">
     <div class="navbar-inner">
-      <a href="/" class="branding" aria-label="Audio To Text Transcription">
+      <a :href="home" class="branding" aria-label="Audio To Text Transcription">
         <Logo />
         <span class="product-name">Audio To Text Transcription</span>
       </a>
@@ -11,7 +11,7 @@
           ref="menuButton"
           type="button"
           class="menu-button"
-          aria-label="Toggle navigation"
+          :aria-label="ui.toggle"
           aria-controls="section-links"
           :aria-expanded="menuOpen"
           @click="toggleMenu"
@@ -51,7 +51,22 @@
               {{ link.label }}
             </a>
           </div>
-          <InstallButton :page="page" placement="header" class="navbar-cta" @click="close">Add to Chrome</InstallButton>
+          <div class="nav-actions">
+            <details ref="language" class="language" @toggle="onLanguageToggle">
+              <summary class="nav-link" :aria-label="languages[locale].label" :title="languages[locale].label">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
+                </svg>
+                {{ locale.toUpperCase() }}
+              </summary>
+              <div class="language-list">
+                <a v-for="key in locales" :key="key" class="nav-link"
+                   :href="localPath(path, key)" :hreflang="languages[key].tag" :lang="languages[key].tag"
+                   :aria-current="key === locale ? 'page' : undefined">{{ languages[key].label }}</a>
+              </div>
+            </details>
+            <InstallButton :page="page" placement="header" class="navbar-cta" @click="close">{{ shared.install }}</InstallButton>
+          </div>
         </div>
       </div>
     </div>
@@ -59,25 +74,33 @@
 </template>
 
 <script setup lang="ts">
+import { useLocale } from '../i18n/useLocale';
+import { messages } from '../i18n/messages';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { siteSections } from '../data/siteSections';
+import { localPath, languages, locales, type Locale } from '../i18n/locale';
+import { getSections } from '../data/siteSections';
 import Logo from './Logo.vue';
 import InstallButton from './InstallButton.vue';
 import ToolLinks from './ToolLinks.vue';
 
-const { page } = defineProps<{ page: string }>();
+const { page, path, locale } = defineProps<{ page: string; path: string; locale: Locale }>();
+useLocale(locale);
+const siteSections = getSections(locale);
+const home = localPath('/', locale);
+const { ui, shared } = messages[locale];
 const links = [
-  { label: 'Demo', href: '/#try-transcription', icon: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM10 8l6 4-6 4Z' },
-  { label: 'Features', href: '/#features', icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
-  { label: 'How it works', href: '/#how-it-works', icon: 'M3 6l1.5 1.5L7 4.5M3 12l1.5 1.5L7 10.5M3 18l1.5 1.5L7 16.5M11 6h10M11 12h10M11 18h10' },
-  { label: 'Pricing', href: '/#pricing', icon: 'M3 3h9l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9zM8 8h.1' },
-  { label: 'FAQ', href: '/#faq', icon: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01' },
-];
+  { href: '#try-transcription', icon: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM10 8l6 4-6 4Z' },
+  { href: '#features', icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
+  { href: '#how-it-works', icon: 'M3 6l1.5 1.5L7 4.5M3 12l1.5 1.5L7 10.5M3 18l1.5 1.5L7 16.5M11 6h10M11 12h10M11 18h10' },
+  { href: '#pricing', icon: 'M3 3h9l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9zM8 8h.1' },
+  { href: '#faq', icon: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01' },
+].map((item, index) => ({ ...item, label: ui.nav[index], href: home + item.href }));
 
 const currentHref = page === 'tools'
   ? siteSections.tools.href
-  : siteSections.tools.pages.find(tool => tool.href === `/tools/${page.replaceAll('_', '-')}/`)?.href;
+  : siteSections.tools.pages.find(tool => tool.href === `${home}tools/${page.replaceAll('_', '-')}/`)?.href;
 
+const language = ref<HTMLDetailsElement>();
 const menuOpen = ref(false);
 const toolsOpen = ref(false);
 const tools = ref<HTMLElement>();
@@ -86,23 +109,37 @@ const toolsButton = ref<HTMLButtonElement>();
 const menuButton = ref<HTMLButtonElement>();
 
 function toggleMenu() {
+  closeLanguage();
   menuButton.value?.focus({ preventScroll: true });
   menuOpen.value = !menuOpen.value;
   toolsOpen.value = false;
 }
 
+function onLanguageToggle() {
+  if (language.value?.open) toolsOpen.value = false;
+}
+
+function closeLanguage() {
+  if (language.value) language.value.open = false;
+}
+
 function toggleTools() {
+  closeLanguage();
   toolsButton.value?.focus({ preventScroll: true });
   toolsOpen.value = !toolsOpen.value;
 }
 
 function close() {
+  closeLanguage();
   toolsOpen.value = false;
   menuOpen.value = false;
 }
 
 function dismiss() {
-  if (toolsOpen.value) {
+  if (language.value?.open) {
+    closeLanguage();
+    language.value.querySelector('summary')?.focus();
+  } else if (toolsOpen.value) {
     toolsOpen.value = false;
     toolsButton.value?.focus();
   } else if (menuOpen.value) {
@@ -112,6 +149,7 @@ function dismiss() {
 }
 
 function closeOutside(event: Event) {
+  if (!language.value?.contains(event.target as Node)) closeLanguage();
   if (!menuOpen.value && !toolsOpen.value) return;
   const container = menuOpen.value ? sections : tools;
   if (!container.value?.contains(event.target as Node)) close();
@@ -161,10 +199,8 @@ onBeforeUnmount(() => {
   grid-template-columns: minmax(0, 1fr) auto auto minmax(0, 1fr);
   align-items: center;
   gap: var(--nav-gap);
-  max-width: 80rem;
   min-height: var(--bar-height);
-  margin-inline: auto;
-  padding-inline: 24px;
+  padding-inline: clamp(24px, 50vw - 616px, 40px);
 }
 
 .branding {
@@ -242,6 +278,32 @@ button[aria-expanded='true'],
   display: none;
 }
 
+.nav-actions {
+  display: flex;
+  justify-self: end;
+  align-items: center;
+  gap: var(--nav-gap);
+}
+
+.language { position: relative; }
+.language summary { gap: 5px; font-size: .85rem; cursor: pointer; list-style: none; }
+.language summary::-webkit-details-marker { display: none; }
+.language-list {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  min-width: 13rem;
+  padding: 8px;
+  max-height: calc(100dvh - var(--bar-height) - 16px);
+  overflow-y: auto;
+  border-radius: 16px;
+  background: var(--color-surface-elevated);
+  border: 1px solid var(--color-border);
+  box-shadow: var(--shadow-xl);
+}
+.language-list [aria-current] { color: var(--nav-accent); font-weight: 700; }
+.language-list [aria-current]::after { content: '✓'; margin-left: auto; }
+
 .navbar-cta.install-button {
   justify-self: end;
   height: 42px;
@@ -250,6 +312,10 @@ button[aria-expanded='true'],
   font-weight: 600;
   white-space: nowrap;
   box-shadow: 0 4px 12px rgba(26, 115, 232, .2);
+}
+
+@media (width > 78rem) {
+  .navbar:not(:lang(en)) { --nav-gap: 8px; }
 }
 
 @media (width > 62rem) {
@@ -273,14 +339,29 @@ button[aria-expanded='true'],
   box-shadow: var(--shadow-xl);
 }
 
-@media (min-width: 62rem) and (max-width: 70rem) {
+@media (min-width: 62rem) and (max-width: 78rem) {
   .navbar-inner {
     padding-inline: 16px;
   }
 
+  .navbar { --nav-gap: 6px; }
+  .navbar-cta.install-button { padding-inline: 12px; }
   .nav-link {
     padding-inline: 5px;
   }
+}
+
+@media (62rem < width <= 72rem) {
+  .navbar:not(:lang(en)) .nav-link { font-size: .865rem; padding-inline: 4px; }
+  .nav-actions { gap: 4px; }
+  .language svg { display: none; }
+  .nav-actions :deep(.install-button .icon) { display: none; }
+}
+
+@media (62rem < width <= 78rem) {
+  .navbar:not(:lang(en)) .navbar-cta.install-button { padding-inline: 10px; }
+  .navbar:not(:lang(en)) .navbar-cta :deep(.icon) { display: none; }
+  .navbar:not(:lang(en)) .nav-actions { gap: 4px; }
 }
 
 @media (max-width: 62rem) {
@@ -302,6 +383,7 @@ button[aria-expanded='true'],
     background: rgb(9 20 43 / 28%);
   }
 
+  .nav-actions,
   .page-links {
     display: contents;
   }
@@ -319,6 +401,12 @@ button[aria-expanded='true'],
     right: 8px;
     width: min(24rem, 100% - 16px);
     padding: 12px;
+  }
+
+  .language-list {
+    position: static;
+    box-shadow: none;
+    max-height: none;
   }
 
   .tools-button {

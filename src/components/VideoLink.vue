@@ -1,45 +1,51 @@
 <template>
   <div class="link-box">
-    <label for="clip-url">{{ platform }} video link</label>
+    <label for="clip-url">{{ ui.videoLink.replace('{platform}', platform) }}</label>
     <div class="address">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2" />
       </svg>
-      <input id="clip-url" type="url" v-model="input" autocomplete="off" maxlength="2048" :placeholder="platform === 'Instagram' ? 'Paste a Reel or post link' : 'Paste a ' + platform + ' video link'" :disabled="locked" @keydown.enter.prevent="lookup" />
+      <input id="clip-url" type="url" v-model="input" autocomplete="off" maxlength="2048" :placeholder="platform === 'Instagram' ? t.reel : ui.pasteLink.replace('{platform}', platform)" :disabled="locked" @keydown.enter.prevent="lookup" />
     </div>
-    <p v-if="input.trim() && !url" role="alert">Use the full https link to a video on {{ platform }}.</p>
+    <p v-if="input.trim() && !url" role="alert">{{ ui.fullLink.replace('{platform}', platform) }}</p>
     <div v-if="!opened" class="action-row">
       <p class="hint" role="status">
-        <span :class="{hidden:loading}">{{ youtube ? 'Find a phrase and share a link to it.' : 'Use videos you’re allowed to transcribe.' }}</span>
-        <span v-if="loading">{{ youtube ? 'Looking for the transcript…' : 'Transcribing your video…' }}</span>
+        <span :class="{hidden:loading}">{{ youtube ? t.find : t.rights }}</span>
+        <span v-if="loading">{{ youtube ? t.loading : t.wait }}</span>
       </p>
       <TranscribeButton class="transcribe" type="button" :disabled="!url || locked" :busy="loading" @click="lookup" />
     </div>
     <div v-if="result" class="link-result">
-      <p class="result-label" role="status"><a :href="url" target="_blank" rel="noopener noreferrer">{{ result.title || 'Open video on ' + platform }}</a></p>
+      <p class="result-label" role="status"><a :href="url" target="_blank" rel="noopener noreferrer">{{ result.title || ui.openVideo.replace('{platform}', platform) }}</a></p>
       <CaptionFinder :lines="result.cues" :original="result.text"
                      :youtube="youtube ? url : undefined" :start-at="result.start" prose />
     </div>
     <template v-if="message">
       <p role="alert">{{ message }}</p>
       <details v-if="youtube">
-        <summary>Use an existing YouTube transcript</summary>
-        <p>Open the video description, choose Show transcript and paste the lines with their times here.</p>
-        <textarea v-model="captions" rows="4" maxlength="500000" placeholder="Paste transcript with timestamps" aria-label="Paste transcript with timestamps" />
+        <summary>{{ t.paste }}</summary>
+        <p>{{ t.how }}</p>
+        <textarea v-model="captions" rows="4" maxlength="500000" :placeholder="t.times" :aria-label="t.times" />
         <CaptionFinder v-if="captions.trim()" :text="captions" :youtube="url" />
       </details>
-      <p v-else-if="offerRecording"><a :href="url" target="_blank" rel="noopener noreferrer" @click="opened = true">Open {{ platform }} ↗</a> in another tab on your computer. Pause the video and come back here to record the tab audio, or choose Video file.</p>
+      <p v-else-if="offerRecording"><a :href="url" target="_blank" rel="noopener noreferrer" @click="opened = true">{{ ui.open.replace('{platform}', platform) }} ↗</a> {{ ui.anotherTab }}</p>
     </template>
   </div>
   <slot v-if="!youtube && opened" />
 </template>
 
 <script setup>
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
 import { getYoutubeTranscript } from '../lib/youtubeTranscript.mjs'
 import { requestTranscript } from '../lib/linkTranscript.mjs'
 import TranscribeButton from './TranscribeButton.vue'
 import { ref, shallowRef, computed, watch, defineAsyncComponent, onBeforeUnmount } from 'vue'
 import { socialVideoId, videoLink } from '../lib/videoTranscript.mjs'
+
+const locale = useLocale();
+const { ui } = messages[locale];
+const t = messages[locale].tool;
 const CaptionFinder = defineAsyncComponent(() => import('./CaptionFinder.vue'))
 const props = defineProps({ platform: {type:String, required:true}, locked:Boolean })
 const input = ref('')
@@ -83,23 +89,23 @@ async function lookup() {
   } catch (error) {
     if (task.signal.aborted) return
     const serviceHint = {
-      DAILY_PREVIEW_LIMIT: 'You’ve used your free transcription minutes for today. Try again tomorrow.',
-      PREVIEW_CAPACITY_REACHED: 'We’ve reached today’s transcription limit. Please try again tomorrow.',
-      PREVIEW_BUSY: 'We’re processing another recording. Try again in a moment.',
-      busy: 'We’re processing other links. Try again in a moment.',
-      rate_limited: 'Too many requests. Try again in a minute.',
-      NO_SPEECH_DETECTED: 'We couldn’t hear any speech in this video.',
-      NO_AUDIO_TRACK: 'We couldn’t find an audio track in this video.'
+      DAILY_PREVIEW_LIMIT: t.daily,
+      PREVIEW_CAPACITY_REACHED: t.capacity,
+      PREVIEW_BUSY: t.previewBusy,
+      busy: t.busy,
+      rate_limited: t.rate,
+      NO_SPEECH_DETECTED: t.speech,
+      NO_AUDIO_TRACK: t.track
     }[error.message]
     offerRecording.value = !serviceHint
     const hint = serviceHint || {
-      no_captions: youtube.value ? 'No public transcript was listed for this video.' : 'We couldn’t get the video or a public transcript. Try the link again.',
-      login_required: props.platform + ' didn’t let us retrieve the text for this video.',
-      FILE_TOO_LARGE: 'This video is too large to transcribe from a link.',
-      VIDEO_UNAVAILABLE: 'We couldn’t open the video from this link.',
-      PREVIEW_TIMEOUT: 'This video took too long to process. Try again.'
-    }[error.message] || 'We couldn’t retrieve the text for this video.'
-    message.value = youtube.value ? hint + ' You can paste a transcript below.' : hint
+      no_captions: youtube.value ? t.none : t.noVideo,
+      login_required: props.platform + t.denied,
+      FILE_TOO_LARGE: t.largeVideo,
+      VIDEO_UNAVAILABLE: t.unavailable,
+      PREVIEW_TIMEOUT: t.timeout
+    }[error.message] || t.failed
+    message.value = youtube.value ? hint + t.below : hint
   } finally {
     if (task === current) loading.value = false
   }

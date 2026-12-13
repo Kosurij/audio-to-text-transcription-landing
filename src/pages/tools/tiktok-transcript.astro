@@ -1,26 +1,5 @@
 ---
-import TranscriptionToolLayout from '../../layouts/TranscriptionToolLayout.astro';
-import { Content, rawContent } from '../../../docs/content/tiktok-transcript.md';
-
-const sections = Array.from(
-  rawContent().matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g),
-  ([, slug, text]) => ({ slug, text })
-);
-const image = {
-  src: '/og-tiktok-transcript.jpg',
-  type: 'image/jpeg',
-  width: 1200,
-  height: 630,
-  alt: 'The full BBC Learning English TikTok transcript with the first match for “work” highlighted.'
-};
+import Guide from '../../components/Guide.astro';
 ---
 
-<TranscriptionToolLayout
-  mode="video"
-  title="TikTok Transcript – Find and Copy a Line from a Video"
-  heading="How to get a TikTok transcript"
-  description="Transcribe a public TikTok video from a link, upload a file or record tab audio. Search the transcript and copy a sentence or the full text."
-  {image} {sections}
->
-  <Content />
-</TranscriptionToolLayout>
+<Guide slug="tiktok-transcript" mode="video" />

@@ -2,8 +2,8 @@
   <section class="testimonials" id="testimonials">
     <div class="testimonials-container">
       <div class="section-header">
-        <h2 class="section-title">What Our Users Say</h2>
-        <p class="section-description">Real reviews from the Chrome Web Store</p>
+        <h2 class="section-title">{{ t.reviews }}</h2>
+        <p class="section-description">{{ t.reviewIntro }}</p>
       </div>
 
       <div class="testimonials-grid">
@@ -13,7 +13,7 @@
           class="card"
           :class="{ 'card-tall': index === 0 }"
         >
-          <div class="card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+          <div class="card-stars" :aria-label="t.stars">★★★★★</div>
           <p class="card-text">“{{ testimonial.text }}”</p>
           <div class="card-author">
             <img
@@ -36,7 +36,7 @@
           <div class="embla__container">
             <div class="embla__slide" v-for="testimonial in testimonials" :key="testimonial.text">
               <article class="card">
-                <div class="card-stars" aria-label="5 out of 5 stars">★★★★★</div>
+                <div class="card-stars" :aria-label="t.stars">★★★★★</div>
                 <p class="card-text">“{{ testimonial.text }}”</p>
                 <div class="card-author">
                   <img
@@ -59,64 +59,38 @@
 
       <a
         class="reviews-link"
-        href="https://chromewebstore.google.com/detail/audio-to-text-transcripti/pkfoaaglghblmjjjpbniicjcpehfbmgd/reviews?hl=en"
+        :href="`https://chromewebstore.google.com/detail/audio-to-text-transcripti/pkfoaaglghblmjjjpbniicjcpehfbmgd/reviews?hl=${languages[locale].tag}`"
         target="_blank"
         rel="noopener noreferrer"
       >
-        Read all reviews
+        {{ t.readReviews }}
       </a>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import { languages, type Locale } from '../i18n/locale';
 import { ref, onMounted, onUnmounted } from 'vue'
 import EmblaCarousel from 'embla-carousel'
 import type { EmblaCarouselType } from 'embla-carousel'
 
-interface Testimonial {
-  name: string
-  text: string
-  avatar?: string
-}
+const props = defineProps<{ locale: Locale }>();
+const locale = useLocale(props.locale);
+const { ui } = messages[locale];
+const t = messages[locale].home;
 
-const testimonials: Testimonial[] = [
-  {
-    name: 'Robert Edge',
-    text: "This extension is awesome. You can either record audio from your microphone, web tab, or both; or upload an audio file to convert the file or audio recording into a full transcript. Highly recommend for people who don't feel like watching their lecture videos and would rather copy and paste the transcript into chat gpt and ask it to make a study guide out of it ;)",
-    avatar: '/reviews/robert-edge.webp',
-  },
-  {
-    name: 'Ana Muravchik',
-    text: "I've been looking for many days for an extension/app like this, and none of them worked. This one is AMAZING. I'm thrilled and really thankful. Also, it's FREE. Absolutely love it.",
-    avatar: '/reviews/ana-muravchik.webp',
-  },
-  {
-    name: 'Andrii Stepura',
-    text: 'It transcribes audio to text wonderfully. I didn’t expect such high quality.',
-    avatar: '/reviews/andrii-stepura.webp',
-  },
-  {
-    name: 'Vanessa Bianchi',
-    text: 'Muito bom',
-    avatar: '/reviews/vanessa-bianchi.webp',
-  },
-  {
-    name: '포도원',
-    text: '생각보다 괜찮네?? 외국 강의 들으면서 이해하기 좋을듯.',
-    avatar: '/reviews/podowon.webp',
-  },
-  {
-    name: 'Ilaiya Oliveira',
-    text: 'muito bom!!!',
-    avatar: '/reviews/ilaiya-oliveira.webp',
-  },
-  {
-    name: 'Sergei Semenov',
-    text: 'I loved this extension. The audio-to-text conversion is accurate. The browser tab recording feature is especially useful. I recommend it to everyone!',
-    avatar: '/reviews/sergei-semenov.webp',
-  },
-]
+const testimonials = [
+  ['Robert Edge', 'robert-edge'],
+  ['Ana Muravchik', 'ana-muravchik'],
+  ['Andrii Stepura', 'andrii-stepura'],
+  ['Vanessa Bianchi', 'vanessa-bianchi'],
+  ['포도원', 'podowon'],
+  ['Ilaiya Oliveira', 'ilaiya-oliveira'],
+  ['Sergei Semenov', 'sergei-semenov'],
+].map(([name, avatar], index) => ({ name, avatar: '/reviews/' + avatar + '.webp', text: ui.reviews[index] }))
 
 const sliderViewportRef = ref<HTMLElement | null>(null)
 let slider: EmblaCarouselType | null = null

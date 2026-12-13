@@ -1,15 +1,15 @@
 <template>
   <div class="finder" v-if="cues.length">
     <div class="row">
-      <input v-model="query" type="search" placeholder="Find a phrase" aria-label="Find a phrase"
+      <input v-model="query" type="search" :placeholder="t.find" :aria-label="t.find"
              maxlength="150" @keydown.enter.prevent="move($event.shiftKey ? -1 : 1)" />
-      <span role="status" v-if="query.trim()">{{ hit ? (index + 1) + ' of ' + matches.length : 'No matches' }}</span>
+      <span role="status" v-if="query.trim()">{{ hit ? (index + 1) + t.of + matches.length : t.none }}</span>
       <template v-if="matches.length > 1">
-        <button type="button" aria-label="Previous match" @click="move(-1)">↑</button>
-        <button type="button" aria-label="Next match" @click="move(1)">↓</button>
+        <button type="button" :aria-label="t.prevHit" @click="move(-1)">↑</button>
+        <button type="button" :aria-label="t.nextHit" @click="move(1)">↓</button>
       </template>
     </div>
-    <div class="transcript" ref="box" tabindex="0" role="region" aria-label="Full transcript">
+    <div class="transcript" ref="box" tabindex="0" role="region" :aria-label="t.full">
       <p v-for="paragraph in paragraphs" :key="paragraph.first">
         <span v-for="(cue, i) in paragraph.lines" :key="i"
               :class="{ found: hit && paragraph.first + i >= hit.first && paragraph.first + i <= hit.last }"><span
@@ -17,19 +17,24 @@
       </p>
     </div>
     <div class="row">
-      <a v-if="youtube && matchTime != null" :href="link(matchTime)" target="_blank" rel="noopener noreferrer">Play at {{ timeLabel(matchTime) }}</a>
-      <button v-if="hit" type="button" @click="copy(selected, 'Quote copied')">Copy quote</button>
+      <a v-if="youtube && matchTime != null" :href="link(matchTime)" target="_blank" rel="noopener noreferrer">{{ t.play }} {{ timeLabel(matchTime) }}</a>
+      <button v-if="hit" type="button" @click="copy(selected, t.quoteCopied)">{{ t.quote }}</button>
       <button v-if="youtube && matchTime != null" class="share" type="button"
-              @click="copy(link(matchTime), 'Link copied')">Copy link to {{ timeLabel(matchTime) }}</button>
-      <button type="button" @click="copy(fullText, 'Text copied')">Copy all text</button>
+              @click="copy(link(matchTime), t.linkCopied)">{{ t.link }} {{ timeLabel(matchTime) }}</button>
+      <button type="button" @click="copy(fullText, t.textCopied)">{{ t.all }}</button>
       <span role="status">{{ status }}</span>
     </div>
   </div>
 </template>
 
 <script setup>
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
 import { ref, computed, watch, nextTick } from 'vue'
 import { cueAtStart, timedLines, cueMatches, timeLabel } from '../lib/timedTranscript.mjs'
+
+const locale = useLocale();
+const t = messages[locale].search;
 const props = defineProps({ text: String, lines: Array, original: String, youtube: String, startAt: Number, prose: Boolean })
 const cues = computed(() => props.lines || timedLines(props.text || ''))
 const asProse = computed(() => props.prose || !!props.youtube)
@@ -87,7 +92,7 @@ async function copy(value, message) {
   try {
     await navigator.clipboard.writeText(value)
     status.value = message
-  } catch { status.value = 'Select the text or link to copy it manually.' }
+  } catch { status.value = t.select }
 }
 </script>
 

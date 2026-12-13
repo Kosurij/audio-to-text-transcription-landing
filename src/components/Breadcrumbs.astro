@@ -1,5 +1,10 @@
 ---
+import { messages } from '../i18n/messages';
+import { localeFromPath } from '../i18n/locale';
 import { getBreadcrumbs } from '../data/siteSections';
+
+const locale = localeFromPath(Astro.url.pathname);
+const { ui } = messages[locale];
 
 interface Props {
   wide?: boolean;
@@ -10,7 +15,7 @@ const [home, ...trail] = getBreadcrumbs(Astro.url.pathname);
 ---
 
 {home && (
-  <nav class:list={['breadcrumbs', { wide }]} aria-label="Breadcrumb">
+  <nav class:list={['breadcrumbs', { wide }]} aria-label={ui.breadcrumb}>
     <ol role="list">
       <li>
         <a class="breadcrumb-home" href={home.href} aria-label={home.name}>

@@ -2,13 +2,13 @@
   <section id="pricing" class="pricing" aria-labelledby="pricing-title">
     <div class="pricing-container">
       <header class="section-header">
-        <h2 id="pricing-title" class="section-title">Pricing</h2>
-        <p class="section-subtitle">Start free, then upgrade when your workflow grows</p>
+        <h2 id="pricing-title" class="section-title">{{ shared.pricing }}</h2>
+        <p class="section-subtitle">{{ ui.billingIntro }}</p>
       </header>
 
-      <div class="billing-control" :data-interval="billingInterval" role="group" aria-label="Billing period">
-        <button type="button" :disabled="!!pending" :aria-pressed="billingInterval === 'month'" @click="billingInterval = 'month'">Monthly</button>
-        <button type="button" :disabled="!!pending" :aria-pressed="billingInterval === 'year'" @click="billingInterval = 'year'">Yearly</button>
+      <div class="billing-control" :data-interval="billingInterval" role="group" :aria-label="ui.period">
+        <button type="button" :disabled="!!pending" :aria-pressed="billingInterval === 'month'" @click="billingInterval = 'month'">{{ ui.month }}</button>
+        <button type="button" :disabled="!!pending" :aria-pressed="billingInterval === 'year'" @click="billingInterval = 'year'">{{ ui.year }}</button>
       </div>
 
       <div class="pricing-grid" aria-live="polite" aria-atomic="false">
@@ -19,19 +19,19 @@
           :class="{ popular: plan.popular }"
         >
           <Transition name="savings">
-            <span v-if="plan.savings !== null" class="popular-badge">Save {{ plan.savings }}%</span>
+            <span v-if="plan.savings !== null" class="popular-badge">{{ ui.save }} {{ plan.savings }}%</span>
           </Transition>
           <h3 class="plan-name">{{ plan.name }}</h3>
           <p class="plan-description">{{ plan.description }}</p>
           <div class="plan-price-slot">
             <Transition name="price-swap">
               <p :key="plan.price" class="plan-price">
-                {{ plan.price }}<span v-if="plan.monthlyPrice"> / month</span>
+                {{ plan.price }}<span v-if="plan.monthlyPrice"> / {{ ui.perMonth }}</span>
               </p>
             </Transition>
           </div>
-          <p class="plan-limit">{{ plan.minutes }} minutes / {{ plan.minutesPeriod }}</p>
-          <p class="plan-charge">{{ plan.charge || 'No payment required' }}</p>
+          <p class="plan-limit">{{ ui.minutes.replace('{count}', plan.displayMinutes) }} / {{ plan.minutesPeriod }}</p>
+          <p class="plan-charge">{{ plan.charge || ui.noPayment }}</p>
           <AppButton
             v-if="webCheckoutEnabled && plan.monthlyPrice"
             type="button"
@@ -40,7 +40,7 @@
             :disabled="!!pending"
             :aria-busy="pending === plan.name"
             @click="buy(plan, billingInterval)"
-          >{{ pending === plan.name ? 'Opening checkout…' : 'Get ' + plan.name }}</AppButton>
+          >{{ pending === plan.name ? ui.opening : ui.getPlan.replace('{plan}', plan.name) }}</AppButton>
           <InstallButton
             v-else
             :placement="`pricing_${plan.name.toLowerCase()}`"
@@ -48,7 +48,7 @@
             :show-icon="false"
             class="plan-button"
           >
-            {{ webCheckoutEnabled && !plan.monthlyPrice ? 'Add to Chrome' : plan.cta }}
+            {{ webCheckoutEnabled && !plan.monthlyPrice ? shared.install : ui.cta }}
           </InstallButton>
           <p v-if="selected === plan.name && feedback" class="checkout-feedback" role="status">{{ feedback }}</p>
           <div class="plan-divider" />
@@ -60,7 +60,7 @@
             </li>
           </ul>
           <p v-if="plan.guarantee" class="guarantee">
-            Cancel anytime · 14-day money-back guarantee
+            {{ ui.guarantee }}
           </p>
         </article>
       </div>
@@ -69,13 +69,28 @@
 </template>
 
 <script setup lang="ts">
+import { useLocale } from '../i18n/useLocale';
+import type { Locale } from '../i18n/locale';
 import AppButton from './AppButton.vue';
 import { computed, ref, watch } from 'vue';
 import InstallButton from './InstallButton.vue';
 import { plans } from '../data/pricing';
 import { usePlanCheckout } from '../lib/subscriptionBilling';
+import { messages } from '../i18n/messages';
+import { languages } from '../i18n/locale';
 
-const { buy, pending, feedback, selected } = usePlanCheckout();
+const props = defineProps<{ locale: Locale }>();
+const locale = useLocale(props.locale);
+
+const { ui, shared } = messages[locale];
+const { buy, pending, feedback, selected } = usePlanCheckout(locale);
+const numberLocale = languages[locale].tag;
+function amount(price: number) {
+  return new Intl.NumberFormat(numberLocale, {
+    style: 'currency', currency: 'USD', currencyDisplay: 'narrowSymbol',
+    ...(price === 0 && { minimumFractionDigits: 0 }),
+  }).format(price);
+}
 
 const webCheckoutEnabled = import.meta.env.PUBLIC_WEB_BILLING_ENABLED !== 'false';
 
@@ -83,10 +98,17 @@ const billingInterval = ref<'month' | 'year'>('year');
 watch(billingInterval, () => { feedback.value = ''; });
 const displayedPlans = computed(() => plans.map(plan => ({
   ...plan,
-  price: plan.monthlyPrice === 0 ? '$0' : `$${(billingInterval.value === 'year'
-    ? plan.annualPrice! / 12 : plan.monthlyPrice).toFixed(2)}`,
+  displayMinutes: Number(plan.minutes.replaceAll(',', '')).toLocaleString(numberLocale),
+  description: ui[plan.name],
+  minutesPeriod: plan.monthlyPrice ? ui.paidPeriod : ui.freePeriod,
+  benefitHeading: plan.monthlyPrice ? ui.paidHeading : ui.freeHeading,
+  benefits: !plan.monthlyPrice ? ui.freeBenefits
+    : plan.name === 'Basic' ? ui.paidBenefits.slice(0, 3) : ui.paidBenefits,
+  price: plan.monthlyPrice === 0 ? amount(0) : amount(billingInterval.value === 'year'
+    ? plan.annualPrice! / 12 : plan.monthlyPrice),
   charge: plan.annualPrice === undefined ? '' : billingInterval.value === 'year'
-    ? `$${plan.annualPrice.toFixed(2)} billed annually` : 'Billed monthly',
+    ? ui.annual.replace('{price}', amount(plan.annualPrice))
+    : ui.monthly,
   savings: billingInterval.value === 'year' && plan.annualPrice !== undefined
     ? Math.round((1 - plan.annualPrice / (plan.monthlyPrice * 12)) * 100) : null,
 })));

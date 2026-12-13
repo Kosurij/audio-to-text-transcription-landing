@@ -1,0 +1,400 @@
+{
+  "contact": {
+    "get": "Get in touch",
+    "text": "Have a question, found a bug, or want to share feedback? Fill out the form and we'll get back to you.",
+    "time": "We typically reply within 24 hours, but occasionally responses may take a couple of days.",
+    "website": "Website",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send message",
+    "fail": "We couldn't send your message.",
+    "later": "Please try again in a moment.",
+    "retry": "Try again",
+    "thanks": "Thanks — your message has been sent.",
+    "soon": "We'll get back to you as soon as we can.",
+    "again": "Send another message",
+    "attach": "Attach files: click, drag and drop, or paste from clipboard",
+    "drop": "Drag & drop, click, or paste to attach files",
+    "remove": "Remove file"
+  },
+  "home": {
+    "badge": "Powered by AI",
+    "title": "Audio to Text",
+    "titleEnd": "Transcription",
+    "intro": "Chrome extension for meetings, interviews and lectures. Upload recordings or capture microphone and browser audio, then copy or save your transcript.",
+    "install": "Add to Chrome",
+    "demo": "Demo",
+    "users": "People use it every week",
+    "languages": "Languages supported",
+    "formats": "Audio & video formats",
+    "screenshot": "Extension popup with transcription",
+    "features": "Key Features of Chrome Extension",
+    "featureIntro": "Upload, record and work with your transcripts right in Chrome.",
+    "background": "Background Processing & Email Notification",
+    "backgroundText": "Keep working while your recording is being transcribed in the background. We’ll email you when your transcript is ready.",
+    "upload": "Upload Files or Record Live",
+    "uploadText": "Drag and drop any audio or video file — MP3, WAV, M4A, OGG, MP4. Or click Record to capture your microphone or any browser tab in real time. Supports 90+ languages, detected automatically.",
+    "time": "Navigate by Timestamps",
+    "timeText": "Every transcript is split into segments with precise timestamps. Jump to any moment instantly — no more scrubbing through audio to find a quote.",
+    "summary": "AI-Powered Summary",
+    "summaryText": "After transcription, get an automatic summary of key points. No more reading through long transcripts — the important parts are extracted for you instantly.",
+    "history": "History, Edit & Export",
+    "historyText": "All your transcriptions are saved. Edit the text directly in the extension, then download as TXT or copy to clipboard. Your history is always one click away.",
+    "how": "How to use the Chrome extension",
+    "howText": "From recording to transcript in the Chrome extension",
+    "watch": "See it in action",
+    "watchText": "From upload to transcript in under 30 seconds",
+    "video": "Audio to Text Transcription — How It Works | Chrome Extension",
+    "loading": "Loading video...",
+    "reviews": "What Our Users Say",
+    "reviewIntro": "Real reviews from the Chrome Web Store",
+    "stars": "5 out of 5 stars",
+    "readReviews": "Read all reviews",
+    "questions": "Frequently Asked",
+    "questionEnd": "Questions",
+    "faqIntro": "Everything you need to know about Audio To Text Transcription",
+    "more": "Still have a question?",
+    "moreText": "Can't find the answer you're looking for? We're here to help!",
+    "contact": "Contact support team"
+  },
+  "record": {
+    "tab": "Record tab audio",
+    "start": "Start recording",
+    "cancel": "Cancel",
+    "stop": "Stop recording",
+    "listen": "Listen to your recording",
+    "again": "Record again",
+    "transcribe": "Transcribing…",
+    "save": "Save audio",
+    "fromTab": "Record from a browser tab",
+    "title": "Speech to Text",
+    "choose": "Choose the tab playing your video",
+    "access": "Waiting for microphone access",
+    "capturing": "Recording tab audio",
+    "recording": "Recording",
+    "stopWait": "Finishing recording…",
+    "upload": "Uploading…",
+    "processing": "Transcribing your recording…",
+    "review": "Your recording",
+    "play": "Play your video with sound, then stop before it repeats.",
+    "share": "Choose the video tab and turn on Share tab audio. Only the sound is recorded.",
+    "allow": "Allow microphone access in your browser to start.",
+    "end": "Stop when you’re done to listen back.",
+    "local": "Your audio stays on this device until you click Transcribe.",
+    "chrome": "Use Chrome on a computer to share tab audio, or choose Video file.",
+    "browser": "This browser can’t record audio here. Try a different browser or upload an audio file on the home page.",
+    "https": "Open this page over HTTPS to use your microphone."
+  },
+  "search": {
+    "video": "Review your video",
+    "open": "Open the original video on your device to play it back.",
+    "search": "Find in transcript",
+    "find": "Find a phrase",
+    "of": " of ",
+    "none": "No matches",
+    "back": "Previous sentence",
+    "next": "Next sentence",
+    "text": "Transcript text",
+    "copied": "Copied!",
+    "copy": "Copy sentence",
+    "manual": "Select the highlighted sentence and copy it manually.",
+    "sentence": "Sentence copied",
+    "prevHit": "Previous match",
+    "nextHit": "Next match",
+    "full": "Full transcript",
+    "play": "Play at",
+    "quote": "Copy quote",
+    "quoteCopied": "Quote copied",
+    "linkCopied": "Link copied",
+    "link": "Copy link to",
+    "all": "Copy all text",
+    "textCopied": "Text copied",
+    "select": "Select the text or link to copy it manually."
+  },
+  "shared": {
+    "cta": "Start now, it’s free",
+    "ctaText": "Record audio from a Chrome tab or upload a file.",
+    "install": "Add to Chrome",
+    "tagline": "Chrome extension for instant audio transcription. Powered by AI.",
+    "product": "Product",
+    "demo": "Demo",
+    "features": "Features",
+    "how": "How it works",
+    "reviews": "Reviews",
+    "pricing": "Pricing",
+    "faq": "FAQ",
+    "productHunt": "Audio To Text Transcription - Instantly transcribe audio to text — right in your browser | Product Hunt",
+    "award": "Placed 3rd on NxGn Tools"
+  },
+  "tool": {
+    "podcastSource": "Podcast source",
+    "videoSource": "Video source",
+    "audio": "Audio file",
+    "video": "Video file",
+    "extension": "Chrome extension",
+    "mpeg": "Use the Chrome extension for this MPEG",
+    "banner": "Transcribe audio and video on any site",
+    "large": "Upload MPEG files up to 500 MB in the extension.",
+    "both": "Record a Chrome tab and your microphone together.",
+    "record": "Record audio from Chrome tabs or your microphone.",
+    "install": "Add to Chrome",
+    "confirm": "Switching clears the current file and transcript from this page. Continue?",
+    "reel": "Paste a Reel or post link",
+    "find": "Find a phrase and share a link to it.",
+    "rights": "Use videos you’re allowed to transcribe.",
+    "loading": "Looking for the transcript…",
+    "wait": "Transcribing your video…",
+    "open": "Open video on ",
+    "paste": "Use an existing YouTube transcript",
+    "how": "Open the video description, choose Show transcript and paste the lines with their times here.",
+    "times": "Paste transcript with timestamps",
+    "daily": "You’ve used your free transcription minutes for today. Try again tomorrow.",
+    "capacity": "We’ve reached today’s transcription limit. Please try again tomorrow.",
+    "previewBusy": "We’re processing another recording. Try again in a moment.",
+    "busy": "We’re processing other links. Try again in a moment.",
+    "rate": "Too many requests. Try again in a minute.",
+    "speech": "We couldn’t hear any speech in this video.",
+    "track": "We couldn’t find an audio track in this video.",
+    "none": "No public transcript was listed for this video.",
+    "noVideo": "We couldn’t get the video or a public transcript. Try the link again.",
+    "denied": " didn’t let us retrieve the text for this video.",
+    "largeVideo": "This video is too large to transcribe from a link.",
+    "unavailable": "We couldn’t open the video from this link.",
+    "timeout": "This video took too long to process. Try again.",
+    "failed": "We couldn’t retrieve the text for this video.",
+    "below": " You can paste a transcript below.",
+    "podcast": "Buzzsprout episode or public RSS feed",
+    "podcastPlaceholder": "Paste a podcast link",
+    "search": "Read and search the published transcript.",
+    "choose": "Choose an episode",
+    "select": "Select from the feed",
+    "display": "We couldn’t display this transcript here.",
+    "publisher": "Check the publisher’s transcript",
+    "error": "Couldn’t retrieve the transcript. Check the episode link or choose Audio file.",
+    "noEpisode": "This episode has no published transcript in the feed. Try the show notes or choose Audio file to upload your recording.",
+    "rss": "Enter a public HTTPS RSS feed or a Buzzsprout episode link. For Apple Podcasts or Spotify, try the show’s website.",
+    "episode": "Episode transcript",
+    "missing": "No matching episode in this feed. Check the link or choose Audio file.",
+    "blocked": "Couldn’t open this feed. Check the public RSS address. Some hosts block browser requests."
+  },
+  "upload": {
+    "title": "Turn your audio into text",
+    "intro": "Try it free. No account or installation needed.",
+    "js": "Enable JavaScript to use this tool.",
+    "all": "Drop your audio or video here",
+    "video": "Drop your video here",
+    "audio": "Drop your voice memo here",
+    "podcast": "Upload your own episode",
+    "pick": "Choose a file",
+    "pickVideo": "Choose a video",
+    "pickAudio": "Choose a recording",
+    "remove": "Remove file",
+    "progress": "File upload progress",
+    "limit": "Keep transcribing in Chrome",
+    "limitText": "You’ve reached the free demo limit. Continue in the Chrome extension.",
+    "add": "Add to Chrome",
+    "reload": "Reload page",
+    "retry": "Try again",
+    "ready": "Transcript ready",
+    "mpeg": "You can also export your video as MP4 and upload it here.",
+    "transcript": "Transcript",
+    "copied": "Copied!",
+    "copy": "Copy text",
+    "text": "Transcript text",
+    "manual": "Select the transcript above to copy it. Your browser could not access the clipboard.",
+    "more": "Do more with your transcript",
+    "edit": "Edit your transcript",
+    "background": "Transcribe in the background and get an email when it’s ready",
+    "download": "Download your transcript as a file",
+    "summary": "Get an AI summary of your recording",
+    "history": "See your past transcripts",
+    "times": "Get automatic timestamps",
+    "unknown": "Duration unavailable",
+    "duration": "Reading duration…",
+    "extract": "Extracting audio…",
+    "upload": "Uploading…",
+    "transcribing": "Transcribing…",
+    "reading": "Reading file…",
+    "single": "Choose one file at a time.",
+    "success": "Transcript copied to clipboard",
+    "action": "Transcribe",
+    "percent": "Uploading ",
+    "loading": "Loading…",
+    "upTo": "up to",
+    "max": "Max",
+    "unit": "MB"
+  },
+  "welcome": {
+    "icon": "Puzzle icon",
+    "click": "Click the puzzle icon",
+    "toolbar": "in your browser toolbar",
+    "title": "Welcome to Audio To Text Transcription",
+    "intro": "Get started in just a few simple steps",
+    "pin": "How to pin the Audio To Text Transcription extension",
+    "start": "Click the puzzle icon in your browser toolbar and pin"
+  },
+  "faqs": [
+    {
+      "question": "What is Audio To Text Transcription?",
+      "answer": "Audio To Text Transcription is a Chrome extension for transcribing recordings, microphone and browser audio. It includes transcript history and summaries. You can optionally try a free file demo on this website before installing."
+    },
+    {
+      "question": "What recording modes are available?",
+      "answer": "You can upload an audio file, capture audio from your microphone, record the current browser tab, or combine microphone + tab recording. Switch between modes instantly."
+    },
+    {
+      "question": "How does the transcription work?",
+      "answer": "We use advanced AI to deliver fast, high-quality transcripts—even for long sessions and diverse accents."
+    },
+    {
+      "question": "Can I keep working while my recording is transcribed?",
+      "answer": "Yes. The Chrome extension processes your recording in the background, so you can keep working. We’ll email you when your transcript is ready."
+    },
+    {
+      "question": "Does the extension support themes?",
+      "answer": "Yes. Audio To Text Transcription adapts to both light and dark themes automatically, and you can toggle them manually in the settings."
+    },
+    {
+      "question": "Which audio/video formats are supported?",
+      "answer": "We support 14 audio and video formats: FLAC, MP3, M4A, MPEG, MPGA, OGG, WAV, WEBM, AAC, OPUS, WMA, MOV, MP4, and M4V. The extension can extract and transcribe audio from video files as well."
+    },
+    {
+      "question": "Can I edit transcripts inside the extension?",
+      "answer": "Yes, users can edit transcripts. You will see both the original and edited versions side by side."
+    },
+    {
+      "question": "How accurate are the results?",
+      "answer": "Accuracy depends on the recording quality. Our AI model delivers excellent results for clear speech with minimal background noise."
+    },
+    {
+      "question": "Is Audio To Text Transcription free to use?",
+      "answer": "Yes. Sign in to the Chrome extension to get 100 minutes every 24 hours or every 7 days, depending on your region. Check your account in the extension for your balance and next refill date. The free demo on this website has a separate limit."
+    },
+    {
+      "question": "How do paid plan minute allowances work?",
+      "answer": "Both monthly and yearly plans include the same allowance: Basic gives you 2,400 minutes, Pro 7,200 and Max 14,000. Your allowance resets every 30 days while your subscription is active. Annual billing does not give you a full year of minutes at once. Unused minutes do not roll over into the next 30-day period; Extra Minutes are kept separately."
+    },
+    {
+      "question": "How do I use a subscription purchased on this website?",
+      "answer": "Choose Basic, Pro or Max, then sign in if prompted and complete payment in the new tab. Install the Chrome extension on your computer and sign in with the same account. Your plan and minutes will appear in your account. The website demo keeps its separate limit."
+    },
+    {
+      "question": "Can I pay yearly?",
+      "answer": "Yes. Basic costs $74.99 per year, Pro $119.99 and Max $189.99. You pay for the full year upfront, and the subscription renews yearly. The monthly equivalent shown in the pricing cards is the yearly price divided by 12. Monthly billing is also available at $6.99, $12.99 and $19.99 respectively."
+    },
+    {
+      "question": "What happens when I upgrade?",
+      "answer": "Your subscription replaces your free allowance. You can use your full 30-day allowance as soon as you upgrade. Paid plans include priority processing and priority support. Pro and Max also use 33% fewer minutes in High Accuracy mode."
+    },
+    {
+      "question": "What happens when I switch from monthly to yearly?",
+      "answer": "You can switch to a yearly subscription for the same plan or a higher tier. The full annual payment is charged immediately, your old monthly subscription is cancelled, and your unused paid monthly minutes are added to Extra Minutes once. Your new plan allowance starts immediately and resets every 30 days."
+    },
+    {
+      "question": "How can I buy extra minutes?",
+      "answer": "With an active subscription, open your account in the extension to buy 500 Extra Minutes for $4.99 or 1,500 for $9.99 as a one-time purchase. These minutes are kept separately from your subscription allowance."
+    },
+    {
+      "question": "Can I cancel my subscription?",
+      "answer": "Yes. You can cancel a monthly or yearly subscription at any time to stop its next renewal. You retain access until the end of the paid billing period. Every paid plan includes a 14-day money-back guarantee."
+    },
+    {
+      "question": "What can I transcribe on this page?",
+      "answer": "Try the demo with an audio or video file up to 100 MB and copy the resulting text. No account or installation is needed. Use the Chrome extension to edit, download and save your transcripts in history."
+    },
+    {
+      "question": "What happens when I reach the demo limit?",
+      "answer": "The website demo is a limited way to try transcription before installing. If you reach its free limit, continue in the Chrome extension, which has its own Free plan and optional paid plans. The demo may also be temporarily unavailable when the service is busy."
+    },
+    {
+      "question": "Can I try it on my phone?",
+      "answer": "Use the file picker on this page to select a saved recording. Keep the page open while it uploads and transcribes. The Chrome extension is for computers; you do not need it to try the online preview."
+    },
+    {
+      "question": "How do I continue in the Chrome extension?",
+      "answer": "Install the Chrome extension on your computer and upload your original file there. Files and transcripts from the website demo are not transferred automatically. Transcription in the extension uses your extension plan allowance."
+    }
+  ],
+  "steps": [
+    {
+      "title": "Install the extension",
+      "description": "Add Audio To Text Transcription to Chrome on your computer and open it from the toolbar."
+    },
+    {
+      "title": "Upload or record audio",
+      "description": "Choose an audio or video file, or record your microphone or a browser tab in the extension."
+    },
+    {
+      "title": "Get your transcript",
+      "description": "Read and edit the text, copy it or download a TXT file. Your transcripts stay available in the extension history."
+    }
+  ],
+  "sections": {
+    "/tools/": [
+      "Tools",
+      "Use our online transcription tools directly in your browser."
+    ],
+    "/tools/video-to-text/": [
+      "Video to Text",
+      "Upload a video or paste a YouTube link to get the transcript."
+    ],
+    "/tools/voice-memos-to-text/": [
+      "Voice Memos to Text",
+      "Turn a saved voice memo from your phone or Mac into text you can copy."
+    ],
+    "/tools/speech-to-text/": [
+      "Speech to Text",
+      "Record a message with your microphone, listen back, and turn it into text."
+    ],
+    "/tools/mp4-to-text/": [
+      "MP4 to Text",
+      "Transcribe speech from an MP4 file up to 500 MB."
+    ],
+    "/tools/youtube-video-transcript/": [
+      "YouTube Video Transcript",
+      "Find a phrase in a YouTube video and share a link to the moment you heard it."
+    ],
+    "/tools/instagram-transcript/": [
+      "Instagram Transcript",
+      "Transcribe a public Instagram Reel from a link, upload a file or record tab audio."
+    ],
+    "/tools/tiktok-transcript/": [
+      "TikTok Transcript",
+      "Transcribe a public TikTok video from a link, upload a file or record tab audio."
+    ],
+    "/tools/podcast-transcript/": [
+      "Podcast Transcript",
+      "Find a published transcript in a podcast feed or transcribe your own episode."
+    ],
+    "/company/": [
+      "Company",
+      "Learn who builds Audio To Text Transcription and get in touch."
+    ],
+    "/company/about/": [
+      "About Us",
+      "How the extension started and who builds it."
+    ],
+    "/company/contact/": [
+      "Contact Us",
+      "Ask a question, report a bug, or share feedback."
+    ],
+    "/legal/": [
+      "Legal",
+      "Privacy, terms, and refund information for Audio To Text Transcription."
+    ],
+    "/legal/privacy/": [
+      "Privacy Policy",
+      "Learn what information we handle when you use the website and extension."
+    ],
+    "/legal/terms/": [
+      "Terms of Service",
+      "Read the terms for using our service, accounts, and subscriptions."
+    ],
+    "/legal/refund/": [
+      "Refund Policy",
+      "See how our money-back guarantee works and how to request a refund."
+    ]
+  }
+}

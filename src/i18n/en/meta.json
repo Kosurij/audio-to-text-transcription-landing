@@ -1,0 +1,83 @@
+{
+  "home": {
+    "title": "Audio to Text Converter",
+    "description": "An audio to text converter lets you transcribe audio and video files to text or record microphone and browser audio. Works online right in your browser."
+  },
+  "welcome": {
+    "title": "Welcome - Audio To Text Transcription",
+    "description": "Welcome to Audio To Text Transcription! Learn how to get started with our Chrome extension."
+  },
+  "uninstall": {
+    "title": "Uninstall - Audio To Text Transcription",
+    "description": "We're sorry to see you go. Please let us know why you're uninstalling."
+  },
+  "voice-memos-to-text": {
+    "alt": "Voice Memos to Text with an example of a transcribed reminder and the Copy text button.",
+    "title": "How to Transcribe Voice Memos on iPhone, Android, and Mac",
+    "heading": "How to transcribe voice memos",
+    "description": "Turn a voice memo into text online for free. Upload an M4A, MP3, or WAV file up to 100 MB, or copy a transcript from your iPhone, Android phone, or Mac."
+  },
+  "speech-to-text": {
+    "alt": "Speech to Text microphone recorder with the Start recording button.",
+    "title": "Speech to Text Online – Free Microphone Dictation",
+    "heading": "How to convert speech to text",
+    "description": "Record your voice in your browser, listen back and copy the transcript into an email or note. Try speech to text free without signing up."
+  },
+  "mp4-to-text": {
+    "alt": "MP4 to Text with a highlighted sentence in the transcript.",
+    "title": "MP4 to Text – Transcribe and Search a Video Online",
+    "heading": "How to convert MP4 to text",
+    "description": "Transcribe speech from an MP4 file up to 500 MB. Play the video, find a sentence and copy it into a reply without converting the video to MP3."
+  },
+  "tiktok-transcript": {
+    "alt": "The full BBC Learning English TikTok transcript with the first match for “work” highlighted.",
+    "title": "TikTok Transcript – Find and Copy a Line from a Video",
+    "heading": "How to get a TikTok transcript",
+    "description": "Transcribe a public TikTok video from a link, upload a file or record tab audio. Search the transcript and copy a sentence or the full text."
+  },
+  "podcast-transcript": {
+    "alt": "A quote highlighted at 6:10 in the full podcast transcript.",
+    "title": "Podcast Transcript – Find a Quote or Transcribe an Episode",
+    "heading": "How to get a podcast transcript",
+    "description": "Paste a Buzzsprout episode link or public RSS feed to read and search a published podcast transcript, or transcribe your own audio file."
+  },
+  "instagram-transcript": {
+    "alt": "Instagram Transcript with a highlighted sentence in the transcript.",
+    "title": "Transcribe an Instagram Video or Reel Online",
+    "heading": "How to transcribe an Instagram video",
+    "description": "Transcribe a public Instagram Reel from a link, upload a file or record tab audio. Search the transcript and copy a single sentence or the full text."
+  },
+  "youtube-video-transcript": {
+    "alt": "Find a phrase in an English lesson and copy a link to the line at 5:37.",
+    "title": "YouTube Video Transcript – Read and Copy the Full Text",
+    "heading": "How to get a YouTube video transcript",
+    "description": "Paste a YouTube link to read and copy the full transcript when available. Find a phrase, share a timestamp or upload a recorded lesson for free."
+  },
+  "video-to-text": {
+    "title": "How to Transcribe Video to Text - Audio To Text Transcription",
+    "description": "Transcribe video to text online for free. Upload MP4, MOV, WebM, or M4V up to 500 MB, or MPEG up to 100 MB, and copy the transcript.",
+    "alt": "Video to Text by Audio To Text Transcription, showing a sample transcript and the Copy text button.",
+    "heading": "How to transcribe video to text"
+  },
+  "terms": {
+    "title": "Terms of Service - Audio To Text Transcription",
+    "description": "Terms of Service for Audio To Text Transcription, operated by Kobaltstack LLC."
+  },
+  "privacy": {
+    "title": "Privacy Policy - Audio To Text Transcription",
+    "description": "Learn how Audio To Text Transcription collects, uses, and protects your data."
+  },
+  "refund": {
+    "title": "Refund Policy - Audio To Text Transcription",
+    "description": "14-day money-back guarantee and refund process for Audio To Text Transcription."
+  },
+  "about": {
+    "title": "About Us - Audio To Text Transcription",
+    "description": "Meet the developer behind Audio to Text Transcription and learn why it was built to transcribe audio from browser tabs."
+  },
+  "contact": {
+    "title": "Contact Us - Audio To Text Transcription",
+    "description": "Get in touch with the Audio To Text Transcription team. Ask a question, report a bug, or share feedback.",
+    "intro": "Have a question or feedback? We'd love to hear from you"
+  }
+}

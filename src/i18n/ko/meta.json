@@ -1,0 +1,83 @@
+{
+  "home": {
+    "title": "음성 텍스트 변환 | 무료 온라인 받아쓰기",
+    "description": "오디오나 동영상 파일을 업로드하고 가입 없이 무료로 음성을 텍스트로 변환하세요. Chrome 확장 프로그램에서는 마이크와 브라우저 탭의 소리도 녹음할 수 있습니다."
+  },
+  "welcome": {
+    "title": "시작하기 - Audio To Text Transcription",
+    "description": "Audio To Text Transcription에 오신 것을 환영합니다. Chrome 확장 프로그램을 사용하는 첫 단계를 알아보세요."
+  },
+  "uninstall": {
+    "title": "확장 프로그램 삭제 - Audio To Text Transcription",
+    "description": "그동안 이용해 주셔서 감사합니다. 확장 프로그램을 삭제하는 이유를 알려 주세요."
+  },
+  "voice-memos-to-text": {
+    "alt": "녹음한 알림을 텍스트로 변환한 예시와 ‘텍스트 복사’ 버튼.",
+    "title": "녹음 파일 텍스트 변환 | iPhone, Android, Mac 음성 메모",
+    "heading": "음성 메모를 텍스트로 변환하는 방법",
+    "description": "100 MB 이하의 M4A, MP3, WAV 녹음 파일을 업로드해 무료로 텍스트로 옮기세요. iPhone, Android 휴대폰, Mac에서 변환한 내용을 복사하는 방법도 알아보세요."
+  },
+  "speech-to-text": {
+    "alt": "‘녹음 시작’ 버튼이 있는 음성 입력용 마이크 녹음기.",
+    "title": "무료 음성 입력 | 마이크로 온라인 음성 받아쓰기",
+    "heading": "마이크를 사용해 음성으로 입력하는 방법",
+    "description": "브라우저에서 내 목소리를 녹음하고 다시 들은 뒤 변환한 텍스트를 이메일이나 메모에 복사하세요. 가입 없이 무료로 음성 입력을 사용할 수 있습니다."
+  },
+  "mp4-to-text": {
+    "alt": "MP4의 음성 변환 결과에서 한 문장이 강조 표시된 화면.",
+    "title": "MP4 텍스트 변환 | 동영상 재생 및 문장 검색",
+    "heading": "MP4를 텍스트로 변환하는 방법",
+    "description": "최대 500 MB의 MP4 파일에서 음성을 텍스트로 변환하세요. MP3로 바꾸지 않고 동영상을 재생하면서 원하는 문장을 찾아 답장에 복사할 수 있습니다."
+  },
+  "tiktok-transcript": {
+    "alt": "BBC Learning English의 TikTok 영상 전체 대본에서 ‘work’가 처음 나오는 부분을 강조한 화면.",
+    "title": "TikTok 동영상 텍스트 변환 | 문장 검색 및 복사",
+    "heading": "TikTok 동영상의 음성을 텍스트로 옮기는 방법",
+    "description": "공개 TikTok 링크를 붙여넣거나 파일을 업로드하거나 탭 소리를 녹음하세요. 변환된 텍스트를 검색해 한 문장 또는 전체 내용을 복사할 수 있습니다."
+  },
+  "podcast-transcript": {
+    "alt": "팟캐스트 전체 대본 중 6:10의 인용문이 강조 표시된 화면.",
+    "title": "팟캐스트 대본 검색 및 에피소드 텍스트 변환",
+    "heading": "팟캐스트 대본을 가져오는 방법",
+    "description": "Buzzsprout 에피소드 또는 공개 RSS 피드 링크를 붙여넣어 공개 대본을 읽고 검색하세요. 직접 녹음한 오디오 파일을 텍스트로 변환할 수도 있습니다."
+  },
+  "instagram-transcript": {
+    "alt": "Instagram 동영상 음성 변환 결과에서 한 문장을 강조 표시한 화면.",
+    "title": "인스타그램 릴스 및 동영상 텍스트 변환",
+    "heading": "Instagram 동영상의 음성을 텍스트로 변환하는 방법",
+    "description": "Instagram 공개 릴스 링크를 붙여넣거나 파일을 업로드하거나 탭 소리를 녹음하세요. 변환된 텍스트를 검색해 한 문장이나 전체 내용을 복사할 수 있습니다."
+  },
+  "youtube-video-transcript": {
+    "alt": "영어 수업에서 문구를 찾아 5:37부터 재생되는 링크를 복사하는 화면.",
+    "title": "유튜브 스크립트 추출 | 전체 자막 읽기 및 복사",
+    "heading": "YouTube 동영상 스크립트를 가져오는 방법",
+    "description": "YouTube 링크를 붙여넣어 제공되는 스크립트 전체를 읽고 복사하세요. 문구 검색, 시작 시간 공유, 녹화한 강의 업로드도 무료로 이용할 수 있습니다."
+  },
+  "video-to-text": {
+    "title": "동영상 음성 텍스트 변환 | 무료 온라인 도구",
+    "description": "동영상 음성을 온라인에서 무료로 텍스트로 변환하세요. MP4, MOV, WebM, M4V는 최대 500 MB, MPEG는 최대 100 MB까지 올리고 결과를 복사할 수 있습니다.",
+    "alt": "Audio To Text Transcription으로 동영상의 음성을 텍스트로 옮긴 예시와 ‘텍스트 복사’ 버튼.",
+    "heading": "동영상 음성을 텍스트로 변환하는 방법"
+  },
+  "terms": {
+    "title": "서비스 이용약관 - Audio To Text Transcription",
+    "description": "Kobaltstack LLC에서 운영하는 Audio To Text Transcription의 서비스 이용약관입니다."
+  },
+  "privacy": {
+    "title": "개인정보 처리방침 - Audio To Text Transcription",
+    "description": "Audio To Text Transcription이 이용자의 정보를 수집하고 사용하고 보호하는 방법을 안내합니다."
+  },
+  "refund": {
+    "title": "환불 정책 - Audio To Text Transcription",
+    "description": "Audio To Text Transcription의 14일 환불 보장과 신청 절차를 확인하세요."
+  },
+  "about": {
+    "title": "소개 - Audio To Text Transcription",
+    "description": "Audio To Text Transcription 개발자와 브라우저 탭 소리를 텍스트로 바꾸는 확장 프로그램을 만든 계기를 소개합니다."
+  },
+  "contact": {
+    "title": "문의하기 - Audio To Text Transcription",
+    "description": "Audio To Text Transcription 팀에 질문, 오류 신고 또는 의견을 보내 주세요.",
+    "intro": "궁금한 점이나 의견이 있으신가요? 언제든지 연락해 주세요."
+  }
+}

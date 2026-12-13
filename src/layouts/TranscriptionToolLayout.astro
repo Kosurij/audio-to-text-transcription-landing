@@ -1,4 +1,6 @@
 ---
+import { messages } from '../i18n/messages';
+import { languages, localeFromPath } from '../i18n/locale';
 import Layout from './Layout.astro';
 import NavigationBar from '../components/NavigationBar.vue';
 import TranscriptionTool from '../components/TranscriptionTool.vue';
@@ -7,9 +9,22 @@ import AppFooter from '../components/AppFooter.vue';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getBreadcrumbs } from '../data/siteSections';
 
+const locale = localeFromPath(Astro.url.pathname);
+const { ui, upload } = messages[locale];
+const tag = languages[locale].tag;
+const recordingRequirements = {
+  en: 'Requires a microphone and a browser with JavaScript and MediaRecorder support.',
+  ru: 'Нужны микрофон и браузер с поддержкой JavaScript и MediaRecorder.',
+  de: 'Mikrofon und Browser mit JavaScript und MediaRecorder erforderlich.',
+  fr: 'Un micro et un navigateur compatible avec JavaScript et MediaRecorder sont nécessaires.',
+  es: 'Se necesita un micrófono y un navegador compatible con JavaScript y MediaRecorder.',
+  pt: 'É necessário um microfone e um navegador compatível com JavaScript e MediaRecorder.',
+  ja: 'マイクと、JavaScript と MediaRecorder に対応したブラウザが必要です。',
+  ko: '마이크와 JavaScript 및 MediaRecorder를 지원하는 브라우저가 필요합니다.',
+};
+
 interface Props {
   mode: 'video' | 'audio' | 'microphone';
-  articleLang?: 'en' | 'ru';
   title: string;
   heading: string;
   description: string;
@@ -17,7 +32,7 @@ interface Props {
   sections: { slug: string; text: string }[];
 }
 
-const { mode, title, heading, description, image, sections, articleLang = 'en' } = Astro.props;
+const { mode, title, heading, description, image, sections } = Astro.props;
 const { name, href } = getBreadcrumbs(Astro.url.pathname).at(-1)!;
 const slug = href.split('/').at(-2)!;
 const page = slug.replaceAll('-', '_');
@@ -33,47 +48,47 @@ const webApp = {
   image: new URL(image.src, Astro.site).href,
   publisher: { '@id': new URL('/#organization', Astro.site).href },
   applicationCategory: 'MultimediaApplication',
-  browserRequirements: mode === 'microphone'
-    ? 'Requires a microphone and a browser with JavaScript and MediaRecorder support.'
-    : 'Requires a web browser with JavaScript enabled.',
+  inLanguage: tag,
+  browserRequirements: mode === 'microphone' ? recordingRequirements[locale] :
+    locale === 'en' ? 'Requires a web browser with JavaScript enabled.' : upload.js,
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }
 };
 ---
 
 <Layout title={title} description={description} image={image} mainEntity={webApp}>
-  <NavigationBar page={page} client:load />
+  <NavigationBar {locale} path={Astro.url.pathname} page={page} client:load />
   <main>
     <div class="tool">
-      <TranscriptionTool page={page} mode={mode} titleId={titleId} client:load />
+      <TranscriptionTool {locale} page={page} mode={mode} titleId={titleId} client:load />
     </div>
-    <div class="article-layout" lang={articleLang}>
+    <div class="article-layout" lang={tag}>
       <article class="instructions" id={articleId}>
         <h1 id={titleId}>{heading}</h1>
         <slot />
       </article>
       <nav class="article-outline" aria-labelledby="article-outline-title">
-        <p id="article-outline-title">{articleLang === 'ru' ? 'В этой статье' : 'On this page'}</p>
+        <p id="article-outline-title">{ui.contents}</p>
         <ol>
           {sections.map(({ slug, text }) => <li><a href={`#${slug}`}>{text}</a></li>)}
         </ol>
       </nav>
       <span class="section-copy-status" id="section-copy-status" role="status"></span>
-      <template id="section-permalink-template">
+      <template id="section-permalink-template" data-copy={ui.copySection} data-copied={ui.copied} data-status={ui.linkCopied}>
         <span class="section-permalink">
           <a>
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M10 13.5a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 4.8l-1.7 1.7m2.7 4a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 19.2l1.7-1.7" />
             </svg>
           </a>
-          <span class="section-permalink-tooltip" aria-hidden="true">{articleLang === 'ru' ? 'Скопировать ссылку' : 'Copy link'}</span>
+          <span class="section-permalink-tooltip" aria-hidden="true">{ui.copyLink}</span>
         </span>
       </template>
       <div class="article-breadcrumbs"><Breadcrumbs /></div>
     </div>
-    <CTASection page={page} sectionId={`${slug}-cta`} client:visible />
+    <CTASection {locale} page={page} sectionId={`${slug}-cta`} client:visible />
   </main>
-  <AppFooter />
+  <AppFooter {locale} />
 </Layout>
 
 <script>
@@ -83,7 +98,7 @@ const webApp = {
   const copyStatus = document.getElementById('section-copy-status');
 
   if (template && copyStatus) {
-    const russian = template.closest<HTMLElement>('[lang]')?.lang === 'ru';
+    const { copy, copied, status } = template.dataset;
     for (const heading of headings) {
       const headingText = heading.textContent?.trim() || heading.id;
       heading.setAttribute('aria-label', headingText);
@@ -92,7 +107,7 @@ const webApp = {
       const tooltip = control.querySelector<HTMLElement>('.section-permalink-tooltip')!;
       link.href = `#${heading.id}`;
       const copyLabel = tooltip.textContent;
-      link.setAttribute('aria-label', russian ? `Скопировать ссылку на раздел «${headingText}»` : `Copy link to ${headingText}`);
+      link.setAttribute('aria-label', copy!.replace('{title}', () => headingText));
       let feedbackTimer: number | undefined;
 
       link.addEventListener('click', async event => {
@@ -108,9 +123,9 @@ const webApp = {
           return;
         }
 
-        tooltip.textContent = russian ? 'Скопировано' : 'Copied';
+        tooltip.textContent = copied!;
         control.dataset.copied = 'true';
-        copyStatus.textContent = russian ? `Ссылка на раздел «${headingText}» скопирована.` : `Link copied for ${headingText}.`;
+        copyStatus.textContent = status!.replace('{title}', () => headingText);
         clearTimeout(feedbackTimer);
         feedbackTimer = window.setTimeout(() => {
           tooltip.textContent = copyLabel;
@@ -123,7 +138,10 @@ const webApp = {
       if (trailingText instanceof Text) {
         const end = document.createElement('span');
         end.className = 'section-heading-end';
-        const wordStart = trailingText.data.trimEnd().lastIndexOf(' ') + 1;
+        const text = trailingText.data.trimEnd();
+        const wordStart = document.documentElement.lang === 'ja'
+          ? Math.max(0, text.length - 2)
+          : text.lastIndexOf(' ') + 1;
         end.append(trailingText.splitText(wordStart), control);
         heading.append(end);
       } else {
@@ -144,7 +162,7 @@ const webApp = {
         if (heading.getBoundingClientRect().top > offset + 2) break;
         active = heading.id;
       }
-      const next = links.find(link => link.hash === `#${active}`);
+      const next = links.find(link => decodeURIComponent(link.hash.slice(1)) === active);
       if (next === currentLink) return;
       currentLink?.removeAttribute('aria-current');
       next?.setAttribute('aria-current', 'location');

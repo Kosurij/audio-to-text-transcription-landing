@@ -18,39 +18,45 @@
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
           <rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0m-7 7v4m-3 0h6"/>
         </svg>
-        {{ tabAudio ? 'Record tab audio' : 'Start recording' }}
+        {{ tabAudio ? t.tab : t.start }}
       </button>
-      <button v-else-if="phase === 'requesting'" type="button" class="secondary" @click="cancel">Cancel</button>
+      <button v-else-if="phase === 'requesting'" type="button" class="secondary" @click="cancel">{{ t.cancel }}</button>
       <button v-else type="button" class="primary stop" :disabled="phase === 'stopping'" @click="stop">
         <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><rect x="4" y="4" width="16" height="16" rx="3"/></svg>
-        Stop recording
+        {{ t.stop }}
       </button>
       <p v-if="!error" class="note">{{ hint }}</p>
     </template>
     <template v-else>
-      <audio ref="player" aria-label="Listen to your recording" :src="url" controls preload="metadata" @loadedmetadata="checkDuration"></audio>
+      <audio ref="player" :aria-label="t.listen" :src="url" controls preload="metadata" @loadedmetadata="checkDuration"></audio>
       <div class="actions">
         <button type="button" class="secondary" :disabled="busy" @click="start">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
             <path d="M3 5v6h6M3 11a9 9 0 1 1 2.2 7"/>
           </svg>
-          Record again
+          {{ t.again }}
         </button>
         <TranscribeButton v-if="canTranscribe" type="button" class="primary" :busy="busy"
-          :progress="state.status === 'uploading' ? state.progress : undefined" label="Transcribing…" @click="transcribe" />
-        <a v-if="!canTranscribe || state.error" class="secondary" :download="recording.name" :href="url">Save audio</a>
+          :progress="state.status === 'uploading' ? state.progress : undefined" :label="t.transcribe" @click="transcribe" />
+        <a v-if="!canTranscribe || state.error" class="secondary" :download="recording.name" :href="url">{{ t.save }}</a>
       </div>
       <p v-if="info" class="note">{{ info }}</p>
-      <p v-if="state.error" role="alert" class="note">{{ state.error }}</p>
+      <p v-if="state.error" role="alert" class="note">{{ localizedError(locale, state.error, state.errorCode) }}</p>
     </template>
     <p v-if="error" class="note" role="alert">{{ error }}</p>
   </div>
 </template>
 
 <script setup>
+import { localizedError } from '../i18n/errors'
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
 import TranscribeButton from './TranscribeButton.vue'
 import { computed, onMounted, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { createMicrophoneRecorder, recordingFormat } from '../lib/microphoneRecorder.mjs'
+
+const locale = useLocale();
+const t = messages[locale].record;
 
 const props = defineProps({ state: { type: Object, required: true }, tabAudio: Boolean })
 const emit = defineEmits(['recorded', 'transcribe', 'capturing'])
@@ -72,20 +78,20 @@ const time = computed(() => {
   return [Math.floor(count / 60), count % 60].map(n => String(n).padStart(2, '0')).join(':')
 })
 const title = computed(() => ({
-  idle: props.tabAudio ? 'Record from a browser tab' : 'Speech to Text',
-  requesting: props.tabAudio ? 'Choose the tab playing your video' : 'Waiting for microphone access',
-  recording: props.tabAudio ? 'Recording tab audio' : 'Recording',
-  stopping: 'Finishing recording…',
-  review: busy.value ? (props.state.status === 'uploading' ? 'Uploading…' : 'Transcribing your recording…') : 'Your recording'
+  idle: props.tabAudio ? t.fromTab : t.title,
+  requesting: props.tabAudio ? t.choose : t.access,
+  recording: props.tabAudio ? t.capturing : t.recording,
+  stopping: t.stopWait,
+  review: busy.value ? (props.state.status === 'uploading' ? t.upload : t.processing) : t.review
 })[phase.value])
 const hint = computed(() => {
   if (props.tabAudio) {
-    if (phase.value === 'recording') return 'Play your video with sound, then stop before it repeats.'
-    return 'Choose the video tab and turn on Share tab audio. Only the sound is recorded.'
+    if (phase.value === 'recording') return t.play
+    return t.share
   }
-  if (phase.value === 'requesting') return 'Allow microphone access in your browser to start.'
-  if (phase.value === 'recording') return 'Stop when you’re done to listen back.'
-  return 'Your audio stays on this device until you click Transcribe.'
+  if (phase.value === 'requesting') return t.allow
+  if (phase.value === 'recording') return t.end
+  return t.local
 })
 
 const recorder = createMicrophoneRecorder({
@@ -111,12 +117,12 @@ const recorder = createMicrophoneRecorder({
     recording.value = file
     url.value = URL.createObjectURL(file)
     phase.value = 'review'
-    info.value = reason || ''
+    info.value = localizedError(locale, reason)
     emit('recorded', file)
   },
   onError(message) {
     resetPhase()
-    error.value = message
+    error.value = localizedError(locale, message)
   }
 })
 
@@ -157,10 +163,10 @@ function checkDuration({ target }) {
 onMounted(() => {
   const devices = navigator.mediaDevices
   supported.value = !!((props.tabAudio ? devices?.getDisplayMedia : devices?.getUserMedia) && recordingFormat(null, window.MediaRecorder))
-  if (!supported.value && props.tabAudio) error.value = 'Use Chrome on a computer to share tab audio, or choose Video file.'
+  if (!supported.value && props.tabAudio) error.value = t.chrome
   else if (!supported.value) error.value = window.isSecureContext
-    ? 'This browser can’t record audio here. Try a different browser or upload an audio file on the home page.'
-    : 'Open this page over HTTPS to use your microphone.'
+    ? t.browser
+    : t.https
   window.addEventListener('pagehide', cancel)
 })
 onBeforeUnmount(() => {

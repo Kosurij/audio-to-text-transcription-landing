@@ -2,15 +2,15 @@
   <section class="demo" id="demo">
     <div class="demo-container">
       <div class="section-header">
-        <h2 class="section-title">See it in action</h2>
-        <p class="section-subtitle">From upload to transcript in under 30 seconds</p>
+        <h2 class="section-title">{{ t.watch }}</h2>
+        <p class="section-subtitle">{{ t.watchText }}</p>
       </div>
 
       <div ref="videoContainer" class="youtube-wrapper">
         <iframe
           v-if="videoLoaded"
-          src="https://www.youtube.com/embed/Jp9s63e7xqU?autoplay=0&mute=0&controls=1&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&fs=1&cc_load_policy=0&loop=0"
-          title="Audio to Text Transcription — How It Works | Chrome Extension"
+          :src="`https://www.youtube.com/embed/Jp9s63e7xqU?autoplay=0&mute=0&controls=1&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&fs=1&cc_load_policy=0&loop=0&hl=${languages[locale].tag}`"
+          :title="t.video"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
           allowfullscreen
@@ -19,7 +19,7 @@
         ></iframe>
         <div v-else class="youtube-placeholder">
           <div class="placeholder-icon">▶</div>
-          <div class="placeholder-text">Loading video...</div>
+          <div class="placeholder-text">{{ t.loading }}</div>
         </div>
       </div>
     </div>
@@ -27,7 +27,14 @@
 </template>
 
 <script setup lang="ts">
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import { languages, type Locale } from '../i18n/locale';
 import { ref, onMounted, onBeforeUnmount } from 'vue'
+
+const props = defineProps<{ locale: Locale }>();
+const locale = useLocale(props.locale);
+const t = messages[locale].home;
 
 const videoLoaded = ref(false)
 const videoContainer = ref<HTMLElement | null>(null)

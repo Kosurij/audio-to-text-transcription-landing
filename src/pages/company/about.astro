@@ -1,23 +1,26 @@
 ---
+import { getMeta, getArticle } from '../../i18n/pages';
+import { localeFromPath } from '../../i18n/locale';
 import Layout from '../../layouts/Layout.astro';
 import NavigationBar from '../../components/NavigationBar.vue';
 import AppFooter from '../../components/AppFooter.vue';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTASection from '../../components/CTASection.vue';
-import { Content } from '../../../docs/content/about-us.md';
 
-const title = 'About Us - Audio To Text Transcription';
-const description = 'Meet the developer behind Audio to Text Transcription and learn why it was built to transcribe audio from browser tabs.';
+const locale = localeFromPath(Astro.url.pathname);
+const { Content } = await getArticle('about-us', locale);
+
+const { title, description } = getMeta(locale).about;
 ---
 
 <Layout title={title} description={description}>
-  <NavigationBar page="about" client:load />
+  <NavigationBar {locale} path={Astro.url.pathname} page="about" client:load />
   <main>
     <article class="about-story"><Content /></article>
     <div class="about-breadcrumbs"><Breadcrumbs /></div>
-    <CTASection page="about" sectionId="about-cta" client:visible />
+    <CTASection {locale} page="about" sectionId="about-cta" client:visible />
   </main>
-  <AppFooter client:visible />
+  <AppFooter {locale} client:visible />
 </Layout>
 
 <style>

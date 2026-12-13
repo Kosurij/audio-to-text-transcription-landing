@@ -3,10 +3,10 @@
     <div class="faq-container">
       <div class="section-header">
         <h2 class="section-title">
-          Frequently Asked <span class="gradient-text">Questions</span>
+          {{ t.questions }} <span class="gradient-text">{{ t.questionEnd }}</span>
         </h2>
         <p class="section-subtitle">
-          Everything you need to know about Audio To Text Transcription
+          {{ t.faqIntro }}
         </p>
       </div>
       <div class="faq-list">
@@ -36,14 +36,14 @@
       </div>
 
       <div class="faq-cta">
-        <h3 class="faq-cta-title">Still have a question?</h3>
-        <p class="faq-cta-subtitle">Can't find the answer you're looking for? We're here to help!</p>
-        <a href="/company/contact/" class="faq-cta-button">
+        <h3 class="faq-cta-title">{{ t.more }}</h3>
+        <p class="faq-cta-subtitle">{{ t.moreText }}</p>
+        <a :href="localPath('/company/contact/', locale)" class="faq-cta-button">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="M4 6H20C20.5523 6 21 6.44772 21 7V17C21 17.5523 20.5523 18 20 18H4C3.44772 18 3 17.5523 3 17V7C3 6.44772 3.44772 6 4 6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
             <path d="M3.5 7L12 13L20.5 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
           </svg>
-          <span>Contact support team</span>
+          <span>{{ t.contact }}</span>
         </a>
       </div>
     </div>
@@ -51,8 +51,15 @@
 </template>
 
 <script setup lang="ts">
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import { localPath, type Locale } from '../i18n/locale';
 import { ref } from 'vue';
-import { faqs } from '../data/landingContent';
+
+const props = defineProps<{ locale: Locale }>();
+const locale = useLocale(props.locale);
+const t = messages[locale].home;
+const faqs = messages[locale].faqs;
 
 const activeIndex = ref<number | null>(null);
 

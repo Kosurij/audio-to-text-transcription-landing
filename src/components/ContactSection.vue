@@ -2,20 +2,20 @@
   <section class="contact-section">
     <div class="contact-card">
       <div class="contact-info">
-        <h2 class="info-title">Get in touch</h2>
+        <h2 class="info-title">{{ t.get }}</h2>
         <p class="info-text">
-          Have a question, found a bug, or want to share feedback? Fill out the form and we'll get back to you.
+          {{ t.text }}
         </p>
         <a class="info-email" href="mailto:support@audio-to-text-transcription.com">
           support@audio-to-text-transcription.com
         </a>
-        <p class="info-response-time">We typically reply within 24 hours, but occasionally responses may take a couple of days.</p>
+        <p class="info-response-time">{{ t.time }}</p>
       </div>
 
       <div class="contact-form-wrapper">
         <form v-if="status === 'idle' || (status === 'submitting' && !isRetrying)" class="contact-form" novalidate @submit.prevent="handleSubmit">
           <div class="honeypot-field" aria-hidden="true">
-            <label for="contact-website">Website</label>
+            <label for="contact-website">{{ t.website }}</label>
             <input
               id="contact-website"
               v-model="form.website"
@@ -27,7 +27,7 @@
 
           <div class="form-row">
             <div class="form-field">
-              <label for="contact-name">Name</label>
+              <label for="contact-name">{{ t.name }}</label>
               <input
                 id="contact-name"
                 v-model="form.name"
@@ -41,7 +41,7 @@
             </div>
 
             <div class="form-field">
-              <label for="contact-email">Email</label>
+              <label for="contact-email">{{ t.email }}</label>
               <input
                 id="contact-email"
                 v-model="form.email"
@@ -56,7 +56,7 @@
           </div>
 
           <div class="form-field">
-            <label for="contact-subject">Subject</label>
+            <label for="contact-subject">{{ t.subject }}</label>
             <input
               id="contact-subject"
               v-model="form.subject"
@@ -70,7 +70,7 @@
           </div>
 
           <div class="form-field">
-            <label for="contact-message">Message</label>
+            <label for="contact-message">{{ t.message }}</label>
             <textarea
               id="contact-message"
               v-model="form.message"
@@ -94,22 +94,22 @@
           />
 
           <AppButton type="submit" variant="primary" :loading="status === 'submitting' && !isRetrying">
-            Send message
+            {{ t.send }}
           </AppButton>
         </form>
 
         <div v-else-if="status === 'error' || (status === 'submitting' && isRetrying)" :key="attemptId" class="error-state">
-          <p class="error-title">We couldn't send your message.</p>
-          <p class="error-text">Please try again in a moment.</p>
+          <p class="error-title">{{ t.fail }}</p>
+          <p class="error-text">{{ t.later }}</p>
           <AppButton type="button" variant="secondary" :loading="status === 'submitting' && isRetrying" @click="retry">
-            Try again
+            {{ t.retry }}
           </AppButton>
         </div>
 
         <div v-else class="success-state">
-          <p class="success-title">Thanks — your message has been sent.</p>
-          <p class="success-text">We'll get back to you as soon as we can.</p>
-          <AppButton type="button" variant="secondary" @click="reset">Send another message</AppButton>
+          <p class="success-title">{{ t.thanks }}</p>
+          <p class="success-text">{{ t.soon }}</p>
+          <AppButton type="button" variant="secondary" @click="reset">{{ t.again }}</AppButton>
         </div>
       </div>
     </div>
@@ -117,10 +117,17 @@
 </template>
 
 <script setup lang="ts">
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import type { Locale } from '../i18n/locale';
 import { ref } from 'vue'
 import { useContactForm, type ContactFormData } from '../composables/useContactForm'
 import AppButton from './AppButton.vue'
 import FileDropzone from './FileDropzone.vue'
+
+const props = defineProps<{ locale: Locale }>();
+const locale = useLocale(props.locale);
+const t = messages[locale].contact;
 
 const {
   form,
@@ -135,7 +142,7 @@ const {
   attachmentError,
   addFiles,
   removeFile,
-} = useContactForm()
+} = useContactForm(locale)
 
 const MAX_MESSAGE_LENGTH = 1000
 const isRetrying = ref(false)

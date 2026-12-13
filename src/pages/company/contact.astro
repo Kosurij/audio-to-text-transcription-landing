@@ -1,4 +1,7 @@
 ---
+import { messages } from '../../i18n/messages';
+import { getMeta } from '../../i18n/pages';
+import { localeFromPath } from '../../i18n/locale';
 import Layout from '../../layouts/Layout.astro';
 import NavigationBar from '../../components/NavigationBar.vue';
 import AppFooter from '../../components/AppFooter.vue';
@@ -6,22 +9,23 @@ import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTASection from '../../components/CTASection.vue';
 import ContactSection from '../../components/ContactSection.vue';
 
-const title = 'Contact Us - Audio To Text Transcription';
-const description = 'Get in touch with the Audio To Text Transcription team. Ask a question, report a bug, or share feedback.';
+const locale = localeFromPath(Astro.url.pathname);
+
+const { title, description, intro } = getMeta(locale).contact;
 ---
 
 <Layout title={title} description={description}>
-  <NavigationBar page="contact" client:load />
+  <NavigationBar {locale} path={Astro.url.pathname} page="contact" client:load />
   <main class="contact-page">
     <header class="contact-page-header">
-      <h1>Contact Us</h1>
-      <p>Have a question or feedback? We'd love to hear from you</p>
+      <h1>{messages[locale].sections['/company/contact/'][0]}</h1>
+      <p>{intro}</p>
     </header>
-    <ContactSection client:load />
+    <ContactSection {locale} client:load />
     <Breadcrumbs wide />
   </main>
-  <CTASection page="contact" sectionId="contact-cta" client:visible />
-  <AppFooter client:load />
+  <CTASection {locale} page="contact" sectionId="contact-cta" client:visible />
+  <AppFooter {locale} client:load />
 </Layout>
 
 <style>

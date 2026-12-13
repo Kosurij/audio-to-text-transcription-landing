@@ -1,8 +1,15 @@
+---
+import { getArticles } from '../i18n/pages';
+import { localeFromPath } from '../i18n/locale';
+const locale = localeFromPath(Astro.url.pathname);
+const t = getArticles(locale).DemoGuideSection;
+---
+
 <section class="demo-guide" aria-labelledby="demo-guide-title">
   <div class="guide-container">
     <header class="guide-heading">
-      <h2 id="demo-guide-title">How to use the online demo</h2>
-      <p>Try your recording and copy the transcript in three simple steps.</p>
+      <h2 id="demo-guide-title">{t.title}</h2>
+      <p>{t.intro}</p>
     </header>
 
     <div class="guide-row">
@@ -10,13 +17,13 @@
         <li>
           <span class="step-number" aria-hidden="true">1</span>
           <div>
-            <h3>Choose a file</h3>
-            <p>Drop an audio or video file into the demo above, or click the upload area to choose one. Files can be up to 100 MB.</p>
+            <h3>{t.file}</h3>
+            <p>{t.choose}</p>
           </div>
         </li>
       </ol>
       <figure>
-        <img src="/demo-guide/choose-file.webp" data-light-src="/demo-guide/choose-file.webp" data-dark-src="/demo-guide/choose-file.dark.webp" alt="The upload area highlighted for choosing an audio or video file." width="1774" height="887" loading="lazy" decoding="async" />
+        <img src="/demo-guide/choose-file.webp" data-light-src="/demo-guide/choose-file.webp" data-dark-src="/demo-guide/choose-file.dark.webp" alt={t.fileAlt} width="1774" height="887" loading="lazy" decoding="async" />
       </figure>
     </div>
 
@@ -25,13 +32,13 @@
         <li>
           <span class="step-number" aria-hidden="true">2</span>
           <div>
-            <h3>Click Transcribe</h3>
-            <p>Check the selected filename, then click <strong>Transcribe</strong>. Keep the page open while your recording is processed.</p>
+            <h3>{t.transcribe}</h3>
+            <p><Fragment set:html={t.wait} /></p>
           </div>
         </li>
       </ol>
       <figure>
-        <img src="/demo-guide/click-transcribe.webp" data-light-src="/demo-guide/click-transcribe.webp" data-dark-src="/demo-guide/click-transcribe.dark.webp" alt="The selected audio file with the Transcribe button highlighted." width="1774" height="887" loading="lazy" decoding="async" />
+        <img src="/demo-guide/click-transcribe.webp" data-light-src="/demo-guide/click-transcribe.webp" data-dark-src="/demo-guide/click-transcribe.dark.webp" alt={t.transcribeAlt} width="1774" height="887" loading="lazy" decoding="async" />
       </figure>
     </div>
 
@@ -40,13 +47,13 @@
         <li>
           <span class="step-number" aria-hidden="true">3</span>
           <div>
-            <h3>Copy your text</h3>
-            <p>When the transcript appears, review the text and click <strong>Copy text</strong>. Paste it into your notes or document.</p>
+            <h3>{t.copy}</h3>
+            <p><Fragment set:html={t.result} /></p>
           </div>
         </li>
       </ol>
       <figure>
-        <img src="/demo-guide/copy-transcript.webp" data-light-src="/demo-guide/copy-transcript.webp" data-dark-src="/demo-guide/copy-transcript.dark.webp" alt="Illustrated web demo result with the Copy text button highlighted above the transcript." width="1575" height="999" loading="lazy" decoding="async" />
+        <img src="/demo-guide/copy-transcript.webp" data-light-src="/demo-guide/copy-transcript.webp" data-dark-src="/demo-guide/copy-transcript.dark.webp" alt={t.resultAlt} width="1575" height="999" loading="lazy" decoding="async" />
       </figure>
     </div>
 

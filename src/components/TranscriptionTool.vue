@@ -1,10 +1,10 @@
 <template>
-  <UploadRecordSection :mode="inputMode" :title-id="titleId" :page="page">
+  <UploadRecordSection :locale="locale" :mode="inputMode" :title-id="titleId" :page="page">
     <template v-if="platform" #source="{ state, busy }">
-      <div class="source" role="group" :aria-label="podcast ? 'Podcast source' : 'Video source'">
+      <div class="source" role="group" :aria-label="podcast ? t.podcastSource : t.videoSource">
         <button v-for="useLink in [true, false]" :key="String(useLink)" type="button"
           :aria-pressed="useLink === linkMode" :disabled="busy || capturing"
-          @click="changeSource(useLink, state.file)">{{ useLink ? platform + ' link' : podcast ? 'Audio file' : 'Video file' }}</button>
+          @click="changeSource(useLink, state.file)">{{ useLink ? sourceLabel : podcast ? t.audio : t.video }}</button>
       </div>
     </template>
     <template v-if="inputMode === 'microphone'" #recorder="{ state, select, submit }">
@@ -15,17 +15,17 @@
       <MicrophoneRecorder v-else :state="state" @recorded="select" @transcribe="submit" />
     </template>
     <template v-if="platform || page === 'mp4_to_text'" #transcript="{ text, file }">
-      <TranscriptSearch :text="text" :video="linkMode || podcast ? undefined : file" />
+      <TranscriptSearch :text="text" :video="linkMode || podcast ? undefined : file ?? undefined" />
     </template>
     <template #banner="{ mpegExtensionOption }">
-      <aside class="extension-banner" :class="{ 'extension-banner--mpeg': mpegExtensionOption }" aria-label="Chrome extension">
+      <aside class="extension-banner" :class="{ 'extension-banner--mpeg': mpegExtensionOption }" :aria-label="t.extension">
         <div class="extension-banner-icon" aria-hidden="true"><Logo /></div>
         <div aria-live="polite" aria-atomic="true">
           <p class="extension-banner-title">
-            {{ mpegExtensionOption ? 'Use the Chrome extension for this MPEG' : 'Transcribe audio and video on any site' }}
+            {{ mpegExtensionOption ? t.mpeg : t.banner }}
           </p>
           <p class="extension-banner-description">
-            {{ mpegExtensionOption ? 'Upload MPEG files up to 500 MB in the extension.' : mode === 'microphone' ? 'Record a Chrome tab and your microphone together.' : 'Record audio from Chrome tabs or your microphone.' }}
+            {{ mpegExtensionOption ? t.large : mode === 'microphone' ? t.both : t.record }}
           </p>
         </div>
         <InstallButton
@@ -35,7 +35,7 @@
           variant="outline"
           :show-icon="false"
         >
-          Add to Chrome
+          {{ t.install }}
         </InstallButton>
       </aside>
     </template>
@@ -43,6 +43,9 @@
 </template>
 
 <script setup lang="ts">
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import type { Locale } from '../i18n/locale';
 import { computed, defineAsyncComponent, ref } from 'vue'
 import InstallButton from './InstallButton.vue'
 import Logo from './Logo.vue'
@@ -53,7 +56,10 @@ import MicrophoneRecorder from './MicrophoneRecorder.vue'
 
 const TranscriptSearch = defineAsyncComponent(() => import('./TranscriptSearch.vue'))
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ page: string; mode: 'audio' | 'video' | 'microphone'; titleId: string }>()
+const props = defineProps<{ locale: Locale; page: string; mode: 'audio' | 'video' | 'microphone'; titleId: string }>()
+const locale = useLocale(props.locale);
+const { ui } = messages[locale];
+const t = messages[locale].tool;
 const platforms: Record<string, string> = {
   podcast_transcript: 'Podcast',
   instagram_transcript: 'Instagram',
@@ -63,13 +69,14 @@ const platforms: Record<string, string> = {
 }
 const platform = computed(() => platforms[props.page] || '')
 const podcast = props.page === 'podcast_transcript'
+const sourceLabel = computed(() => podcast ? ui.podcastLink : ui.platformLink.replace('{platform}', platform.value))
 const linkMode = ref(Boolean(platform.value))
 const capturing = ref(false)
 const inputMode = computed(() => linkMode.value ? 'microphone' : props.mode)
 
 function changeSource(useLink: boolean, file: File | null) {
   if (useLink === linkMode.value || capturing.value) return
-  if (file && !window.confirm('Switching clears the current file and transcript from this page. Continue?')) return
+  if (file && !window.confirm(t.confirm)) return
   linkMode.value = useLink
 }
 </script>

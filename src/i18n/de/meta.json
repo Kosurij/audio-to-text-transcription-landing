@@ -1,0 +1,83 @@
+{
+  "home": {
+    "title": "Audio transkribieren – Audio in Text umwandeln",
+    "description": "Wandle Audio und Video online kostenlos in Text um. Lade eine Datei hoch oder nimm in der Chrome-Erweiterung den Ton von Mikrofon und Browser-Tab auf."
+  },
+  "welcome": {
+    "title": "Willkommen – Audio To Text Transcription",
+    "description": "So richtest du Audio To Text Transcription in Chrome ein und startest deine erste Transkription."
+  },
+  "uninstall": {
+    "title": "Deinstallation – Audio To Text Transcription",
+    "description": "Schade, dass du gehst. Sag uns bitte, warum du die Erweiterung deinstallierst."
+  },
+  "voice-memos-to-text": {
+    "alt": "Transkript einer gesprochenen Erinnerung mit der Schaltfläche „Text kopieren“.",
+    "title": "Sprachmemo in Text umwandeln – iPhone, Android und Mac",
+    "heading": "So wandelst du eine Sprachmemo in Text um",
+    "description": "Lade M4A, MP3 oder WAV bis 100 MB kostenlos hoch oder kopiere das Transkript direkt von deinem iPhone, Android-Handy oder Mac."
+  },
+  "speech-to-text": {
+    "alt": "Mikrofon und Schaltfläche „Aufnahme starten“ für die Spracheingabe.",
+    "title": "Sprache in Text umwandeln – online kostenlos diktieren",
+    "heading": "So wandelst du gesprochene Sprache in Text um",
+    "description": "Diktiere im Browser, hör dir deine Aufnahme an und kopiere den Text in eine E-Mail oder Notiz. Kostenlos und ohne Anmeldung."
+  },
+  "mp4-to-text": {
+    "alt": "Ein hervorgehobener Satz im Transkript eines MP4-Videos.",
+    "title": "MP4 transkribieren – Video in Text umwandeln und durchsuchen",
+    "heading": "So wandelst du eine MP4-Datei in Text um",
+    "description": "Transkribiere MP4-Dateien bis 500 MB direkt im Browser. Spiele dein Video ab, suche einen Satz und kopiere ihn, ohne das Video in MP3 umzuwandeln."
+  },
+  "tiktok-transcript": {
+    "alt": "Im TikTok-Transkript von BBC Learning English ist der erste Treffer für „work“ markiert.",
+    "title": "TikTok-Transkript – Text aus einem Video kopieren",
+    "heading": "So erstellst du ein TikTok-Transkript",
+    "description": "Füge einen öffentlichen TikTok-Link ein, lade eine Datei hoch oder nimm Tab-Audio auf. Durchsuche das Transkript und kopiere einzelne Sätze oder den ganzen Text."
+  },
+  "podcast-transcript": {
+    "alt": "Ein markiertes Zitat bei 6:10 im vollständigen Podcast-Transkript.",
+    "title": "Podcast transkribieren und Zitate finden",
+    "heading": "So findest oder erstellst du ein Podcast-Transkript",
+    "description": "Durchsuche ein veröffentlichtes Transkript über einen Buzzsprout-Link oder einen öffentlichen RSS-Feed. Du kannst auch deine eigene Audiodatei transkribieren."
+  },
+  "instagram-transcript": {
+    "alt": "Ein markierter Satz im Transkript eines Instagram-Videos.",
+    "title": "Instagram-Reel transkribieren – per Link oder Videodatei",
+    "heading": "So transkribierst du ein Instagram-Video",
+    "description": "Transkribiere ein öffentliches Reel per Link, lade eine Datei hoch oder nimm den Tab-Ton auf. Suche und kopiere einen Satz oder das vollständige Transkript."
+  },
+  "youtube-video-transcript": {
+    "alt": "Eine Textstelle in einer Englischlektion suchen und den Link zur Zeitmarke 5:37 kopieren.",
+    "title": "YouTube-Transkript lesen und kopieren",
+    "heading": "So kannst du ein YouTube-Video transkribieren",
+    "description": "Rufe mit einem YouTube-Link das verfügbare Transkript ab und kopiere es. Finde Zitate, teile Zeitmarken oder lade eine aufgezeichnete Lektion kostenlos hoch."
+  },
+  "video-to-text": {
+    "title": "Video transkribieren – online kostenlos in Text umwandeln",
+    "description": "Lade MP4, MOV, WebM oder M4V bis 500 MB oder MPEG bis 100 MB hoch. Wandle gesprochene Sprache kostenlos in Text um und kopiere das Transkript.",
+    "alt": "Beispieltranskript eines Videos mit der Schaltfläche „Text kopieren“ in Audio To Text Transcription.",
+    "heading": "So transkribierst du ein Video"
+  },
+  "terms": {
+    "title": "Nutzungsbedingungen – Audio To Text Transcription",
+    "description": "Nutzungsbedingungen für Audio To Text Transcription, betrieben von Kobaltstack LLC."
+  },
+  "privacy": {
+    "title": "Datenschutzerklärung – Audio To Text Transcription",
+    "description": "So erhebt, verwendet und schützt Audio To Text Transcription deine Daten."
+  },
+  "refund": {
+    "title": "Erstattungsbedingungen – Audio To Text Transcription",
+    "description": "Informationen zur 14-tägigen Geld-zurück-Garantie und zu Erstattungen bei Audio To Text Transcription."
+  },
+  "about": {
+    "title": "Über uns – Audio To Text Transcription",
+    "description": "Lerne den Entwickler von Audio To Text Transcription kennen und erfahre, wie die Idee entstand, den Ton von Browser-Tabs zu transkribieren."
+  },
+  "contact": {
+    "title": "Kontakt – Audio To Text Transcription",
+    "description": "Kontaktiere das Team von Audio To Text Transcription, wenn du eine Frage hast, einen Fehler melden oder uns Feedback geben möchtest.",
+    "intro": "Hast du eine Frage oder Feedback? Schreib uns gerne."
+  }
+}

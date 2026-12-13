@@ -1,3 +1,5 @@
+import { messages } from '../i18n/messages'
+import type { Locale } from '../i18n/locale'
 import { reactive, ref, type Ref } from 'vue'
 
 export interface ContactFormData {
@@ -45,7 +47,8 @@ const emptyErrors = (): ContactFormData => ({
   message: '',
 })
 
-export function useContactForm() {
+export function useContactForm(locale: Locale = 'en') {
+  const { ui } = messages[locale]
   const form = reactive<ContactFormValues>({ ...emptyFormData(), website: '', attachments: [] })
   const touched = reactive(emptyTouched())
   const errors = reactive<ContactFormData>(emptyErrors())
@@ -54,8 +57,8 @@ export function useContactForm() {
 
   const fieldError = (field: keyof ContactFormData): string => {
     const value = form[field].trim()
-    if (!value) return 'This field is required'
-    if (field === 'email' && !EMAIL_PATTERN.test(value)) return 'Enter a valid email address'
+    if (!value) return ui.required
+    if (field === 'email' && !EMAIL_PATTERN.test(value)) return ui.email
     return ''
   }
 
@@ -85,15 +88,15 @@ export function useContactForm() {
   const addFiles = (files: File[]) => {
     for (const file of files) {
       if (form.attachments.length >= MAX_ATTACHMENTS) {
-        attachmentError.value = `You can attach up to ${MAX_ATTACHMENTS} files`
+        attachmentError.value = ui.attachLimit.replace('{count}', String(MAX_ATTACHMENTS))
         return
       }
       if (file.size > MAX_ATTACHMENT_SIZE) {
-        attachmentError.value = `${file.name} is larger than ${MAX_ATTACHMENT_SIZE / 1024 / 1024} MB`
+        attachmentError.value = ui.attachSize.replace('{name}', () => file.name).replace('{size}', String(MAX_ATTACHMENT_SIZE / 1024 / 1024))
         return
       }
       if (!isAllowedAttachmentType(file.type)) {
-        attachmentError.value = `${file.name} is not an image or PDF`
+        attachmentError.value = ui.attachType.replace('{name}', () => file.name)
         return
       }
       form.attachments.push(file)

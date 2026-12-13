@@ -1,26 +1,5 @@
 ---
-import TranscriptionToolLayout from '../../layouts/TranscriptionToolLayout.astro';
-import { Content, rawContent } from '../../../docs/content/speech-to-text.md';
-
-const sections = Array.from(
-  rawContent().matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g),
-  ([, slug, text]) => ({ slug, text })
-);
-const image = {
-  src: '/og-speech-to-text.jpg',
-  type: 'image/jpeg',
-  width: 1200,
-  height: 630,
-  alt: 'Speech to Text microphone recorder with the Start recording button.'
-};
+import Guide from '../../components/Guide.astro';
 ---
 
-<TranscriptionToolLayout
-  mode="microphone"
-  title="Speech to Text Online – Free Microphone Dictation"
-  heading="How to convert speech to text"
-  description="Record your voice in your browser, listen back and copy the transcript into an email or note. Try speech to text free without signing up."
-  {image} {sections}
->
-  <Content />
-</TranscriptionToolLayout>
+<Guide slug="speech-to-text" mode="microphone" />

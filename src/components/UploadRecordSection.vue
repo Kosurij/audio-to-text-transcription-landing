@@ -3,13 +3,13 @@
   <section id="try-transcription" class="preview-section" :class="{ 'preview-section--embedded': mode !== 'all' }" :aria-labelledby="titleId">
     <div class="preview-container">
       <div v-if="mode === 'all'" class="section-heading">
-        <h2 id="preview-title">Turn your audio into text</h2>
-        <p>Try it free. No account or installation needed.</p>
+        <h2 id="preview-title">{{ t.title }}</h2>
+        <p>{{ t.intro }}</p>
       </div>
 
       <div class="preview-panel ym-hide-content">
         <div class="preview-content" :class="{ 'has-source-switch': !!$slots.source }">
-        <noscript>Enable JavaScript to use this tool.</noscript>
+        <noscript>{{ t.js }}</noscript>
         <slot name="source" :state="state" :busy="busy" />
         <slot v-if="mode === 'microphone'" name="recorder" :state="state" :select="select" :submit="submit" />
         <form v-else @submit.prevent="submit" :aria-busy="busy">
@@ -21,17 +21,17 @@
                 <span class="drop-heading">{{ dropHeading }}</span>
                 <span class="primary-link choose-file">{{ filePickerLabel }}</span>
                 <span v-if="mode === 'video' && extensions.length" id="preview-file-limits" class="size-badge video-limits">
-                  <span v-if="videoFormats">{{ videoFormats }} up to {{ videoMaxSize }} MB</span>
+                  <span v-if="videoFormats">{{ videoFormats }} {{ t.upTo }} {{ videoMaxSize }} {{ t.unit }}</span>
                   <span v-if="extensions.includes('mpeg')" class="mpeg-limit" :class="{ 'mpeg-limit--active': mpegExtensionOption }">
-                    MPEG up to {{ mpegMaxSize }} MB
+                    MPEG {{ t.upTo }} {{ mpegMaxSize }} {{ t.unit }}
                   </span>
                 </span>
                 <span v-else id="preview-file-limits" class="size-badge">
-                  <template v-if="mode === 'audio' && commonFormats">{{ commonFormats }} · </template>Max {{ maxSize }} MB
+                  <template v-if="mode === 'audio' && commonFormats">{{ commonFormats }} · </template>{{ t.max }} {{ maxSize }} {{ t.unit }}
                 </span>
               </button>
               <div class="file-pane selected-pane" :inert="!state.file" :aria-hidden="state.file ? undefined : 'true'">
-                <button class="remove-file" type="button" :disabled="busy" aria-label="Remove file" @click="remove">
+                <button class="remove-file" type="button" :disabled="busy" :aria-label="t.remove" @click="remove">
                   <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path stroke-linecap="round" d="m6 6 12 12M6 18 18 6" /></svg>
                 </button>
                 <div class="file-summary">
@@ -46,18 +46,18 @@
                 </div>
                 <div class="file-actions">
                   <span class="sr-only" role="status">{{ processingMessage }}</span>
-                  <span v-if="state.status === 'uploading'" class="sr-only" role="progressbar" aria-label="File upload progress" :aria-valuenow="state.progress"></span>
+                  <span v-if="state.status === 'uploading'" class="sr-only" role="progressbar" :aria-label="t.progress" :aria-valuenow="state.progress"></span>
                   <div v-if="state.errorCode === 'DAILY_PREVIEW_LIMIT'" class="demo-limit" role="status">
-                    <p class="limit-heading">Keep transcribing in Chrome</p>
-                    <p class="limit-description">You’ve reached the free demo limit. Continue in the Chrome extension.</p>
-                    <a v-bind="limitStoreLink" target="_blank" rel="noopener noreferrer" class="extension-cta limit-cta" @click="track('preview_limit_extension_click')"><span class="cta-label">Add to Chrome</span></a>
+                    <p class="limit-heading">{{ t.limit }}</p>
+                    <p class="limit-description">{{ t.limitText }}</p>
+                    <a v-bind="limitStoreLink" target="_blank" rel="noopener noreferrer" class="extension-cta limit-cta" @click="track('preview_limit_extension_click')"><span class="cta-label">{{ t.add }}</span></a>
                   </div>
                   <template v-else-if="state.error && state.file">
-                    <p class="error-message" role="alert"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v6m0 3v1"/></svg><span>{{ state.error }}</span></p>
-                    <button v-if="state.errorCode === 'PREVIEW_TOOLS_LOAD_FAILED'" class="retry-button" type="button" @click="reloadPage">Reload page</button>
-                    <button v-else class="retry-button" type="submit">Try again</button>
+                    <p class="error-message" role="alert"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v6m0 3v1"/></svg><span>{{ localizedError(locale, state.error, state.errorCode) }}</span></p>
+                    <button v-if="state.errorCode === 'PREVIEW_TOOLS_LOAD_FAILED'" class="retry-button" type="button" @click="reloadPage">{{ t.reload }}</button>
+                    <button v-else class="retry-button" type="submit">{{ t.retry }}</button>
                   </template>
-                  <span v-else-if="state.result" class="success-status" role="status">✓ Transcript ready</span>
+                  <span v-else-if="state.result" class="success-status" role="status">✓ {{ t.ready }}</span>
                   <TranscribeButton v-else class="primary-link transcribe-button" type="submit"
                     :busy="busy || readingDuration" :label="processingMessage"
                     :progress="state.status === 'uploading' ? state.progress : undefined" />
@@ -66,33 +66,33 @@
             </div>
           </div>
           <p v-if="mpegExtensionOption && $slots.banner" class="mpeg-alternative">
-            You can also export your video as MP4 and upload it here.
+            {{ t.mpeg }}
           </p>
-          <p v-else-if="state.error && !state.file" class="error-message validation-error" role="alert">{{ state.error }}</p>
+          <p v-else-if="state.error && !state.file" class="error-message validation-error" role="alert">{{ localizedError(locale, state.error, state.errorCode) }}</p>
         </form>
 
-        <div v-if="state.result" class="result" role="region" aria-label="Transcript">
+        <div v-if="state.result" class="result" role="region" :aria-label="t.transcript">
           <div class="result-heading">
-            <div class="result-actions"><button type="button" @click="copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>{{ actionStatus ? 'Copied!' : 'Copy text' }}</button></div>
+            <div class="result-actions"><button type="button" @click="copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>{{ actionStatus ? t.copied : t.copy }}</button></div>
           </div>
           <slot name="transcript" :text="state.result.text" :file="state.file">
-            <div class="transcript-scroll" tabindex="0" role="region" aria-label="Transcript text"><p class="transcript-text">{{ state.result.text }}</p></div>
+            <div class="transcript-scroll" tabindex="0" role="region" :aria-label="t.text"><p class="transcript-text">{{ state.result.text }}</p></div>
           </slot>
           <Teleport to="body"><div class="copy-notification" :class="{'is-visible': actionStatus}" role="status" aria-live="polite" aria-atomic="true"><span v-if="actionStatus"><span aria-hidden="true">✓</span> {{ actionStatus }}</span></div></Teleport>
-          <p v-if="copyError" class="small-note" role="alert">Select the transcript above to copy it. Your browser could not access the clipboard.</p>
+          <p v-if="copyError" class="small-note" role="alert">{{ t.manual }}</p>
           <div class="complete-note">
             <div class="extension-copy">
-              <p class="extension-title">Do more with your transcript</p>
+              <p class="extension-title">{{ t.more }}</p>
               <ul class="extension-benefits">
-                <li>Edit your transcript</li>
-                <li>Transcribe in the background and get an email when it’s ready</li>
-                <li>Download your transcript as a file</li>
-                <li>Get an AI summary of your recording</li>
-                <li>See your past transcripts</li>
-                <li>Get automatic timestamps</li>
+                <li>{{ t.edit }}</li>
+                <li>{{ t.background }}</li>
+                <li>{{ t.download }}</li>
+                <li>{{ t.summary }}</li>
+                <li>{{ t.history }}</li>
+                <li>{{ t.times }}</li>
               </ul>
             </div>
-            <a v-bind="resultStoreLink" target="_blank" rel="noopener noreferrer" class="extension-cta" @click="track('preview_extension_click')"><span class="cta-label">Add to Chrome</span></a>
+            <a v-bind="resultStoreLink" target="_blank" rel="noopener noreferrer" class="extension-cta" @click="track('preview_extension_click')"><span class="cta-label">{{ t.add }}</span></a>
           </div>
         </div>
         </div>
@@ -103,21 +103,29 @@
 </template>
 
 <script setup>
+import { localizedError } from '../i18n/errors'
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
 import TranscribeButton from './TranscribeButton.vue'
 import {computed,onMounted,onBeforeUnmount,reactive,ref,watch,nextTick} from 'vue'
 import {createPreviewController,getMpegPreviewFileLimit,getPreviewExtensions,initialPreviewState,previewFileDefaults,videoPreviewMaxBytes} from '../lib/transcriptionPreview.mjs'
 import {storeInstallLink} from '../lib/storeInstall'
+
 const props = defineProps({
+  locale: String,
   mode: { type: String, default: 'all' },
   titleId: { type: String, default: 'preview-title' },
   page: { type: String, default: 'home' },
 })
+const locale = useLocale(props.locale)
+const { ui } = messages[locale];
+const t = messages[locale].upload;
 const state=reactive(initialPreviewState())
 const controller=createPreviewController({ state, get mode() { return props.mode } })
 const dropArea=ref(null)
 const fileInput=ref(null), dragging=ref(false), actionStatus=ref(''),copyError=ref(false)
 const duration=ref(null), readingDuration=ref(false)
-const lastFile=ref(null), lastDuration=ref('Duration unavailable')
+const lastFile=ref(null), lastDuration=ref(t.unknown)
 watch(() => props.mode, () => {
   if (state.file || state.error) controller.select(null)
   lastFile.value = null
@@ -128,10 +136,10 @@ const fileExtension=computed(()=>displayFile.value?.name.split('.').pop().toUppe
 const shownDuration=computed(()=>state.file ? durationLabel.value : lastDuration.value)
 let notificationTimer
 const durationLabel=computed(()=>{
-  if(readingDuration.value) return 'Reading duration…'
-  if(duration.value===null) return 'Duration unavailable'
+  if(readingDuration.value) return t.duration
+  if(duration.value===null) return t.unknown
   const seconds=Math.round(duration.value)
-  return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')} min`
+  return `${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')} ${ui.min}`
 })
 watch(()=>state.file,(file,previous,onCleanup)=>{
   clearTimeout(notificationTimer);actionStatus.value='';copyError.value=false
@@ -160,10 +168,10 @@ watch(()=>state.file,(file,previous,onCleanup)=>{
 })
 const busy = computed(() => controller.busy)
 const processingMessage = computed(() => {
-  if (state.status === 'preparing') return 'Extracting audio…'
-  if (state.status === 'uploading') return 'Uploading…'
-  if (state.status === 'processing') return 'Transcribing…'
-  return state.file && readingDuration.value ? 'Reading file…' : ''
+  if (state.status === 'preparing') return t.extract
+  if (state.status === 'uploading') return t.upload
+  if (state.status === 'processing') return t.transcribing
+  return state.file && readingDuration.value ? t.reading : ''
 })
 const canChoose=computed(()=>!busy.value)
 const maxSize=computed(()=>Math.round((state.config?.maxFileBytes||previewFileDefaults.maxFileBytes)/1024/1024))
@@ -177,25 +185,25 @@ const videoFormats = computed(() => extensions.value
   .map(extension => extension === 'webm' ? 'WebM' : extension.toUpperCase())
   .join(', '))
 const fileLabels = {
-  all: { dropHeading: 'Drop your audio or video here', filePickerLabel: 'Choose a file' },
-  video: { dropHeading: 'Drop your video here', filePickerLabel: 'Choose a video' },
-  audio: { dropHeading: props.page === 'podcast_transcript' ? 'Upload your own episode' : 'Drop your voice memo here', filePickerLabel: 'Choose a recording' },
+  all: { dropHeading: t.all, filePickerLabel: t.pick },
+  video: { dropHeading: t.video, filePickerLabel: t.pickVideo },
+  audio: { dropHeading: props.page === 'podcast_transcript' ? t.podcast : t.audio, filePickerLabel: t.pickAudio },
 }
 const dropHeading = computed(() => fileLabels[props.mode]?.dropHeading)
 const filePickerLabel = computed(() => fileLabels[props.mode]?.filePickerLabel)
-const resultStoreLink = storeInstallLink('preview_result', props.page, 'referral')
-const limitStoreLink = storeInstallLink('preview_limit', props.page, 'referral')
+const resultStoreLink = storeInstallLink('preview_result', props.page, 'referral', locale)
+const limitStoreLink = storeInstallLink('preview_limit', props.page, 'referral', locale)
 const mpegExtensionOption = computed(() => state.errorCode === 'MPEG_EXTENSION_OPTION')
 function track(event) { try { if(typeof window.ym==='function') window.ym(105283733,'reachGoal',event) } catch { /* Analytics must never interrupt transcription. */ } }
 function select(file) { controller.select(file); if(state.file) track('preview_file_selected') }
 function choose(event) { const file=event.target.files?.[0];if(file)select(file);event.target.value='' }
-function drop(event) { dragging.value=false; if(canChoose.value && !state.file) { if(event.dataTransfer.files.length!==1) {state.errorCode='';state.error='Choose one file at a time.';return} select(event.dataTransfer.files[0]) } }
+function drop(event) { dragging.value=false; if(canChoose.value && !state.file) { if(event.dataTransfer.files.length!==1) {state.errorCode='SINGLE_FILE';state.error=t.single;return} select(event.dataTransfer.files[0]) } }
 function openFileDialog() { if(canChoose.value && !state.file) fileInput.value?.click() }
 function reloadPage() { window.location.reload() }
 async function remove() { if(busy.value)return;lastDuration.value=durationLabel.value;controller.select(null);await nextTick();dropArea.value?.focus({preventScroll:true}) }
 async function submit() { if(busy.value||readingDuration.value||!state.file)return; track('preview_started');await controller.submit();track(state.status==='success'?'preview_succeeded':'preview_failed') }
-function formatSize(bytes) {return bytes<1024*1024?`${Math.ceil(bytes/1024)} KB`:`${(bytes/1024/1024).toFixed(1)} MB`}
-async function copy() {const copiedResult=state.result;if(!copiedResult)return;copyError.value=false;actionStatus.value='';try {await navigator.clipboard.writeText(copiedResult.text);if(state.result!==copiedResult)return;clearTimeout(notificationTimer);actionStatus.value='Transcript copied to clipboard';notificationTimer=setTimeout(()=>{actionStatus.value=''},3000);track('preview_copy')}catch{if(state.result===copiedResult)copyError.value=true}}
+function formatSize(bytes) {return bytes<1024*1024?`${Math.ceil(bytes/1024)} ${ui.kb}`:`${(bytes/1024/1024).toFixed(1)} ${t.unit}`}
+async function copy() {const copiedResult=state.result;if(!copiedResult)return;copyError.value=false;actionStatus.value='';try {await navigator.clipboard.writeText(copiedResult.text);if(state.result!==copiedResult)return;clearTimeout(notificationTimer);actionStatus.value=t.success;notificationTimer=setTimeout(()=>{actionStatus.value=''},3000);track('preview_copy')}catch{if(state.result===copiedResult)copyError.value=true}}
 onMounted(()=>controller.init())
 onBeforeUnmount(()=>{controller.dispose();clearTimeout(notificationTimer)})
 </script>

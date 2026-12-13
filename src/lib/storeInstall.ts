@@ -1,7 +1,10 @@
+import { languages, type Locale } from '../i18n/locale';
+
 const listing = 'https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=en';
 
-export function storeInstallLink(placement: string, page = 'home', medium = 'cpc') {
+export function storeInstallLink(placement: string, page = 'home', medium = 'cpc', locale: Locale = 'en') {
   const url = new URL(listing);
+  url.searchParams.set('hl', languages[locale].tag);
   url.searchParams.set('utm_source', 'site');
   url.searchParams.set('utm_medium', medium);
   url.searchParams.set('utm_campaign', `install_${page}`);

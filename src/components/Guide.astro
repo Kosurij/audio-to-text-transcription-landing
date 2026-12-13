@@ -1,0 +1,24 @@
+---
+import TranscriptionToolLayout from '../layouts/TranscriptionToolLayout.astro';
+import { localeFromPath } from '../i18n/locale';
+import { getArticle, getMeta, type ToolSlug } from '../i18n/pages';
+
+interface Props {
+  slug: ToolSlug;
+  mode: 'audio' | 'microphone' | 'video';
+}
+
+const { slug, mode } = Astro.props;
+const locale = localeFromPath(Astro.url.pathname);
+const { title, description, heading, alt } = getMeta(locale)[slug];
+const { Content, rawContent, getHeadings } = await getArticle(slug, locale);
+// Most guides use explicit IDs to keep existing deep links stable.
+const explicit = Array.from(rawContent().matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g),
+  ([, slug, text]) => ({ slug, text }));
+const sections = explicit.length ? explicit : (await getHeadings()).filter(({ depth }) => depth === 2);
+const image = { src: `/og-${slug}.jpg`, type: 'image/jpeg', width: 1200, height: 630, alt };
+---
+
+<TranscriptionToolLayout {mode} {title} {heading} {description} {image} {sections}>
+  <Content />
+</TranscriptionToolLayout>

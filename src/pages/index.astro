@@ -1,4 +1,6 @@
 ---
+import { getMeta } from '../i18n/pages';
+import { localeFromPath } from '../i18n/locale';
 import Layout from '../layouts/Layout.astro';
 import NavigationBar from '../components/NavigationBar.vue';
 import HeroSection from '../components/HeroSection.vue';
@@ -14,25 +16,26 @@ import FAQSection from '../components/FAQSection.vue';
 import CTASection from '../components/CTASection.vue';
 import AppFooter from '../components/AppFooter.vue';
 
-const title = 'Audio to Text Converter';
-const description = 'An audio to text converter lets you transcribe audio and video files to text or record microphone and browser audio. Works online right in your browser.';
+const locale = localeFromPath(Astro.url.pathname);
+
+const { title, description } = getMeta(locale).home;
 ---
 
 <Layout title={title} description={description}>
-  <NavigationBar page="home" client:load />
+  <NavigationBar {locale} path={Astro.url.pathname} page="home" client:load />
   <main class="landing-page">
-    <HeroSection client:load />
-    <UploadRecordSection client:load />
+    <HeroSection {locale} client:load />
+    <UploadRecordSection {locale} client:load />
     <DemoGuideSection />
     <TranscriptionUsesSection />
-    <BenefitsSection client:visible />
-    <HowItWorksSection />
-    <DemoSection client:visible />
-    <TestimonialsSection client:visible />
-    <PricingSection client:visible />
-    <FAQSection client:visible />
-    <CTASection client:visible />
-    <AppFooter client:visible />
+    <BenefitsSection {locale} client:visible />
+    <HowItWorksSection {locale} />
+    <DemoSection {locale} client:visible />
+    <TestimonialsSection {locale} client:visible />
+    <PricingSection {locale} client:visible />
+    <FAQSection {locale} client:visible />
+    <CTASection {locale} client:visible />
+    <AppFooter {locale} client:visible />
   </main>
 </Layout>
 

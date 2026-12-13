@@ -10,7 +10,7 @@
             <span class="footer-logo-text">Audio To Text Transcription</span>
           </div>
           <p class="footer-tagline">
-            Chrome extension for instant audio transcription. Powered by AI.
+            {{ t.tagline }}
           </p>
           <div class="footer-badges">
             <a
@@ -22,7 +22,7 @@
               <img
                 class="ph-badge-light"
                 src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1062809&theme=light"
-                alt="Audio To Text Transcription - Instantly transcribe audio to text — right in your browser | Product Hunt"
+                :alt="t.productHunt"
                 width="250"
                 height="54"
                 loading="lazy"
@@ -30,7 +30,7 @@
               <img
                 class="ph-badge-dark"
                 src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1062809&theme=dark"
-                alt="Audio To Text Transcription - Instantly transcribe audio to text — right in your browser | Product Hunt"
+                :alt="t.productHunt"
                 width="250"
                 height="54"
                 loading="lazy"
@@ -44,7 +44,7 @@
             >
               <img
                 src="https://www.nxgntools.com/api/embed/audio-to-text-transcription?type=PLACED_3RD_ON"
-                alt="Placed 3rd on NxGn Tools"
+                :alt="t.award"
                 width="180"
                 height="48"
                 loading="lazy"
@@ -55,14 +55,14 @@
 
         <!-- Колонка 2: Product -->
         <div class="footer-col">
-          <h3 class="footer-col-title">Product</h3>
+          <h3 class="footer-col-title">{{ t.product }}</h3>
           <ul class="footer-links">
-            <li><a href="/#try-transcription">Demo</a></li>
-            <li><a href="/#features">Features</a></li>
-            <li><a href="/#how-it-works">How it works</a></li>
-            <li><a href="/#testimonials">Reviews</a></li>
-            <li><a href="/#pricing">Pricing</a></li>
-            <li><a href="/#faq">FAQ</a></li>
+            <li><a :href="home + '#try-transcription'">{{ t.demo }}</a></li>
+            <li><a :href="home + '#features'">{{ t.features }}</a></li>
+            <li><a :href="home + '#how-it-works'">{{ t.how }}</a></li>
+            <li><a :href="home + '#testimonials'">{{ t.reviews }}</a></li>
+            <li><a :href="home + '#pricing'">{{ t.pricing }}</a></li>
+            <li><a :href="home + '#faq'">{{ t.faq }}</a></li>
           </ul>
         </div>
 
@@ -78,7 +78,7 @@
       </div>
 
       <div class="footer-bottom">
-        <p class="footer-copyright">© {{ currentYear }} Audio to Text Transcription. All rights reserved.</p>
+        <p class="footer-copyright">© {{ currentYear }} Audio to Text Transcription. {{ ui.allRights }}</p>
         <div class="footer-entity">
           <p class="footer-entity-line">Kobaltstack LLC</p>
           <p class="footer-entity-line">447 Broadway, 2nd Floor, 3436, New York, NY 10013, New York, US</p>
@@ -92,9 +92,20 @@
 </template>
 
 <script setup lang="ts">
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import type { Locale } from '../i18n/locale';
 import Logo from './Logo.vue';
-import { siteSections } from '../data/siteSections';
+import { localPath } from '../i18n/locale';
+import { getSections } from '../data/siteSections';
+
+const props = defineProps<{ locale: Locale }>();
+const locale = useLocale(props.locale);
+const { ui } = messages[locale];
+const t = messages[locale].shared;
 // <Logo /> без prop compact — размер иконки будет 32px (vs 40px в старом AppFooter с compact=true)
+const siteSections = getSections(locale);
+const home = localPath('/', locale);
 const currentYear = new Date().getFullYear();
 </script>
 
@@ -243,14 +254,26 @@ html[data-theme='dark'] .footer-badge img.ph-badge-dark {
   margin: 0;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .footer-main {
-    grid-template-columns: 1fr 1fr;
-    gap: 32px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
   }
 
   .footer-brand {
     grid-column: 1 / -1;
+  }
+
+  .footer-links {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 32px;
   }
 }
 

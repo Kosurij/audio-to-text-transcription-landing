@@ -1,0 +1,443 @@
+{
+  "home": {
+    "badge": "Reconhecimento de voz com IA",
+    "title": "Transcrever",
+    "titleEnd": "áudio para texto",
+    "intro": "Transcreva reuniões, entrevistas e aulas com a extensão para Chrome. Carregue uma gravação ou grave o som do microfone e de um separador. Depois, copie ou transfira a transcrição.",
+    "install": "Adicionar ao Chrome",
+    "demo": "Demonstração",
+    "users": "utilizadores por semana",
+    "languages": "idiomas disponíveis",
+    "formats": "formatos de áudio e vídeo",
+    "screenshot": "Transcrição na janela da extensão",
+    "features": "Funcionalidades da extensão para Chrome",
+    "featureIntro": "Carregue ficheiros, grave áudio e trabalhe com as transcrições diretamente no Chrome.",
+    "background": "Transcrição em segundo plano e aviso por e-mail",
+    "backgroundText": "Continue a trabalhar enquanto a gravação é transcrita em segundo plano. Enviamos-lhe um e-mail quando a transcrição estiver pronta.",
+    "upload": "Carregue ficheiros ou grave em direto",
+    "uploadText": "Arraste um ficheiro de áudio ou vídeo, como MP3, WAV, M4A, OGG ou MP4, para a extensão. Também pode clicar em Gravar para captar o som do microfone ou de um separador em tempo real. A extensão deteta o idioma automaticamente e aceita mais de 90 idiomas.",
+    "time": "Navegue pelas marcas temporais",
+    "timeText": "Cada excerto da transcrição inclui uma marca temporal. Clique nela para ouvir a frase que procura sem ter de percorrer a gravação toda.",
+    "summary": "Resumos com IA",
+    "summaryText": "Depois da transcrição, obtenha um resumo automático dos pontos principais. Reveja as ideias mais importantes sem ter de ler a conversa toda.",
+    "history": "Histórico, edição e exportação",
+    "historyText": "Abra as suas transcrições no histórico, edite o texto na própria extensão e transfira-o como ficheiro TXT ou copie-o para a área de transferência.",
+    "how": "Como usar a extensão para Chrome",
+    "howText": "Da gravação à transcrição em três passos",
+    "watch": "Veja como funciona",
+    "watchText": "Do carregamento do ficheiro à transcrição em menos de 30 segundos",
+    "video": "Como funciona a extensão Audio To Text Transcription para Chrome",
+    "loading": "A carregar o vídeo…",
+    "reviews": "Opiniões dos utilizadores",
+    "reviewIntro": "Críticas da Chrome Web Store em português",
+    "stars": "5 em 5 estrelas",
+    "readReviews": "Ler todas as críticas",
+    "questions": "Perguntas",
+    "questionEnd": "frequentes",
+    "faqIntro": "Sobre gravações, transcrições e subscrições",
+    "more": "Ainda tem dúvidas?",
+    "moreText": "Se não encontrar a resposta que procura, escreva-nos.",
+    "contact": "Contactar a equipa de apoio"
+  },
+  "upload": {
+    "title": "Converta o seu áudio em texto",
+    "intro": "Experimente gratuitamente, sem criar uma conta nem instalar nada.",
+    "js": "Ative o JavaScript para usar esta ferramenta.",
+    "all": "Arraste o áudio ou vídeo para aqui",
+    "video": "Arraste o vídeo para aqui",
+    "audio": "Arraste a nota de voz para aqui",
+    "podcast": "Carregue o seu episódio",
+    "pick": "Escolher ficheiro",
+    "pickVideo": "Escolher vídeo",
+    "pickAudio": "Escolher gravação",
+    "remove": "Remover ficheiro",
+    "progress": "Progresso do carregamento do ficheiro",
+    "limit": "Continue a transcrever no Chrome",
+    "limitText": "Atingiu o limite gratuito da demonstração. Continue na extensão para Chrome.",
+    "add": "Adicionar ao Chrome",
+    "reload": "Recarregar página",
+    "retry": "Tentar novamente",
+    "ready": "Transcrição pronta",
+    "mpeg": "Também pode exportar o vídeo como MP4 e carregá-lo aqui.",
+    "transcript": "Transcrição",
+    "copied": "Copiado!",
+    "copy": "Copiar texto",
+    "text": "Texto da transcrição",
+    "manual": "Selecione a transcrição acima e copie-a manualmente. O navegador não conseguiu aceder à área de transferência.",
+    "more": "O que mais pode fazer na extensão",
+    "edit": "Editar a transcrição",
+    "background": "Transcrever em segundo plano e receber um e-mail quando a transcrição estiver pronta",
+    "download": "Transferir a transcrição como ficheiro",
+    "summary": "Obter um resumo da gravação com IA",
+    "history": "Consultar transcrições anteriores",
+    "times": "Gerar marcas temporais automáticas",
+    "unknown": "Duração indisponível",
+    "duration": "A calcular a duração…",
+    "extract": "A extrair o áudio…",
+    "upload": "A carregar…",
+    "transcribing": "A transcrever…",
+    "reading": "A ler o ficheiro…",
+    "single": "Escolha um ficheiro de cada vez.",
+    "success": "Transcrição copiada para a área de transferência",
+    "action": "Transcrever",
+    "percent": "A carregar ",
+    "loading": "A carregar…",
+    "upTo": "até",
+    "max": "Máx.",
+    "unit": "MB"
+  },
+  "tool": {
+    "podcastSource": "Origem do podcast",
+    "videoSource": "Origem do vídeo",
+    "audio": "Ficheiro de áudio",
+    "video": "Ficheiro de vídeo",
+    "extension": "Extensão para Chrome",
+    "mpeg": "Use a extensão para Chrome para este MPEG",
+    "banner": "Transcreva áudio e vídeo em qualquer site",
+    "large": "Carregue ficheiros MPEG até 500 MB na extensão.",
+    "both": "Grave o som de um separador do Chrome e do microfone ao mesmo tempo.",
+    "record": "Grave o áudio dos separadores do Chrome ou do microfone.",
+    "install": "Adicionar ao Chrome",
+    "confirm": "Se mudar de origem, o ficheiro atual e a transcrição serão removidos desta página. Quer continuar?",
+    "reel": "Cole a ligação de um reel ou de uma publicação",
+    "find": "Encontre uma frase e partilhe uma ligação para esse momento.",
+    "rights": "Use vídeos que tenha autorização para transcrever.",
+    "loading": "A procurar a transcrição…",
+    "wait": "A transcrever o vídeo…",
+    "open": "Abrir vídeo no ",
+    "paste": "Usar uma transcrição existente do YouTube",
+    "how": "Abra a descrição do vídeo, clique em Mostrar transcrição e cole aqui as linhas com as respetivas marcas temporais.",
+    "times": "Cole a transcrição com as marcas temporais",
+    "daily": "Esgotou os minutos gratuitos de hoje. Volte a tentar amanhã.",
+    "capacity": "Atingimos o limite de transcrições de hoje. Volte a tentar amanhã.",
+    "previewBusy": "Estamos a processar outra gravação. Tente novamente dentro de momentos.",
+    "busy": "Estamos a processar outras ligações. Tente novamente dentro de momentos.",
+    "rate": "Demasiados pedidos. Volte a tentar dentro de um minuto.",
+    "speech": "Não detetámos voz neste vídeo.",
+    "track": "Não encontrámos uma faixa de áudio neste vídeo.",
+    "none": "Não há uma transcrição pública disponível para este vídeo.",
+    "noVideo": "Não foi possível obter o vídeo nem uma transcrição pública. Volte a tentar com a ligação.",
+    "denied": " não nos permitiu obter o texto deste vídeo.",
+    "largeVideo": "Este vídeo é demasiado grande para o transcrever através de uma ligação.",
+    "unavailable": "Não foi possível abrir o vídeo com esta ligação.",
+    "timeout": "O processamento do vídeo demorou demasiado tempo. Tente novamente.",
+    "failed": "Não foi possível obter o texto deste vídeo.",
+    "below": " Pode colar uma transcrição abaixo.",
+    "podcast": "Episódio do Buzzsprout ou feed RSS público",
+    "podcastPlaceholder": "Cole uma ligação do podcast",
+    "search": "Leia e pesquise na transcrição publicada.",
+    "choose": "Escolha um episódio",
+    "select": "Selecione um episódio do feed",
+    "display": "Não foi possível apresentar esta transcrição aqui.",
+    "publisher": "Consulte a transcrição no site do programa",
+    "error": "Não foi possível obter a transcrição. Verifique a ligação do episódio ou escolha Ficheiro de áudio.",
+    "noEpisode": "O feed não inclui a transcrição deste episódio. Consulte as notas do programa ou escolha Ficheiro de áudio para carregar a sua gravação.",
+    "rss": "Indique um endereço HTTPS de um feed RSS público ou uma ligação de um episódio do Buzzsprout. Para o Apple Podcasts ou o Spotify, consulte o site do programa.",
+    "episode": "Transcrição do episódio",
+    "missing": "Não há nenhum episódio correspondente neste feed. Verifique a ligação ou escolha Ficheiro de áudio.",
+    "blocked": "Não foi possível abrir o feed. Verifique o endereço RSS público. Alguns sites bloqueiam pedidos do navegador."
+  },
+  "search": {
+    "video": "Reveja o vídeo",
+    "open": "Abra o vídeo original no seu dispositivo para o reproduzir.",
+    "search": "Procurar na transcrição",
+    "find": "Procurar uma frase",
+    "of": " de ",
+    "none": "Sem resultados",
+    "back": "Frase anterior",
+    "next": "Frase seguinte",
+    "text": "Texto da transcrição",
+    "copied": "Copiado!",
+    "copy": "Copiar frase",
+    "manual": "Selecione a frase realçada e copie-a manualmente.",
+    "sentence": "Frase copiada",
+    "prevHit": "Correspondência anterior",
+    "nextHit": "Correspondência seguinte",
+    "full": "Transcrição completa",
+    "play": "Reproduzir aos",
+    "quote": "Copiar citação",
+    "quoteCopied": "Citação copiada",
+    "linkCopied": "Ligação copiada",
+    "link": "Copiar ligação para",
+    "all": "Copiar todo o texto",
+    "textCopied": "Texto copiado",
+    "select": "Selecione o texto ou a ligação e copie manualmente."
+  },
+  "shared": {
+    "cta": "Comece gratuitamente",
+    "ctaText": "Grave o áudio de um separador do Chrome ou carregue um ficheiro.",
+    "install": "Adicionar ao Chrome",
+    "tagline": "Extensão para Chrome que transcreve áudio de imediato com IA.",
+    "product": "Produto",
+    "demo": "Demonstração",
+    "features": "Funcionalidades",
+    "how": "Como funciona",
+    "reviews": "Críticas",
+    "pricing": "Preços",
+    "faq": "Perguntas frequentes",
+    "productHunt": "Audio To Text Transcription no Product Hunt. Transcreva áudio para texto no navegador",
+    "award": "Terceiro lugar no NxGn Tools"
+  },
+  "contact": {
+    "get": "Escreva-nos",
+    "text": "Tem dúvidas, encontrou um erro ou quer dar a sua opinião? Preencha o formulário e entraremos em contacto consigo.",
+    "time": "Normalmente, respondemos em 24 horas. Por vezes, podemos demorar alguns dias.",
+    "website": "Site",
+    "name": "Nome",
+    "email": "E-mail",
+    "subject": "Assunto",
+    "message": "Mensagem",
+    "send": "Enviar mensagem",
+    "fail": "Não foi possível enviar a sua mensagem.",
+    "later": "Tente novamente dentro de momentos.",
+    "retry": "Tentar novamente",
+    "thanks": "Agradecemos o contacto. A sua mensagem foi enviada.",
+    "soon": "Responderemos assim que possível.",
+    "again": "Enviar outra mensagem",
+    "attach": "Clique, arraste ficheiros ou cole-os a partir da área de transferência para os anexar",
+    "drop": "Arraste, selecione ou cole ficheiros para os anexar",
+    "remove": "Remover ficheiro"
+  },
+  "record": {
+    "tab": "Gravar áudio do separador",
+    "start": "Iniciar gravação",
+    "cancel": "Cancelar",
+    "stop": "Parar gravação",
+    "listen": "Ouvir gravação",
+    "again": "Gravar novamente",
+    "transcribe": "A transcrever…",
+    "save": "Guardar áudio",
+    "fromTab": "Gravar a partir de um separador do navegador",
+    "title": "Voz para texto",
+    "choose": "Escolha o separador onde está a ser reproduzido o vídeo",
+    "access": "A aguardar autorização para usar o microfone",
+    "capturing": "A gravar o áudio do separador",
+    "recording": "A gravar",
+    "stopWait": "A terminar a gravação…",
+    "upload": "A carregar…",
+    "processing": "A transcrever a gravação…",
+    "review": "A sua gravação",
+    "play": "Reproduza o vídeo com som e pare a gravação antes de o vídeo recomeçar.",
+    "share": "Escolha o separador do vídeo e ative Partilhar áudio do separador. Só o som é gravado.",
+    "allow": "Para começar, permita que o navegador aceda ao microfone.",
+    "end": "Quando terminar, pare a gravação para a ouvir.",
+    "local": "O áudio fica neste dispositivo até clicar em Transcrever.",
+    "chrome": "Use o Chrome num computador para partilhar o áudio do separador ou escolha Ficheiro de vídeo.",
+    "browser": "Este navegador não permite gravar áudio aqui. Experimente outro navegador ou carregue um ficheiro de áudio na página inicial.",
+    "https": "Abra esta página através de HTTPS para usar o microfone."
+  },
+  "welcome": {
+    "icon": "Ícone da peça de puzzle",
+    "click": "Clique no ícone da peça de puzzle",
+    "toolbar": "na barra de ferramentas do navegador",
+    "title": "Boas-vindas ao Audio To Text Transcription",
+    "intro": "Comece em poucos passos",
+    "pin": "Como fixar a extensão Audio To Text Transcription",
+    "start": "Clique no ícone da peça de puzzle na barra de ferramentas do navegador e fixe"
+  },
+  "steps": [
+    {
+      "title": "Instale a extensão",
+      "description": "Adicione o Audio To Text Transcription ao Chrome no computador e abra a extensão na barra de ferramentas."
+    },
+    {
+      "title": "Carregue ou grave áudio",
+      "description": "Escolha um ficheiro de áudio ou vídeo ou grave o som do microfone ou de um separador do navegador na extensão."
+    },
+    {
+      "title": "Obtenha a transcrição",
+      "description": "Leia e edite o texto, copie-o ou transfira-o como ficheiro TXT. As suas transcrições ficam disponíveis no histórico da extensão."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "O que é o Audio To Text Transcription?",
+      "answer": "É uma extensão para Chrome que transcreve gravações e áudio do microfone ou do navegador. Inclui um histórico de transcrições e permite criar resumos. Antes de a instalar, pode experimentar a demonstração gratuita com um ficheiro neste site."
+    },
+    {
+      "question": "Que modos de gravação estão disponíveis?",
+      "answer": "Pode carregar um ficheiro de áudio, gravar o microfone, captar o som do separador atual ou gravar o microfone e o separador em simultâneo. Pode mudar de modo de imediato."
+    },
+    {
+      "question": "Como funciona a transcrição?",
+      "answer": "Utilizamos inteligência artificial para obter transcrições rápidas e de qualidade, mesmo em sessões longas e com sotaques distintos."
+    },
+    {
+      "question": "Posso continuar a trabalhar durante a transcrição?",
+      "answer": "Sim. A extensão para Chrome processa a gravação em segundo plano, pelo que pode continuar a trabalhar. Enviamos-lhe um e-mail quando a transcrição estiver pronta."
+    },
+    {
+      "question": "Posso mudar o tema da extensão?",
+      "answer": "Sim. O Audio To Text Transcription adapta-se automaticamente aos temas claro e escuro. Também pode mudar o tema manualmente nas definições."
+    },
+    {
+      "question": "Que formatos de áudio e vídeo são aceites?",
+      "answer": "Aceitamos 14 formatos de áudio e vídeo. Pode carregar ficheiros FLAC, MP3, M4A, MPEG, MPGA, OGG, WAV, WEBM, AAC, OPUS, WMA, MOV, MP4 e M4V. A extensão também extrai e transcreve o áudio dos vídeos."
+    },
+    {
+      "question": "Posso editar as transcrições na extensão?",
+      "answer": "Sim. Pode editar o texto e ver a versão original e a versão editada lado a lado."
+    },
+    {
+      "question": "Qual é a precisão dos resultados?",
+      "answer": "A precisão depende da qualidade da gravação. O nosso modelo de IA obtém os melhores resultados quando a voz é clara e há pouco ruído de fundo."
+    },
+    {
+      "question": "A utilização do Audio To Text Transcription é gratuita?",
+      "answer": "Sim. Inicie sessão na extensão para Chrome para receber 100 minutos a cada 24 horas ou a cada 7 dias, consoante a sua região. Consulte o saldo e a data da próxima reposição de minutos na sua conta na extensão. A demonstração gratuita deste site tem um limite independente."
+    },
+    {
+      "question": "Como são atribuídos os minutos dos planos pagos?",
+      "answer": "Os planos mensais e anuais incluem o mesmo número de minutos. O Basic dá acesso a 2400 minutos, o Pro a 7200 e o Max a 14 000. Os minutos são repostos a cada 30 dias enquanto a subscrição estiver ativa. Ao pagar anualmente, não recebe os minutos do ano inteiro de uma só vez. Os minutos não utilizados não transitam para o período de 30 dias seguinte. Os minutos extra são contabilizados à parte."
+    },
+    {
+      "question": "Como uso uma subscrição comprada neste site?",
+      "answer": "Escolha Basic, Pro ou Max, inicie sessão se lhe for pedido e conclua o pagamento no novo separador. Instale a extensão para Chrome no computador e inicie sessão com a mesma conta. O plano e os minutos ficarão visíveis na sua conta. A demonstração do site mantém o seu limite independente."
+    },
+    {
+      "question": "Posso pagar anualmente?",
+      "answer": "Sim. O Basic custa 74,99 $ por ano, o Pro 119,99 $ e o Max 189,99 $. Paga o ano completo antecipadamente e a subscrição renova-se todos os anos. O valor mensal equivalente indicado nos cartões de preços corresponde ao preço anual dividido por 12. Também pode optar pelo pagamento mensal de 6,99 $, 12,99 $ e 19,99 $, respetivamente."
+    },
+    {
+      "question": "O que acontece se passar para um plano pago?",
+      "answer": "Os minutos da subscrição substituem os minutos gratuitos. Pode usar todos os minutos dos 30 dias assim que subscrever. Os planos pagos incluem processamento e apoio prioritários. Nos planos Pro e Max, o modo Alta precisão consome menos 33 % de minutos."
+    },
+    {
+      "question": "O que acontece se passar do pagamento mensal para o anual?",
+      "answer": "Pode mudar para uma subscrição anual do mesmo plano ou de um escalão superior. O valor anual é cobrado na íntegra de imediato, a subscrição mensal anterior é cancelada e os minutos pagos não utilizados do mês são adicionados uma única vez aos minutos extra. Os minutos do novo plano ficam disponíveis de imediato e são repostos a cada 30 dias."
+    },
+    {
+      "question": "Como compro minutos extra?",
+      "answer": "Com uma subscrição ativa, abra a sua conta na extensão para comprar 500 minutos extra por 4,99 $ ou 1500 por 9,99 $ num pagamento único. Estes minutos são contabilizados separadamente dos minutos da subscrição."
+    },
+    {
+      "question": "Posso cancelar a subscrição?",
+      "answer": "Sim. Pode cancelar a sua subscrição mensal ou anual a qualquer momento para impedir a próxima renovação. Mantém o acesso até ao fim do período pago. Todos os planos pagos incluem uma garantia de reembolso de 14 dias."
+    },
+    {
+      "question": "O que posso transcrever nesta página?",
+      "answer": "Experimente a demonstração com um ficheiro de áudio ou vídeo até 100 MB e copie o texto obtido. Não precisa de uma conta nem de instalar nada. Use a extensão para Chrome para editar e transferir as transcrições e guardá-las no histórico."
+    },
+    {
+      "question": "O que acontece quando atinjo o limite da demonstração?",
+      "answer": "A demonstração do site permite experimentar a transcrição com um limite de utilização antes da instalação. Se atingir o limite gratuito, continue na extensão para Chrome, que tem um plano Free próprio e planos pagos opcionais. A demonstração também pode ficar temporariamente indisponível se houver muitos pedidos."
+    },
+    {
+      "question": "Posso experimentar no telemóvel?",
+      "answer": "Use o seletor de ficheiros desta página para escolher uma gravação guardada. Mantenha a página aberta durante o carregamento e a transcrição. A extensão para Chrome destina-se a computadores. Pode experimentar a demonstração online sem a instalar."
+    },
+    {
+      "question": "Como continuo na extensão para Chrome?",
+      "answer": "Instale a extensão para Chrome no computador e carregue aí o ficheiro original. Os ficheiros e as transcrições da demonstração do site não são transferidos automaticamente. As transcrições feitas na extensão consomem os minutos do seu plano."
+    }
+  ],
+  "sections": {
+    "/tools/": [
+      "Ferramentas",
+      "Transcreva áudio e vídeo online. Carregue um ficheiro, grave a sua voz ou cole uma ligação para um vídeo ou podcast."
+    ],
+    "/tools/video-to-text/": [
+      "Vídeo para texto",
+      "Carregue um vídeo ou cole uma ligação do YouTube para obter o texto."
+    ],
+    "/tools/voice-memos-to-text/": [
+      "Notas de voz para texto",
+      "Converta em texto uma nota de voz do telemóvel ou do Mac."
+    ],
+    "/tools/speech-to-text/": [
+      "Voz para texto",
+      "Dite uma mensagem, ouça a gravação e copie o texto."
+    ],
+    "/tools/mp4-to-text/": [
+      "MP4 para texto",
+      "Transcreva um ficheiro MP4 até 500 MB e encontre a frase de que precisa."
+    ],
+    "/tools/youtube-video-transcript/": [
+      "Transcrição de vídeos do YouTube",
+      "Procure uma frase na transcrição e partilhe uma ligação para esse momento."
+    ],
+    "/tools/instagram-transcript/": [
+      "Transcrição de reels do Instagram",
+      "Cole a ligação de um vídeo público do Instagram, carregue um ficheiro ou grave o áudio do separador."
+    ],
+    "/tools/tiktok-transcript/": [
+      "Transcrição de vídeos do TikTok",
+      "Cole a ligação de um vídeo público do TikTok, carregue um ficheiro ou grave o áudio do separador."
+    ],
+    "/tools/podcast-transcript/": [
+      "Transcrição de podcasts",
+      "Procure a transcrição publicada no feed RSS ou carregue a sua gravação."
+    ],
+    "/company/": [
+      "Empresa",
+      "Saiba quem desenvolve o Audio To Text Transcription e como nos contactar."
+    ],
+    "/company/about/": [
+      "Sobre nós",
+      "Como surgiu a extensão e quem a desenvolve."
+    ],
+    "/company/contact/": [
+      "Contactos",
+      "Coloque uma questão, comunique um erro ou dê a sua opinião."
+    ],
+    "/legal/": [
+      "Informações legais",
+      "Termos de utilização do Audio To Text Transcription, privacidade e reembolsos."
+    ],
+    "/legal/privacy/": [
+      "Política de privacidade",
+      "Como tratamos os seus dados quando utiliza o site e a extensão."
+    ],
+    "/legal/terms/": [
+      "Termos de utilização",
+      "Regras de utilização do serviço, das contas e das subscrições."
+    ],
+    "/legal/refund/": [
+      "Política de reembolso",
+      "Como funciona a garantia de reembolso e como pedir um reembolso."
+    ]
+  },
+  "errors": {
+    "SINGLE_FILE": "Escolha um ficheiro de cada vez.",
+    "DAILY_PREVIEW_LIMIT": "Esgotou os minutos gratuitos de hoje. Tente mais tarde ou continue na extensão para Chrome.",
+    "AUDIO_TOO_LONG": "A gravação é demasiado longa. Escolha um excerto mais curto.",
+    "EMPTY_FILE": "O ficheiro está vazio. Escolha outra gravação.",
+    "FILE_TOO_LARGE": "O ficheiro é demasiado grande. Escolha um ficheiro mais pequeno.",
+    "INVALID_AUDIO": "Não foi possível ler a gravação. Verifique o ficheiro.",
+    "UNSUPPORTED_FORMAT": "Este formato não é compatível. Escolha outro ficheiro.",
+    "NO_AUDIO_TRACK": "O vídeo não tem faixa de áudio. Escolha um vídeo com som.",
+    "NO_SPEECH_DETECTED": "Não foi possível detetar voz. Verifique o som da gravação.",
+    "PREVIEW_BUSY": "O serviço está ocupado. Tente novamente dentro de momentos.",
+    "PREVIEW_CAPACITY_REACHED": "Atingimos o limite de hoje. Tente novamente amanhã.",
+    "PREVIEW_TIMEOUT": "O tempo de processamento terminou. Volte a tentar.",
+    "REQUEST_RATE_LIMIT": "Demasiados pedidos. Tente novamente mais tarde.",
+    "PREVIEW_DISABLED": "A demonstração está temporariamente indisponível. Tente mais tarde.",
+    "PREVIEW_UNAVAILABLE": "O serviço está temporariamente indisponível. Tente mais tarde.",
+    "PREVIEW_TOOLS_LOAD_FAILED": "Não foi possível carregar as ferramentas de áudio. Volte a carregar a página.",
+    "For WebM recordings, use the audio and video uploader on the homepage.": "Carregue as gravações WebM na área de carregamento de áudio e vídeo da página inicial.",
+    "No video track was found. Choose a video file.": "Não foi encontrada nenhuma faixa de vídeo. Escolha um ficheiro de vídeo.",
+    "No audio track was found. Choose a video with sound.": "Não foi encontrada nenhuma faixa de áudio. Escolha um vídeo com som.",
+    "The audio track is empty. Choose a video with sound.": "A faixa de áudio está vazia. Escolha um vídeo com som.",
+    "This video could not be opened. Choose a valid MP4, MOV, WebM, or M4V file.": "Não foi possível abrir o vídeo. Escolha um ficheiro MP4, MOV, WebM ou M4V válido.",
+    "Could not connect. Check your connection and try again.": "Não foi possível estabelecer a ligação. Verifique a ligação à Internet e volte a tentar.",
+    "The preview timed out. Please try again.": "O tempo de espera da demonstração terminou. Tente novamente.",
+    "Upload cancelled.": "Carregamento cancelado.",
+    "Microphone access is blocked. Allow it in your browser’s site settings and try again.": "O acesso ao microfone está bloqueado. Permita o acesso nas definições do site no navegador e volte a tentar.",
+    "No microphone found. Connect a microphone and try again.": "Não foi encontrado nenhum microfone. Ligue um microfone e volte a tentar.",
+    "Couldn’t open the microphone. Check whether another app is using it and try again.": "Não foi possível ativar o microfone. Verifique se outra aplicação o está a usar e tente novamente.",
+    "Couldn’t record audio. Check your microphone or try a different browser.": "Não foi possível gravar o áudio. Verifique o microfone ou experimente outro navegador.",
+    "Try sharing tab audio in Chrome on a computer or choose a saved video.": "Experimente partilhar o áudio do separador no Chrome num computador ou escolha um vídeo guardado.",
+    "Microphone recording isn’t available here. Open this page in a browser that supports audio recording.": "A gravação com microfone não está disponível aqui. Abra esta página num navegador que permita gravar áudio.",
+    "Select a browser tab and turn on Share tab audio. You can also use a saved video.": "Selecione um separador do navegador e ative Partilhar áudio do separador. Também pode usar um vídeo guardado.",
+    "Recording stopped at the file size limit.": "A gravação parou ao atingir o tamanho máximo do ficheiro.",
+    "Recording failed. Try sharing the tab again.": "A gravação falhou. Volte a partilhar o separador.",
+    "Recording failed. Check your microphone and try again.": "A gravação falhou. Verifique o microfone e volte a tentar.",
+    "The recording is empty. Try recording again.": "A gravação está vazia. Tente gravar novamente.",
+    "No sound detected. Check the video volume and Share tab audio before recording again.": "Não foi detetado som. Verifique o volume do vídeo e a opção Partilhar áudio do separador antes de voltar a gravar.",
+    "No sound detected. Listen back and check your microphone before transcribing.": "Não foi detetado som. Ouça a gravação e verifique o microfone antes de transcrever.",
+    "Tab sharing stopped.": "A partilha do separador terminou.",
+    "The microphone disconnected. Listen back before transcribing.": "O microfone foi desligado. Ouça a gravação antes de transcrever.",
+    "Recording stopped at the time limit.": "A gravação parou ao atingir o limite de tempo.",
+    "Tab sharing didn’t start. Choose a tab with sound or use a saved video.": "Não foi possível iniciar a partilha do separador. Escolha um separador com som ou use um vídeo guardado."
+  }
+}

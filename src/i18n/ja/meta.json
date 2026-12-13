@@ -1,0 +1,83 @@
+{
+  "home": {
+    "title": "音声の文字起こし｜無料で使えるオンラインツール",
+    "description": "音声や動画ファイルをアップロードして、登録なしで無料の文字起こしをお試しください。Chrome拡張機能ではマイクやブラウザのタブの音声も録音できます。"
+  },
+  "welcome": {
+    "title": "Audio To Text Transcriptionへようこそ",
+    "description": "Audio To Text TranscriptionのChrome拡張機能を使い始める手順をご紹介します。"
+  },
+  "uninstall": {
+    "title": "アンインストール - Audio To Text Transcription",
+    "description": "ご利用ありがとうございました。よろしければアンインストールの理由をお聞かせください。"
+  },
+  "voice-memos-to-text": {
+    "alt": "ボイスメモのリマインダーを文字に起こした例と「テキストをコピー」ボタン。",
+    "title": "ボイスメモの文字起こし｜iPhone・Android・Macで使える無料ツール",
+    "heading": "ボイスメモを文字に起こす方法",
+    "description": "100 MBまでのM4A、MP3、WAVファイルをアップロードして、ボイスメモを無料で文字に起こせます。iPhone、Android、Macから直接テキストをコピーする方法もご紹介します。"
+  },
+  "speech-to-text": {
+    "alt": "音声入力用のマイクレコーダーと「録音を開始」ボタン。",
+    "title": "無料の音声入力ツール｜マイクで話してテキストに変換",
+    "heading": "マイクで音声入力する方法",
+    "description": "ブラウザで声を録音して聞き直し、文字に起こした内容をメールやメモにコピーできます。登録不要で無料の音声入力をお試しください。"
+  },
+  "mp4-to-text": {
+    "alt": "MP4の音声を文字に起こし、検索した一文を強調表示した画面。",
+    "title": "MP4の文字起こし｜動画の再生とテキスト検索",
+    "heading": "MP4を文字に起こす方法",
+    "description": "500 MBまでのMP4から音声を文字に起こせます。MP3に変換する手間をかけずに、動画を再生しながら必要な一文を検索して返信にコピーできます。"
+  },
+  "tiktok-transcript": {
+    "alt": "BBC Learning EnglishのTikTok動画の文字起こし全文と、最初に「work」が出てくる箇所。",
+    "title": "TikTok動画の文字起こし｜一文を検索してコピー",
+    "heading": "TikTok動画を文字に起こす方法",
+    "description": "公開TikTok動画のリンク、動画ファイル、タブの録音から文字を起こせます。テキストを検索して、一文だけでも全文でもコピーできます。"
+  },
+  "podcast-transcript": {
+    "alt": "ポッドキャストの文字起こしで6:10の発言を強調表示した画面。",
+    "title": "ポッドキャストの文字起こし｜発言の検索と音声のテキスト化",
+    "heading": "ポッドキャストの文字起こしを取得する方法",
+    "description": "Buzzsproutのエピソードや公開RSSフィードのリンクから、公開済みの文字起こしを読んだり検索したりできます。自分の音声ファイルの文字起こしにも対応しています。"
+  },
+  "instagram-transcript": {
+    "alt": "Instagramの動画から文字を起こし、該当の一文を強調表示した画面。",
+    "title": "インスタのリールや動画をオンラインで文字起こし",
+    "heading": "Instagramのリールを文字に起こす方法",
+    "description": "Instagramの公開リールのリンクを貼り付けるか、動画をアップロードするか、タブの音声を録音します。文字起こしを検索して、一文または全文をコピーできます。"
+  },
+  "youtube-video-transcript": {
+    "alt": "英語レッスンの中のフレーズを検索し、5:37の発言へのリンクをコピーする画面。",
+    "title": "YouTubeの文字起こし｜動画の全文を表示してコピー",
+    "heading": "YouTube動画の文字起こしを取得する方法",
+    "description": "YouTubeリンクを貼り付けると、取得可能な文字起こしを全文表示してコピーできます。フレーズ検索、開始時刻付きリンクの共有、録画した講義のアップロードも無料です。"
+  },
+  "video-to-text": {
+    "title": "動画の文字起こし｜MP4・MOVなどを無料でテキスト化",
+    "description": "動画の音声をブラウザから無料で文字に起こせます。500 MBまでのMP4、MOV、WebM、M4V、または100 MBまでのMPEGをアップロードし、結果をコピーしてください。",
+    "alt": "Audio To Text Transcriptionで動画を文字に起こした例と「テキストをコピー」ボタン。",
+    "heading": "動画を文字に起こす方法"
+  },
+  "terms": {
+    "title": "利用規約 - Audio To Text Transcription",
+    "description": "Kobaltstack LLCが運営するAudio To Text Transcriptionの利用規約です。"
+  },
+  "privacy": {
+    "title": "プライバシーポリシー - Audio To Text Transcription",
+    "description": "Audio To Text Transcriptionがお客様の情報を収集、利用、保護する方法について説明します。"
+  },
+  "refund": {
+    "title": "返金ポリシー - Audio To Text Transcription",
+    "description": "Audio To Text Transcriptionの14日間の返金保証と申請方法をご案内します。"
+  },
+  "about": {
+    "title": "私たちについて - Audio To Text Transcription",
+    "description": "Audio To Text Transcriptionの開発者と、ブラウザのタブの音声を文字に起こす拡張機能を作ったきっかけをご紹介します。"
+  },
+  "contact": {
+    "title": "お問い合わせ - Audio To Text Transcription",
+    "description": "Audio To Text Transcriptionへのご質問、不具合のご報告、ご意見をお寄せください。",
+    "intro": "ご質問やご意見をお待ちしています"
+  }
+}

@@ -17,18 +17,21 @@
       preload="none"
     />
     <div class="cta-content">
-      <h2 :id="props.sectionId + '-title'" class="cta-title">Start now, it’s free</h2>
-      <p class="cta-description">Record audio from a Chrome tab or upload a file.</p>
-      <InstallButton :page="props.page" placement="bottom" class="cta-button">Add to Chrome</InstallButton>
+      <h2 :id="props.sectionId + '-title'" class="cta-title">{{ t.cta }}</h2>
+      <p class="cta-description">{{ t.ctaText }}</p>
+      <InstallButton :page="props.page" placement="bottom" class="cta-button">{{ t.install }}</InstallButton>
     </div>
   </section>
 </template>
 
 <script setup lang="ts">
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import type { Locale } from '../i18n/locale';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import InstallButton from './InstallButton.vue';
 
-const props = withDefaults(defineProps<{
+const props = withDefaults(defineProps<{ locale: Locale;
   page?: string;
   sectionId?: string;
 }>(), {
@@ -36,6 +39,8 @@ const props = withDefaults(defineProps<{
   sectionId: 'home-cta',
 });
 
+const locale = useLocale(props.locale);
+const t = messages[locale].shared;
 const themes = ['light', 'dark'] as const;
 const section = ref<HTMLElement | null>(null);
 let disposePlayback: (() => void) | undefined;

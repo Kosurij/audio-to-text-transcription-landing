@@ -1,22 +1,5 @@
 ---
-import TranscriptionToolLayout from '../../layouts/TranscriptionToolLayout.astro';
-import { Content, getHeadings } from '../../../docs/content/youtube-video-transcript.md';
-
-const sections = (await getHeadings()).filter(({ depth }) => depth === 2);
-const image = {
-  src: '/og-youtube-video-transcript.jpg',
-  type: 'image/jpeg',
-  width: 1200,
-  height: 630,
-  alt: 'Find a phrase in an English lesson and copy a link to the line at 5:37.'
-};
+import Guide from '../../components/Guide.astro';
 ---
-<TranscriptionToolLayout
-  mode="video"
-  title="YouTube Video Transcript – Read and Copy the Full Text"
-  heading="How to get a YouTube video transcript"
-  description="Paste a YouTube link to read and copy the full transcript when available. Find a phrase, share a timestamp or upload a recorded lesson for free."
-  {image} {sections}
->
-  <Content />
-</TranscriptionToolLayout>
+
+<Guide slug="youtube-video-transcript" mode="video" />

@@ -1,0 +1,443 @@
+{
+  "home": {
+    "badge": "AI 음성 인식",
+    "title": "음성",
+    "titleEnd": "텍스트 변환",
+    "intro": "회의, 인터뷰, 강의를 텍스트로 옮기는 Chrome 확장 프로그램입니다. 녹음 파일을 올리거나 마이크와 브라우저 소리를 녹음한 뒤 변환한 텍스트를 복사하거나 저장하세요.",
+    "install": "Chrome에 추가",
+    "demo": "데모",
+    "users": "주간 이용자",
+    "languages": "지원 언어",
+    "formats": "오디오 및 동영상 형식",
+    "screenshot": "변환한 텍스트가 표시된 확장 프로그램 창",
+    "features": "Chrome 확장 프로그램의 주요 기능",
+    "featureIntro": "파일 업로드부터 녹음, 텍스트 편집까지 Chrome에서 바로 할 수 있습니다.",
+    "background": "백그라운드 처리와 이메일 알림",
+    "backgroundText": "음성을 텍스트로 변환하는 동안에도 다른 작업을 계속하세요. 백그라운드에서 처리가 끝나면 이메일로 알려 드립니다.",
+    "upload": "파일 업로드 또는 실시간 녹음",
+    "uploadText": "MP3, WAV, M4A, OGG, MP4 등의 오디오나 동영상 파일을 끌어다 놓으세요. ‘녹음’을 누르면 마이크 또는 원하는 브라우저 탭의 소리를 실시간으로 녹음할 수 있습니다. 90개 이상의 언어를 지원하고 자동으로 감지합니다.",
+    "time": "타임스탬프로 원하는 부분 찾기",
+    "timeText": "텍스트는 정확한 타임스탬프가 표시된 구간으로 나뉩니다. 인용할 말을 찾으려고 오디오를 앞뒤로 돌리지 않고 원하는 지점으로 바로 이동하세요.",
+    "summary": "AI 요약",
+    "summaryText": "텍스트 변환이 끝나면 AI가 핵심 내용을 자동으로 요약해 줍니다. 긴 글을 다 읽지 않아도 중요한 부분을 바로 확인할 수 있습니다.",
+    "history": "기록, 편집 및 내보내기",
+    "historyText": "변환한 텍스트는 모두 기록에 저장됩니다. 확장 프로그램에서 직접 수정한 뒤 TXT 파일로 내려받거나 클립보드에 복사하세요. 클릭 한 번으로 이전 기록도 열 수 있습니다.",
+    "how": "Chrome 확장 프로그램 사용법",
+    "howText": "확장 프로그램에서 녹음을 텍스트로 변환하는 과정",
+    "watch": "사용 영상",
+    "watchText": "업로드부터 텍스트 변환까지 30초 안에 살펴보세요",
+    "video": "Audio To Text Transcription Chrome 확장 프로그램 사용법",
+    "loading": "동영상 불러오는 중…",
+    "reviews": "사용자 후기",
+    "reviewIntro": "Chrome 웹 스토어에 등록된 실제 리뷰를 한국어로 소개합니다",
+    "stars": "별 5개 중 5개",
+    "readReviews": "모든 리뷰 보기",
+    "questions": "자주 묻는",
+    "questionEnd": "질문",
+    "faqIntro": "Audio To Text Transcription 기능과 이용 방법에 관한 답변",
+    "more": "더 궁금한 점이 있으신가요?",
+    "moreText": "원하는 답을 찾지 못했다면 언제든지 문의해 주세요.",
+    "contact": "고객 지원팀에 문의"
+  },
+  "upload": {
+    "title": "온라인에서 음성을 텍스트로 변환",
+    "intro": "가입이나 설치 없이 무료로 사용해 보세요.",
+    "js": "이 도구를 사용하려면 JavaScript를 켜세요.",
+    "all": "오디오나 동영상을 여기에 놓으세요",
+    "video": "동영상을 여기에 놓으세요",
+    "audio": "음성 메모를 여기에 놓으세요",
+    "podcast": "직접 녹음한 에피소드 업로드",
+    "pick": "파일 선택",
+    "pickVideo": "동영상 선택",
+    "pickAudio": "녹음 선택",
+    "remove": "파일 삭제",
+    "progress": "파일 업로드 진행률",
+    "limit": "Chrome에서 계속 변환하세요",
+    "limitText": "무료 데모 한도에 도달했습니다. Chrome 확장 프로그램에서 계속할 수 있습니다.",
+    "add": "Chrome에 추가",
+    "reload": "페이지 새로고침",
+    "retry": "다시 시도",
+    "ready": "텍스트 변환 완료",
+    "mpeg": "동영상을 MP4로 내보낸 다음 여기에 업로드해도 됩니다.",
+    "transcript": "변환 결과",
+    "copied": "복사했습니다!",
+    "copy": "텍스트 복사",
+    "text": "변환된 텍스트",
+    "manual": "브라우저에서 클립보드에 접근할 수 없습니다. 위의 텍스트를 선택해 직접 복사하세요.",
+    "more": "확장 프로그램으로 할 수 있는 일",
+    "edit": "변환한 텍스트 편집",
+    "background": "백그라운드에서 변환하고 완료 시 이메일로 알림 받기",
+    "download": "텍스트를 파일로 다운로드",
+    "summary": "녹음 내용 AI 요약",
+    "history": "이전 변환 기록 보기",
+    "times": "타임스탬프 자동 추가",
+    "unknown": "재생 시간을 확인할 수 없습니다",
+    "duration": "재생 시간 확인 중…",
+    "extract": "오디오 추출 중…",
+    "upload": "업로드 중…",
+    "transcribing": "텍스트로 변환 중…",
+    "reading": "파일 읽는 중…",
+    "single": "파일을 한 번에 하나씩 선택하세요.",
+    "success": "변환한 텍스트를 클립보드에 복사했습니다",
+    "action": "텍스트로 변환",
+    "percent": "업로드 중 ",
+    "loading": "불러오는 중…",
+    "upTo": "최대",
+    "max": "최대",
+    "unit": "MB"
+  },
+  "tool": {
+    "podcastSource": "팟캐스트 입력 방식",
+    "videoSource": "동영상 입력 방식",
+    "audio": "오디오 파일",
+    "video": "동영상 파일",
+    "extension": "Chrome 확장 프로그램",
+    "mpeg": "이 MPEG 파일은 Chrome 확장 프로그램을 사용하세요",
+    "banner": "어느 사이트에서든 음성과 동영상을 텍스트로 변환",
+    "large": "확장 프로그램에서는 최대 500 MB의 MPEG 파일을 업로드할 수 있습니다.",
+    "both": "Chrome 탭 소리와 마이크를 동시에 녹음하세요.",
+    "record": "Chrome 탭이나 마이크에서 소리를 녹음하세요.",
+    "install": "Chrome에 추가",
+    "confirm": "전환하면 이 페이지에서 현재 파일과 변환한 텍스트가 사라집니다. 계속하시겠어요?",
+    "reel": "릴스 또는 게시물 링크 붙여넣기",
+    "find": "문구를 찾아 해당 부분으로 이동하는 링크를 공유하세요.",
+    "rights": "텍스트 변환 권한이 있는 동영상만 사용하세요.",
+    "loading": "스크립트 찾는 중…",
+    "wait": "동영상 음성을 텍스트로 변환 중…",
+    "open": "동영상 열기 · ",
+    "paste": "기존 YouTube 스크립트 사용",
+    "how": "동영상 설명을 열고 ‘스크립트 표시’를 선택한 다음 타임스탬프와 함께 각 줄을 여기에 붙여넣으세요.",
+    "times": "타임스탬프가 있는 스크립트 붙여넣기",
+    "daily": "오늘의 무료 변환 시간을 모두 사용했습니다. 내일 다시 시도하세요.",
+    "capacity": "오늘의 텍스트 변환 한도에 도달했습니다. 내일 다시 시도하세요.",
+    "previewBusy": "다른 녹음을 처리 중입니다. 잠시 후 다시 시도하세요.",
+    "busy": "다른 링크를 처리 중입니다. 잠시 후 다시 시도하세요.",
+    "rate": "요청이 너무 많습니다. 1분 후 다시 시도하세요.",
+    "speech": "동영상에서 말소리를 인식하지 못했습니다.",
+    "track": "동영상에 오디오 트랙이 없습니다.",
+    "none": "이 동영상에는 공개된 스크립트가 없습니다.",
+    "noVideo": "동영상이나 공개된 스크립트를 가져올 수 없습니다. 링크를 다시 입력해 보세요.",
+    "denied": "에서 이 동영상의 텍스트를 가져올 수 없도록 차단했습니다.",
+    "largeVideo": "링크로 변환하기에는 동영상 용량이 너무 큽니다.",
+    "unavailable": "이 링크로 동영상을 열 수 없습니다.",
+    "timeout": "동영상 처리 시간이 초과되었습니다. 다시 시도하세요.",
+    "failed": "이 동영상의 텍스트를 가져오지 못했습니다.",
+    "below": " 아래에 스크립트를 붙여넣을 수 있습니다.",
+    "podcast": "Buzzsprout 에피소드 또는 공개 RSS 피드",
+    "podcastPlaceholder": "팟캐스트 링크 붙여넣기",
+    "search": "공개된 대본을 읽고 검색하세요.",
+    "choose": "에피소드 선택",
+    "select": "피드에서 선택",
+    "display": "이 대본을 여기에 표시할 수 없습니다.",
+    "publisher": "배급자가 제공하는 대본 확인",
+    "error": "대본을 가져오지 못했습니다. 에피소드 링크를 확인하거나 ‘오디오 파일’을 선택하세요.",
+    "noEpisode": "이 에피소드의 대본은 피드에 공개되어 있지 않습니다. 방송 설명을 확인하거나 ‘오디오 파일’을 선택해 녹음을 올리세요.",
+    "rss": "공개된 HTTPS RSS 피드 또는 Buzzsprout 에피소드 링크를 입력하세요. Apple Podcasts나 Spotify의 경우 방송 웹사이트를 확인해 보세요.",
+    "episode": "에피소드 대본",
+    "missing": "피드에 일치하는 에피소드가 없습니다. 링크를 확인하거나 ‘오디오 파일’을 선택하세요.",
+    "blocked": "피드를 열 수 없습니다. 공개 RSS 주소를 확인하세요. 일부 호스팅 업체는 브라우저 요청을 차단합니다."
+  },
+  "search": {
+    "video": "동영상 확인",
+    "open": "다시 재생하려면 기기에서 원본 동영상을 여세요.",
+    "search": "변환된 텍스트에서 찾기",
+    "find": "문구 찾기",
+    "of": " / ",
+    "none": "일치하는 결과 없음",
+    "back": "이전 문장",
+    "next": "다음 문장",
+    "text": "변환된 텍스트",
+    "copied": "복사했습니다!",
+    "copy": "문장 복사",
+    "manual": "강조 표시된 문장을 선택해 직접 복사하세요.",
+    "sentence": "문장을 복사했습니다",
+    "prevHit": "이전 검색 결과",
+    "nextHit": "다음 검색 결과",
+    "full": "전체 텍스트",
+    "play": "재생 위치",
+    "quote": "인용문 복사",
+    "quoteCopied": "인용문을 복사했습니다",
+    "linkCopied": "링크를 복사했습니다",
+    "link": "링크 복사",
+    "all": "전체 텍스트 복사",
+    "textCopied": "텍스트를 복사했습니다",
+    "select": "텍스트나 링크를 선택해 직접 복사하세요."
+  },
+  "record": {
+    "tab": "탭 오디오 녹음",
+    "start": "녹음 시작",
+    "cancel": "취소",
+    "stop": "녹음 중지",
+    "listen": "녹음 다시 듣기",
+    "again": "다시 녹음",
+    "transcribe": "텍스트로 변환 중…",
+    "save": "오디오 저장",
+    "fromTab": "브라우저 탭에서 녹음",
+    "title": "음성 입력",
+    "choose": "동영상이 재생되는 탭을 선택하세요",
+    "access": "마이크 사용 허가 대기 중",
+    "capturing": "탭 오디오 녹음 중",
+    "recording": "녹음 중",
+    "stopWait": "녹음 마무리 중…",
+    "upload": "업로드 중…",
+    "processing": "녹음을 텍스트로 변환 중…",
+    "review": "내 녹음",
+    "play": "소리를 켜고 영상을 재생한 뒤 반복 재생되기 전에 녹음을 중지하세요.",
+    "share": "동영상 탭을 선택하고 ‘탭 오디오 공유’를 켜세요. 소리만 녹음됩니다.",
+    "allow": "브라우저에서 마이크 사용을 허용하면 녹음을 시작할 수 있습니다.",
+    "end": "말을 마치면 녹음을 중지하고 다시 들어보세요.",
+    "local": "‘텍스트로 변환’을 클릭할 때까지 오디오는 이 기기에만 보관됩니다.",
+    "chrome": "컴퓨터의 Chrome에서 탭 소리를 공유하거나 ‘동영상 파일’을 선택하세요.",
+    "browser": "이 브라우저에서는 녹음할 수 없습니다. 다른 브라우저를 사용하거나 홈페이지에서 오디오 파일을 업로드하세요.",
+    "https": "마이크를 사용하려면 이 페이지를 HTTPS로 여세요."
+  },
+  "shared": {
+    "cta": "무료로 시작하기",
+    "ctaText": "Chrome 탭의 소리를 녹음하거나 파일을 업로드하세요.",
+    "install": "Chrome에 추가",
+    "tagline": "AI로 음성을 바로 텍스트로 옮기는 Chrome 확장 프로그램.",
+    "product": "제품",
+    "demo": "데모",
+    "features": "기능",
+    "how": "사용법",
+    "reviews": "후기",
+    "pricing": "요금",
+    "faq": "자주 묻는 질문",
+    "productHunt": "Audio To Text Transcription · 브라우저에서 바로 음성을 텍스트로 변환 | Product Hunt",
+    "award": "NxGn Tools 3위"
+  },
+  "contact": {
+    "get": "문의하기",
+    "text": "질문, 오류 신고 또는 의견이 있으신가요? 양식을 작성해 주시면 답변해 드립니다.",
+    "time": "보통 24시간 이내에 답변하지만 간혹 며칠이 걸릴 수 있습니다.",
+    "website": "웹사이트",
+    "name": "이름",
+    "email": "이메일",
+    "subject": "제목",
+    "message": "문의 내용",
+    "send": "메시지 보내기",
+    "fail": "메시지를 보내지 못했습니다.",
+    "later": "잠시 후 다시 시도하세요.",
+    "retry": "다시 시도",
+    "thanks": "감사합니다. 메시지를 보냈습니다.",
+    "soon": "최대한 빨리 답변해 드리겠습니다.",
+    "again": "다른 메시지 보내기",
+    "attach": "파일 첨부. 클릭, 끌어다 놓기, 클립보드에서 붙여넣기 가능",
+    "drop": "끌어다 놓거나 클릭 또는 붙여넣기로 파일 첨부",
+    "remove": "파일 삭제"
+  },
+  "welcome": {
+    "icon": "퍼즐 아이콘",
+    "click": "퍼즐 아이콘을 클릭하세요",
+    "toolbar": "브라우저 툴바에 있습니다",
+    "title": "Audio To Text Transcription에 오신 것을 환영합니다",
+    "intro": "몇 단계만 거치면 바로 시작할 수 있습니다",
+    "pin": "Audio To Text Transcription 확장 프로그램을 고정하는 방법",
+    "start": "브라우저 툴바의 퍼즐 아이콘을 클릭하고"
+  },
+  "steps": [
+    {
+      "title": "확장 프로그램 설치",
+      "description": "컴퓨터의 Chrome에 Audio To Text Transcription을 추가하고 툴바에서 여세요."
+    },
+    {
+      "title": "파일 업로드 또는 녹음",
+      "description": "오디오나 동영상 파일을 선택하거나 확장 프로그램에서 마이크 또는 브라우저 탭의 소리를 녹음하세요."
+    },
+    {
+      "title": "변환 결과 확인",
+      "description": "텍스트를 읽고 수정한 뒤 복사하거나 TXT 파일로 다운로드하세요. 이전 결과는 확장 프로그램의 기록에서 계속 확인할 수 있습니다."
+    }
+  ],
+  "faqs": [
+    {
+      "question": "Audio To Text Transcription은 어떤 프로그램인가요?",
+      "answer": "녹음 파일이나 마이크, 브라우저 탭의 음성을 텍스트로 옮기는 Chrome 확장 프로그램입니다. 변환 기록과 요약 기능도 제공합니다. 설치하기 전에 이 웹사이트에서 파일로 무료 데모를 사용해 볼 수 있습니다."
+    },
+    {
+      "question": "어떤 방식으로 녹음할 수 있나요?",
+      "answer": "오디오 파일을 업로드하거나 마이크, 현재 브라우저 탭 또는 마이크와 탭을 동시에 녹음할 수 있습니다. 모드는 즉시 전환할 수 있습니다."
+    },
+    {
+      "question": "음성을 어떻게 텍스트로 변환하나요?",
+      "answer": "AI로 음성을 빠르고 정확하게 인식해 텍스트로 변환합니다. 긴 녹음과 다양한 억양도 처리할 수 있습니다."
+    },
+    {
+      "question": "변환 중에도 다른 작업을 계속할 수 있나요?",
+      "answer": "네. Chrome 확장 프로그램이 백그라운드에서 녹음을 처리합니다. 텍스트 변환이 끝나면 이메일로 알려 드립니다."
+    },
+    {
+      "question": "확장 프로그램에서 테마를 변경할 수 있나요?",
+      "answer": "네. 밝은 테마와 어두운 테마를 자동으로 전환하며, 설정에서 직접 바꿀 수도 있습니다."
+    },
+    {
+      "question": "어떤 오디오 및 동영상 형식을 지원하나요?",
+      "answer": "FLAC, MP3, M4A, MPEG, MPGA, OGG, WAV, WEBM, AAC, OPUS, WMA, MOV, MP4, M4V 등 14개 형식을 지원합니다. 확장 프로그램에서 동영상의 음성을 추출해 텍스트로 변환할 수도 있습니다."
+    },
+    {
+      "question": "확장 프로그램에서 텍스트를 수정할 수 있나요?",
+      "answer": "네. 변환된 텍스트를 편집하고 원본과 수정본을 나란히 비교할 수 있습니다."
+    },
+    {
+      "question": "변환 결과는 얼마나 정확한가요?",
+      "answer": "정확도는 녹음 품질에 따라 달라집니다. 배경 소음이 적고 말소리가 선명할 때 AI 모델이 특히 정확하게 음성을 인식합니다."
+    },
+    {
+      "question": "Audio To Text Transcription을 무료로 사용할 수 있나요?",
+      "answer": "네. Chrome 확장 프로그램에 로그인하면 지역에 따라 24시간마다 또는 7일마다 100분을 사용할 수 있습니다. 확장 프로그램의 계정에서 남은 시간과 다음 충전일을 확인하세요. 사이트의 무료 데모에는 별도의 한도가 있습니다."
+    },
+    {
+      "question": "유료 요금제의 제공 시간은 어떻게 계산되나요?",
+      "answer": "월간과 연간 결제 모두 Basic은 2,400분, Pro는 7,200분, Max는 14,000분을 제공합니다. 구독 기간 중 30일마다 이용 한도가 초기화됩니다. 연간 결제를 해도 1년치를 한 번에 받지는 않습니다. 사용하지 않은 시간은 다음 30일로 이월되지 않으며 추가 구매 시간은 별도로 관리합니다."
+    },
+    {
+      "question": "웹사이트에서 구매한 구독은 어떻게 이용하나요?",
+      "answer": "Basic, Pro 또는 Max를 선택한 뒤 로그인 안내가 나오면 로그인하고 새 탭에서 결제를 완료하세요. 컴퓨터에 Chrome 확장 프로그램을 설치하고 같은 계정으로 로그인하면 계정에 요금제와 남은 시간이 표시됩니다. 웹사이트 데모에는 별도의 한도가 계속 적용됩니다."
+    },
+    {
+      "question": "연간 결제도 가능한가요?",
+      "answer": "네. 연간 요금은 Basic 74.99달러, Pro 119.99달러, Max 189.99달러입니다. 1년 요금을 선결제하고 매년 갱신됩니다. 요금표의 월 환산 금액은 연간 요금을 12로 나눈 값입니다. 월간 결제 시 각각 매달 6.99달러, 12.99달러, 19.99달러입니다."
+    },
+    {
+      "question": "유료 플랜으로 업그레이드하면 어떻게 되나요?",
+      "answer": "무료 이용 한도가 구독 한도로 바뀌며, 즉시 30일치 시간을 모두 사용할 수 있습니다. 유료 플랜에는 우선 처리와 우선 고객 지원이 포함됩니다. Pro와 Max에서는 고정밀 모드 사용 시 차감 시간이 33% 줄어듭니다."
+    },
+    {
+      "question": "월간 결제에서 연간 결제로 바꾸면 어떻게 되나요?",
+      "answer": "같은 요금제나 상위 요금제의 연간 구독으로 전환할 수 있습니다. 연간 요금 전액이 즉시 결제되고 기존 월간 구독은 취소됩니다. 월간 구독에서 사용하지 않은 유료 시간은 한 번만 추가 시간으로 적립됩니다. 새 요금제의 한도는 즉시 적용되며 30일마다 초기화됩니다."
+    },
+    {
+      "question": "추가 시간은 어떻게 구매하나요?",
+      "answer": "구독 중인 경우 확장 프로그램의 계정에서 500분을 4.99달러 또는 1,500분을 9.99달러에 일회성으로 구매할 수 있습니다. 추가 시간은 구독 기본 제공 시간과 별도로 관리됩니다."
+    },
+    {
+      "question": "구독을 취소할 수 있나요?",
+      "answer": "네. 월간 구독과 연간 구독 모두 언제든지 취소해 다음 갱신을 중지할 수 있습니다. 이미 결제한 기간이 끝날 때까지 계속 이용할 수 있습니다. 모든 유료 요금제에 14일 환불 보장이 적용됩니다."
+    },
+    {
+      "question": "이 페이지에서는 무엇을 텍스트로 변환할 수 있나요?",
+      "answer": "최대 100 MB의 오디오나 동영상 파일로 데모를 이용하고 변환 결과를 복사할 수 있습니다. 계정이나 설치는 필요하지 않습니다. 텍스트를 편집하거나 다운로드하거나 기록에 저장하려면 Chrome 확장 프로그램을 사용하세요."
+    },
+    {
+      "question": "데모 사용 한도에 도달하면 어떻게 하나요?",
+      "answer": "웹사이트 데모는 설치하기 전에 정해진 한도 내에서 변환을 체험하는 기능입니다. 무료 한도에 도달하면 별도의 무료 요금제와 선택 가능한 유료 요금제가 있는 Chrome 확장 프로그램에서 계속 이용할 수 있습니다. 서비스가 혼잡할 때 데모가 일시적으로 중단될 수도 있습니다."
+    },
+    {
+      "question": "휴대폰에서도 체험할 수 있나요?",
+      "answer": "이 페이지의 파일 선택 버튼으로 저장된 녹음을 선택하세요. 업로드와 텍스트 변환이 진행되는 동안 페이지를 열어 두세요. 컴퓨터용 Chrome 확장 프로그램은 온라인 데모를 이용할 때 필요하지 않습니다."
+    },
+    {
+      "question": "Chrome 확장 프로그램에서 계속하려면 어떻게 하나요?",
+      "answer": "컴퓨터에 Chrome 확장 프로그램을 설치하고 원본 파일을 그곳에 업로드하세요. 웹사이트 데모의 파일과 변환 결과는 자동 전송되지 않습니다. 확장 프로그램에서 음성을 변환하면 해당 요금제의 시간이 차감됩니다."
+    }
+  ],
+  "sections": {
+    "/tools/": [
+      "도구",
+      "파일을 업로드하거나 음성을 녹음하거나 동영상 또는 팟캐스트 링크를 붙여넣어 텍스트로 변환하세요."
+    ],
+    "/tools/video-to-text/": [
+      "동영상 텍스트 변환",
+      "동영상을 업로드하거나 YouTube 링크를 붙여넣어 음성을 텍스트로 옮기세요."
+    ],
+    "/tools/voice-memos-to-text/": [
+      "녹음 파일 텍스트 변환",
+      "휴대폰이나 Mac에서 녹음한 음성 메모를 텍스트로 옮기세요."
+    ],
+    "/tools/speech-to-text/": [
+      "음성 입력",
+      "메시지를 말로 입력하고 다시 듣고 나서 텍스트를 복사하세요."
+    ],
+    "/tools/mp4-to-text/": [
+      "MP4 텍스트 변환",
+      "최대 500 MB의 MP4 파일에서 음성을 텍스트로 변환하고 필요한 문장을 찾으세요."
+    ],
+    "/tools/youtube-video-transcript/": [
+      "YouTube 스크립트 추출",
+      "스크립트에서 원하는 문구를 찾고 해당 부분으로 바로 연결되는 링크를 공유하세요."
+    ],
+    "/tools/instagram-transcript/": [
+      "Instagram 릴스 텍스트 변환",
+      "공개 릴스 링크를 붙여넣거나 파일을 업로드하거나 탭 소리를 녹음하세요."
+    ],
+    "/tools/tiktok-transcript/": [
+      "TikTok 텍스트 변환",
+      "공개 동영상 링크를 붙여넣거나 파일을 업로드하거나 탭 소리를 녹음하세요."
+    ],
+    "/tools/podcast-transcript/": [
+      "팟캐스트 대본 찾기",
+      "RSS 피드에서 공개된 대본을 찾거나 직접 녹음한 에피소드를 업로드하세요."
+    ],
+    "/company/": [
+      "회사 정보",
+      "Audio To Text Transcription을 만든 사람과 문의 방법을 알아보세요."
+    ],
+    "/company/about/": [
+      "소개",
+      "확장 프로그램을 만들게 된 계기와 개발자 이야기입니다."
+    ],
+    "/company/contact/": [
+      "문의하기",
+      "궁금한 점, 오류 신고, 의견을 보내 주세요."
+    ],
+    "/legal/": [
+      "약관 및 정책",
+      "Audio To Text Transcription 이용약관, 개인정보 처리 및 환불에 관한 안내입니다."
+    ],
+    "/legal/privacy/": [
+      "개인정보 처리방침",
+      "웹사이트와 확장 프로그램을 이용할 때 어떤 정보를 처리하는지 알아보세요."
+    ],
+    "/legal/terms/": [
+      "서비스 이용약관",
+      "서비스, 계정, 구독 이용에 관한 규정입니다."
+    ],
+    "/legal/refund/": [
+      "환불 정책",
+      "14일 환불 보장과 환불 신청 방법을 안내합니다."
+    ]
+  },
+  "errors": {
+    "SINGLE_FILE": "파일을 하나 선택하세요.",
+    "DAILY_PREVIEW_LIMIT": "오늘의 무료 변환 시간을 모두 사용했습니다. 나중에 다시 시도하거나 Chrome 확장 프로그램에서 계속하세요.",
+    "AUDIO_TOO_LONG": "녹음이 너무 깁니다. 더 짧은 구간을 선택하세요.",
+    "EMPTY_FILE": "파일이 비어 있습니다. 다른 녹음을 선택하세요.",
+    "FILE_TOO_LARGE": "파일이 너무 큽니다. 더 작은 파일을 선택하세요.",
+    "INVALID_AUDIO": "녹음을 읽지 못했습니다. 파일을 확인하세요.",
+    "UNSUPPORTED_FORMAT": "지원하지 않는 형식입니다. 다른 파일을 선택하세요.",
+    "NO_AUDIO_TRACK": "오디오 트랙이 없습니다. 소리가 있는 동영상을 선택하세요.",
+    "NO_SPEECH_DETECTED": "말소리를 인식하지 못했습니다. 녹음 상태를 확인하세요.",
+    "PREVIEW_BUSY": "서비스가 혼잡합니다. 잠시 후 다시 시도하세요.",
+    "PREVIEW_CAPACITY_REACHED": "오늘의 서비스 처리 한도에 도달했습니다. 내일 다시 시도하세요.",
+    "PREVIEW_TIMEOUT": "처리 시간이 초과되었습니다. 다시 시도하세요.",
+    "REQUEST_RATE_LIMIT": "요청이 너무 많습니다. 나중에 다시 시도하세요.",
+    "PREVIEW_DISABLED": "현재 데모를 일시적으로 이용할 수 없습니다. 나중에 다시 시도하세요.",
+    "PREVIEW_UNAVAILABLE": "현재 서비스를 일시적으로 이용할 수 없습니다. 나중에 다시 시도하세요.",
+    "PREVIEW_TOOLS_LOAD_FAILED": "오디오 처리 도구를 불러오지 못했습니다. 페이지를 새로고침하세요.",
+    "For WebM recordings, use the audio and video uploader on the homepage.": "WebM 녹음은 홈페이지의 오디오 및 동영상 업로드 영역을 사용하세요.",
+    "No video track was found. Choose a video file.": "동영상 트랙을 찾지 못했습니다. 동영상 파일을 선택하세요.",
+    "No audio track was found. Choose a video with sound.": "오디오 트랙을 찾지 못했습니다. 소리가 있는 동영상을 선택하세요.",
+    "The audio track is empty. Choose a video with sound.": "오디오 트랙이 비어 있습니다. 소리가 있는 동영상을 선택하세요.",
+    "This video could not be opened. Choose a valid MP4, MOV, WebM, or M4V file.": "동영상을 열지 못했습니다. 올바른 MP4, MOV, WebM 또는 M4V 파일을 선택하세요.",
+    "Could not connect. Check your connection and try again.": "연결하지 못했습니다. 인터넷 연결을 확인하고 다시 시도하세요.",
+    "The preview timed out. Please try again.": "데모 시간이 초과되었습니다. 다시 시도하세요.",
+    "Upload cancelled.": "업로드가 취소되었습니다.",
+    "Microphone access is blocked. Allow it in your browser’s site settings and try again.": "마이크 접근이 차단되었습니다. 브라우저의 사이트 설정에서 마이크 사용을 허용한 뒤 다시 시도하세요.",
+    "No microphone found. Connect a microphone and try again.": "마이크를 찾지 못했습니다. 마이크를 연결하고 다시 시도하세요.",
+    "Couldn’t open the microphone. Check whether another app is using it and try again.": "마이크를 켤 수 없습니다. 다른 앱에서 사용 중인지 확인하고 다시 시도하세요.",
+    "Couldn’t record audio. Check your microphone or try a different browser.": "녹음할 수 없습니다. 마이크를 확인하거나 다른 브라우저를 사용해 보세요.",
+    "Try sharing tab audio in Chrome on a computer or choose a saved video.": "컴퓨터의 Chrome에서 탭 소리를 공유하거나 저장한 동영상을 선택하세요.",
+    "Microphone recording isn’t available here. Open this page in a browser that supports audio recording.": "여기에서는 마이크로 녹음할 수 없습니다. 녹음을 지원하는 브라우저에서 이 페이지를 여세요.",
+    "Select a browser tab and turn on Share tab audio. You can also use a saved video.": "브라우저 탭을 선택하고 ‘탭 오디오 공유’를 켜세요. 저장된 동영상을 사용할 수도 있습니다.",
+    "Recording stopped at the file size limit.": "파일 크기 제한에 도달해 녹음을 중지했습니다.",
+    "Recording failed. Try sharing the tab again.": "녹음에 실패했습니다. 탭을 다시 공유해 보세요.",
+    "Recording failed. Check your microphone and try again.": "녹음에 실패했습니다. 마이크를 확인하고 다시 시도하세요.",
+    "The recording is empty. Try recording again.": "녹음이 비어 있습니다. 다시 녹음하세요.",
+    "No sound detected. Check the video volume and Share tab audio before recording again.": "소리가 감지되지 않았습니다. 동영상 음량과 탭 오디오 공유를 확인하고 다시 녹음하세요.",
+    "No sound detected. Listen back and check your microphone before transcribing.": "소리가 감지되지 않았습니다. 텍스트로 변환하기 전에 녹음을 다시 듣고 마이크를 확인하세요.",
+    "Tab sharing stopped.": "탭 공유가 중지되었습니다.",
+    "The microphone disconnected. Listen back before transcribing.": "마이크 연결이 해제되었습니다. 변환하기 전에 녹음을 다시 들어보세요.",
+    "Recording stopped at the time limit.": "시간 제한에 도달해 녹음을 중지했습니다.",
+    "Tab sharing didn’t start. Choose a tab with sound or use a saved video.": "탭 공유가 시작되지 않았습니다. 소리가 있는 탭을 선택하거나 저장된 동영상을 사용하세요."
+  }
+}

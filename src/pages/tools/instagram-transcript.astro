@@ -1,26 +1,5 @@
 ---
-import TranscriptionToolLayout from '../../layouts/TranscriptionToolLayout.astro';
-import { Content, rawContent } from '../../../docs/content/instagram-transcript.md';
-
-const sections = Array.from(
-  rawContent().matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g),
-  ([, slug, text]) => ({ slug, text })
-);
-const image = {
-  src: '/og-instagram-transcript.jpg',
-  type: 'image/jpeg',
-  width: 1200,
-  height: 630,
-  alt: 'Instagram Transcript with a highlighted sentence in the transcript.'
-};
+import Guide from '../../components/Guide.astro';
 ---
 
-<TranscriptionToolLayout
-  mode="video"
-  title="Transcribe an Instagram Video or Reel Online"
-  heading="How to transcribe an Instagram video"
-  description="Transcribe a public Instagram Reel from a link, upload a file or record tab audio. Search the transcript and copy a single sentence or the full text."
-  {image} {sections}
->
-  <Content />
-</TranscriptionToolLayout>
+<Guide slug="instagram-transcript" mode="video" />

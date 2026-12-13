@@ -1,5 +1,7 @@
+import { messages } from '../i18n/messages';
 import { onUnmounted, ref } from 'vue';
 import type { PaywallUI, PaywallPrice } from '@monetize.software/sdk';
+import type { Locale } from '../i18n/locale';
 import type { Plan } from '../data/pricing';
 
 type Interval = 'month' | 'year';
@@ -11,7 +13,6 @@ type CatalogPrice = Pick<PaywallPrice, 'id' | 'amount' | 'currency' | 'interval'
 const api = (import.meta.env.PUBLIC_BILLING_API_URL || 'https://api.audio-to-text-transcription.com').replace(/\/$/, '');
 const paywallId = import.meta.env.PUBLIC_MONETIZE_PAYWALL_ID || '860';
 const apiOrigin = import.meta.env.PUBLIC_MONETIZE_API_ORIGIN || 'https://platform.audio-to-text-transcription.com';
-const retry = 'We couldn’t open checkout. Please try again.';
 
 // Prices may be recreated in Monetize. Never select by position or amount alone.
 async function findPrice(plan: Plan, interval: Interval, signal: AbortSignal) {
@@ -30,7 +31,8 @@ async function findPrice(plan: Plan, interval: Interval, signal: AbortSignal) {
   return price;
 }
 
-export function usePlanCheckout() {
+export function usePlanCheckout(locale: Locale = 'en') {
+  const { checkout } = messages[locale].ui;
   const pending = ref('');
   const feedback = ref('');
   const selected = ref('');
@@ -53,13 +55,13 @@ export function usePlanCheckout() {
       shadowMode: import.meta.env.DEV ? 'open' : 'closed',
     });
     ui.on('close', () => { pending.value = ''; });
-    ui.on('error', () => finish(retry));
-    ui.on('visibility_blocked', () => finish('This subscription is unavailable in your region.'));
-    ui.on('trial_blocked', () => finish('Your trial is still active. You can subscribe when it ends.'));
-    ui.on('purchase_failed', () => finish('Payment was not completed. You can try again.'));
+    ui.on('error', () => finish(checkout.retry));
+    ui.on('visibility_blocked', () => finish(checkout.unavailable));
+    ui.on('trial_blocked', () => finish(checkout.trial));
+    ui.on('purchase_failed', () => finish(checkout.failed));
     ui.on('purchase_completed', ({ restored }) => finish(restored
-      ? 'You already have a subscription. Sign in to the Chrome extension to manage it.'
-      : 'Open the Chrome extension and sign in with the same account to check your minutes.'));
+      ? checkout.existing
+      : checkout.completed));
     return ui;
   }
 
@@ -70,20 +72,20 @@ export function usePlanCheckout() {
     try {
       const signal = AbortSignal.any([lifetime.signal, AbortSignal.timeout(15000)]);
       const [price, paywall] = await Promise.all([findPrice(plan, interval, signal), getPaywall()]);
-      if (!price) return finish('This offer is unavailable. Refresh the page to check current prices.');
+      if (!price) return finish(checkout.offer);
       await paywall.auth?.ready();
       const { prices } = await paywall.billing.bootstrap({ force: true, signal });
       signal.throwIfAborted();
       const offer = prices.find(p => p.id === price.id);
       if (!offer || offer.interval !== interval || (offer.interval_count ?? 1) !== 1 ||
           offer.amount !== price.amount || offer.currency.toUpperCase() !== 'USD') {
-        return finish('This offer has changed. Refresh the page to check current prices.');
+        return finish(checkout.changed);
       }
       // Managed sign-in resumes this specific price. Keep the SDK's targeting,
       // existing-subscription check and popup-blocked recovery intact.
       paywall.checkout(price.id);
     } catch {
-      if (!lifetime.signal.aborted) finish(retry);
+      if (!lifetime.signal.aborted) finish(checkout.retry);
     }
   }
 

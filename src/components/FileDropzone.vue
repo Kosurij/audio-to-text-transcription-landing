@@ -6,7 +6,7 @@
       :class="{ 'dropzone--active': isDragOver, 'dropzone--disabled': disabled }"
       :tabindex="disabled ? -1 : 0"
       role="button"
-      aria-label="Attach files: click, drag and drop, or paste from clipboard"
+      :aria-label="t.attach"
       @click="openFilePicker"
       @keydown.enter="openFilePicker"
       @keydown.space.prevent="openFilePicker"
@@ -18,8 +18,8 @@
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" width="28" height="28">
         <path stroke-linecap="round" stroke-linejoin="round" d="M12 16.5V9.75m0 0 3 3m-3-3-3 3M6.75 19.5a4.5 4.5 0 0 1-1.41-8.775 5.25 5.25 0 0 1 10.233-2.33 3 3 0 0 1 3.758 3.848A3.752 3.752 0 0 1 18 19.5H6.75Z" />
       </svg>
-      <p class="dropzone-text">Drag & drop, click, or paste to attach files</p>
-      <p class="dropzone-hint">Images or PDF, up to {{ MAX_ATTACHMENT_SIZE / 1024 / 1024 }} MB each, max {{ MAX_ATTACHMENTS }} files</p>
+      <p class="dropzone-text">{{ t.drop }}</p>
+      <p class="dropzone-hint">{{ ui.attachHint.replace('{size}', String(MAX_ATTACHMENT_SIZE / 1024 / 1024)).replace('{count}', String(MAX_ATTACHMENTS)) }}</p>
       <input
         ref="fileInput"
         type="file"
@@ -46,7 +46,7 @@
         <button
           type="button"
           class="attachment-remove"
-          aria-label="Remove file"
+          :aria-label="t.remove"
           :disabled="disabled"
           @click="emit('remove', index)"
         >
@@ -58,8 +58,14 @@
 </template>
 
 <script setup lang="ts">
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
 import { onBeforeUnmount, ref, watch } from 'vue'
 import { MAX_ATTACHMENTS, MAX_ATTACHMENT_SIZE } from '../composables/useContactForm'
+
+const locale = useLocale();
+const { ui } = messages[locale];
+const t = messages[locale].contact;
 
 const props = withDefaults(
   defineProps<{
@@ -91,8 +97,8 @@ const previewUrl = (file: File): string | undefined => {
 
 const formatSize = (bytes: number): string => {
   const kb = bytes / 1024
-  if (kb < 1024) return `${Math.max(1, Math.round(kb))} KB`
-  return `${(kb / 1024).toFixed(1)} MB`
+  if (kb < 1024) return `${Math.max(1, Math.round(kb))} ${ui.kb}`
+  return `${(kb / 1024).toFixed(1)} ${ui.mb}`
 }
 
 const revokeStaleUrls = (currentFiles: File[]) => {

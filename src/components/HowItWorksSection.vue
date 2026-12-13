@@ -2,8 +2,8 @@
   <section class="how-it-works" id="how-it-works">
     <div class="how-it-works-container">
       <div class="section-header">
-        <h2>How to use the Chrome extension</h2>
-        <p>From recording to transcript in the Chrome extension</p>
+        <h2>{{ t.how }}</h2>
+        <p>{{ t.howText }}</p>
       </div>
       <ol class="steps">
         <li class="step" v-for="(step, index) in steps" :key="step.title">
@@ -17,7 +17,14 @@
 </template>
 
 <script setup lang="ts">
-import { steps } from '../data/landingContent';
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import type { Locale } from '../i18n/locale';
+
+const props = defineProps<{ locale: Locale }>();
+const locale = useLocale(props.locale);
+const t = messages[locale].home;
+const steps = messages[locale].steps;
 </script>
 
 <style scoped>

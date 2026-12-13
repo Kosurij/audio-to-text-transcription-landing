@@ -20,12 +20,16 @@ async function openPage(page, url = '/') {
 
 test('desktop links stay centered between the brand and install button', async ({ page }) => {
   const { nav, tools } = await openPage(page, '/tools/');
-  for (const width of [993, 1280, 1440]) {
+  for (const width of [993, 1280, 1440, 1920, 2560]) {
     await page.setViewportSize({ width, height: 800 });
     const logo = await nav.getByRole('link', { name: 'Audio To Text Transcription' }).boundingBox();
     const first = await tools.boundingBox();
     const last = await nav.getByRole('link', { name: 'FAQ' }).boundingBox();
     const install = await nav.getByRole('link', { name: 'Add to Chrome' }).boundingBox();
+    if (width >= 1440) {
+      expect(logo.x).toBeCloseTo(40, 0);
+      expect(width - install.x - install.width).toBeCloseTo(40, 0);
+    }
     expect(logo.x + logo.width).toBeLessThan(first.x);
     expect(last.x + last.width).toBeLessThan(install.x);
     expect(Math.abs((first.x + last.x + last.width) / 2 - width / 2)).toBeLessThan(1);
@@ -35,7 +39,7 @@ test('desktop links stay centered between the brand and install button', async (
 test('the directory uses the same groups, links and icons as the Tools menu', async ({ page }) => {
   const { nav, tools } = await openPage(page, '/tools/');
   await tools.click();
-  const groups = nav.getByRole('group');
+  const groups = nav.locator('#tool-links').getByRole('group');
   const directory = page.locator('main section');
   const names = ['Files & recording', 'Platforms & podcasts'];
   await expect(directory.locator('h2')).toHaveText(names);

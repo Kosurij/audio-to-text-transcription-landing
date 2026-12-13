@@ -4,11 +4,11 @@
     <div class="puzzle-hint">
       <div class="hint-content">
         <div class="hint-icon-container">
-          <img :src="puzzleIcon" alt="Puzzle icon" class="puzzle-icon" />
+          <img :src="puzzleIcon" :alt="t.icon" class="puzzle-icon" />
         </div>
         <div class="hint-text-container">
-          <div class="hint-title">Click the puzzle icon</div>
-          <div class="hint-subtitle">in your browser toolbar</div>
+          <div class="hint-title">{{ t.click }}</div>
+          <div class="hint-subtitle">{{ t.toolbar }}</div>
         </div>
       </div>
       <div class="big-arrow">
@@ -26,18 +26,18 @@
       </div>
     </div>
     <header class="welcome-header">
-      <h1 class="title">🎉 Welcome to Audio To Text Transcription</h1>
-      <p class="subtitle">Get started in just a few simple steps</p>
+      <h1 class="title">🎉 {{ t.title }}</h1>
+      <p class="subtitle">{{ t.intro }}</p>
     </header>
 
     <main class="welcome-content">
       <div class="instructions-card">
         <div class="gif-container">
-          <img src="/how_to_pin.gif" alt="How to pin the Audio To Text Transcription extension" class="welcome-gif" />
+          <img src="/how_to_pin.gif" :alt="t.pin" class="welcome-gif" />
         </div>
         <div class="welcome-text">
           <p>
-            Click the puzzle icon in your browser toolbar and pin <strong>Audio To Text Transcription</strong> to keep it handy. Then use the extension icon whenever you want to transcribe audio files or start a microphone recording.
+            {{ t.start }} <strong>Audio To Text Transcription</strong> {{ ui.welcomeTail }}
           </p>
         </div>
       </div>
@@ -46,9 +46,17 @@
 </template>
 
 <script setup lang="ts">
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import type { Locale } from '../i18n/locale';
 import { onMounted } from 'vue'
 import { useConfetti } from '../composables/useConfetti'
 import puzzleIcon from '../assets/puzzle.svg?url'
+
+const props = defineProps<{ locale: Locale }>();
+const locale = useLocale(props.locale);
+const { ui } = messages[locale];
+const t = messages[locale].welcome;
 
 const { launchConfetti } = useConfetti()
 

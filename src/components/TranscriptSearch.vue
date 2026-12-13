@@ -1,38 +1,43 @@
 <template>
   <div class="review">
     <video v-if="url && !failed" :src="url" controls playsinline preload="metadata"
-           aria-label="Review your video" @error="failed = true"></video>
-    <p v-else-if="failed" class="notice">Open the original video on your device to play it back.</p>
+           :aria-label="t.video" @error="failed = true"></video>
+    <p v-else-if="failed" class="notice">{{ t.open }}</p>
     <div class="search-panel">
       <div class="search-row">
         <label>
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>
           </svg>
-          <input v-model="query" type="search" placeholder="Find in transcript" aria-label="Find in transcript"
+          <input v-model="query" type="search" :placeholder="t.search" :aria-label="t.search"
                  maxlength="150" @keydown.enter.prevent="move($event.shiftKey ? -1 : 1)" />
         </label>
-        <span v-if="query.trim()" class="count" role="status">{{ matches.length ? (index + 1) + ' of ' + matches.length : 'No matches' }}</span>
+        <span v-if="query.trim()" class="count" role="status">{{ matches.length ? (index + 1) + t.of + matches.length : t.none }}</span>
         <template v-if="matches.length > 1">
-          <button type="button" aria-label="Previous sentence" @click="move(-1)">↑</button>
-          <button type="button" aria-label="Next sentence" @click="move(1)">↓</button>
+          <button type="button" :aria-label="t.back" @click="move(-1)">↑</button>
+          <button type="button" :aria-label="t.next" @click="move(1)">↓</button>
         </template>
       </div>
-      <div ref="box" class="transcript-scroll" tabindex="0" role="region" aria-label="Transcript text">
+      <div ref="box" class="transcript-scroll" tabindex="0" role="region" :aria-label="t.text">
         <p class="transcript-text"><span v-for="(sentence,i) in sentences" :key="i" :class="{ current: i === active }">{{ sentence }}</span></p>
       </div>
       <div v-if="active !== undefined" class="selection">
-        <button type="button" @click="copySentence">{{ copied ? 'Copied!' : 'Copy sentence' }}</button>
-        <span v-if="copyError" role="alert">Select the highlighted sentence and copy it manually.</span>
-        <span v-else role="status">{{ copied ? 'Sentence copied' : '' }}</span>
+        <button type="button" @click="copySentence">{{ copied ? t.copied : t.copy }}</button>
+        <span v-if="copyError" role="alert">{{ t.manual }}</span>
+        <span v-else role="status">{{ copied ? t.sentence : '' }}</span>
       </div>
     </div>
   </div>
 </template>
 
 <script setup>
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
 import { ref, computed, watch, nextTick, onBeforeUnmount } from 'vue'
 import { transcriptSentences, findSentences } from '../lib/videoTranscript.mjs'
+
+const locale = useLocale();
+const t = messages[locale].search;
 
 const props = defineProps({ text: {type:String, required:true}, video: File })
 const query = ref('')

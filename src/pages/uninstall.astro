@@ -1,21 +1,26 @@
 ---
+import { messages } from '../i18n/messages';
+import { getMeta } from '../i18n/pages';
+import { languages, localeFromPath } from '../i18n/locale';
 import Layout from '../layouts/Layout.astro';
 
-const title = 'Uninstall - Audio To Text Transcription';
-const description = 'We\'re sorry to see you go. Please let us know why you\'re uninstalling.';
+const locale = localeFromPath(Astro.url.pathname);
+
+const { title, description } = getMeta(locale).uninstall;
 ---
 
 <Layout title={title} description={description} noindex>
   <div class="uninstall-page">
     <div class="form-wrapper">
       <iframe 
-        src="https://docs.google.com/forms/d/1a3Fouy41x4GRZ3tlvcPgos4YAzdUgdpp4j2Aj_HmnHg/viewform?embedded=true"
+        title={title}
+        src={`https://docs.google.com/forms/d/1a3Fouy41x4GRZ3tlvcPgos4YAzdUgdpp4j2Aj_HmnHg/viewform?embedded=true&hl=${languages[locale].tag}`}
         class="iframe"
         frameborder="0"
         marginheight="0"
         marginwidth="0"
       >
-        Loading…
+        {messages[locale].ui.loading}
       </iframe>
     </div>
   </div>
@@ -48,5 +53,3 @@ const description = 'We\'re sorry to see you go. Please let us know why you\'re 
     }
   }
 </style>
-
-

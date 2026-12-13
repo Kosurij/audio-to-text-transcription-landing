@@ -1,8 +1,11 @@
 ---
+import { localeFromPath, languages, locales, localPath } from '../i18n/locale';
 import 'modern-normalize/modern-normalize.css';
-import { faqs, steps } from '../data/landingContent';
+import { messages } from '../i18n/messages';
 import { planOffers } from '../data/pricing';
 import { getBreadcrumbs } from '../data/siteSections';
+
+const locale = localeFromPath(Astro.url.pathname);
 
 interface Props {
   title: string;
@@ -12,18 +15,21 @@ interface Props {
   mainEntity?: { '@id': string; '@type': string; [property: string]: unknown };
 }
 
+const { faqs, steps, home, ui, sections } = messages[locale];
+const tag = languages[locale].tag;
 const defaultImage = {
   src: '/og-image-neutral.jpg',
   type: 'image/jpeg',
   width: 1730,
   height: 909,
-  alt: 'Audio to Text Transcription — Chrome extension. A transcript with timestamps beside an illustrated video call.'
+  alt: locale === 'en' ? 'Audio to Text Transcription — Chrome extension. A transcript with timestamps beside an illustrated video call.' : home.screenshot
 };
 const { title, description, image = defaultImage, noindex = false, mainEntity } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image.src, Astro.site);
 const siteUrl = new URL(Astro.site!).origin;
-const isHome = Astro.url.pathname === '/';
+const path = localPath(Astro.url.pathname, 'en');
+const isHome = path === '/';
 const pageUrl = canonicalURL.href;
 const breadcrumbs = getBreadcrumbs(Astro.url.pathname, title.replace(' - Audio To Text Transcription', ''));
 const jsonLd = {
@@ -35,7 +41,7 @@ const jsonLd = {
       "url": `${siteUrl}/`,
       "name": "Audio To Text Transcription",
       "publisher": { "@id": `${siteUrl}/#organization` },
-      "inLanguage": "en"
+      "inLanguage": locales.map(key => languages[key].tag)
     },
     {
       "@type": "Organization",
@@ -64,14 +70,14 @@ const jsonLd = {
       }
     },
     {
-      "@type": Astro.url.pathname === '/company/contact/' ? "ContactPage" : "WebPage",
+      "@type": path === '/company/contact/' ? "ContactPage" : "WebPage",
       "@id": `${pageUrl}#webpage`,
       "url": pageUrl,
       "name": title,
       "description": description,
       "isPartOf": { "@id": `${siteUrl}/#website` },
       "publisher": { "@id": `${siteUrl}/#organization` },
-      "inLanguage": "en",
+      "inLanguage": tag,
       ...(isHome ? { "mainEntity": { "@id": `${siteUrl}/#software` } } : {
         "breadcrumb": { "@id": `${pageUrl}#breadcrumb` },
         ...(mainEntity && { "mainEntity": { "@id": mainEntity['@id'] } })
@@ -82,7 +88,7 @@ const jsonLd = {
       "@type": "SoftwareApplication",
       "@id": `${siteUrl}/#software`,
       "name": "Audio To Text Transcription",
-      "description": "A Chrome extension for transcribing uploaded audio and video files, microphone recordings, and browser-tab audio, with background processing, email notifications when transcripts are ready, and optional AI-generated summaries.",
+      "description": locale === 'en' ? "A Chrome extension for transcribing uploaded audio and video files, microphone recordings, and browser-tab audio, with background processing, email notifications when transcripts are ready, and optional AI-generated summaries." : home.intro,
       "url": `${siteUrl}/`,
       "applicationCategory": "BusinessApplication",
       "publisher": { "@id": `${siteUrl}/#organization` },
@@ -91,8 +97,12 @@ const jsonLd = {
         "https://chromewebstore.google.com/detail/audio-to-text-transcripti/pkfoaaglghblmjjjpbniicjcpehfbmgd",
         "https://www.nxgntools.com/tools/audio-to-text-transcription"
       ],
-      "offers": planOffers,
-      "featureList": [
+      "offers": locale === 'en' ? planOffers : planOffers.map(offer => ({
+        ...offer, name: offer.name.replace('monthly', ui.month).replace('yearly', ui.year)
+      })),
+      "featureList": locale !== 'en' ? [
+        home.background, home.upload, home.time, home.summary, home.history
+      ] : [
         "Background transcription processing",
         "Email notification when a transcript is ready",
         "Audio and video file transcription",
@@ -105,8 +115,8 @@ const jsonLd = {
     },
     {
       "@type": "HowTo",
-      "@id": `${siteUrl}/#how-it-works`,
-      "name": "How to use the Chrome extension",
+      "@id": `${pageUrl}#how-it-works`,
+      "name": home.how,
       "step": steps.map((step, index) => ({
         "@type": "HowToStep",
         "position": index + 1,
@@ -116,7 +126,7 @@ const jsonLd = {
     },
     {
       "@type": "FAQPage",
-      "@id": `${siteUrl}/#faq`,
+      "@id": `${pageUrl}#faq`,
       "isPartOf": { "@id": `${pageUrl}#webpage` },
       "mainEntity": faqs.map(({ question, answer }) => ({
         "@type": "Question",
@@ -142,13 +152,14 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={tag}>
   <head>
     <meta charset="UTF-8" />
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2563EB" />
-    <meta name="keywords" content="audio to text, transcription, speech to text, audio transcription, chrome extension, voice to text, audio converter, meeting transcription, interview transcription, podcast transcription" />
+    <meta name="keywords" content={locale === 'en' ? "audio to text, transcription, speech to text, audio transcription, chrome extension, voice to text, audio converter, meeting transcription, interview transcription, podcast transcription" :
+      [title, sections['/tools/speech-to-text/'][0], sections['/tools/video-to-text/'][0]].join(', ')} />
     <meta name="author" content="Audio To Text Transcription" />
     
     <!-- Favicons -->
@@ -166,6 +177,10 @@ const jsonLd = {
     <!-- Canonical URL -->
     <link rel="canonical" href={canonicalURL} />
     
+    {!noindex && [...locales, 'x-default' as const].map(lang => (
+      <link rel="alternate" hreflang={lang === 'x-default' ? lang : languages[lang].tag} href={new URL(localPath(path, lang === 'x-default' ? 'en' : lang), Astro.site)} />
+    ))}
+
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
     <meta property="og:url" content={canonicalURL} />
@@ -177,7 +192,7 @@ const jsonLd = {
     <meta property="og:image:height" content={String(image.height)} />
     <meta property="og:image:alt" content={image.alt} />
     <meta property="og:site_name" content="Audio To Text Transcription" />
-    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale" content={languages[locale].og} />
     
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -194,7 +209,7 @@ const jsonLd = {
     <title>{title}</title>
     
     <!-- JSON-LD Schema.org разметка для GPT Engine Optimization -->
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
     
     <!-- Критические стили для первой отрисовки -->
     <style>
@@ -350,6 +365,11 @@ const jsonLd = {
 </html>
 
 <style is:global>
+  :is(h1, h2, h3, th):not(:lang(en)) {
+    overflow-wrap: anywhere;
+    hyphens: auto;
+  }
+
   #dev-theme-toggle {
     position: fixed;
     bottom: 24px;

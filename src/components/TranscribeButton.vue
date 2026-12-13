@@ -1,10 +1,10 @@
 <template>
   <button class="transcribe-action" :aria-busy="busy" :disabled="busy || disabled">
-    <span :class="{ reserved: busy }">Transcribe</span>
+    <span :class="{ reserved: busy }">{{ t.action }}</span>
     <template v-if="busy">
       <span class="waiting">
         <span class="spinner" aria-hidden="true" />
-        {{ progress == null ? label : 'Uploading ' + progress + '%' }}
+        {{ progress == null ? (label || t.loading) : t.percent + progress + '%' }}
       </span>
       <span class="track" aria-hidden="true">
         <span v-if="progress == null" class="sweep" />
@@ -15,10 +15,15 @@
 </template>
 
 <script setup>
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+
+const locale = useLocale();
+const t = messages[locale].upload;
 defineProps({
   busy: Boolean,
   disabled: Boolean,
-  label: {type: String, default: 'Loading…'},
+  label: String,
   progress: Number
 })
 </script>

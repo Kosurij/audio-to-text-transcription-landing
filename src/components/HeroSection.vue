@@ -5,49 +5,48 @@
       <!-- Left column -->
       <div class="hero-left">
         <div class="hero-badge">
-          ✦ Powered by AI
+          ✦ {{ t.badge }}
         </div>
 
         <h1 class="hero-title">
-          Audio to Text<br />
-          <span class="gradient-text">Transcription</span>
+          {{ t.title }}{{ locale === 'ja' ? '' : ' ' }}<br />
+          <span class="gradient-text">{{ t.titleEnd }}</span>
         </h1>
 
         <p class="hero-subtitle">
-          Chrome extension for meetings, interviews and lectures.
-          Upload recordings or capture microphone and browser audio, then copy or save your transcript.
+          {{ t.intro }}
         </p>
 
         <div class="hero-cta">
           <div class="hero-cta-row">
             <InstallButton placement="hero" class="hero-install-btn">
-              + Add to Chrome
+              + {{ t.install }}
             </InstallButton>
             <a href="#try-transcription" class="hero-preview-btn" @click="trackPreview">
-              Demo
+              {{ t.demo }}
             </a>
           </div>
         </div>
 
         <div class="hero-stats">
           <div class="stat">
-            <span class="stat-value">8k+</span>
-            <span class="stat-label">People use it every week</span>
+            <span class="stat-value">{{ ui.users }}</span>
+            <span class="stat-label">{{ t.users }}</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat">
-            <span class="stat-value"><span class="stat-star">★</span>{{ storeRating.value }}</span>
-            <span class="stat-label">Chrome Store · {{ storeRating.count }} ratings</span>
+            <span class="stat-value"><span class="stat-star">★</span>{{ Number(storeRating.value).toLocaleString(locale) }}</span>
+            <span class="stat-label">Chrome Store · {{ storeRating.count }} {{ ui.ratings }}</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat">
             <span class="stat-value">90+</span>
-            <span class="stat-label">Languages supported</span>
+            <span class="stat-label">{{ t.languages }}</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat">
             <span class="stat-value">14</span>
-            <span class="stat-label">Audio & video formats</span>
+            <span class="stat-label">{{ t.formats }}</span>
           </div>
         </div>
       </div>
@@ -55,8 +54,8 @@
       <!-- Right column: floating panel -->
       <div class="hero-right">
         <div class="hero-panel">
-          <img src="/hero_light.webp" alt="Extension popup with transcription" class="hero-screenshot hero-screenshot-light" width="1536" height="1024" fetchpriority="high" />
-          <img src="/hero_dark.webp" alt="Extension popup with transcription" class="hero-screenshot hero-screenshot-dark" width="1536" height="1024" fetchpriority="high" />
+          <img src="/hero_light.webp" :alt="t.screenshot" class="hero-screenshot hero-screenshot-light" width="1536" height="1024" fetchpriority="high" />
+          <img src="/hero_dark.webp" :alt="t.screenshot" class="hero-screenshot hero-screenshot-dark" width="1536" height="1024" fetchpriority="high" />
         </div>
       </div>
 
@@ -65,8 +64,16 @@
 </template>
 
 <script setup lang="ts">
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import type { Locale } from '../i18n/locale';
 import InstallButton from './InstallButton.vue';
 import { storeRating } from '../data/landingContent';
+
+const props = defineProps<{ locale: Locale }>();
+const locale = useLocale(props.locale);
+const { ui } = messages[locale];
+const t = messages[locale].home;
 
 const trackPreview = () => {
   try {
@@ -269,6 +276,16 @@ html[data-theme='dark'] .hero-screenshot-dark {
 
   .hero-title {
     font-size: 2.25rem;
+  }
+
+  .hero-title:not(:lang(en)) {
+    font-size: clamp(1.75rem, 10vw, 2.25rem);
+    overflow-wrap: anywhere;
+  }
+
+  .stat-value:not(:lang(en)) {
+    font-size: 1.4rem;
+    width: auto;
   }
 
   .hero-preview-btn, .hero-cta-row .hero-install-btn {

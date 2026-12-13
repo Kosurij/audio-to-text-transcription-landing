@@ -1,23 +1,5 @@
 ---
-import TranscriptionToolLayout from '../../layouts/TranscriptionToolLayout.astro';
-import { Content, getHeadings } from '../../../docs/content/how-to-transcribe-video-to-text.md';
-
-const sections = (await getHeadings()).filter(({ depth }) => depth === 2);
-const title = 'How to Transcribe Video to Text - Audio To Text Transcription';
-const description = 'Transcribe video to text online for free. Upload MP4, MOV, WebM, or M4V up to 500 MB, or MPEG up to 100 MB, and copy the transcript.';
-const image = {
-  src: '/og-video-to-text.jpg',
-  type: 'image/jpeg',
-  width: 1200,
-  height: 630,
-  alt: 'Video to Text by Audio To Text Transcription, showing a sample transcript and the Copy text button.'
-};
+import Guide from '../../components/Guide.astro';
 ---
 
-<TranscriptionToolLayout
-  mode="video"
-  heading="How to transcribe video to text"
-  {title} {description} {image} {sections}
->
-  <Content />
-</TranscriptionToolLayout>
+<Guide slug="video-to-text" mode="video" />

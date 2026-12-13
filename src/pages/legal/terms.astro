@@ -1,212 +1,28 @@
 ---
+import { getMeta } from '../../i18n/pages';
+import { localeFromPath } from '../../i18n/locale';
+import '../../layouts/legal.css';
 import Layout from '../../layouts/Layout.astro';
 import NavigationBar from '../../components/NavigationBar.vue';
 import AppFooter from '../../components/AppFooter.vue';
 import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CTASection from '../../components/CTASection.vue';
 
-const title = 'Terms of Service - Audio To Text Transcription';
-const description = 'Terms of Service for Audio To Text Transcription, operated by Kobaltstack LLC.';
+const locale = localeFromPath(Astro.url.pathname);
+const documents = import.meta.glob<{ default: typeof import('../../i18n/en/Terms.astro').default }>('../../i18n/*/Terms.astro');
+const { default: Content } = await documents[`../../i18n/${locale}/Terms.astro`]();
+
+const { title, description } = getMeta(locale).terms;
 ---
 
 <Layout title={title} description={description}>
-  <NavigationBar page="terms" client:load />
+  <NavigationBar {locale} path={Astro.url.pathname} page="terms" client:load />
   <main class="privacy-page">
     <article class="privacy-card">
-      <header class="privacy-card-header">
-        <h1>Terms of Service</h1>
-        <p class="updated">Last Updated: September 15, 2026</p>
-      </header>
-
-      <section>
-        <h2>Introduction</h2>
-        <p>These Terms of Service (the "Agreement") govern your access to and use of Audio To Text Transcription (the "Service"), operated under Kobaltstack LLC ("Company," "we," "us," or "our"). By accessing or using the Service, you agree to be bound by this Agreement. If you do not agree, do not use the Service.</p>
-        <p>Our address is 447 Broadway, 2nd Floor, 3436, New York, NY 10013, New York, US.</p>
-        <p>The Service includes the website audio-to-text-transcription.com and the Audio To Text Transcription Chrome extension, which convert uploaded or recorded audio and video into text, with optional AI-generated summaries.</p>
-      </section>
-
-      <section>
-        <h2>License</h2>
-        <p>Subject to your compliance with this Agreement, we grant you a revocable, non-exclusive, non-transferable, limited license to access and use Audio To Text Transcription for its intended purpose.</p>
-      </section>
-
-      <section>
-        <h2>Restrictions</h2>
-        <p>You agree not to, and will not permit others to:</p>
-        <ul>
-          <li>Resell, sublicense, rent, lease, or otherwise commercially exploit the Service without our prior written consent</li>
-          <li>Modify, reverse engineer, decompile, or create derivative works based on the Service</li>
-          <li>Remove or alter any proprietary notices on the Service</li>
-        </ul>
-      </section>
-
-      <section>
-        <h2>Accounts and subscriptions</h2>
-        <p>You are responsible for maintaining the confidentiality of your account credentials and for all activity under your account. Subscription plans, pricing, and billing cycles are as described within Audio To Text Transcription at the time of purchase. We reserve the right to change pricing on a going-forward basis with reasonable notice.</p>
-      </section>
-
-      <section>
-        <h2>Your feedback</h2>
-        <p>Any feedback, suggestions, or ideas you provide about the Service may be used by us without restriction or compensation to you.</p>
-      </section>
-
-      <section>
-        <h2>Third-party services</h2>
-        <p>The Service may link to or integrate with third-party services. We are not responsible for the content, accuracy, or practices of any third-party services, and your use of them is at your own risk and subject to their own terms.</p>
-      </section>
-
-      <section>
-        <h2>Intellectual property</h2>
-        <p>The Service and its content, features, and functionality are owned by Kobaltstack LLC or its licensors and are protected by applicable intellectual property laws. You may not copy, modify, or distribute any part of the Service without prior written permission, except as expressly permitted by this Agreement.</p>
-      </section>
-
-      <section>
-        <h2>Term and termination</h2>
-        <p>This Agreement remains in effect until terminated by you or by us. We may suspend or terminate your access to the Service at any time, with or without notice, if you violate this Agreement. Upon termination, your right to use the Service ends immediately.</p>
-      </section>
-
-      <section>
-        <h2>Disclaimer of warranties</h2>
-        <p>The Service is provided "as is" and "as available," without warranties of any kind, whether express or implied, including implied warranties of merchantability, fitness for a particular purpose, and non-infringement. We do not guarantee the Service will be uninterrupted, error-free, or fully secure.</p>
-      </section>
-
-      <section>
-        <h2>Limitation of liability</h2>
-        <p>To the maximum extent permitted by law, Kobaltstack LLC's total liability arising out of or relating to this Agreement or the Service will not exceed the amount you paid for the Service in the preceding 12 months. We will not be liable for indirect, incidental, special, consequential, or punitive damages.</p>
-      </section>
-
-      <section>
-        <h2>Indemnification</h2>
-        <p>You agree to indemnify and hold harmless Kobaltstack LLC and its affiliates from any claims, damages, or expenses (including reasonable legal fees) arising from your use of the Service or violation of this Agreement.</p>
-      </section>
-
-      <section>
-        <h2>Governing law and disputes</h2>
-        <p>This Agreement is governed by the laws applicable to Kobaltstack LLC, without regard to conflict-of-law principles. Any dispute arising from this Agreement will first be addressed through informal negotiation by contacting us at <a href="mailto:support@audio-to-text-transcription.com">support@audio-to-text-transcription.com</a>. If unresolved within 60 days, either party may pursue the dispute through binding arbitration or another mutually agreed process.</p>
-      </section>
-
-      <section>
-        <h2>Changes to these terms</h2>
-        <p>We may update this Agreement from time to time. Material changes will be communicated with reasonable advance notice. Continued use of the Service after changes take effect constitutes your acceptance of the updated terms.</p>
-      </section>
-
-      <section>
-        <h2>Entire agreement</h2>
-        <p>This Agreement, together with our Privacy Policy and Refund Policy, constitutes the entire agreement between you and Kobaltstack LLC regarding Audio To Text Transcription and supersedes any prior agreements on this subject.</p>
-      </section>
-
-      <section>
-        <h2>Contact us</h2>
-        <p>Questions about these Terms of Service can be directed to: <a href="mailto:support@audio-to-text-transcription.com">support@audio-to-text-transcription.com</a></p>
-      </section>
+      <Content />
     </article>
     <Breadcrumbs wide />
   </main>
-  <CTASection page="terms" sectionId="terms-cta" client:visible />
-  <AppFooter client:load />
+  <CTASection {locale} page="terms" sectionId="terms-cta" client:visible />
+  <AppFooter {locale} client:load />
 </Layout>
-
-<style>
-  .privacy-page {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 48px 16px 24px;
-    gap: 32px;
-    background: var(--gradient-bg);
-  }
-
-  .privacy-card {
-    width: 100%;
-    max-width: 960px;
-    background: var(--color-surface-elevated);
-    border-radius: 28px;
-    border: 1px solid var(--color-border);
-    box-shadow: var(--shadow-xl);
-    padding: 48px clamp(24px, 4vw, 56px);
-    color: var(--color-text);
-    display: flex;
-    flex-direction: column;
-    gap: 40px;
-  }
-
-  .privacy-card-header {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    text-align: center;
-  }
-
-  .privacy-card-header h1 {
-    font-size: clamp(2.5rem, 4vw, 3rem);
-    font-weight: 800;
-    color: var(--color-text);
-    margin: 0;
-  }
-
-  .updated {
-    font-size: 1rem;
-    color: var(--color-text-secondary);
-  }
-
-  .privacy-card section {
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .privacy-card h2 {
-    font-size: clamp(1.75rem, 3vw, 2.25rem);
-    font-weight: 700;
-  }
-
-  .privacy-card p {
-    font-size: 1.05rem;
-    line-height: 1.8;
-    color: var(--color-text-secondary);
-  }
-
-  .privacy-card a {
-    color: var(--accent-primary);
-    text-decoration: none;
-  }
-
-  .privacy-card a:hover,
-  .privacy-card a:focus-visible {
-    color: var(--accent-primary-hover);
-    text-decoration: underline;
-  }
-
-  .privacy-card ul {
-    margin: 0;
-    padding-left: 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .privacy-card li {
-    font-size: 1.05rem;
-    color: var(--color-text-secondary);
-    line-height: 1.7;
-  }
-
-  @media (max-width: 768px) {
-    .privacy-page {
-      padding-top: 24px;
-    }
-
-    .privacy-card {
-      border-radius: 20px;
-      padding: 36px 20px;
-      gap: 32px;
-    }
-
-    .privacy-card p,
-    .privacy-card li {
-      font-size: 1rem;
-      line-height: 1.7;
-    }
-  }
-</style>

@@ -11,7 +11,7 @@
       </svg>
     </slot>
     <span class="text">
-      <slot>Install the extension</slot>
+      <slot>{{ messages[locale].shared.install }}</slot>
     </span>
   </a>
 </template>
@@ -19,6 +19,8 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import { storeInstallLink } from '../lib/storeInstall'
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale'
 
 const props = withDefaults(defineProps<{
   placement: string
@@ -31,7 +33,8 @@ const props = withDefaults(defineProps<{
   showIcon: true,
 })
 
-const chromeStoreLink = computed(() => storeInstallLink(props.placement, props.page, props.medium))
+const locale = useLocale()
+const chromeStoreLink = computed(() => storeInstallLink(props.placement, props.page, props.medium, locale))
 </script>
 
 <style scoped>

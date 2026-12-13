@@ -1,8 +1,12 @@
 ---
+import { localeFromPath } from '../../i18n/locale';
 import SectionIndex from '../../components/SectionIndex.astro';
 import ToolIcon from '../../components/ToolIcon.vue';
-import { toolGroups } from '../../data/siteSections';
+import { getToolGroups } from '../../data/siteSections';
 
+const locale = localeFromPath(Astro.url.pathname);
+
+const toolGroups = getToolGroups(locale);
 const rowCount = 1 + Math.max(...toolGroups.map(group => group.pages.length));
 ---
 

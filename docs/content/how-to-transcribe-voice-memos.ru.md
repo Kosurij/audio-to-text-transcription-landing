@@ -4,28 +4,28 @@
 
 <h2 id="quick-instructions">Краткая инструкция</h2>
 
-1. Нажмите Choose a recording и выберите аудиофайл. Можно и просто перетащить его в область загрузки. Если запись пока в диктофоне, ниже мы подготовили инструкции для iPhone, Android и Mac.
+1. Нажмите «Выбрать запись» и выберите аудиофайл. Можно и просто перетащить его в область загрузки. Если запись пока в диктофоне, ниже мы подготовили инструкции для iPhone, Android и Mac.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='446'/%3E" data-light-src="/voice-memos-guide/choose-recording.webp" data-dark-src="/voice-memos-guide/choose-recording.dark.webp" alt="В области загрузки выделена кнопка выбора записи." width="1400" height="446" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='636' height='514'/%3E" data-light-src="/voice-memos-guide/choose-recording.mobile.webp" data-dark-src="/voice-memos-guide/choose-recording.mobile.dark.webp" alt="В области загрузки выделена кнопка выбора записи." width="636" height="514" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/choose-recording.webp" data-light-src="/voice-memos-guide/choose-recording.webp" data-dark-src="/voice-memos-guide/choose-recording.dark.webp" alt="В области загрузки выделена кнопка выбора записи." width="1400" height="446" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/choose-recording.mobile.webp" data-light-src="/voice-memos-guide/choose-recording.mobile.webp" data-dark-src="/voice-memos-guide/choose-recording.mobile.dark.webp" alt="В области загрузки выделена кнопка выбора записи." width="636" height="514" loading="lazy" decoding="async" />
      <figcaption>Выбор аудиофайла на сайте</figcaption>
    </figure>
 
-2. Нажмите Transcribe. Не закрывайте страницу, пока не появится текст.
+2. Нажмите «Расшифровать». Не закрывайте страницу, пока не появится текст.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='446'/%3E" data-light-src="/voice-memos-guide/transcribe.webp" data-dark-src="/voice-memos-guide/transcribe.dark.webp" alt="Под шестисекундной записью Friday note.m4a выделена кнопка Transcribe." width="1400" height="446" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='636' height='514'/%3E" data-light-src="/voice-memos-guide/transcribe.mobile.webp" data-dark-src="/voice-memos-guide/transcribe.mobile.dark.webp" alt="Под шестисекундной записью Friday note.m4a выделена кнопка Transcribe." width="636" height="514" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/transcribe.webp" data-light-src="/voice-memos-guide/transcribe.webp" data-dark-src="/voice-memos-guide/transcribe.dark.webp" alt="Под шестисекундной записью Friday note.m4a выделена кнопка «Расшифровать»." width="1400" height="446" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/transcribe.mobile.webp" data-light-src="/voice-memos-guide/transcribe.mobile.webp" data-dark-src="/voice-memos-guide/transcribe.mobile.dark.webp" alt="Под шестисекундной записью Friday note.m4a выделена кнопка «Расшифровать»." width="636" height="514" loading="lazy" decoding="async" />
      <figcaption>Файл Friday note.m4a готов к расшифровке</figcaption>
    </figure>
 
-3. Нажмите Copy text. Теперь расшифровку можно вставить в заметки, отправить в чат или вообще делать с ней всё, что вам хочется :)
+3. Нажмите «Скопировать текст». Теперь расшифровку можно вставить в заметки, отправить в чат или вообще делать с ней всё, что вам хочется :)
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='360'/%3E" data-light-src="/voice-memos-guide/copy-text.webp" data-dark-src="/voice-memos-guide/copy-text.dark.webp" alt="Над текстом напоминания о встрече с Алексом в библиотеке выделена кнопка Copy text." width="1400" height="360" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='636' height='430'/%3E" data-light-src="/voice-memos-guide/copy-text.mobile.webp" data-dark-src="/voice-memos-guide/copy-text.mobile.dark.webp" alt="Над текстом напоминания о встрече с Алексом в библиотеке выделена кнопка Copy text." width="636" height="430" loading="lazy" decoding="async" />
-     <figcaption>Кнопка Copy text над готовым текстом</figcaption>
+     <img class="video-guide-wide" src="/voice-memos-guide/copy-text.webp" data-light-src="/voice-memos-guide/copy-text.webp" data-dark-src="/voice-memos-guide/copy-text.dark.webp" alt="Над текстом напоминания о встрече с Алексом в библиотеке выделена кнопка «Скопировать текст»." width="1400" height="360" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/copy-text.mobile.webp" data-light-src="/voice-memos-guide/copy-text.mobile.webp" data-dark-src="/voice-memos-guide/copy-text.mobile.dark.webp" alt="Над текстом напоминания о встрече с Алексом в библиотеке выделена кнопка «Скопировать текст»." width="636" height="430" loading="lazy" decoding="async" />
+     <figcaption>Кнопка «Скопировать текст» над готовым текстом</figcaption>
    </figure>
 
 <h2 id="iphone-voice-memos">Как расшифровать запись с диктофона на iPhone</h2>
@@ -59,11 +59,11 @@
 
 [//]: # (Screenshot from Guiding Tech — https://www.guidingtech.com/transcribe-voice-memos-on-iphone/)
 
-Вернитесь на эту страницу, нажмите Choose a recording и откройте ту же папку. Выберите сохранённый файл M4A.
+Вернитесь на эту страницу, нажмите «Выбрать запись» и откройте ту же папку. Выберите сохранённый файл M4A.
 
 <h2 id="android-recorders">Как расшифровать запись на Android</h2>
 
-На Google Pixel нажмите Choose a recording на этой странице. В разделе «Аудио» откройте вкладку «Записи» и выберите нужный файл M4A.
+На Google Pixel нажмите «Выбрать запись» на этой странице. В разделе «Аудио» откройте вкладку «Записи» и выберите нужный файл M4A.
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/pixel-recordings.jpg" width="1280" height="1000" loading="lazy" decoding="async" alt="В разделе «Аудио» на Pixel открыта вкладка «Записи». Под ней виден файл M4A." />
@@ -72,7 +72,7 @@
 
 [//]: # (Screenshot from 9to5Google — https://9to5google.com/2026/09/29/pixel-recorder-files/)
 
-Не видите вкладку «Записи»? Откройте настройки «Диктофона» и разрешите другим приложениям доступ к записям. Затем вернитесь сюда и ещё раз нажмите Choose a recording.
+Не видите вкладку «Записи»? Откройте настройки «Диктофона» и разрешите другим приложениям доступ к записям. Затем вернитесь сюда и ещё раз нажмите «Выбрать запись».
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/pixel-recorder-access.jpg" width="1280" height="1170" loading="lazy" decoding="async" alt="В настройках диктофона Pixel включён доступ к записям из других приложений." />
@@ -87,12 +87,12 @@
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/galaxy-transcribe.png" width="624" height="810" loading="lazy" decoding="async" alt="В диктофоне Samsung над кнопками воспроизведения выделена кнопка Transcribe." />
-  <figcaption>Кнопка Transcribe над панелью воспроизведения</figcaption>
+  <figcaption>Кнопка «Расшифровать» над панелью воспроизведения</figcaption>
 </figure>
 
 [//]: # (Screenshot from Samsung — https://www.samsung.com/au/support/mobile-devices/how-to-use-transcribe-assist-on-the-galaxy-s24/)
 
-Если появится список языков, выберите язык записи и ещё раз нажмите Transcribe. Когда текст будет готов, откройте его, нажмите на три точки в правом верхнем углу и выберите «Поделиться».
+Если появится список языков, выберите язык записи и ещё раз нажмите «Расшифровать». Когда текст будет готов, откройте его, нажмите на три точки в правом верхнем углу и выберите «Поделиться».
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/galaxy-share.jpg" width="420" height="325" loading="lazy" decoding="async" alt="В меню расшифровки на Samsung выделен пункт «Поделиться»." />
@@ -121,6 +121,8 @@
 Можно загрузить запись с диктофона, голосовое сообщение из чата или целую лекцию. Загружайте по одному файлу размером до 100 МБ.
 
 Поддерживаются M4A, MP3, WAV, AAC, FLAC, MPGA, OGG, Opus и WMA. Если у вас запись из «Диктофона» на iPhone, загружайте её как есть. Переводить M4A в MP3 не нужно.
+
+Если вы ещё не записали заметку, её можно [надиктовать в браузере](/ru/tools/speech-to-text/).
 
 <h2 id="is-it-free">Это бесплатно?</h2>
 

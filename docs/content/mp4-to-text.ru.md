@@ -4,39 +4,41 @@
 
 Если запись уже сохранена в формате .mp4, можно загрузить её как есть. Извлекать звук или конвертировать видео в MP3 заранее не нужно.
 
-1. Нажмите Choose a video вверху страницы и выберите файл .mp4 на телефоне или компьютере. Если вам прислали ссылку, сначала скачайте видео.
+1. Нажмите «Выбрать видео» вверху страницы и выберите файл .mp4 на телефоне или компьютере. Если вам прислали ссылку, сначала скачайте видео.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="../../public/mp4-to-text-guide/choose.webp" data-light-src="../../public/mp4-to-text-guide/choose.webp" data-dark-src="../../public/mp4-to-text-guide/choose.dark.webp" alt="Кнопка Choose a video открывает выбор файла." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="../../public/mp4-to-text-guide/choose.mobile.webp" data-light-src="../../public/mp4-to-text-guide/choose.mobile.webp" data-dark-src="../../public/mp4-to-text-guide/choose.mobile.dark.webp" alt="Кнопка Choose a video открывает выбор файла." width="716" height="416" loading="lazy" decoding="async" />
-     <figcaption>Кнопка Choose a video открывает выбор файла.</figcaption>
+     <img class="video-guide-wide" src="/mp4-to-text-guide/choose.webp" data-light-src="/mp4-to-text-guide/choose.webp" data-dark-src="/mp4-to-text-guide/choose.dark.webp" alt="Кнопка «Выбрать видео» открывает выбор файла." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/choose.mobile.webp" data-light-src="/mp4-to-text-guide/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/choose.mobile.dark.webp" alt="Кнопка «Выбрать видео» открывает выбор файла." width="716" height="416" loading="lazy" decoding="async" />
+     <figcaption>Кнопка «Выбрать видео» открывает выбор файла.</figcaption>
    </figure>
 
-2. Нажмите Transcribe и оставьте страницу открытой, пока не появится текст.
+2. Нажмите «Расшифровать» и оставьте страницу открытой, пока не появится текст.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="../../public/mp4-to-text-guide/ready.webp" data-light-src="../../public/mp4-to-text-guide/ready.webp" data-dark-src="../../public/mp4-to-text-guide/ready.dark.webp" alt="Запись с инструкцией готова к расшифровке." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="../../public/mp4-to-text-guide/ready.mobile.webp" data-light-src="../../public/mp4-to-text-guide/ready.mobile.webp" data-dark-src="../../public/mp4-to-text-guide/ready.mobile.dark.webp" alt="Запись с инструкцией готова к расшифровке." width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/ready.webp" data-light-src="/mp4-to-text-guide/ready.webp" data-dark-src="/mp4-to-text-guide/ready.dark.webp" alt="Запись с инструкцией готова к расшифровке." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/ready.mobile.webp" data-light-src="/mp4-to-text-guide/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/ready.mobile.dark.webp" alt="Запись с инструкцией готова к расшифровке." width="716" height="416" loading="lazy" decoding="async" />
      <figcaption>Запись с инструкцией готова к расшифровке.</figcaption>
    </figure>
 
-3. Чтобы скопировать всю инструкцию, нажмите Copy text. Если нужна только фраза про Export, переходите к поиску.
+3. Чтобы скопировать всю инструкцию, нажмите «Скопировать текст». Если нужна только фраза про Export, переходите к поиску.
 
 <h2 id="copy-a-sentence">Как найти и скопировать одно предложение</h2>
 
 В этом десятисекундном ролике автор показывает, как отправить отчёт по электронной почте в формате PDF.
 
-1. Введите Export в поле Find in transcript.
+1. Введите Export в поле «Поиск по тексту».
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="../../public/mp4-to-text-guide/result.webp" data-light-src="../../public/mp4-to-text-guide/result.webp" data-dark-src="../../public/mp4-to-text-guide/result.dark.webp" alt="Поиск по Export выделил фразу про команду в меню File." width="1480" height="464" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="../../public/mp4-to-text-guide/result.mobile.webp" data-light-src="../../public/mp4-to-text-guide/result.mobile.webp" data-dark-src="../../public/mp4-to-text-guide/result.mobile.dark.webp" alt="Поиск по Export выделил фразу про команду в меню File." width="716" height="1174" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/result.webp" data-light-src="/mp4-to-text-guide/result.webp" data-dark-src="/mp4-to-text-guide/result.dark.webp" alt="Поиск по Export выделил фразу про команду в меню File." width="1480" height="464" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/result.mobile.webp" data-light-src="/mp4-to-text-guide/result.mobile.webp" data-dark-src="/mp4-to-text-guide/result.mobile.dark.webp" alt="Поиск по Export выделил фразу про команду в меню File." width="716" height="1174" loading="lazy" decoding="async" />
      <figcaption>В плеере виден кадр из загруженного MP4. Синим выделена команда Export as PDF в меню File, а жёлтым в расшифровке — фраза, в которой автор называет эту команду.</figcaption>
    </figure>
 
-2. Нажмите Copy sentence и вставьте текст в ответ коллеге. Вот что получится.
+2. Нажмите «Скопировать предложение» и вставьте текст в ответ коллеге. Вот что получится.
 
    > Open the file menu and choose Export as PDF.
+
+   По-русски это значит «Откройте меню „Файл“ и выберите „Экспортировать как PDF“».
 
 3. Перед отправкой перемотайте ролик к началу в плеере на этой странице. Переслушайте вторую фразу и поставьте видео на паузу, пока открыто меню File. Сверьте название команды в сообщении с тем, что видно на экране.
 
@@ -48,3 +50,5 @@
 - Бесплатный лимит — 60 минут за 24 часа. Длительность всех записей за это время суммируется.
 
 Если файл больше 500 МБ или на всю запись не хватает оставшихся минут, сохраните отдельно фрагмент, где автор открывает меню. Оставьте пару секунд до этого момента, чтобы не обрезать начало фразы.
+
+Если у вас MOV или WebM, откройте [«Видео в текст»](/ru/tools/video-to-text/). Если есть только ссылка, попробуйте [найти расшифровку на YouTube](/ru/tools/youtube-video-transcript/).

@@ -2,8 +2,8 @@
   <section class="features" id="features">
     <div class="features-container">
       <div class="section-header">
-        <h2 class="section-title">Key Features of Chrome Extension</h2>
-        <p class="section-subtitle">Upload, record and work with your transcripts right in Chrome.</p>
+        <h2 class="section-title">{{ t.features }}</h2>
+        <p class="section-subtitle">{{ t.featureIntro }}</p>
       </div>
 
       <div class="features-list">
@@ -35,7 +35,6 @@
               preload="none"
             />
             <img v-else :src="feature.media" :alt="feature.title" class="feature-gif" loading="lazy" />
-            <p v-if="feature.mediaLabel" class="media-label">{{ feature.mediaLabel }}</p>
           </div>
         </div>
       </div>
@@ -44,42 +43,49 @@
 </template>
 
 <script setup lang="ts">
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import type { Locale } from '../i18n/locale';
+
+const props = defineProps<{ locale: Locale }>();
+const locale = useLocale(props.locale);
+const t = messages[locale].home;
 const features = [
   {
-    title: 'Background Processing & Email Notification',
-    description: 'Keep working while your recording is being transcribed in the background. We’ll email you when your transcript is ready.',
+    title: t.background,
+    description: t.backgroundText,
     media: '/videos/feature-background.mp4',
     width: 492,
     height: 1080,
     mediaType: 'video',
   },
   {
-    title: 'Upload Files or Record Live',
-    description: 'Drag and drop any audio or video file — MP3, WAV, M4A, OGG, MP4. Or click Record to capture your microphone or any browser tab in real time. Supports 90+ languages, detected automatically.',
+    title: t.upload,
+    description: t.uploadText,
     media: '/videos/feature-upload.mp4',
     width: 500,
     height: 1080,
     mediaType: 'video',
   },
   {
-    title: 'Navigate by Timestamps',
-    description: 'Every transcript is split into segments with precise timestamps. Jump to any moment instantly — no more scrubbing through audio to find a quote.',
+    title: t.time,
+    description: t.timeText,
     media: '/videos/feature-timestamps.mp4',
     width: 500,
     height: 1080,
     mediaType: 'video',
   },
   {
-    title: 'AI-Powered Summary',
-    description: 'After transcription, get an automatic summary of key points. No more reading through long transcripts — the important parts are extracted for you instantly.',
+    title: t.summary,
+    description: t.summaryText,
     media: '/videos/feature-summary.mp4',
     width: 500,
     height: 1080,
     mediaType: 'video',
   },
   {
-    title: 'History, Edit & Export',
-    description: 'All your transcriptions are saved. Edit the text directly in the extension, then download as TXT or copy to clipboard. Your history is always one click away.',
+    title: t.history,
+    description: t.historyText,
     media: '/videos/feature-history.mp4',
     width: 500,
     height: 1080,
@@ -184,14 +190,6 @@ html[data-theme='dark'] .feature-media {
   width: 100%;
   height: auto;
   display: block;
-}
-
-.media-label {
-  margin: 10px 0 0;
-  font-size: 12px;
-  color: var(--color-text-muted);
-  line-height: 1.5;
-  font-style: italic;
 }
 
 /* Mobile */

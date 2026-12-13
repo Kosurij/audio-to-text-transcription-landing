@@ -1,24 +1,29 @@
 ---
+import { messages } from '../i18n/messages';
+import { localeFromPath } from '../i18n/locale';
 import Layout from '../layouts/Layout.astro';
 import AppFooter from './AppFooter.vue';
 import Breadcrumbs from './Breadcrumbs.astro';
 import CTASection from './CTASection.vue';
 import NavigationBar from './NavigationBar.vue';
-import { siteSections } from '../data/siteSections';
+import { getSections } from '../data/siteSections';
+
+const locale = localeFromPath(Astro.url.pathname);
+const { ui } = messages[locale];
 
 interface Props {
-  section: keyof typeof siteSections;
+  section: keyof ReturnType<typeof getSections>;
 }
 
 const { section } = Astro.props;
-const { name, description, pages } = siteSections[section];
+const { name, description, pages } = getSections(locale)[section];
 ---
 
-<Layout title={`${name} - Audio To Text Transcription`} description={description}>
-  <NavigationBar page={section} client:load />
+<Layout title={`${section === 'tools' ? ui.toolsTitle : name} - Audio To Text Transcription`} description={description}>
+  <NavigationBar {locale} path={Astro.url.pathname} page={section} client:load />
   <main class:list={['section-index', { 'tools-index': section === 'tools' }]}>
     <header>
-      <h1>{name}</h1>
+      <h1>{section === 'tools' ? ui.toolsTitle : name}</h1>
     </header>
 
     <slot>
@@ -27,7 +32,7 @@ const { name, description, pages } = siteSections[section];
           <li>
             <h2>{page.name}</h2>
             <p>{page.description}</p>
-            <a href={page.href} aria-label={`See details for ${page.name}`}>See details</a>
+            <a href={page.href} aria-label={locale !== 'en' ? page.name : `See details for ${page.name}`}>{ui.more}</a>
           </li>
         ))}
       </ul>
@@ -35,8 +40,8 @@ const { name, description, pages } = siteSections[section];
 
     <Breadcrumbs />
   </main>
-  <CTASection page={section} sectionId={`${section}-cta`} client:visible />
-  <AppFooter />
+  <CTASection {locale} page={section} sectionId={`${section}-cta`} client:visible />
+  <AppFooter {locale} />
 </Layout>
 
 <style>

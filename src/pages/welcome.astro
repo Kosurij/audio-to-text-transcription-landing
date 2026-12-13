@@ -1,15 +1,14 @@
 ---
+import { getMeta } from '../i18n/pages';
+import { localeFromPath } from '../i18n/locale';
 import Layout from '../layouts/Layout.astro';
 import WelcomePage from '../components/WelcomePage.vue';
 
-const title = 'Welcome - Audio To Text Transcription';
-const description = 'Welcome to Audio To Text Transcription! Learn how to get started with our Chrome extension.';
+const locale = localeFromPath(Astro.url.pathname);
+
+const { title, description } = getMeta(locale).welcome;
 ---
 
 <Layout title={title} description={description} noindex>
-  <WelcomePage client:load />
+  <WelcomePage {locale} client:load />
 </Layout>
-
-
-
-

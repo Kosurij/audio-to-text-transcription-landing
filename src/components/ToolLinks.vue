@@ -16,7 +16,7 @@
   </div>
   <div class="all-tools">
     <a :href="tools.href" :aria-current="currentHref === tools.href ? 'page' : undefined" @click="$emit('select')">
-      All tools
+      {{ ui.allTools }}
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M4 12h16m-7-7 7 7-7 7" />
       </svg>
@@ -26,12 +26,17 @@
 
 <script setup lang="ts">
 import ToolIcon from './ToolIcon.vue';
-import { siteSections, toolGroups } from '../data/siteSections';
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
+import { getSections, getToolGroups } from '../data/siteSections';
 
 defineProps<{ currentHref?: string }>();
 defineEmits<{ select: [] }>();
 
-const { tools } = siteSections;
+const locale = useLocale();
+const { ui } = messages[locale];
+const { tools } = getSections(locale);
+const toolGroups = getToolGroups(locale);
 </script>
 
 <style scoped>

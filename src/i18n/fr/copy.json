@@ -1,0 +1,443 @@
+{
+  "home": {
+    "badge": "Reconnaissance vocale par IA",
+    "title": "Transcription audio",
+    "titleEnd": "en texte",
+    "intro": "Transcrivez vos réunions, entretiens et cours avec l’extension Chrome. Importez un enregistrement ou captez le son du micro et du navigateur. Copiez ou enregistrez ensuite la transcription.",
+    "install": "Ajouter à Chrome",
+    "demo": "Démo",
+    "users": "utilisateurs par semaine",
+    "languages": "langues",
+    "formats": "formats audio et vidéo",
+    "screenshot": "Transcription dans la fenêtre de l’extension",
+    "features": "Fonctionnalités de l’extension Chrome",
+    "featureIntro": "Importez des fichiers, enregistrez le son et travaillez sur vos transcriptions directement dans Chrome.",
+    "background": "Transcription en arrière-plan",
+    "backgroundText": "Poursuivez votre travail pendant la transcription de votre enregistrement. Nous vous enverrons un e-mail dès que le texte sera prêt.",
+    "upload": "Importation de fichiers et enregistrement en direct",
+    "uploadText": "Glissez un fichier audio ou vidéo, par exemple MP3, WAV, M4A, OGG ou MP4, dans l’extension. Vous pouvez aussi enregistrer en direct le micro ou le son d’un onglet. L’extension détecte automatiquement plus de 90 langues.",
+    "time": "Navigation par repères temporels",
+    "timeText": "Chaque passage de la transcription est associé à un repère temporel précis. Accédez directement à une citation sans parcourir tout l’enregistrement.",
+    "summary": "Résumé par IA",
+    "summaryText": "Une fois la transcription terminée, demandez un résumé des points clés. Vous retrouvez ainsi l’essentiel sans relire un long entretien.",
+    "history": "Historique, modification et export",
+    "historyText": "Retrouvez vos transcriptions dans l’historique, modifiez le texte dans l’extension et téléchargez-le au format TXT ou copiez-le dans le presse-papiers.",
+    "how": "Comment utiliser l’extension Chrome",
+    "howText": "De l’enregistrement au texte en trois étapes",
+    "watch": "Découvrez l’extension en vidéo",
+    "watchText": "De l’importation à la transcription en moins de 30 secondes",
+    "video": "Fonctionnement de l’extension Chrome Audio To Text Transcription",
+    "loading": "Chargement de la vidéo…",
+    "reviews": "Avis des utilisateurs",
+    "reviewIntro": "Avis du Chrome Web Store traduits en français",
+    "stars": "5 étoiles sur 5",
+    "readReviews": "Lire tous les avis",
+    "questions": "Questions",
+    "questionEnd": "fréquentes",
+    "faqIntro": "Tout savoir sur Audio To Text Transcription",
+    "more": "Une autre question ?",
+    "moreText": "Si vous n’avez pas trouvé votre réponse, écrivez-nous.",
+    "contact": "Contacter l’assistance"
+  },
+  "upload": {
+    "title": "Convertissez votre audio en texte",
+    "intro": "Essai gratuit, sans compte ni installation.",
+    "js": "Activez JavaScript pour utiliser cet outil.",
+    "all": "Déposez un fichier audio ou vidéo ici",
+    "video": "Déposez votre vidéo ici",
+    "audio": "Déposez votre note vocale ici",
+    "podcast": "Importez votre propre épisode",
+    "pick": "Choisir un fichier",
+    "pickVideo": "Choisir une vidéo",
+    "pickAudio": "Choisir un enregistrement",
+    "remove": "Retirer le fichier",
+    "progress": "Progression de l’envoi du fichier",
+    "limit": "Continuez dans Chrome",
+    "limitText": "Vous avez atteint la limite de la démo gratuite. Poursuivez dans l’extension Chrome.",
+    "add": "Ajouter à Chrome",
+    "reload": "Recharger la page",
+    "retry": "Réessayer",
+    "ready": "Transcription prête",
+    "mpeg": "Vous pouvez aussi exporter la vidéo au format MP4 et l’importer ici.",
+    "transcript": "Transcription",
+    "copied": "Copié !",
+    "copy": "Copier le texte",
+    "text": "Texte de la transcription",
+    "manual": "Sélectionnez la transcription ci-dessus et copiez-la manuellement. Le navigateur n’a pas pu accéder au presse-papiers.",
+    "more": "Avec l’extension, vous pouvez aussi",
+    "edit": "Modifier votre transcription",
+    "background": "Transcrire en arrière-plan et recevoir un e-mail dès que le texte est prêt",
+    "download": "Télécharger la transcription dans un fichier",
+    "summary": "Obtenir un résumé de l’enregistrement par IA",
+    "history": "Retrouver vos anciennes transcriptions",
+    "times": "Ajouter automatiquement des repères temporels",
+    "unknown": "Durée indisponible",
+    "duration": "Lecture de la durée…",
+    "extract": "Extraction du son…",
+    "upload": "Envoi en cours…",
+    "transcribing": "Transcription en cours…",
+    "reading": "Lecture du fichier…",
+    "single": "Choisissez un seul fichier à la fois.",
+    "success": "Transcription copiée dans le presse-papiers",
+    "action": "Transcrire",
+    "percent": "Envoi à ",
+    "loading": "Chargement…",
+    "upTo": "jusqu’à",
+    "max": "Maximum",
+    "unit": "Mo"
+  },
+  "tool": {
+    "podcastSource": "Source du podcast",
+    "videoSource": "Source de la vidéo",
+    "audio": "Fichier audio",
+    "video": "Fichier vidéo",
+    "extension": "Extension Chrome",
+    "mpeg": "Utilisez l’extension Chrome pour ce fichier MPEG",
+    "banner": "Transcrivez le son et les vidéos de n’importe quel site",
+    "large": "L’extension accepte les fichiers MPEG jusqu’à 500 Mo.",
+    "both": "Enregistrez à la fois le son d’un onglet Chrome et celui du micro.",
+    "record": "Enregistrez le son d’un onglet Chrome ou du micro.",
+    "install": "Ajouter à Chrome",
+    "confirm": "Le changement de source effacera le fichier et la transcription de cette page. Continuer ?",
+    "reel": "Collez le lien d’un Reel ou d’une publication",
+    "find": "Retrouvez une phrase et partagez le lien vers ce passage.",
+    "rights": "Utilisez des vidéos que vous êtes autorisé à transcrire.",
+    "loading": "Recherche de la transcription…",
+    "wait": "Transcription de la vidéo…",
+    "open": "Ouvrir la vidéo sur ",
+    "paste": "Utiliser une transcription YouTube existante",
+    "how": "Ouvrez la description de la vidéo, choisissez Afficher la transcription et collez ici les lignes avec leurs repères temporels.",
+    "times": "Collez la transcription avec les repères temporels",
+    "daily": "Vous avez utilisé vos minutes gratuites pour aujourd’hui. Réessayez demain.",
+    "capacity": "La limite de transcription du jour est atteinte. Réessayez demain.",
+    "previewBusy": "Nous traitons déjà un autre enregistrement. Réessayez dans un instant.",
+    "busy": "Nous traitons d’autres liens. Réessayez dans un instant.",
+    "rate": "Trop de requêtes. Réessayez dans une minute.",
+    "speech": "Nous n’avons pas détecté de paroles dans cette vidéo.",
+    "track": "Nous n’avons trouvé aucune piste audio dans cette vidéo.",
+    "none": "Aucune transcription publique n’est indiquée pour cette vidéo.",
+    "noVideo": "Impossible de récupérer la vidéo ou une transcription publique. Réessayez avec le lien.",
+    "denied": " a refusé l’accès au texte de cette vidéo.",
+    "largeVideo": "Cette vidéo est trop volumineuse pour une transcription par lien.",
+    "unavailable": "Impossible d’ouvrir la vidéo à partir de ce lien.",
+    "timeout": "Le traitement de la vidéo a pris trop de temps. Réessayez.",
+    "failed": "Impossible de récupérer le texte de cette vidéo.",
+    "below": " Vous pouvez coller une transcription ci-dessous.",
+    "podcast": "Épisode Buzzsprout ou flux RSS public",
+    "podcastPlaceholder": "Collez un lien de podcast",
+    "search": "Lisez la transcription publiée et faites-y des recherches.",
+    "choose": "Choisissez un épisode",
+    "select": "Sélectionner dans le flux",
+    "display": "Impossible d’afficher cette transcription ici.",
+    "publisher": "Consultez la transcription chez l’éditeur",
+    "error": "Impossible de récupérer la transcription. Vérifiez le lien de l’épisode ou choisissez Fichier audio.",
+    "noEpisode": "Le flux ne propose pas de transcription pour cet épisode. Consultez sa description ou choisissez Fichier audio pour importer votre enregistrement.",
+    "rss": "Saisissez l’adresse HTTPS d’un flux RSS public ou le lien d’un épisode Buzzsprout. Pour Apple Podcasts ou Spotify, consultez le site de l’émission.",
+    "episode": "Transcription de l’épisode",
+    "missing": "Aucun épisode correspondant dans ce flux. Vérifiez le lien ou choisissez Fichier audio.",
+    "blocked": "Impossible d’ouvrir ce flux. Vérifiez l’adresse RSS publique. Certains hébergeurs bloquent les requêtes des navigateurs."
+  },
+  "search": {
+    "video": "Revoir la vidéo",
+    "open": "Ouvrez la vidéo d’origine sur votre appareil pour la revoir.",
+    "search": "Rechercher dans la transcription",
+    "find": "Rechercher une expression",
+    "of": " sur ",
+    "none": "Aucun résultat",
+    "back": "Phrase précédente",
+    "next": "Phrase suivante",
+    "text": "Texte de la transcription",
+    "copied": "Copié !",
+    "copy": "Copier la phrase",
+    "manual": "Sélectionnez la phrase en surbrillance et copiez-la manuellement.",
+    "sentence": "Phrase copiée",
+    "prevHit": "Résultat précédent",
+    "nextHit": "Résultat suivant",
+    "full": "Transcription complète",
+    "play": "Lire à",
+    "quote": "Copier la citation",
+    "quoteCopied": "Citation copiée",
+    "linkCopied": "Lien copié",
+    "link": "Copier le lien à",
+    "all": "Tout copier",
+    "textCopied": "Texte copié",
+    "select": "Sélectionnez le texte ou le lien et copiez-le manuellement."
+  },
+  "shared": {
+    "cta": "Commencez gratuitement",
+    "ctaText": "Enregistrez le son d’un onglet Chrome ou importez un fichier.",
+    "install": "Ajouter à Chrome",
+    "tagline": "Extension Chrome de transcription audio instantanée par IA.",
+    "product": "Produit",
+    "demo": "Démo",
+    "features": "Fonctionnalités",
+    "how": "Mode d’emploi",
+    "reviews": "Avis",
+    "pricing": "Tarifs",
+    "faq": "FAQ",
+    "productHunt": "Audio To Text Transcription sur Product Hunt",
+    "award": "3e place sur NxGn Tools"
+  },
+  "contact": {
+    "get": "Contactez-nous",
+    "text": "Une question, un bug à signaler ou une suggestion ? Remplissez le formulaire et nous vous répondrons.",
+    "time": "Nous répondons en général sous 24 heures. Il nous faut parfois quelques jours.",
+    "website": "Site web",
+    "name": "Nom",
+    "email": "Adresse e-mail",
+    "subject": "Objet",
+    "message": "Message",
+    "send": "Envoyer le message",
+    "fail": "Impossible d’envoyer votre message.",
+    "later": "Réessayez dans un instant.",
+    "retry": "Réessayer",
+    "thanks": "Merci ! Votre message a bien été envoyé.",
+    "soon": "Nous vous répondrons dès que possible.",
+    "again": "Envoyer un autre message",
+    "attach": "Joignez des fichiers en cliquant, en les déposant ici ou en les collant depuis le presse-papiers",
+    "drop": "Déposez, sélectionnez ou collez des fichiers à joindre",
+    "remove": "Retirer le fichier"
+  },
+  "record": {
+    "tab": "Enregistrer le son de l’onglet",
+    "start": "Démarrer l’enregistrement",
+    "cancel": "Annuler",
+    "stop": "Arrêter l’enregistrement",
+    "listen": "Écouter l’enregistrement",
+    "again": "Réenregistrer",
+    "transcribe": "Transcription…",
+    "save": "Enregistrer l’audio",
+    "fromTab": "Enregistrer le son d’un onglet",
+    "title": "Dictée vocale",
+    "choose": "Choisissez l’onglet qui diffuse votre vidéo",
+    "access": "En attente de l’accès au micro",
+    "capturing": "Enregistrement du son de l’onglet",
+    "recording": "Enregistrement en cours",
+    "stopWait": "Fin de l’enregistrement…",
+    "upload": "Envoi en cours…",
+    "processing": "Transcription de votre enregistrement…",
+    "review": "Votre enregistrement",
+    "play": "Lancez la vidéo avec le son et arrêtez l’enregistrement avant la reprise en boucle.",
+    "share": "Choisissez l’onglet de la vidéo et activez le partage du son de l’onglet. Seul le son est enregistré.",
+    "allow": "Autorisez l’accès au micro dans le navigateur pour commencer.",
+    "end": "Arrêtez l’enregistrement quand vous avez terminé pour vous réécouter.",
+    "local": "Le son reste sur cet appareil jusqu’à ce que vous cliquiez sur Transcrire.",
+    "chrome": "Utilisez Chrome sur un ordinateur pour partager le son d’un onglet ou choisissez Fichier vidéo.",
+    "browser": "Ce navigateur ne permet pas d’enregistrer le son ici. Essayez un autre navigateur ou importez un fichier audio sur la page d’accueil.",
+    "https": "Ouvrez cette page en HTTPS pour utiliser le micro."
+  },
+  "welcome": {
+    "icon": "Icône en forme de pièce de puzzle",
+    "click": "Cliquez sur la pièce de puzzle",
+    "toolbar": "dans la barre d’outils du navigateur",
+    "title": "Bienvenue dans Audio To Text Transcription",
+    "intro": "Quelques étapes pour bien démarrer",
+    "pin": "Comment épingler l’extension Audio To Text Transcription",
+    "start": "Cliquez sur la pièce de puzzle dans la barre d’outils de votre navigateur et épinglez"
+  },
+  "sections": {
+    "/tools/": [
+      "Outils",
+      "Transcrivez vos fichiers audio et vidéo en ligne. Importez un fichier, enregistrez votre voix ou collez un lien de vidéo ou de podcast."
+    ],
+    "/tools/video-to-text/": [
+      "Vidéo en texte",
+      "Importez une vidéo ou collez un lien YouTube pour en obtenir le texte."
+    ],
+    "/tools/voice-memos-to-text/": [
+      "Notes vocales en texte",
+      "Transcrivez une note vocale enregistrée sur votre téléphone ou votre Mac."
+    ],
+    "/tools/speech-to-text/": [
+      "Dictée vocale",
+      "Dictez un message, écoutez votre enregistrement et copiez le texte."
+    ],
+    "/tools/mp4-to-text/": [
+      "MP4 en texte",
+      "Transcrivez un MP4 de 500 Mo maximum et retrouvez une phrase précise."
+    ],
+    "/tools/youtube-video-transcript/": [
+      "Transcription YouTube",
+      "Trouvez une phrase dans la transcription et partagez le lien vers le passage correspondant."
+    ],
+    "/tools/instagram-transcript/": [
+      "Transcription Instagram",
+      "Collez le lien d’un Reel public, importez un fichier ou enregistrez le son de l’onglet."
+    ],
+    "/tools/tiktok-transcript/": [
+      "Transcription TikTok",
+      "Collez le lien d’une vidéo publique, importez un fichier ou enregistrez le son de l’onglet."
+    ],
+    "/tools/podcast-transcript/": [
+      "Transcription de podcast",
+      "Trouvez une transcription dans un flux RSS ou importez votre enregistrement."
+    ],
+    "/company/": [
+      "Entreprise",
+      "Découvrez qui développe Audio To Text Transcription et comment nous contacter."
+    ],
+    "/company/about/": [
+      "À propos",
+      "L’histoire de l’extension et de son créateur."
+    ],
+    "/company/contact/": [
+      "Contact",
+      "Posez une question, signalez un problème ou partagez une suggestion."
+    ],
+    "/legal/": [
+      "Informations légales",
+      "Conditions d’utilisation, confidentialité et remboursements."
+    ],
+    "/legal/privacy/": [
+      "Politique de confidentialité",
+      "Traitement de vos informations sur le site et dans l’extension."
+    ],
+    "/legal/terms/": [
+      "Conditions d’utilisation",
+      "Règles d’utilisation du service, des comptes et des abonnements."
+    ],
+    "/legal/refund/": [
+      "Politique de remboursement",
+      "Fonctionnement de la garantie et procédure de remboursement."
+    ]
+  },
+  "steps": [
+    {
+      "title": "Installez l’extension",
+      "description": "Ajoutez Audio To Text Transcription à Chrome sur votre ordinateur et ouvrez l’extension dans la barre d’outils."
+    },
+    {
+      "title": "Importez ou enregistrez le son",
+      "description": "Choisissez un fichier audio ou vidéo ou enregistrez le son du micro ou d’un onglet dans l’extension."
+    },
+    {
+      "title": "Récupérez votre transcription",
+      "description": "Relisez et modifiez le texte, copiez-le ou téléchargez-le au format TXT. Vos transcriptions restent accessibles dans l’historique de l’extension."
+    }
+  ],
+  "errors": {
+    "SINGLE_FILE": "Choisissez un seul fichier à la fois.",
+    "DAILY_PREVIEW_LIMIT": "Vous avez utilisé vos minutes gratuites pour aujourd’hui. Réessayez plus tard ou continuez dans l’extension Chrome.",
+    "AUDIO_TOO_LONG": "L’enregistrement est trop long. Choisissez un extrait plus court.",
+    "EMPTY_FILE": "Le fichier est vide. Choisissez un autre enregistrement.",
+    "FILE_TOO_LARGE": "Le fichier est trop volumineux. Choisissez un fichier plus petit.",
+    "INVALID_AUDIO": "Impossible de lire l’enregistrement. Vérifiez le fichier.",
+    "UNSUPPORTED_FORMAT": "Ce format n’est pas pris en charge. Choisissez un autre fichier.",
+    "NO_AUDIO_TRACK": "Cette vidéo n’a pas de piste audio. Choisissez une vidéo avec du son.",
+    "NO_SPEECH_DETECTED": "Aucune parole détectée. Vérifiez le son de l’enregistrement.",
+    "PREVIEW_BUSY": "Le service est occupé. Réessayez dans un instant.",
+    "PREVIEW_CAPACITY_REACHED": "La limite du jour a été atteinte pour ce service. Réessayez demain.",
+    "PREVIEW_TIMEOUT": "Le traitement a pris trop de temps. Réessayez.",
+    "REQUEST_RATE_LIMIT": "Trop de requêtes. Réessayez plus tard.",
+    "PREVIEW_DISABLED": "La démo est temporairement désactivée. Réessayez plus tard.",
+    "PREVIEW_UNAVAILABLE": "Le service est temporairement indisponible. Réessayez plus tard.",
+    "PREVIEW_TOOLS_LOAD_FAILED": "Impossible de charger les outils de traitement audio. Rechargez la page.",
+    "For WebM recordings, use the audio and video uploader on the homepage.": "Pour les enregistrements WebM, utilisez la zone de dépôt audio et vidéo de la page d’accueil.",
+    "No video track was found. Choose a video file.": "Aucune piste vidéo détectée. Choisissez un fichier vidéo.",
+    "No audio track was found. Choose a video with sound.": "Aucune piste audio détectée. Choisissez une vidéo avec du son.",
+    "The audio track is empty. Choose a video with sound.": "La piste audio est vide. Choisissez une vidéo avec du son.",
+    "This video could not be opened. Choose a valid MP4, MOV, WebM, or M4V file.": "Impossible d’ouvrir cette vidéo. Choisissez un fichier MP4, MOV, WebM ou M4V valide.",
+    "Could not connect. Check your connection and try again.": "Connexion impossible. Vérifiez votre connexion et réessayez.",
+    "The preview timed out. Please try again.": "Le délai d’attente de la démo est dépassé. Réessayez.",
+    "Upload cancelled.": "Envoi annulé.",
+    "Microphone access is blocked. Allow it in your browser’s site settings and try again.": "L’accès au micro est bloqué. Autorisez-le dans les paramètres du site de votre navigateur et réessayez.",
+    "No microphone found. Connect a microphone and try again.": "Aucun micro détecté. Branchez un micro et réessayez.",
+    "Couldn’t open the microphone. Check whether another app is using it and try again.": "Impossible d’activer le micro. Vérifiez si une autre application l’utilise et réessayez.",
+    "Couldn’t record audio. Check your microphone or try a different browser.": "Impossible d’enregistrer le son. Vérifiez le micro ou essayez un autre navigateur.",
+    "Try sharing tab audio in Chrome on a computer or choose a saved video.": "Essayez de partager le son d’un onglet dans Chrome sur un ordinateur ou choisissez une vidéo enregistrée.",
+    "Microphone recording isn’t available here. Open this page in a browser that supports audio recording.": "L’enregistrement au micro est indisponible ici. Ouvrez cette page dans un navigateur compatible avec l’enregistrement audio.",
+    "Select a browser tab and turn on Share tab audio. You can also use a saved video.": "Sélectionnez un onglet et activez le partage du son de l’onglet. Vous pouvez aussi utiliser une vidéo enregistrée.",
+    "Recording stopped at the file size limit.": "La limite de taille du fichier est atteinte. L’enregistrement s’est arrêté.",
+    "Recording failed. Try sharing the tab again.": "Échec de l’enregistrement. Essayez de partager à nouveau l’onglet.",
+    "Recording failed. Check your microphone and try again.": "Échec de l’enregistrement. Vérifiez votre micro et réessayez.",
+    "The recording is empty. Try recording again.": "L’enregistrement est vide. Relancez l’enregistrement.",
+    "No sound detected. Check the video volume and Share tab audio before recording again.": "Aucun son détecté. Vérifiez le volume de la vidéo et le partage du son de l’onglet avant de recommencer.",
+    "No sound detected. Listen back and check your microphone before transcribing.": "Aucun son détecté. Écoutez l’enregistrement et vérifiez le micro avant la transcription.",
+    "Tab sharing stopped.": "Le partage de l’onglet a pris fin.",
+    "The microphone disconnected. Listen back before transcribing.": "Le micro a été déconnecté. Écoutez l’enregistrement avant de le transcrire.",
+    "Recording stopped at the time limit.": "Durée maximale atteinte. L’enregistrement s’est arrêté.",
+    "Tab sharing didn’t start. Choose a tab with sound or use a saved video.": "Le partage de l’onglet n’a pas démarré. Choisissez un onglet avec du son ou une vidéo enregistrée."
+  },
+  "faqs": [
+    {
+      "question": "Qu’est-ce qu’Audio To Text Transcription ?",
+      "answer": "Audio To Text Transcription est une extension Chrome qui transcrit vos enregistrements ainsi que le son du micro et du navigateur. Elle propose un historique des transcriptions et des résumés. Avant de l’installer, vous pouvez essayer gratuitement la démo sur ce site avec un fichier."
+    },
+    {
+      "question": "Quels sont les modes d’enregistrement disponibles ?",
+      "answer": "Vous pouvez importer un fichier audio, enregistrer le micro, l’onglet actif du navigateur ou les deux en même temps. Vous pouvez passer directement d’un mode à l’autre."
+    },
+    {
+      "question": "Comment fonctionne la transcription ?",
+      "answer": "Notre IA reconnaît les paroles et les convertit rapidement en texte. Elle peut aussi traiter les enregistrements longs et les accents variés."
+    },
+    {
+      "question": "Puis-je continuer à travailler pendant la transcription ?",
+      "answer": "Oui. L’extension Chrome traite votre enregistrement en arrière-plan. Nous vous enverrons un e-mail dès que votre transcription sera prête."
+    },
+    {
+      "question": "L’extension propose-t-elle un thème sombre ?",
+      "answer": "Oui. Audio To Text Transcription s’adapte automatiquement au thème clair ou sombre. Vous pouvez également changer de thème dans les paramètres."
+    },
+    {
+      "question": "Quels formats audio et vidéo sont acceptés ?",
+      "answer": "Les 14 formats acceptés sont FLAC, MP3, M4A, MPEG, MPGA, OGG, WAV, WEBM, AAC, OPUS, WMA, MOV, MP4 et M4V. L’extension sait aussi extraire et transcrire la piste audio des vidéos."
+    },
+    {
+      "question": "Puis-je modifier mes transcriptions dans l’extension ?",
+      "answer": "Oui. Vous pouvez modifier le texte et consulter côte à côte la version originale et la version modifiée."
+    },
+    {
+      "question": "Quelle est la précision de la transcription ?",
+      "answer": "Elle dépend de la qualité de l’enregistrement. Notre modèle d’IA donne les meilleurs résultats lorsque la voix est claire et le bruit de fond faible."
+    },
+    {
+      "question": "Puis-je utiliser Audio To Text Transcription gratuitement ?",
+      "answer": "Oui. Connectez-vous à l’extension Chrome pour bénéficier de 100 minutes toutes les 24 heures ou tous les 7 jours selon votre région. Consultez votre solde et la date de la prochaine recharge dans votre compte dans l’extension. La démo gratuite du site dispose de son propre quota."
+    },
+    {
+      "question": "Comment fonctionne le quota de minutes des formules payantes ?",
+      "answer": "Le quota est le même avec une facturation mensuelle ou annuelle. Basic comprend 2 400 minutes, Pro 7 200 et Max 14 000. Ce quota est renouvelé tous les 30 jours tant que l’abonnement est actif. Même en cas de règlement annuel, les minutes sont attribuées par périodes de 30 jours. Les minutes inutilisées ne sont pas reportées à la période suivante. Les minutes supplémentaires sont comptabilisées à part."
+    },
+    {
+      "question": "Comment utiliser un abonnement acheté sur ce site ?",
+      "answer": "Choisissez Basic, Pro ou Max, connectez-vous si nécessaire et terminez le paiement dans le nouvel onglet. Installez l’extension Chrome sur votre ordinateur et connectez-vous avec le même compte. Votre formule et vos minutes y apparaîtront. La démo du site conserve son propre quota."
+    },
+    {
+      "question": "Puis-je payer à l’année ?",
+      "answer": "Oui. Basic coûte 74,99 $ par an, Pro 119,99 $ et Max 189,99 $. Vous payez l’année entière à l’avance et l’abonnement est renouvelé chaque année. L’équivalent mensuel affiché pour chaque formule correspond au prix annuel divisé par 12. Avec la facturation mensuelle, les prix sont respectivement de 6,99 $, 12,99 $ et 19,99 $ par mois."
+    },
+    {
+      "question": "Que se passe-t-il si je passe à une formule payante ?",
+      "answer": "L’abonnement remplace votre quota gratuit. Vous pouvez utiliser immédiatement la totalité des minutes prévues pour 30 jours. Les formules payantes bénéficient d’un traitement et d’une assistance prioritaires. Avec Pro et Max, le mode Haute précision consomme également 33 % de minutes en moins."
+    },
+    {
+      "question": "Que se passe-t-il si je passe du paiement mensuel au paiement annuel ?",
+      "answer": "Vous pouvez passer à un abonnement annuel pour la même formule ou une formule supérieure. Le montant annuel est prélevé immédiatement, l’ancien abonnement mensuel est résilié et les minutes mensuelles payées non utilisées sont ajoutées une seule fois à vos minutes supplémentaires. Votre nouveau quota est disponible immédiatement et se renouvelle tous les 30 jours."
+    },
+    {
+      "question": "Comment acheter des minutes supplémentaires ?",
+      "answer": "Si votre abonnement est actif, ouvrez votre compte dans l’extension pour acheter en une fois 500 minutes supplémentaires pour 4,99 $ ou 1 500 minutes pour 9,99 $. Elles sont comptabilisées séparément du quota de l’abonnement."
+    },
+    {
+      "question": "Puis-je résilier mon abonnement ?",
+      "answer": "Oui. Vous pouvez résilier un abonnement mensuel ou annuel à tout moment pour empêcher son prochain renouvellement. Votre accès reste valable jusqu’à la fin de la période payée. Chaque formule payante bénéficie d’une garantie de remboursement de 14 jours."
+    },
+    {
+      "question": "Que puis-je transcrire sur cette page ?",
+      "answer": "Essayez la démo avec un fichier audio ou vidéo de 100 Mo maximum et copiez le texte obtenu. Aucun compte ni aucune installation ne sont nécessaires. Utilisez l’extension Chrome pour modifier ou télécharger les transcriptions et les retrouver dans votre historique."
+    },
+    {
+      "question": "Que se passe-t-il si j’atteins la limite de la démo ?",
+      "answer": "La démo du site permet d’essayer la transcription dans la limite d’un quota avant l’installation. Une fois la limite gratuite atteinte, vous pouvez continuer dans l’extension Chrome avec son propre forfait gratuit ou l’une des formules payantes. La démo peut aussi être temporairement indisponible en cas de forte demande."
+    },
+    {
+      "question": "Puis-je essayer sur mon téléphone ?",
+      "answer": "Choisissez un enregistrement sur cette page avec le sélecteur de fichiers. Gardez la page ouverte pendant l’envoi et la transcription. L’extension Chrome est destinée aux ordinateurs. Vous n’en avez pas besoin pour essayer la démo en ligne."
+    },
+    {
+      "question": "Comment continuer dans l’extension Chrome ?",
+      "answer": "Installez l’extension Chrome sur votre ordinateur et importez-y le fichier d’origine. Les fichiers et transcriptions de la démo du site ne sont pas transférés automatiquement. La transcription dans l’extension utilise les minutes de votre formule."
+    }
+  ]
+}

@@ -1,26 +1,26 @@
 <template>
   <div class="podcast">
     <form @submit.prevent="transcribe" :aria-busy="busy">
-      <label for="podcast-source">Buzzsprout episode or public RSS feed</label>
+      <label for="podcast-source">{{ t.podcast }}</label>
       <div class="address">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2" />
         </svg>
         <input id="podcast-source" type="url" required v-model.trim="input" autocomplete="off" maxlength="2048"
-               placeholder="Paste a podcast link" />
+               :placeholder="t.podcastPlaceholder" />
       </div>
       <div class="actions">
         <p class="hint" role="status">
-          <span :class="{hidden:busy}">Read and search the published transcript.</span>
-          <span v-if="busy">Loading {{ episode ? 'the transcript' : 'episodes' }}…</span>
+          <span :class="{hidden:busy}">{{ t.search }}</span>
+          <span v-if="busy">{{ episode ? ui.transcript : ui.episodes }}</span>
         </p>
         <TranscribeButton class="transcribe" type="submit" :disabled="!input" :busy="busy" />
       </div>
     </form>
     <div v-if="episodes.length > 1" class="picker">
-      <label for="episode">Choose an episode</label>
+      <label for="episode">{{ t.choose }}</label>
       <select id="episode" v-model="index" @change="loadEpisode">
-        <option :value="-1" disabled>Select from the feed</option>
+        <option :value="-1" disabled>{{ t.select }}</option>
         <option v-for="(item,i) in episodes" :key="i" :value="i">{{ item.title }}</option>
       </select>
     </div>
@@ -29,12 +29,12 @@
       <CaptionFinder v-if="lines.length" :lines="lines" />
       <p v-else-if="!busy" role="status">
         <template v-if="episode.original">
-          We couldn’t display this transcript here.
-          <a target="_blank" rel="noopener noreferrer" :href="episode.original">Check the publisher’s transcript</a>
-          or choose Audio file to upload your recording.
+          {{ t.display }}
+          <a target="_blank" rel="noopener noreferrer" :href="episode.original">{{ t.publisher }}</a>
+          {{ ui.orChoose }}
         </template>
-        <template v-else-if="episode.id">Couldn’t retrieve the transcript. Check the episode link or choose Audio file.</template>
-        <template v-else>This episode has no published transcript in the feed. Try the show notes or choose Audio file to upload your recording.</template>
+        <template v-else-if="episode.id">{{ t.error }}</template>
+        <template v-else>{{ t.noEpisode }}</template>
       </p>
     </div>
     <p v-if="error" role="alert">{{ error }}</p>
@@ -42,10 +42,16 @@
 </template>
 
 <script setup>
+import { messages } from '../i18n/messages';
+import { useLocale } from '../i18n/useLocale';
 import TranscribeButton from './TranscribeButton.vue'
 import { ref, shallowRef, computed, watch, onBeforeUnmount, defineAsyncComponent } from 'vue'
 import { requestTranscript } from '../lib/linkTranscript.mjs'
 import { buzzsproutId, podcastSource, readPublicText, episodesFromRSS, podcastLines } from '../lib/podcastTranscript.mjs'
+
+const locale = useLocale();
+const { ui } = messages[locale];
+const t = messages[locale].tool;
 
 const CaptionFinder = defineAsyncComponent(() => import('./CaptionFinder.vue'))
 const input = ref('')
@@ -76,7 +82,7 @@ async function transcribe() {
   if (episode.value) return loadEpisode()
   const source = podcastSource(input.value)
   if (!source) {
-    error.value = 'Enter a public HTTPS RSS feed or a Buzzsprout episode link. For Apple Podcasts or Spotify, try the show’s website.'
+    error.value = t.rss
     return
   }
   reset()
@@ -94,9 +100,9 @@ async function transcribe() {
     if (task.signal.aborted) return
     const matches = source.guid ? items.filter(item => item.guid === source.guid) : items
     // A valid episode can be older than the publisher’s current RSS window.
-    if (!matches.length && directId) matches.push({title:'Episode transcript', guid:source.guid, sources:[]})
+    if (!matches.length && directId) matches.push({title:t.episode, guid:source.guid, sources:[]})
     if (!matches.length) {
-      error.value = 'No matching episode in this feed. Check the link or choose Audio file.'
+      error.value = t.missing
       return
     }
     episodes.value = matches.map(item => ({...item, id:buzzsproutId(source.feed, item.guid)}))
@@ -105,7 +111,7 @@ async function transcribe() {
       return loadEpisode()
     }
   } catch {
-    if (!task.signal.aborted) error.value = 'Couldn’t open this feed. Check the public RSS address. Some hosts block browser requests.'
+    if (!task.signal.aborted) error.value = t.blocked
   } finally {
     if (request === task) busy.value = false
   }

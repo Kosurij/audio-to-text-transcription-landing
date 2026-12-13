@@ -12,6 +12,7 @@
         window.location.replace(window.location.pathname + '?' + p.toString());
       }
     </script>
+    <script src="/payment-language.js"></script>
     <script src="https://cdn.paddle.com/paddle/v2/paddle.js"></script>
 </head>
 <body>
@@ -39,7 +40,7 @@
     settings: {
       displayMode: "overlay",
       theme: "light",
-      locale: "en",
+      locale: document.documentElement.lang.split('-')[0],
       allowLogout: false,
       allowDiscountRemoval: false,
       showAddDiscounts: false,
