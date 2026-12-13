@@ -30,7 +30,7 @@
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue'
 import { cueAtStart, timedLines, cueMatches, timeLabel } from '../lib/timedTranscript.mjs'
-const props = defineProps({ text: String, lines: Array, youtube: String, startAt: Number, prose: Boolean })
+const props = defineProps({ text: String, lines: Array, original: String, youtube: String, startAt: Number, prose: Boolean })
 const cues = computed(() => props.lines || timedLines(props.text || ''))
 const asProse = computed(() => props.prose || !!props.youtube)
 const box = ref(null)
@@ -56,7 +56,7 @@ const paragraphs = computed(() => {
   })
   return groups
 })
-const fullText = computed(() => paragraphs.value.map(p => p.lines.map(c => c.text).join(' ')).join(asProse.value ? '\n\n' : ' '))
+const fullText = computed(() => props.original ?? paragraphs.value.map(p => p.lines.map(c => c.text).join(' ')).join(asProse.value ? '\n\n' : ' '))
 const selected = computed(() => hit.value ? cues.value.slice(hit.value.first, hit.value.last + 1).map(c => c.text).join(' ') : '')
 watch([query, cues], () => {
   const first = matches.value.findIndex(match => match.first >= anchor.value)

@@ -131,6 +131,41 @@ for (const [platform, path, id] of [
   ['Instagram', 'https://instagram.com/reels/Demo123/?igsh=private', 'reel/Demo123'],
   ['TikTok', 'https://vm.tiktok.com/demo/?sender=private', 'vm/demo']
 ]) {
+  test(platform + ' transcribes a link, searches the whole recording and handles audio limits', async ({page,context}) => {
+    await context.grantPermissions(['clipboard-read','clipboard-write']);
+    const provider = platform.toLowerCase();
+    const text = 'We open on Saturday.\n' + 'Meet us at the big clock. '.repeat(18) + 'The last tour starts at five.';
+    const responses = [
+      {json:{id,source:'audio',text,hasMoreAudio:false,processedSeconds:52}},
+      {status:429,json:{code:'DAILY_PREVIEW_LIMIT'}},
+      {json:{id,source:'audio',text:'Only the beginning.',hasMoreAudio:true}}
+    ];
+    await page.route('**/web/' + provider + '-transcript', route => {
+      expect(route.request().postDataJSON()).toEqual({id});
+      return route.fulfill(responses.shift());
+    });
+    await page.goto('/tools/' + provider + '-transcript/');
+    await page.waitForFunction(() => !document.querySelector('.source').closest('astro-island').hasAttribute('ssr'));
+    await page.locator('#clip-url').fill(path);
+    const button = page.locator('.link-box .transcribe');
+    await button.click();
+    const result = page.getByRole('region',{name:'Full transcript'});
+    await expect(result).toContainText('We open on Saturday.');
+    await expect(result).toContainText('The last tour starts at five.');
+    await expect(result.locator('.time')).toHaveCount(0);
+    await page.getByPlaceholder('Find a phrase').fill('last tour');
+    await expect(result.locator('.found')).toHaveText('The last tour starts at five.');
+    await page.getByRole('button',{name:'Copy all text'}).click();
+    await expect(page.getByText('Text copied',{exact:true})).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(text);
+    await button.click();
+    await expect(page.locator('.link-box [role=alert]')).toContainText('free transcription minutes');
+    await expect(page.locator('.link-box a')).toHaveCount(0);
+    await button.click();
+    await expect(page.getByRole('link',{name:'Open ' + platform})).toBeVisible();
+    await expect(result).toHaveCount(0);
+  });
+
   test(platform + ' looks up the complete text and keeps the recording fallback', async ({page}) => {
     if (platform === 'Instagram') await page.setViewportSize({width:320,height:780});
     const provider = platform.toLowerCase();

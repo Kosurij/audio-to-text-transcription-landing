@@ -12,10 +12,10 @@
 - [YouTube Video Transcript](https://audio-to-text-transcription.com/tools/youtube-video-transcript/): Read and copy the full transcript when available, search for a phrase, share a timestamp or upload a saved lesson.
 - [Voice Memos to Text](https://audio-to-text-transcription.com/tools/voice-memos-to-text/): Transcribe a saved voice memo up to 100 MB, or copy an existing transcript on iPhone, Android, or Mac.
 - [Speech to Text](https://audio-to-text-transcription.com/tools/speech-to-text/): Record a message with your microphone, listen back, then transcribe it and copy the text into an email.
-- [TikTok Transcript](https://audio-to-text-transcription.com/tools/tiktok-transcript/): Paste a TikTok link to find a public transcript, upload a video or record tab audio. Find the words you heard, replay the clip and copy one sentence or the whole transcript.
+- [TikTok Transcript](https://audio-to-text-transcription.com/tools/tiktok-transcript/): Transcribe a public TikTok video from a link, upload a file or record tab audio. Search the transcript and copy a sentence or the full text.
 - [Podcast Transcript](https://audio-to-text-transcription.com/tools/podcast-transcript/): Read, search and copy a published transcript from a Buzzsprout episode or public RSS feed, or transcribe your own audio file.
 - [MP4 to Text](https://audio-to-text-transcription.com/tools/mp4-to-text/): Transcribe speech from an MP4 file up to 500 MB. Play the video, find a sentence and copy it into a reply without converting the video to MP3.
-- [Instagram Transcript](https://audio-to-text-transcription.com/tools/instagram-transcript/): Check a Reel link for a transcript, upload a video or record tab audio. Search the transcript and copy a single sentence or the full text.
+- [Instagram Transcript](https://audio-to-text-transcription.com/tools/instagram-transcript/): Transcribe a public Instagram Reel from a link, upload a file or record tab audio. Search the transcript and copy a single sentence or the full text.
 
 ## Legal
 - [Legal](https://audio-to-text-transcription.com/legal/): Privacy, terms, and refund information

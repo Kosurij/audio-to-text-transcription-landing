@@ -1,8 +1,10 @@
 “Do you close at five or six on Saturday?” Someone in the group chat just watched your Instagram Reel about the photo show. You mentioned both times, one for the last tour and one for closing.
 
-Upload your saved video above to get an Instagram video transcript. If you only have a link, [try the Reel’s address](#reels). Then copy just the sentence with the date and opening hours into the chat.
+You can get an Instagram video transcript from the Reel link or a saved video. Then copy just the sentence with the date and opening hours into the chat.
 
 <h2 id="video-file">Quick instructions</h2>
+
+Paste the [Reel link](#reels) above and click Transcribe. If you already have the video on your phone or computer, you can use the file instead.
 
 1. Select Video file, then click Choose a video and select a file from your phone or computer, such as an MP4 or MOV.
 
@@ -24,7 +26,7 @@ Upload your saved video above to get an Instagram video transcript. If you only 
 
 <h2 id="reels">How to get an Instagram Reels transcript from a link</h2>
 
-A friend sent you the Reel in a chat? Copy the link and try it here first. Instagram sometimes shows captions in the app without sharing the text on the public page.
+If a friend sent you the invitation in a chat, copy the Reel link from their message. When Instagram makes the video available here, we’ll transcribe the audio. You can leave your phone on silent.
 
 1. Choose Instagram link above, paste the address and click Transcribe.
 
@@ -35,6 +37,8 @@ A friend sent you the Reel in a chat? Copy the link and try it here first. Insta
    </figure>
 
 2. If the text appears, type “Saturday” in Find a phrase to jump to the opening hours. Click Copy all text for the whole invitation.
+
+The size limit for a video link is 100 MB. Transcribing the audio uses the same free minutes as uploading a file.
 
 If the text isn’t available, you can record the sound in Chrome on a computer. Only do this for videos you own or have permission to transcribe.
 
@@ -49,7 +53,7 @@ On your phone, try these two places for a copy of the video.
 
 Play the saved copy to check the sound, then choose Video file above.
 
-Did the invitation come as a TikTok link? You can also [record the sound from a TikTok video](/tools/tiktok-transcript/#video-link).
+Did the invitation come as a TikTok link? You can also [transcribe a TikTok video from a link](/tools/tiktok-transcript/#video-link).
 
 <h2 id="opening-hours">How to copy the date and hours into the group chat</h2>
 

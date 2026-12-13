@@ -1,10 +1,12 @@
 You’ve just weighed out 150 grams of flour for those blueberry pancakes you saw on TikTok. Then the cook mentions a tablespoon of flour for the berries. Does that come out of the 150 grams, or do you need an extra spoonful?
 
-Upload the saved video above or [paste the TikTok link](#video-link). Search the TikTok transcript for both mentions of flour to check what the cook said about that spoonful.
+Search the TikTok transcript for both mentions of flour to check what the cook said about that spoonful.
 
 <h2 id="saved-video">Quick instructions</h2>
 
-On your phone, open the link in the TikTok app. If the recipe came from Instagram, follow the [steps for Reels](/tools/instagram-transcript/#reels).
+Paste the [TikTok link](#video-link) above and click Transcribe. If the recipe came from Instagram, follow the [steps for Reels](/tools/instagram-transcript/#reels).
+
+To use a saved copy instead, open the video in the TikTok app on your phone.
 
 1. Tap Share next to the video, then Save video. If you already have the file on your phone or computer, skip to the next step.
 2. Select Video file, click Choose a video and open the saved file, such as an MP4.
@@ -56,7 +58,7 @@ If the video is all music and on-screen instructions, check the post description
 
 <h2 id="video-link">How to get a TikTok transcript from a link</h2>
 
-If a friend sent you the recipe, copy the TikTok link from your chat. You can check what the cook said without replaying the whole clip when a public transcript is available.
+If a friend sent you the recipe, copy the TikTok link from your chat. We’ll transcribe the audio if TikTok lets us download the video. If we can’t get the video, we’ll check for a public transcript.
 
 1. Choose TikTok link above, paste the address and click Transcribe.
 
@@ -67,6 +69,8 @@ If a friend sent you the recipe, copy the TikTok link from your chat. You can ch
    </figure>
 
 2. If you see the transcript, type “flour” in Find a phrase. Use the arrows to jump between mentions, or click Copy all text to keep the whole recipe.
+
+The size limit for a video link is 100 MB. Transcribing the audio uses the same free minutes as uploading a file.
 
 If the text isn’t available, you can record the sound in Chrome on a computer. Only do this for videos you own or have permission to transcribe.
 
