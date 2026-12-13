@@ -280,11 +280,26 @@ test('video transcript guides include the search steps, themed media and a consi
     assert.match(article, /Find in transcript/);
     assert.doesNotMatch(article, /[а-яё]/i);
     assert.match(article, /<ul>/);
-    assert.equal(article.match(/<h2\b/g)?.length, 3);
+    const lesson = slug === 'tiktok-transcript';
+    assert.equal(article.match(/<h2\b/g)?.length, lesson ? 5 : 3);
     const figures = [...article.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/g)];
-    assert.equal(figures.length, slug === 'mp4-to-text' ? 3 : 4);
-    for (const [, figure] of figures) {
+    assert.equal(figures.length, lesson ? 5 : slug === 'mp4-to-text' ? 3 : 4);
+    if (lesson) {
+      assert.match(article, /www\.tiktok\.com\/@bbclearningenglish\/video\/7710201268802719008/);
+      assert.match(article, /Copy all text/);
+      assert.match(article, /Copy quote/);
+      assert.ok(article.indexOf('TikTok video link') < article.indexOf('Video file'));
+      assert.doesNotMatch(article, /pancakes|blueberries|flour/i);
+      for (const [i, name] of ['lesson','copy'].entries()) {
+        const path = '/tiktok-transcript-guide/' + name + '.webp';
+        assert.ok(figures[i][1].includes('src="' + path + '"'));
+        assert.ok(sitemap.includes(origin+path));
+        await access(new URL('../dist' + path, import.meta.url));
+      }
+    }
+    for (const [index, [, figure]] of figures.entries()) {
       assert.match(figure, /<figcaption>[^<]+<\/figcaption>/);
+      if (lesson && index < 2) continue;
       const urls = [...figure.matchAll(/data-(?:light|dark)-src="([^"]+)"/g)].map(m=>m[1]);
       assert.equal(new Set(urls).size, 4);
       assert.ok(sitemap.includes(origin+urls[0]));

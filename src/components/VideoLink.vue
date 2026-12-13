@@ -17,7 +17,7 @@
     </div>
     <div v-if="result" class="link-result">
       <p class="result-label" role="status"><a :href="url" target="_blank" rel="noopener noreferrer">{{ result.title || 'Open video on ' + platform }}</a></p>
-      <CaptionFinder :lines="result.cues" :original="result.source === 'audio' ? result.text : undefined"
+      <CaptionFinder :lines="result.cues" :original="result.text"
                      :youtube="youtube ? url : undefined" :start-at="result.start" prose />
     </div>
     <template v-if="message">

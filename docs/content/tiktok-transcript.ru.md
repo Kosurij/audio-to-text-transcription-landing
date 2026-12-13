@@ -1,79 +1,79 @@
-Вы уже отмерили 150 граммов муки для оладий, а тут автор рецепта в TikTok говорит, что для черники нужна столовая ложка муки. Взять её из тех же 150 граммов или добавить ещё одну ложку?
+Вставьте ссылку на TikTok в поле выше и нажмите Transcribe. В расшифровке можно найти нужное слово, скопировать одну фразу или сохранить весь текст.
 
-В расшифровке легко найти обе фразы про муку и понять, сколько её нужно.
+Мимо проезжает красный автобус. Джордж рассказывает, как добирается до работы. Проходит три секунды, и он уже на месте. В обеих фразах он использует один и тот же английский глагол. А что изменилось?
 
 <h2 id="saved-video">Краткая инструкция</h2>
 
-Вставьте [ссылку на TikTok](#video-link) в поле выше и нажмите Transcribe.
+1. Откройте ролик в TikTok, нажмите «Поделиться» и выберите «Скопировать ссылку».
+2. Вернитесь сюда, вставьте адрес в поле TikTok video link и нажмите Transcribe.
+3. Нажмите Copy all text, чтобы скопировать расшифровку целиком. Если нужна одна фраза, введите в поле Find a phrase слово, которое запомнили.
 
-Если удобнее загрузить файл, откройте ролик в приложении TikTok на телефоне.
+<h2 id="video-link">Как скопировать ссылку на ролик в TikTok</h2>
 
-1. Нажмите «Поделиться» рядом с роликом и выберите «Сохранить видео». Если файл уже есть на телефоне или компьютере, переходите к следующему шагу.
-2. Откройте вкладку Video file, нажмите Choose a video и выберите файл, например MP4.
+Откройте <a href="https://www.tiktok.com/@bbclearningenglish/video/7710201268802719008" target="_blank" rel="noopener noreferrer">урок BBC Learning English про шесть значений глагола get</a>. Поставьте видео на паузу, пока в кадре красный автобус. Видите изогнутую стрелку справа? Это кнопка «Поделиться».
 
-   <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="../../public/tiktok-transcript-guide/choose.webp" data-light-src="../../public/tiktok-transcript-guide/choose.webp" data-dark-src="../../public/tiktok-transcript-guide/choose.dark.webp" alt="Кнопка Choose a video открывает список файлов на устройстве." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="../../public/tiktok-transcript-guide/choose.mobile.webp" data-light-src="../../public/tiktok-transcript-guide/choose.mobile.webp" data-dark-src="../../public/tiktok-transcript-guide/choose.mobile.dark.webp" alt="Кнопка Choose a video открывает список файлов на устройстве." width="716" height="666" loading="lazy" decoding="async" />
-     <figcaption>Кнопка Choose a video открывает список файлов на устройстве.</figcaption>
-   </figure>
+<figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
+  <img src="../../public/tiktok-transcript-guide/lesson.webp" width="1536" height="1556" alt="Джордж из BBC Learning English рядом с красным автобусом. Справа видна стрелка «Поделиться»." loading="lazy" decoding="async" />
+  <figcaption>Стрелка «Поделиться» находится справа, под значком закладки.</figcaption>
+</figure>
 
-3. Нажмите Transcribe. Оставьте страницу открытой, пока не появится текст.
+Нажмите Copy в меню Share to. На компьютере можно просто скопировать адрес из строки браузера.
 
-   <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="../../public/tiktok-transcript-guide/ready.webp" data-light-src="../../public/tiktok-transcript-guide/ready.webp" data-dark-src="../../public/tiktok-transcript-guide/ready.dark.webp" alt="Ролик с рецептом готов к расшифровке." width="1480" height="474" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="../../public/tiktok-transcript-guide/ready.mobile.webp" data-light-src="../../public/tiktok-transcript-guide/ready.mobile.webp" data-dark-src="../../public/tiktok-transcript-guide/ready.mobile.dark.webp" alt="Ролик с рецептом готов к расшифровке." width="716" height="418" loading="lazy" decoding="async" />
-     <figcaption>Ролик с рецептом готов к расшифровке.</figcaption>
-   </figure>
+<figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
+  <img src="../../public/tiktok-transcript-guide/copy.webp" width="1016" height="416" alt="Нажмите на синюю кнопку с цепочкой и подписью Copy. На телефоне выберите «Скопировать ссылку»." loading="lazy" decoding="async" />
+  <figcaption>Нажмите на синюю кнопку с цепочкой и подписью Copy. На телефоне выберите «Скопировать ссылку».</figcaption>
+</figure>
 
-4. Нажмите Copy text, чтобы вставить весь текст в заметки, или оставьте расшифровку открытой для поиска по словам.
+Вставьте ссылку в поле выше и нажмите Transcribe. Видео можно оставить на паузе.
 
-Если в TikTok нет пункта «Сохранить видео», автор не разрешил скачивать ролик. Попросите его прислать файл или сам рецепт. Если вы сами сняли видео, подойдёт оригинал из галереи.
+<figure class="video-guide-shot">
+  <img class="video-guide-wide" data-light-src="../../public/tiktok-transcript-guide/link.webp" data-dark-src="../../public/tiktok-transcript-guide/link.dark.webp" src="../../public/tiktok-transcript-guide/link.webp" width="1480" height="618" alt="Вставьте адрес урока в поле TikTok video link." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="../../public/tiktok-transcript-guide/link.mobile.webp" data-dark-src="../../public/tiktok-transcript-guide/link.mobile.dark.webp" src="../../public/tiktok-transcript-guide/link.mobile.webp" width="716" height="666" alt="Вставьте адрес урока в поле TikTok video link." loading="lazy" decoding="async" />
+  <figcaption>Вставьте адрес урока в поле TikTok video link.</figcaption>
+</figure>
 
-<h2 id="ingredients">Как составить список ингредиентов</h2>
+<h2 id="english-lesson">Как найти фразу из урока</h2>
 
-Представьте, что автор замешивает тесто и комментирует каждый шаг.
+Введите в поле Find a phrase слово work. Первым делом хочется поискать get, ведь именно ему посвящён урок. Но тогда вы пропустите второй пример. Там Джордж говорит got.
 
-> В миску разбиваю одно яйцо, вливаю двести миллилитров молока. Тут у меня сто пятьдесят граммов муки. Прямо отсюда беру столовую ложку муки, чтобы обвалять чернику. В остальную добавляю чайную ложку разрыхлителя.
+<figure class="video-guide-shot">
+  <img class="video-guide-wide" data-light-src="../../public/tiktok-transcript-guide/result.webp" data-dark-src="../../public/tiktok-transcript-guide/result.dark.webp" src="../../public/tiktok-transcript-guide/result.webp" width="1348" height="440" alt="«1 of 2» означает, что выделено первое из двух совпадений. Весь урок остаётся на экране." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="../../public/tiktok-transcript-guide/result.mobile.webp" data-dark-src="../../public/tiktok-transcript-guide/result.mobile.dark.webp" src="../../public/tiktok-transcript-guide/result.mobile.webp" width="648" height="648" alt="«1 of 2» означает, что выделено первое из двух совпадений. Весь урок остаётся на экране." loading="lazy" decoding="async" />
+  <figcaption>«1 of 2» означает, что выделено первое из двух совпадений. Весь урок остаётся на экране.</figcaption>
+</figure>
 
-1. Введите flour в поле Find in transcript и нажмите стрелку вниз, чтобы перейти ко второму совпадению в английском примере. В первый раз автор называет вес, во второй объясняет, куда пойдёт часть муки.
+Первое совпадение — «I get the bus to work». Джордж ездит на работу на автобусе. Нажмите стрелку вниз. Теперь он говорит «I’ve just got to work». То есть он только что добрался до работы.
 
-   <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="../../public/tiktok-transcript-guide/result.webp" data-light-src="../../public/tiktok-transcript-guide/result.webp" data-dark-src="../../public/tiktok-transcript-guide/result.dark.webp" alt="Во втором предложении про муку есть ответ. Кнопка Copy sentence скопирует эту фразу." width="1480" height="622" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="../../public/tiktok-transcript-guide/result.mobile.webp" data-light-src="../../public/tiktok-transcript-guide/result.mobile.webp" data-dark-src="../../public/tiktok-transcript-guide/result.mobile.dark.webp" alt="Во втором предложении про муку есть ответ. Кнопка Copy sentence скопирует эту фразу." width="716" height="1230" loading="lazy" decoding="async" />
-     <figcaption>Во втором предложении про муку есть ответ. Кнопка Copy sentence скопирует эту фразу.</figcaption>
-   </figure>
+Обе фразы удобно сохранить в заметках.
 
-2. В плеере рядом с текстом ещё раз послушайте обе фразы про муку. Слышите «прямо отсюда»? Значит, 150 г хватит. Заодно проверьте, где автор говорит про столовую ложку, а где про чайную.
-3. Поставьте видео на паузу, когда в кадре появятся ягоды. В кадре есть надпись «100 g blueberries». Автор не произносит это число, поэтому в расшифровке его нет. Допишите вес в заметке.
+- Нажмите Copy quote и вставьте в заметку фразу о том, что Джордж уже на месте.
+- Стрелкой вверх вернитесь к примеру с автобусом и скопируйте его тоже.
+- Чтобы забрать весь урок, нажмите Copy all text. Очищать поле поиска не нужно.
 
-Вот что получится, если оставить в заметке только ингредиенты.
+Хотите отправить кому-то ссылку на конкретную фразу из длинной лекции? В [расшифровке YouTube](/tools/youtube-video-transcript/) можно скопировать ссылку с отметкой времени.
 
-- 1 яйцо
-- 200 мл молока
-- 150 г муки, из них 1 ст. л. для ягод
-- 1 ч. л. разрыхлителя
-- 100 г черники
+<h2 id="video-file">Что делать, если ссылка на TikTok не сработала?</h2>
 
-А если в ролике только музыка и надписи? Сначала загляните в описание под видео. Возможно, автор уже собрал там весь список. Если нет, ставьте ролик на паузу и выписывайте ингредиенты с экрана.
+Проверьте, что открывается по ссылке. Если вы попали в профиль автора, откройте нужный ролик и скопируйте ссылку на него.
 
-<h2 id="video-link">Как расшифровать ролик, если есть только ссылка</h2>
+Если у вас есть исходная запись, выберите Video file и нажмите Choose a video. Для примера возьмём короткий урок английского в формате MP4.
 
-Если вам прислали рецепт в чате, скопируйте ссылку на TikTok. Мы расшифруем звук, если TikTok разрешит скачать ролик. Если видео недоступно, поищем готовую расшифровку.
+<figure class="video-guide-shot">
+  <img class="video-guide-wide" data-light-src="../../public/tiktok-transcript-guide/file.webp" data-dark-src="../../public/tiktok-transcript-guide/file.dark.webp" src="../../public/tiktok-transcript-guide/file.webp" width="1480" height="482" alt="Нажмите Transcribe, чтобы расшифровать речь из файла english-lesson.mp4." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="../../public/tiktok-transcript-guide/file.mobile.webp" data-dark-src="../../public/tiktok-transcript-guide/file.mobile.dark.webp" src="../../public/tiktok-transcript-guide/file.mobile.webp" width="716" height="530" alt="Нажмите Transcribe, чтобы расшифровать речь из файла english-lesson.mp4." loading="lazy" decoding="async" />
+  <figcaption>Нажмите Transcribe, чтобы расшифровать речь из файла english-lesson.mp4.</figcaption>
+</figure>
 
-1. Выберите TikTok link, вставьте ссылку и нажмите Transcribe.
+Когда вы загружаете файл, рядом с текстом появляется плеер. Введите слово в поле Find in transcript, прослушайте фразу ещё раз и нажмите Copy sentence.
 
-   <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="../../public/tiktok-transcript-guide/link.webp" data-light-src="../../public/tiktok-transcript-guide/link.webp" data-dark-src="../../public/tiktok-transcript-guide/link.dark.webp" alt="Вставьте адрес ролика в поле TikTok video link." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="../../public/tiktok-transcript-guide/link.mobile.webp" data-light-src="../../public/tiktok-transcript-guide/link.mobile.webp" data-dark-src="../../public/tiktok-transcript-guide/link.mobile.dark.webp" alt="Вставьте адрес ролика в поле TikTok video link." width="716" height="666" loading="lazy" decoding="async" />
-     <figcaption>Вставьте адрес ролика в поле TikTok video link.</figcaption>
-   </figure>
+Если после неудачной попытки появилась ссылка Open TikTok, в Chrome на компьютере можно записать звук вкладки. Используйте свои ролики или те, на расшифровку которых у вас есть разрешение.
 
-2. Если появился текст, введите flour в поле Find a phrase. Стрелками можно перейти от одного упоминания муки к другому. Чтобы скопировать весь рецепт, нажмите Copy all text.
+1. Нажмите Open TikTok, поставьте ролик на паузу в самом начале и включите звук.
+2. Вернитесь сюда и нажмите Record tab audio. Выберите вкладку TikTok, включите передачу звука вкладки и нажмите «Поделиться».
+3. Проиграйте ролик один раз. До начала повтора нажмите Stop recording, затем Transcribe.
 
-На расшифровку звука по ссылке уходят те же бесплатные минуты, что и при загрузке файла. Лимит для видео по ссылке — 100 МБ.
+<h2 id="free">Это бесплатно?</h2>
 
-Если текст получить не удалось, можно записать звук в Chrome на компьютере. Используйте свои видео или те, на расшифровку которых у вас есть разрешение.
+Да. Каждые 24 часа на сайте можно бесплатно расшифровать до 60 минут аудио. Для ссылок и файлов лимит общий. Если нам удаётся получить готовую расшифровку, минуты не расходуются.
 
-1. Нажмите Open TikTok, поставьте ролик на паузу в самом начале, включите звук и вернитесь сюда.
-2. Нажмите Record tab audio. В окне браузера выберите вкладку TikTok, включите передачу звука вкладки и нажмите «Поделиться». В запись попадёт только звук.
-3. Проиграйте ролик один раз. Вернитесь сюда, нажмите Stop recording до начала повтора. Прослушайте запись и нажмите Transcribe.
+Размер видео по ссылке ограничен 100 МБ. Если запись больше, можно [загрузить файл MP4](/tools/mp4-to-text/) размером до 500 МБ.

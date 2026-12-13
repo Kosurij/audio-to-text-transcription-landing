@@ -166,7 +166,8 @@ for (const [platform, path, id] of [
     await expect(result).toHaveCount(0);
   });
 
-  test(platform + ' looks up the complete text and keeps the recording fallback', async ({page}) => {
+  test(platform + ' looks up the complete text and keeps the recording fallback', async ({page,context}) => {
+    await context.grantPermissions(['clipboard-read','clipboard-write']);
     if (platform === 'Instagram') await page.setViewportSize({width:320,height:780});
     const provider = platform.toLowerCase();
     const requests = [];
@@ -175,7 +176,7 @@ for (const [platform, path, id] of [
       requests.push(route.request().postDataJSON());
       await promise;
       if (requests.length > 1) return route.fulfill({status:503,json:{error:'not_listed'}});
-      return route.fulfill({json:{id,cues:[{seconds:0,text:'First line.'},{seconds:12,text:'Last line.'}]}});
+      return route.fulfill({json:{id,text:'First line. Last line.',cues:[{seconds:0,text:'First line.'},{seconds:12,text:'Last line.'}]}});
     });
     await page.goto('/tools/' + provider + '-transcript/');
     await page.waitForFunction(() => !document.querySelector('.source').closest('astro-island').hasAttribute('ssr'));
@@ -200,6 +201,9 @@ for (const [platform, path, id] of [
     await expect(result).toHaveText('First line. Last line.');
     await page.getByPlaceholder('Find a phrase').fill('line. Last');
     await expect(result.locator('.found')).toHaveCount(2);
+    await page.getByRole('button',{name:'Copy all text'}).click();
+    await expect(page.getByText('Text copied',{exact:true})).toBeVisible();
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('First line. Last line.');
     expect(requests).toEqual([{id}]);
     await button.click();
     await expect(page.locator('.link-box [role=alert]')).toBeVisible();

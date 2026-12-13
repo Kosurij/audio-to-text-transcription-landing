@@ -1,79 +1,79 @@
-You’ve just weighed out 150 grams of flour for those blueberry pancakes you saw on TikTok. Then the cook mentions a tablespoon of flour for the berries. Does that come out of the 150 grams, or do you need an extra spoonful?
+Paste a TikTok link above and click Transcribe. When the text appears, you can search for a word, copy a sentence or save the whole transcript.
 
-Search the TikTok transcript for both mentions of flour to check what the cook said about that spoonful.
+A red bus goes by. George tells you how he gets to work. Three seconds later, he’s already there. In this 30-second English lesson, he uses the same verb for both things. What changed?
 
 <h2 id="saved-video">Quick instructions</h2>
 
-Paste the [TikTok link](#video-link) above and click Transcribe. If the recipe came from Instagram, follow the [steps for Reels](/tools/instagram-transcript/#reels).
+1. Open a TikTok video and choose Share, then Copy or Copy link.
+2. Come back here, paste the address into TikTok video link and click Transcribe.
+3. Click Copy all text, or type a word you remember into Find a phrase.
 
-To use a saved copy instead, open the video in the TikTok app on your phone.
+<h2 id="video-link">How to copy a TikTok video link</h2>
 
-1. Tap Share next to the video, then Save video. If you already have the file on your phone or computer, skip to the next step.
-2. Select Video file, click Choose a video and open the saved file, such as an MP4.
+Open <a href="https://www.tiktok.com/@bbclearningenglish/video/7710201268802719008" target="_blank" rel="noopener noreferrer">the BBC Learning English lesson on six ways to use “get”</a>. Pause while the red bus is still in view. See the curved arrow on the right? That’s Share.
 
-   <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/tiktok-transcript-guide/choose.webp" data-light-src="/tiktok-transcript-guide/choose.webp" data-dark-src="/tiktok-transcript-guide/choose.dark.webp" alt="Select the saved clip with Choose a video." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/tiktok-transcript-guide/choose.mobile.webp" data-light-src="/tiktok-transcript-guide/choose.mobile.webp" data-dark-src="/tiktok-transcript-guide/choose.mobile.dark.webp" alt="Select the saved clip with Choose a video." width="716" height="666" loading="lazy" decoding="async" />
-     <figcaption>Select the saved clip with Choose a video.</figcaption>
-   </figure>
+<figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
+  <img src="/tiktok-transcript-guide/lesson.webp" width="1536" height="1556" alt="George from BBC Learning English beside a red bus, with the Share arrow on the right." loading="lazy" decoding="async" />
+  <figcaption>Look for the Share arrow just below the bookmark on the right.</figcaption>
+</figure>
 
-3. Click Transcribe. Keep the page open until the text appears.
+Click Copy in the Share to menu. If you have the lesson open in a browser, you can also copy the address straight from the address bar.
 
-   <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/tiktok-transcript-guide/ready.webp" data-light-src="/tiktok-transcript-guide/ready.webp" data-dark-src="/tiktok-transcript-guide/ready.dark.webp" alt="The pancake video is ready to transcribe." width="1480" height="474" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/tiktok-transcript-guide/ready.mobile.webp" data-light-src="/tiktok-transcript-guide/ready.mobile.webp" data-dark-src="/tiktok-transcript-guide/ready.mobile.dark.webp" alt="The pancake video is ready to transcribe." width="716" height="418" loading="lazy" decoding="async" />
-     <figcaption>The pancake video is ready to transcribe.</figcaption>
-   </figure>
+<figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
+  <img src="/tiktok-transcript-guide/copy.webp" width="1016" height="416" alt="Click the blue chain icon marked Copy. On your phone, look for Copy link." loading="lazy" decoding="async" />
+  <figcaption>Click the blue chain icon marked Copy. On your phone, look for Copy link.</figcaption>
+</figure>
 
-4. Click Copy text to put the transcript in your notes, or use the search box to find the two lines about flour.
+Paste the link into the box above and click Transcribe. You can leave the video paused.
 
-If you don’t see Save video in TikTok, the creator doesn’t allow downloads. You can ask them for the file or the recipe. If you filmed it yourself, use the original from your camera roll.
+<figure class="video-guide-shot">
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/link.webp" data-dark-src="/tiktok-transcript-guide/link.dark.webp" src="/tiktok-transcript-guide/link.webp" width="1480" height="618" alt="The link goes in the box marked TikTok video link." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/link.mobile.dark.webp" src="/tiktok-transcript-guide/link.mobile.webp" width="716" height="666" alt="The link goes in the box marked TikTok video link." loading="lazy" decoding="async" />
+  <figcaption>The link goes in the box marked TikTok video link.</figcaption>
+</figure>
 
-<h2 id="ingredients">How to turn the transcript into an ingredient list</h2>
+<h2 id="english-lesson">How to find a sentence from the lesson</h2>
 
-Here’s what you hear in our sample clip.
+Type “work” into Find a phrase. Searching for “get” seems like the obvious choice, but you’d miss the second example. George says “got” there.
 
-> I'm whisking one egg with 200 milliliters of milk. I've got 150 grams of flour here. I'll set aside a tablespoon of that flour to toss the blueberries in. A teaspoon of baking powder goes into the rest.
+<figure class="video-guide-shot">
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/result.webp" data-dark-src="/tiktok-transcript-guide/result.dark.webp" src="/tiktok-transcript-guide/result.webp" width="1348" height="440" alt="“1 of 2” means you’re on the first match. The whole lesson is still here." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/result.mobile.webp" data-dark-src="/tiktok-transcript-guide/result.mobile.dark.webp" src="/tiktok-transcript-guide/result.mobile.webp" width="648" height="648" alt="“1 of 2” means you’re on the first match. The whole lesson is still here." loading="lazy" decoding="async" />
+  <figcaption>“1 of 2” means you’re on the first match. The whole lesson is still here.</figcaption>
+</figure>
 
-1. Type “flour” in Find in transcript. Use the down arrow to jump to the second match. The first mention gives you the weight. The second tells you what to do with part of it.
+The first match is “I get the bus to work.” Here, “get” means “take.” Click the down arrow. This time George says “I’ve just got to work.” He’s telling you he’s arrived.
 
-   <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/tiktok-transcript-guide/result.webp" data-light-src="/tiktok-transcript-guide/result.webp" data-dark-src="/tiktok-transcript-guide/result.dark.webp" alt="The second match explains where the spoonful comes from. Copy sentence saves that line to your clipboard." width="1480" height="622" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/tiktok-transcript-guide/result.mobile.webp" data-light-src="/tiktok-transcript-guide/result.mobile.webp" data-dark-src="/tiktok-transcript-guide/result.mobile.dark.webp" alt="The second match explains where the spoonful comes from. Copy sentence saves that line to your clipboard." width="716" height="1230" loading="lazy" decoding="async" />
-     <figcaption>The second match explains where the spoonful comes from. Copy sentence saves that line to your clipboard.</figcaption>
-   </figure>
+You can save both examples without losing your place.
 
-2. Use the player to listen to those two sentences again. Hear “of that flour”? You’ve already weighed out enough. Listen once more to check which ingredient calls for a tablespoon and which gets a teaspoon.
-3. Pause when the berries come into view. The label says “100 g blueberries.” The cook never says the weight out loud, so it won’t appear in the transcript. Add it to your note.
+- Click Copy quote and paste the line about arriving at work.
+- Click the up arrow to go back to the bus. Copy that line too.
+- For the rest of the lesson, click Copy all text. It works even while your search is active.
 
-Now you can take this list to the grocery store.
+Want to send someone straight to a line in a longer lesson? The [YouTube transcript tool](/tools/youtube-video-transcript/) can copy a link with a start time.
 
-- 1 egg
-- 200 ml milk
-- 150 g flour (reserve 1 tbsp for the berries)
-- 1 tsp baking powder
-- 100 g blueberries
+<h2 id="video-file">What if the TikTok link doesn’t work?</h2>
 
-If the video is all music and on-screen instructions, check the post description first. The creator may have listed the ingredients there. Otherwise, pause the video to jot down each amount as it appears.
+First, check that the link opens the video you meant to share. If it takes you to the creator’s profile, open the clip and copy its own link.
 
-<h2 id="video-link">How to get a TikTok transcript from a link</h2>
+If you have the original recording on your phone or computer, choose Video file and click Choose a video. Here’s a short English lesson saved as an MP4.
 
-If a friend sent you the recipe, copy the TikTok link from your chat. We’ll transcribe the audio if TikTok lets us download the video. If we can’t get the video, we’ll check for a public transcript.
+<figure class="video-guide-shot">
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/file.webp" data-dark-src="/tiktok-transcript-guide/file.dark.webp" src="/tiktok-transcript-guide/file.webp" width="1480" height="482" alt="Click Transcribe to turn the speech in english-lesson.mp4 into text." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/file.mobile.webp" data-dark-src="/tiktok-transcript-guide/file.mobile.dark.webp" src="/tiktok-transcript-guide/file.mobile.webp" width="716" height="530" alt="Click Transcribe to turn the speech in english-lesson.mp4 into text." loading="lazy" decoding="async" />
+  <figcaption>Click Transcribe to turn the speech in english-lesson.mp4 into text.</figcaption>
+</figure>
 
-1. Choose TikTok link above, paste the address and click Transcribe.
+With a file, you can play the video next to the text. Type a word into Find in transcript, listen to the line again and click Copy sentence.
 
-   <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/tiktok-transcript-guide/link.webp" data-light-src="/tiktok-transcript-guide/link.webp" data-dark-src="/tiktok-transcript-guide/link.dark.webp" alt="Paste the video address into the TikTok video link box." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/tiktok-transcript-guide/link.mobile.webp" data-light-src="/tiktok-transcript-guide/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/link.mobile.dark.webp" alt="Paste the video address into the TikTok video link box." width="716" height="666" loading="lazy" decoding="async" />
-     <figcaption>Paste the video address into the TikTok video link box.</figcaption>
-   </figure>
+If you see Open TikTok after a failed lookup, you can also record the tab in Chrome on a computer. Use a video you own or have permission to transcribe.
 
-2. If you see the transcript, type “flour” in Find a phrase. Use the arrows to jump between mentions, or click Copy all text to keep the whole recipe.
+1. Click Open TikTok. Pause the video at the beginning and turn on its sound.
+2. Come back here and click Record tab audio. Choose the TikTok tab, turn on Share tab audio and click Share.
+3. Play the clip once. Click Stop recording before it loops, then Transcribe.
 
-The size limit for a video link is 100 MB. Transcribing the audio uses the same free minutes as uploading a file.
+<h2 id="free">Is it free?</h2>
 
-If the text isn’t available, you can record the sound in Chrome on a computer. Only do this for videos you own or have permission to transcribe.
+Yes. The site gives you 60 minutes of audio transcription every 24 hours, whether you use a link or upload a file. If we use an existing public transcript, you keep those minutes.
 
-1. Click Open TikTok. Pause the video at the start, turn the sound on and come back to this tab.
-2. Click Record tab audio. In the browser’s sharing window, select the TikTok tab, turn on Share tab audio and click Share. The recorder keeps only the sound.
-3. Play the video once. Come back here and click Stop recording before it loops. Listen back, then click Transcribe.
+The size limit for videos you link to is 100 MB. If you have a larger recording, you can [upload an MP4](/tools/mp4-to-text/) up to 500 MB.

@@ -25,5 +25,10 @@ export async function requestTranscript(provider, id, options = {}) {
     !data.cues.every(cue => Number.isSafeInteger(cue?.seconds) && cue.seconds >= 0 && typeof cue.text === 'string' && cue.text.trim())) {
     throw new Error('unavailable');
   }
+  if (social) {
+    const text = data.cues.map(cue => cue.text).join(' ');
+    if (data.hasMoreAudio || (data.text != null && data.text !== text)) throw new Error('unavailable');
+    return { ...data, text };
+  }
   return data;
 }
