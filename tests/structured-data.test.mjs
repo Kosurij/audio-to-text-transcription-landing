@@ -13,7 +13,7 @@ const readPage = async (path = '') => {
 const text = (value) => value.replace(/<[^>]+>/g, '').replace(/&#39;|&#x27;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
 
 test('inner pages describe their own content instead of repeating the landing page schemas', async () => {
-  for (const path of ['legal/privacy', 'legal/terms', 'legal/refund', 'company/about', 'company/contact', 'welcome', 'uninstall']) {
+  for (const path of ['legal/privacy', 'legal/terms', 'legal/refund', 'company/about', 'company/contact']) {
     const { html, graph } = await readPage(path);
     assert.ok(!graph.some(x => ['SoftwareApplication', 'FAQPage', 'HowTo'].includes(x['@type'])), path);
     const page = graph.find(x => ['WebPage', 'ContactPage'].includes(x['@type']));

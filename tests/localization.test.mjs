@@ -148,3 +148,63 @@ for (const lang of localized) {
     }
   });
 }
+
+test('sitemap pages have distinct metadata and connect the localized entities in JSON-LD', async () => {
+  const titles = new Set();
+  const descriptions = new Set();
+  for (const path of paths) {
+    const html = await page(path);
+    const title = html.match(/<title>(.+?)<\/title>/s)?.[1];
+    const description = html.match(/<meta name="description" content="([^"]+)"/)?.[1];
+    assert.ok(title && !titles.has(title), path + ' title');
+    assert.ok(description && !descriptions.has(description), path + ' description');
+    titles.add(title);
+    descriptions.add(description);
+    const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
+    const ids = new Set(graph.map(item => item['@id']));
+    for (const [, id] of JSON.stringify(graph).matchAll(/"@id":"([^"]+)"/g)) {
+      assert.ok(ids.has(id), path + ' missing ' + id);
+    }
+    const current = graph.find(item => item['@id'] === origin + path + '#webpage');
+    assert.equal(current.image, html.match(/<meta property="og:image" content="([^"]+)"/)[1], path);
+    for (const item of graph) {
+      if (['SoftwareApplication', 'WebApplication'].includes(item['@type'])) {
+        assert.equal(current.mainEntity['@id'], item['@id'], path);
+        assert.equal(item.mainEntityOfPage['@id'], current['@id'], path);
+        assert.equal(item.image, current.image, path);
+      }
+      if (['FAQPage', 'HowTo'].includes(item['@type'])) {
+        assert.equal(item.inLanguage, current.inLanguage, path);
+        assert.equal(item.isPartOf['@id'], current['@id'], path);
+      }
+    }
+  }
+});
+
+test('each language has short paths from home and links between tool guides', async () => {
+  for (const lang of Object.keys(tags)) {
+    const root = localPath(lang, '/');
+    const pages = english.map(path => localPath(lang, path));
+    const tools = pages.filter(path => /\/tools\/[^/]+\/$/.test(path));
+    const incoming = new Set();
+    const links = new Map();
+    for (const path of pages) {
+      const html = await page(path);
+      const targets = fragment => [...fragment.matchAll(/<a\b[^>]*?\shref="([^"]+)"[^>]*>/g)]
+        .filter(([anchor]) => !anchor.includes('hreflang='))
+        .map(([, href]) => new URL(href, origin + path))
+        .filter(url => url.origin === origin && url.pathname !== path)
+        .map(url => url.pathname);
+      links.set(path, targets(html).filter(target => pages.includes(target)));
+      if (tools.includes(path)) {
+        const article = html.match(/<article\b[^>]*>(.*?)<\/article>/s)[1];
+        const related = targets(article).filter(target => tools.includes(target));
+        assert.ok(related.length, path);
+        for (const target of related) incoming.add(target);
+      }
+    }
+    assert.deepEqual(incoming, new Set(tools), root);
+    const direct = links.get(root);
+    assert.deepEqual(new Set([root, ...direct, ...direct.flatMap(path => links.get(path))]), new Set(pages), root);
+  }
+});

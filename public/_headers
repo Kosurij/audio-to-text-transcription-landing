@@ -1,0 +1,7 @@
+# Only Astro's content-hashed assets can be cached across deployments.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

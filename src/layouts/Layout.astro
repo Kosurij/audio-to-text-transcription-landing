@@ -15,7 +15,7 @@ interface Props {
   mainEntity?: { '@id': string; '@type': string; [property: string]: unknown };
 }
 
-const { faqs, steps, home, ui, sections } = messages[locale];
+const { faqs, steps, home, ui } = messages[locale];
 const tag = languages[locale].tag;
 const defaultImage = {
   src: locale === 'en' ? '/og-image-neutral.jpg' : `/social/${locale}/og-image-neutral.jpg`,
@@ -75,6 +75,7 @@ const jsonLd = {
       "url": pageUrl,
       "name": title,
       "description": description,
+      "image": imageURL.href,
       "isPartOf": { "@id": `${siteUrl}/#website` },
       "publisher": { "@id": `${siteUrl}/#organization` },
       "inLanguage": tag,
@@ -88,13 +89,15 @@ const jsonLd = {
       "@type": "SoftwareApplication",
       "@id": `${siteUrl}/#software`,
       "name": "Audio To Text Transcription",
+      "mainEntityOfPage": { "@id": `${pageUrl}#webpage` },
+      "image": imageURL.href,
       "description": locale === 'en' ? "A Chrome extension for transcribing uploaded audio and video files, microphone recordings, and browser-tab audio, with background processing, email notifications when transcripts are ready, and optional AI-generated summaries." : home.intro,
       "url": `${siteUrl}/`,
       "applicationCategory": "BusinessApplication",
       "publisher": { "@id": `${siteUrl}/#organization` },
       "sameAs": [
         "https://www.producthunt.com/products/audio-to-text-transcription",
-        "https://chromewebstore.google.com/detail/audio-to-text-transcripti/pkfoaaglghblmjjjpbniicjcpehfbmgd",
+        "https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd",
         "https://www.nxgntools.com/tools/audio-to-text-transcription"
       ],
       "offers": locale === 'en' ? planOffers : planOffers.map(offer => ({
@@ -116,6 +119,8 @@ const jsonLd = {
     {
       "@type": "HowTo",
       "@id": `${pageUrl}#how-it-works`,
+      "inLanguage": tag,
+      "isPartOf": { "@id": `${pageUrl}#webpage` },
       "name": home.how,
       "step": steps.map((step, index) => ({
         "@type": "HowToStep",
@@ -127,6 +132,7 @@ const jsonLd = {
     {
       "@type": "FAQPage",
       "@id": `${pageUrl}#faq`,
+      "inLanguage": tag,
       "isPartOf": { "@id": `${pageUrl}#webpage` },
       "mainEntity": faqs.map(({ question, answer }) => ({
         "@type": "Question",
@@ -158,8 +164,6 @@ const jsonLd = {
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2563EB" />
-    <meta name="keywords" content={locale === 'en' ? "audio to text, transcription, speech to text, audio transcription, chrome extension, voice to text, audio converter, meeting transcription, interview transcription, podcast transcription" :
-      [title, sections['/tools/speech-to-text/'][0], sections['/tools/video-to-text/'][0]].join(', ')} />
     <meta name="author" content="Audio To Text Transcription" />
     
     <!-- Favicons -->
@@ -176,6 +180,7 @@ const jsonLd = {
     
     <!-- Canonical URL -->
     <link rel="canonical" href={canonicalURL} />
+    {!noindex && <link rel="describedby" type="text/plain" href={new URL('/llms.txt', Astro.site)} />}
     
     {!noindex && [...locales, 'x-default' as const].map(lang => (
       <link rel="alternate" hreflang={lang === 'x-default' ? lang : languages[lang].tag} href={new URL(localPath(path, lang === 'x-default' ? 'en' : lang), Astro.site)} />
@@ -209,7 +214,7 @@ const jsonLd = {
     <title>{title}</title>
     
     <!-- JSON-LD Schema.org разметка для GPT Engine Optimization -->
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(jsonLd).replaceAll('<', '\\u003c')} />}
     
     <!-- Критические стили для первой отрисовки -->
     <style>
@@ -351,6 +356,8 @@ const jsonLd = {
           const current = document.documentElement.getAttribute('data-theme');
           const next = current === 'dark' ? 'light' : 'dark';
           document.documentElement.setAttribute('data-theme', next);
+          const hero = document.querySelector<HTMLSourceElement>('.hero-panel source');
+          if (hero) hero.media = next === 'dark' ? 'all' : 'not all';
           localStorage.setItem('theme', next);
         });
       </script>

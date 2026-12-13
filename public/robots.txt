@@ -1,9 +1,5 @@
 User-agent: *
-# Keep public pages and their old redirecting URLs crawlable.
+# Crawlers must be able to read noindex on the onboarding and payment pages.
 Allow: /
-Disallow: /welcome
-Disallow: /uninstall
-Disallow: /checkout
-Disallow: /payment-success
 
 Sitemap: https://audio-to-text-transcription.com/sitemap.xml

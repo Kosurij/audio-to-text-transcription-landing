@@ -54,8 +54,10 @@
       <!-- Right column: floating panel -->
       <div class="hero-right">
         <div class="hero-panel">
-          <img src="/hero_light.webp" :alt="t.screenshot" class="hero-screenshot hero-screenshot-light" width="1536" height="1024" fetchpriority="high" />
-          <img src="/hero_dark.webp" :alt="t.screenshot" class="hero-screenshot hero-screenshot-dark" width="1536" height="1024" fetchpriority="high" />
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="/hero_dark.webp" />
+            <img src="/hero_light.webp" :alt="t.screenshot" class="hero-screenshot" width="1536" height="1024" fetchpriority="high" />
+          </picture>
           <TranscriptIllustration v-if="locale !== 'en'" />
         </div>
       </div>
@@ -238,7 +240,7 @@ html[data-theme='dark'] .hero-badge {
   -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 55%, transparent 100%);
 }
 
-html[data-theme='dark'] .hero-screenshot-dark {
+html[data-theme='dark'] .hero-screenshot {
   mask-image: radial-gradient(ellipse 70% 70% at 55% 50%, black 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 70% 70% at 55% 50%, black 30%, transparent 75%);
 }
@@ -248,18 +250,6 @@ html[data-theme='dark'] .hero-screenshot-dark {
   width: 100%;
   height: auto;
   border-radius: 16px;
-}
-
-.hero-screenshot-dark {
-  display: none;
-}
-
-html[data-theme='dark'] .hero-screenshot-light {
-  display: none;
-}
-
-html[data-theme='dark'] .hero-screenshot-dark {
-  display: block;
 }
 
 

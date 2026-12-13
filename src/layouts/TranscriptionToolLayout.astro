@@ -42,6 +42,7 @@ const url = new URL(Astro.url.pathname, Astro.site).href;
 const webApp = {
   '@type': 'WebApplication',
   '@id': `${url}#app`,
+  mainEntityOfPage: { '@id': `${url}#webpage` },
   name,
   description,
   url,
