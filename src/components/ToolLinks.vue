@@ -98,17 +98,28 @@ a:focus-visible {
 
 @media (max-width: 62rem) {
   .groups {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    align-content: start;
     grid-template-columns: 1fr;
     gap: 12px;
-    padding: 14px 0 6px 12px;
+    padding: 12px 8px 6px;
+  }
+
+  .group-title {
+    margin-inline: 8px;
+  }
+
+  a {
+    padding-inline: 8px;
+    gap: 10px;
+    overflow-wrap: anywhere;
   }
 
   .all-tools {
-    background: none;
-    padding: 0 0 6px 12px;
-    margin-bottom: 6px;
-    border-top: 0;
-    border-bottom: 1px solid var(--color-border);
+    flex: none;
+    padding: 8px 8px 12px;
   }
 }
 </style>

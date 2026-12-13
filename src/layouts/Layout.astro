@@ -393,6 +393,11 @@ const jsonLd = {
     opacity: 1;
   }
 
+  /* Keep the bottom of the mobile menu tappable in local previews. */
+  body:has(.navbar.expanded) :is(astro-dev-toolbar, #dev-theme-toggle) {
+    display: none;
+  }
+
   *,
   *::before,
   *::after {

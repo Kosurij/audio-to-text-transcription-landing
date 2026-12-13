@@ -20,52 +20,64 @@
             <path :d="menuOpen ? 'M5 5l14 14M19 5 5 19' : 'M3 5h18M3 12h18M3 19h18'" />
           </svg>
         </button>
-        <div id="section-links" class="section-links" :class="{ open: menuOpen }">
-          <div ref="tools" class="tools">
-            <button
-              ref="toolsButton"
-              type="button"
-              class="nav-link tools-button"
-              :class="{ current: currentHref }"
-              aria-controls="tool-links"
-              :aria-expanded="toolsOpen"
-              @click="toggleTools"
-            >
-              <svg class="tools-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M14 6.5 17.5 10l4.2-4.2a6.5 6.5 0 0 1-8.6 8.3l-7 7a2.3 2.3 0 0 1-3.2-3.2l7-7a6.5 6.5 0 0 1 8.3-8.6z" />
-              </svg>
-              {{ siteSections.tools.name }}
-              <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-              </svg>
-            </button>
-            <div v-show="toolsOpen" id="tool-links" class="tools-panel">
-              <ToolLinks :current-href="currentHref" @select="close" />
-            </div>
-          </div>
-          <div class="page-links">
-            <a v-for="link in links" :key="link.href" :href="link.href" class="nav-link" @click="close">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path :d="link.icon" />
-              </svg>
-              {{ link.label }}
-            </a>
-          </div>
-          <div class="nav-actions">
-            <details ref="language" class="language" @toggle="onLanguageToggle">
-              <summary class="nav-link" :aria-label="languages[locale].label" :title="languages[locale].label">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-                  <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
+        <div class="menu-popover" :class="{ open: menuOpen }">
+          <button type="button" class="menu-back" @click="dismiss">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 12H4m7-7-7 7 7 7" />
+            </svg>
+            {{ ui.main }}
+          </button>
+          <div id="section-links" class="section-links">
+            <div ref="tools" class="tools">
+              <button
+                ref="toolsButton"
+                type="button"
+                class="nav-link tools-button"
+                :class="{ current: currentHref }"
+                :title="siteSections.tools.name"
+                aria-controls="tool-links"
+                :aria-expanded="toolsOpen"
+                @click="toggleTools"
+              >
+                <svg class="tools-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 6.5 17.5 10l4.2-4.2a6.5 6.5 0 0 1-8.6 8.3l-7 7a2.3 2.3 0 0 1-3.2-3.2l7-7a6.5 6.5 0 0 1 8.3-8.6z" />
                 </svg>
-                {{ locale.toUpperCase() }}
-              </summary>
-              <div class="language-list">
-                <a v-for="key in locales" :key="key" class="nav-link"
-                   :href="localPath(path, key)" :hreflang="languages[key].tag" :lang="languages[key].tag"
-                   :aria-current="key === locale ? 'page' : undefined">{{ languages[key].label }}</a>
+                <span>{{ siteSections.tools.name }}</span>
+                <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                </svg>
+              </button>
+              <div v-show="toolsOpen" id="tool-links" class="tools-panel">
+                <ToolLinks :current-href="currentHref" @select="close" />
               </div>
-            </details>
-            <InstallButton :page="page" placement="header" class="navbar-cta" @click="close">{{ shared.install }}</InstallButton>
+            </div>
+            <div class="page-links">
+              <a v-for="link in links" :key="link.href" :href="link.href" :title="link.label" class="nav-link" @click="close">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path :d="link.icon" />
+                </svg>
+                <span>{{ link.label }}</span>
+              </a>
+            </div>
+            <div class="nav-actions">
+              <details ref="language" class="language" @toggle="onLanguageToggle">
+                <summary class="nav-link" :aria-label="languages[locale].label" :title="languages[locale].label">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                    <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
+                  </svg>
+                  <span>{{ locale.toUpperCase() }}</span>
+                  <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                    <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+                  </svg>
+                </summary>
+                <div class="language-list">
+                  <a v-for="key in locales" :key="key" class="nav-link"
+                     :href="localPath(path, key)" :hreflang="languages[key].tag" :lang="languages[key].tag"
+                     :aria-current="key === locale ? 'page' : undefined">{{ languages[key].label }}</a>
+                </div>
+              </details>
+              <InstallButton :page="page" placement="header" class="navbar-cta" @click="close">{{ shared.install }}</InstallButton>
+            </div>
           </div>
         </div>
       </div>
@@ -149,7 +161,7 @@ function dismiss() {
 }
 
 function closeOutside(event: Event) {
-  if (!language.value?.contains(event.target as Node)) closeLanguage();
+  if (!menuOpen.value && !language.value?.contains(event.target as Node)) closeLanguage();
   if (!menuOpen.value && !toolsOpen.value) return;
   const container = menuOpen.value ? sections : tools;
   if (!container.value?.contains(event.target as Node)) close();
@@ -184,6 +196,7 @@ onBeforeUnmount(() => {
 }
 
 .sections,
+.menu-popover,
 .section-links {
   display: contents;
 }
@@ -273,6 +286,8 @@ button[aria-expanded='true'],
   justify-content: center;
 }
 
+.menu-back,
+.language .chevron,
 .tools-icon,
 .page-links svg {
   display: none;
@@ -326,8 +341,8 @@ button[aria-expanded='true'],
   }
 }
 
-.section-links:not(.open) .tools-panel,
-.section-links.open {
+.menu-popover:not(.open) .tools-panel,
+.menu-popover.open {
   position: absolute;
   top: calc(100% + 6px);
   max-height: calc(100dvh - var(--bar-height) - 16px);
@@ -392,29 +407,34 @@ button[aria-expanded='true'],
     display: flex;
   }
 
-  .section-links {
+  .menu-popover {
     display: none;
   }
 
-  .section-links.open {
+  .menu-popover.open {
+    --rail-width: 64px;
+    --back-height: 48px;
     display: block;
     right: 8px;
     width: min(24rem, 100% - 16px);
-    padding: 12px;
+    overflow: hidden;
   }
 
-  .language-list {
+  .section-links {
+    display: block;
+    width: 100%;
+    max-height: inherit;
+    padding: 8px;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .language {
     position: static;
-    box-shadow: none;
-    max-height: none;
   }
 
   .tools-button {
     width: 100%;
-  }
-
-  .chevron {
-    margin-left: auto;
   }
 
   .section-links .nav-link {
@@ -424,17 +444,121 @@ button[aria-expanded='true'],
     gap: 14px;
   }
 
+  .tools-button,
+  .page-links a,
+  .language summary {
+    overflow: clip;
+  }
+
+  .nav-link svg {
+    flex: none;
+  }
+
   .tools-icon,
-  .page-links svg {
+  .page-links svg,
+  .language summary svg {
     display: block;
     color: var(--nav-accent);
   }
 
-  .navbar-cta.install-button {
+  .nav-link .chevron {
+    display: block;
+    margin-left: auto;
+    transform: rotate(-90deg);
+    color: var(--color-text-secondary);
+  }
+
+  .menu-popover:has(.tools-button[aria-expanded='true'], .language[open]) {
+    height: 36rem;
+    background: color-mix(in srgb, var(--accent-primary) 5%, var(--color-surface-elevated));
+
+    .section-links {
+      width: var(--rail-width);
+    }
+
+    .nav-link span,
+    .chevron {
+      opacity: 0;
+    }
+
+    .tools-button.current:not([aria-expanded='true']) {
+      background: none;
+    }
+
+    .tools-button[aria-expanded='true'],
+    .language[open] summary {
+      background: var(--accent-primary);
+      color: white;
+    }
+
+    .tools-button[aria-expanded='true'] svg,
+    .language[open] summary svg {
+      color: inherit;
+    }
+
+    .menu-back {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: absolute;
+      inset: 0 0 auto var(--rail-width);
+      height: var(--back-height);
+      padding-inline: 16px;
+      font-size: .9375rem;
+      font-weight: 600;
+      color: var(--nav-accent);
+      background: var(--color-surface-elevated);
+      border-bottom: 1px solid var(--color-border);
+      outline-offset: -3px;
+    }
+  }
+
+  .menu-popover:has(.language[open]) {
+    height: 28rem;
+  }
+
+  .tools-panel,
+  .language-list {
+    position: absolute;
+    inset: var(--back-height) 0 0 var(--rail-width);
+    min-width: 0;
+    max-height: none;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--color-surface-elevated);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .tools-panel {
     display: flex;
-    justify-self: stretch;
-    margin: 12px 6px 6px;
-    height: 46px;
+    flex-direction: column;
+  }
+
+  .language-list .nav-link {
+    white-space: normal;
+    padding-inline: 8px;
+    gap: 6px;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .section-links {
+      transition: width 180ms ease-out;
+    }
+
+    .tools-panel,
+    .language[open] .language-list {
+      animation: reveal-list 180ms ease-out;
+    }
+  }
+
+  @keyframes reveal-list {
+    from { transform: translateX(24px); opacity: 0; }
+  }
+
+  .navbar-cta.install-button {
+    display: none;
   }
 }
 

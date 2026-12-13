@@ -81,6 +81,38 @@ test('Tools supports keyboard navigation and outside dismissal', async ({ page }
 test.describe('compact navigation', () => {
   test.use({ viewport: { width: 320, height: 480 }, hasTouch: true, colorScheme: 'dark' });
 
+  test('Tools and languages open beside the same column of navigation icons', async ({ page }) => {
+    const { nav, menu, tools, pricing, allTools } = await openPage(page);
+    const language = nav.locator('.language summary');
+    const back = nav.getByRole('button', { name: 'Main', exact: true });
+    await menu.tap();
+    const fullWidth = (await pricing.boundingBox()).width;
+    await tools.tap();
+    await expect.poll(async () => (await pricing.boundingBox()).width).toBeLessThanOrEqual(48);
+    const icon = await pricing.boundingBox();
+    const panel = await nav.locator('#tool-links').boundingBox();
+    expect(panel.x).toBeGreaterThanOrEqual(icon.x + icon.width);
+    expect(panel.x + panel.width).toBeLessThanOrEqual(320);
+    const footer = await allTools.boundingBox();
+    expect(panel.y + panel.height - footer.y - footer.height).toBeGreaterThanOrEqual(12);
+    await nav.getByRole('link', { name: 'Podcast Transcript' }).scrollIntoViewIfNeeded();
+    expect(await allTools.boundingBox()).toEqual(footer);
+    expect(await pricing.boundingBox()).toEqual(icon);
+    await language.tap();
+    await expect(allTools).toBeHidden();
+    await expect(nav.getByRole('link', { name: 'English' })).toBeVisible();
+    await expect.poll(async () => (await nav.locator('.language-list').boundingBox()).x).toBe(panel.x);
+    await back.tap();
+    await expect(language).toBeFocused();
+    await expect(back).toBeHidden();
+    await expect.poll(async () => (await pricing.boundingBox()).width).toBe(fullWidth);
+    await tools.tap();
+    await expect(back).toBeVisible();
+    await tools.tap();
+    await expect(back).toBeHidden();
+    await expect(pricing).toBeVisible();
+  });
+
   test('the burger contains a scrollable Tools section and marks the active tool', async ({ page }) => {
     const { nav, tools, menu, allTools, pricing } = await openPage(page, '/tools/speech-to-text/');
     await expect(nav.getByRole('button')).toHaveCount(1);
@@ -88,6 +120,7 @@ test.describe('compact navigation', () => {
     await menu.tap();
     await expect(tools).toHaveAttribute('aria-expanded', 'false');
     await expect(pricing).toBeVisible();
+    await expect(nav.getByRole('link', { name: 'Add to Chrome' })).toBeHidden();
     await tools.tap();
     await expect(menu).toHaveAttribute('aria-expanded', 'true');
     await expect(nav.getByRole('link', { name: 'Speech to Text' })).toHaveAttribute('aria-current', 'page');
