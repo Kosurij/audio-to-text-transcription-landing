@@ -31,14 +31,16 @@ test('returns only public caption text and times with the matching title, withou
   });
   assert.equal(response.headers.get('cache-control'), 'no-store');
   assert.deepEqual(await response.json(), {
-    id, title: 'Lesson', language: 'en', cues: [{seconds: 337, text: "I'm taking a break"}]
+    id, title: 'Lesson', language: 'en', generated: false, cues: [{seconds: 337, text: "I'm taking a break"}]
   });
 });
 
 test('distinguishes empty captions, mismatched video, service failure and rate limits', async () => {
   for (const [status, load] of [
     [404, () => null],
-    [404, () => ({segments: []})],
+    [502, () => ({segments: []})],
+    [503, () => { throw new Error('login_required') }],
+    [503, () => { throw new Error('not_listed') }],
     [502, () => ({videoDetails:{videoId:'another'},segments:[{}]})],
     [502, () => { throw new Error('private upstream details') }],
     [429, () => { throw new Error('rate_limited') }]

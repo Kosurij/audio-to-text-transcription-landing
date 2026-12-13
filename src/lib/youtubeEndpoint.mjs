@@ -21,7 +21,8 @@ export async function transcriptResponse(request, load) {
   const signal = AbortSignal.any([request.signal, AbortSignal.timeout(12000)]);
   try {
     const result = await load(data.id, signal);
-    if (!result?.segments.length) return reply(404, { error: 'no_captions' });
+    if (result === null) return reply(404, { error: 'no_captions' });
+    if (!result?.segments.length) return reply(502, { error: 'track_unavailable' });
     if (result.videoDetails.videoId !== data.id) return reply(502, { error: 'unavailable' });
     const cues = [];
     let length = 0;
@@ -33,13 +34,17 @@ export async function transcriptResponse(request, load) {
       if (length > 500000 || cues.length >= 15000) return reply(413, { error: 'size' });
       cues.push({ seconds: Math.floor(offset), text: clean });
     }
-    if (!cues.length) return reply(404, { error: 'no_captions' });
+    if (!cues.length) return reply(502, { error: 'track_unavailable' });
     return reply(200, {
-      id: data.id, title: result.videoDetails.title, language: result.segments[0].lang, cues
+      id: data.id, title: result.videoDetails.title, language: result.segments[0].lang,
+      generated: Boolean(result.generated), cues
     });
   } catch (error) {
     if (signal.aborted) return reply(504, { error: 'timeout' });
     if (error?.message === 'rate_limited') return reply(429, { error: 'rate_limited' });
+    if (['watch_unavailable', 'player_unavailable', 'login_required', 'not_listed', 'track_unavailable'].includes(error?.message)) {
+      return reply(503, { error: error.message });
+    }
     return reply(502, { error: 'unavailable' });
   }
 }
