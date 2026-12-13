@@ -250,3 +250,50 @@ test('WebM recordings can use the mixed uploader even if the browser reports a v
     assert.match(validatePreviewFile(recording, undefined, 'audio'), /homepage/i);
   }
 });
+
+test('malformed uploads always settle and never produce a blank transcript', async () => {
+  const { uploadPreview } = await import('../src/lib/transcriptionPreview.mjs');
+  const original = globalThis.XMLHttpRequest;
+  try {
+    for (const [status, responseText, code] of [
+      [200, 'null', 'INVALID_RESPONSE'],
+      [200, '<html>', 'INVALID_RESPONSE'],
+      [200, JSON.stringify({...result, text: '  '}), 'INVALID_RESPONSE'],
+      [200, JSON.stringify({...result, processedSeconds: '60'}), 'INVALID_RESPONSE'],
+      [413, '<html>', 'FILE_TOO_LARGE'],
+      [429, 'null', 'REQUEST_RATE_LIMIT'],
+      [502, 'null', 'PREVIEW_UNAVAILABLE'],
+    ]) {
+      globalThis.XMLHttpRequest = class {
+        upload = {};
+        status = status;
+        responseText = responseText;
+        open() {}
+        send() { queueMicrotask(() => this.onload()); }
+      };
+      await assert.rejects(uploadPreview(new Blob(['audio']), new AbortController().signal, () => {}, () => {}), {code});
+    }
+  } finally { globalThis.XMLHttpRequest = original; }
+});
+
+test('only valid attempts start and only active attempts report an outcome', async () => {
+  let starts = 0;
+  const controller = createPreviewController({
+    onStart() { starts++; },
+    getConfig: async () => ({ ...config, supportedExtensions: ['mp3'] }),
+    transcribe: async (_file, _signal, _progress, uploaded) => {
+      uploaded();
+      throw Object.assign(new Error('Limit'), {code:'DAILY_PREVIEW_LIMIT'});
+    },
+  });
+  controller.select(file);
+  await controller.init();
+  assert.equal(await controller.submit(), undefined);
+  assert.equal(starts, 0);
+  controller.select({...file, name:'voice.mp3'});
+  assert.deepEqual(await controller.submit(), {stage:'processing', error:'DAILY_PREVIEW_LIMIT'});
+  assert.equal(starts, 1);
+  const pending = controller.submit();
+  controller.dispose();
+  assert.equal(await pending, undefined);
+});

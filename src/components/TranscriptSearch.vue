@@ -9,7 +9,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
             <circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6"/>
           </svg>
-          <input v-model="query" type="search" :placeholder="t.search" :aria-label="t.search"
+          <input class="ym-disable-keys" v-model="query" type="search" :placeholder="t.search" :aria-label="t.search"
                  maxlength="150" @keydown.enter.prevent="move($event.shiftKey ? -1 : 1)" />
         </label>
         <span v-if="query.trim()" class="count" role="status">{{ matches.length ? (index + 1) + t.of + matches.length : t.none }}</span>
@@ -39,6 +39,7 @@ import { transcriptSentences, findSentences } from '../lib/videoTranscript.mjs'
 const locale = useLocale();
 const t = messages[locale].search;
 
+const emit = defineEmits(['copied'])
 const props = defineProps({ text: {type:String, required:true}, video: File })
 const query = ref('')
 const index = ref(0)
@@ -77,6 +78,7 @@ async function copySentence() {
     if (current !== active.value) return
     copyError.value = false
     copied.value = true
+    emit('copied')
     clearTimeout(timer)
     timer = setTimeout(() => { copied.value = false }, 2500)
   } catch { copyError.value = true }

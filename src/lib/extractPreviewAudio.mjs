@@ -44,15 +44,15 @@ export async function extractPreviewAudio(file, signal, { supportedExtensions, m
 
   try {
     const [videoTrack, audioTrack] = await Promise.all([input.getPrimaryVideoTrack(), input.getPrimaryAudioTrack()]);
-    if (!videoTrack) throw new Error('No video track was found. Choose a video file.');
-    if (!audioTrack) throw new Error('No audio track was found. Choose a video with sound.');
+    if (!videoTrack) throw Object.assign(new Error('No video track was found. Choose a video file.'), { code: 'INVALID_FILE' });
+    if (!audioTrack) throw Object.assign(new Error('No audio track was found. Choose a video with sound.'), { code: 'NO_AUDIO_TRACK' });
     if (!await audioTrack.canDecode()) {
       throw new Error('This browser cannot read the audio track. Try another browser or export the video with a different audio codec.');
     }
     const duration = await audioTrack.computeDuration() - await audioTrack.getFirstTimestamp();
-    if (!(duration > 0)) throw new Error('The audio track is empty. Choose a video with sound.');
+    if (!(duration > 0)) throw Object.assign(new Error('The audio track is empty. Choose a video with sound.'), { code: 'INVALID_AUDIO' });
     if (duration > maxDuration) {
-      throw new Error(`The audio exceeds the ${Math.floor(maxDuration / 60)}-minute preview limit. Choose a shorter video.`);
+      throw Object.assign(new Error(`The audio exceeds the ${Math.floor(maxDuration / 60)}-minute preview limit. Choose a shorter video.`), { code: 'AUDIO_TOO_LONG' });
     }
 
     const format = await selectOutputFormat(supportedExtensions);
@@ -72,11 +72,11 @@ export async function extractPreviewAudio(file, signal, { supportedExtensions, m
     if (!conversion.isValid) throw new Error('This browser could not prepare the audio track. Try another browser or a smaller video.');
     await conversion.execute();
     signal.throwIfAborted();
-    if (!target.buffer?.byteLength) throw new Error('The audio track is empty. Choose a video with sound.');
+    if (!target.buffer?.byteLength) throw Object.assign(new Error('The audio track is empty. Choose a video with sound.'), { code: 'INVALID_AUDIO' });
     return new File([target.buffer], `audio.${format.extension}`, { type: format.mimeType });
   } catch (error) {
     if (error instanceof UnsupportedInputFormatError) {
-      throw new Error('This video could not be opened. Choose a valid MP4, MOV, WebM, or M4V file.');
+      throw Object.assign(new Error('This video could not be opened. Choose a valid MP4, MOV, WebM, or M4V file.'), { code: 'INVALID_FILE' });
     }
     throw error;
   } finally {

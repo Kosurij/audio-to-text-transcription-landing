@@ -31,7 +31,7 @@ MP4、MOV、WebM、M4Vは **500 MB** まで、MPEGは **100 MB** までアップ
 
 画面録画から一言だけ探したいときは、[MP4の文字起こし](/ja/tools/mp4-to-text/)を使うと、キーワードで検索して該当箇所を再生し、その一文だけをコピーできます。
 
-大きなMPEGファイルはMP4に書き出すか、**500 MB** までのMPEGに対応する[Chrome拡張機能](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=ja)からアップロードしてください。それでも上限を超えるときは、必要な部分だけ切り出してアップロードします。
+大きなMPEGファイルはMP4に書き出すか、**500 MB** までのMPEGに対応する<a href="https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=ja&amp;utm_source=site&amp;utm_medium=cpc&amp;utm_campaign=install_video_to_text&amp;utm_content=guide" data-cws-page="video_to_text" data-cws-placement="guide" target="_blank" rel="noopener noreferrer">Chrome拡張機能</a>からアップロードしてください。それでも上限を超えるときは、必要な部分だけ切り出してアップロードします。
 
 ## 動画のリンクしかない場合は？
 

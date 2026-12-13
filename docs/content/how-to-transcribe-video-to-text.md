@@ -31,7 +31,7 @@ You can upload MP4, MOV, WebM, and M4V files up to **500 MB**, and MPEG files up
 
 Looking for one line in a screen recording? [MP4 to Text](/tools/mp4-to-text/) lets you search for a word, replay the clip and copy just that sentence.
 
-For a larger MPEG, export it as MP4 or upload it using [our Chrome extension](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd), which accepts MPEG files up to **500 MB**. If your file is over the limit, trim it to the section you need and upload that clip.
+For a larger MPEG, export it as MP4 or upload it using <a href="https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=en&amp;utm_source=site&amp;utm_medium=cpc&amp;utm_campaign=install_video_to_text&amp;utm_content=guide" data-cws-page="video_to_text" data-cws-placement="guide" target="_blank" rel="noopener noreferrer">our Chrome extension</a>, which accepts MPEG files up to **500 MB**. If your file is over the limit, trim it to the section you need and upload that clip.
 
 ## What if I only have a link to the video?
 

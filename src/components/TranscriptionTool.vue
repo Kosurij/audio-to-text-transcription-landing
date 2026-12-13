@@ -8,14 +8,14 @@
       </div>
     </template>
     <template v-if="inputMode === 'microphone'" #recorder="{ state, select, submit }">
-      <PodcastFinder v-if="podcast" />
-      <VideoLink v-else-if="platform" :platform="platform" :locked="capturing || !!state.file || !!state.error">
+      <PodcastFinder v-if="podcast" :page="page" />
+      <VideoLink v-else-if="platform" :page="page" :platform="platform" :locked="capturing || !!state.file || !!state.error">
         <MicrophoneRecorder v-if="platform !== 'YouTube'" tab-audio :state="state" @recorded="select" @transcribe="submit" @capturing="capturing = $event" />
       </VideoLink>
       <MicrophoneRecorder v-else :state="state" @recorded="select" @transcribe="submit" />
     </template>
-    <template v-if="platform || page === 'mp4_to_text'" #transcript="{ text, file }">
-      <TranscriptSearch :text="text" :video="linkMode || podcast ? undefined : file ?? undefined" />
+    <template v-if="platform || page === 'mp4_to_text'" #transcript="{ text, file, copyQuote }">
+      <TranscriptSearch @copied="copyQuote" :text="text" :video="linkMode || podcast ? undefined : file ?? undefined" />
     </template>
     <template #banner="{ mpegExtensionOption }">
       <aside class="extension-banner" :class="{ 'extension-banner--mpeg': mpegExtensionOption }" :aria-label="t.extension">

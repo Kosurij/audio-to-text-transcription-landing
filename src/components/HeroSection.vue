@@ -72,6 +72,7 @@ import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
 import InstallButton from './InstallButton.vue';
 import TranscriptIllustration from './TranscriptIllustration.vue';
+import { previewAnalytics } from '../lib/previewAnalytics';
 import { storeRating } from '../data/landingContent';
 
 const props = defineProps<{ locale: Locale }>();
@@ -79,12 +80,8 @@ const locale = useLocale(props.locale);
 const { ui } = messages[locale];
 const t = messages[locale].home;
 
-const trackPreview = () => {
-  try {
-    const analytics = (window as any).ym;
-    if (typeof analytics === 'function') analytics(105283733, 'reachGoal', 'preview_hero_click');
-  } catch { /* Analytics must not interrupt navigation. */ }
-}
+const analytics = previewAnalytics('home', locale, 'file');
+const trackPreview = () => analytics.track('preview_hero_click');
 </script>
 
 <style scoped>

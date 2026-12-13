@@ -6,7 +6,7 @@
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
           <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2" />
         </svg>
-        <input id="podcast-source" type="url" required v-model.trim="input" autocomplete="off" maxlength="2048"
+        <input class="ym-disable-keys" id="podcast-source" type="url" required v-model.trim="input" autocomplete="off" maxlength="2048"
                :placeholder="t.podcastPlaceholder" />
       </div>
       <div class="actions">
@@ -26,7 +26,7 @@
     </div>
     <div v-if="episode" class="episode">
       <h3>{{ episode.title }}</h3>
-      <CaptionFinder v-if="lines.length" :lines="lines" />
+      <CaptionFinder v-if="lines.length" @copied="analytics.track('preview_copy', $event)" :lines="lines" />
       <p v-else-if="!busy" role="status">
         <template v-if="episode.original">
           {{ t.display }}
@@ -46,6 +46,7 @@ import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import TranscribeButton from './TranscribeButton.vue'
 import { ref, shallowRef, computed, watch, onBeforeUnmount, defineAsyncComponent } from 'vue'
+import { previewAnalytics } from '../lib/previewAnalytics'
 import { requestTranscript } from '../lib/linkTranscript.mjs'
 import { buzzsproutId, podcastSource, readPublicText, episodesFromRSS, podcastLines } from '../lib/podcastTranscript.mjs'
 
@@ -54,6 +55,8 @@ const { ui } = messages[locale];
 const t = messages[locale].tool;
 
 const CaptionFinder = defineAsyncComponent(() => import('./CaptionFinder.vue'))
+const props = defineProps({ page: {type:String, required:true} })
+const analytics = previewAnalytics(props.page, locale, 'podcast')
 const input = ref('')
 const error = ref('')
 const busy = ref(false)
@@ -121,6 +124,10 @@ async function loadEpisode() {
   reset()
   const task = request = new AbortController()
   busy.value = true
+  // The feed can have many episodes and each episode can have fallback formats.
+  // Count one attempt per chosen episode, regardless of how many requests it needs.
+  analytics.track('preview_started')
+  let failure = 'no_captions'
   const signal = AbortSignal.any([task.signal, AbortSignal.timeout(20000)])
   try {
     const {id, sources} = episode.value
@@ -129,7 +136,8 @@ async function loadEpisode() {
         const result = await requestTranscript('podcast', id, {signal})
         if (!signal.aborted) lines.value = result.cues
         return
-      } catch {
+      } catch (cause) {
+        failure = cause
         if (signal.aborted) return
         // Try the publisher’s alternative text formats below.
       }
@@ -140,13 +148,18 @@ async function loadEpisode() {
         if (signal.aborted) return
         lines.value = podcastLines(text, type)
         if (lines.value.length) return
-      } catch {
+      } catch (cause) {
+        failure = cause
         if (signal.aborted) return
         // A feed can offer another readable format for this episode.
       }
     }
   } finally {
-    if (request === task) busy.value = false
+    if (request === task && !task.signal.aborted) {
+      busy.value = false
+      if (lines.value.length) analytics.track('preview_succeeded', 'published')
+      else analytics.failed('episode', signal.reason ?? failure)
+    }
   }
 }
 </script>

@@ -1,4 +1,4 @@
-import { languages, type Locale } from '../i18n/locale';
+import { languages, localeFromPath, type Locale } from '../i18n/locale';
 
 const listing = 'https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=en';
 
@@ -27,6 +27,7 @@ export function trackStoreInstall(event: MouseEvent) {
   }).ym;
   try {
     metrika?.(105283733, 'reachGoal', 'cws_install_click', {
+      locale: localeFromPath(window.location.pathname),
       page: link.dataset.cwsPage!,
       placement: link.dataset.cwsPlacement!,
     });

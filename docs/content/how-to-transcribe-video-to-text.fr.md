@@ -31,7 +31,7 @@ Vous pouvez importer des fichiers MP4, MOV, WebM et M4V jusqu’à **500 Mo** et
 
 Vous cherchez une phrase dans un enregistrement d’écran ? L’outil [MP4 en texte](/fr/tools/mp4-to-text/) permet de chercher un mot, de revoir l’extrait et de copier uniquement cette phrase.
 
-Pour un fichier MPEG plus volumineux, exportez-le en MP4 ou importez-le dans [notre extension Chrome](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=fr), qui accepte les MPEG jusqu’à **500 Mo**. Si votre fichier dépasse cette limite, découpez le passage qui vous intéresse et importez cet extrait.
+Pour un fichier MPEG plus volumineux, exportez-le en MP4 ou importez-le dans <a href="https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=fr&amp;utm_source=site&amp;utm_medium=cpc&amp;utm_campaign=install_video_to_text&amp;utm_content=guide" data-cws-page="video_to_text" data-cws-placement="guide" target="_blank" rel="noopener noreferrer">notre extension Chrome</a>, qui accepte les MPEG jusqu’à **500 Mo**. Si votre fichier dépasse cette limite, découpez le passage qui vous intéresse et importez cet extrait.
 
 ## Je n’ai que le lien de la vidéo
 

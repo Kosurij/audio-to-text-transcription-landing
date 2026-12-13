@@ -31,7 +31,7 @@ Puedes subir archivos MP4, MOV, WebM y M4V de hasta **500 MB** y archivos MPEG d
 
 ¿Buscas una frase de una grabación de pantalla? Con [MP4 a texto](/es/tools/mp4-to-text/) puedes buscar una palabra, volver a reproducir el fragmento y copiar solo esa frase.
 
-Si el MPEG pesa más, expórtalo como MP4 o súbelo con [nuestra extensión para Chrome](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=es), que admite archivos MPEG de hasta **500 MB**. Si superas ese límite, recorta el vídeo y sube solo la parte que necesitas.
+Si el MPEG pesa más, expórtalo como MP4 o súbelo con <a href="https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=es&amp;utm_source=site&amp;utm_medium=cpc&amp;utm_campaign=install_video_to_text&amp;utm_content=guide" data-cws-page="video_to_text" data-cws-placement="guide" target="_blank" rel="noopener noreferrer">nuestra extensión para Chrome</a>, que admite archivos MPEG de hasta **500 MB**. Si superas ese límite, recorta el vídeo y sube solo la parte que necesitas.
 
 ## ¿Y si solo tengo un enlace al vídeo?
 

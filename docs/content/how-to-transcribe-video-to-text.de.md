@@ -31,7 +31,7 @@ Du kannst MP4-, MOV-, WebM- und M4V-Dateien bis **500 MB** sowie MPEG-Dateien bi
 
 Suchst du einen bestimmten Satz in einer Bildschirmaufnahme? Mit [MP4 in Text umwandeln](/de/tools/mp4-to-text/) kannst du nach einem Wort suchen, die Stelle erneut abspielen und nur diesen Satz kopieren.
 
-Größere MPEG-Dateien kannst du als MP4 exportieren oder mit [unserer Chrome-Erweiterung](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=de) hochladen. Sie nimmt MPEG-Dateien bis **500 MB** an. Ist die Datei noch größer, schneide den gewünschten Abschnitt aus und lade nur diesen Ausschnitt hoch.
+Größere MPEG-Dateien kannst du als MP4 exportieren oder mit <a href="https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=de&amp;utm_source=site&amp;utm_medium=cpc&amp;utm_campaign=install_video_to_text&amp;utm_content=guide" data-cws-page="video_to_text" data-cws-placement="guide" target="_blank" rel="noopener noreferrer">unserer Chrome-Erweiterung</a> hochladen. Sie nimmt MPEG-Dateien bis **500 MB** an. Ist die Datei noch größer, schneide den gewünschten Abschnitt aus und lade nur diesen Ausschnitt hoch.
 
 ## Ich habe nur einen Videolink
 

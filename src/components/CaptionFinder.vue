@@ -1,7 +1,7 @@
 <template>
   <div class="finder" v-if="cues.length">
     <div class="row">
-      <input v-model="query" type="search" :placeholder="t.find" :aria-label="t.find"
+      <input class="ym-disable-keys" v-model="query" type="search" :placeholder="t.find" :aria-label="t.find"
              maxlength="150" @keydown.enter.prevent="move($event.shiftKey ? -1 : 1)" />
       <span role="status" v-if="query.trim()">{{ hit ? (index + 1) + t.of + matches.length : t.none }}</span>
       <template v-if="matches.length > 1">
@@ -18,10 +18,10 @@
     </div>
     <div class="row">
       <a v-if="youtube && matchTime != null" :href="link(matchTime)" target="_blank" rel="noopener noreferrer">{{ t.play }} {{ timeLabel(matchTime) }}</a>
-      <button v-if="hit" type="button" @click="copy(selected, t.quoteCopied)">{{ t.quote }}</button>
+      <button v-if="hit" type="button" @click="copy(selected, t.quoteCopied, 'quote')">{{ t.quote }}</button>
       <button v-if="youtube && matchTime != null" class="share" type="button"
-              @click="copy(link(matchTime), t.linkCopied)">{{ t.link }} {{ timeLabel(matchTime) }}</button>
-      <button type="button" @click="copy(fullText, t.textCopied)">{{ t.all }}</button>
+              @click="copy(link(matchTime), t.linkCopied, 'timestamp')">{{ t.link }} {{ timeLabel(matchTime) }}</button>
+      <button type="button" @click="copy(fullText, t.textCopied, 'full')">{{ t.all }}</button>
       <span role="status">{{ status }}</span>
     </div>
   </div>
@@ -35,6 +35,7 @@ import { cueAtStart, timedLines, cueMatches, timeLabel } from '../lib/timedTrans
 
 const locale = useLocale();
 const t = messages[locale].search;
+const emit = defineEmits(['copied'])
 const props = defineProps({ text: String, lines: Array, original: String, youtube: String, startAt: Number, prose: Boolean })
 const cues = computed(() => props.lines || timedLines(props.text || ''))
 const asProse = computed(() => props.prose || !!props.youtube)
@@ -88,10 +89,11 @@ function link(seconds) {
   url.searchParams.set('t', seconds + 's')
   return url.href
 }
-async function copy(value, message) {
+async function copy(value, message, kind) {
   try {
     await navigator.clipboard.writeText(value)
     status.value = message
+    emit('copied', kind)
   } catch { status.value = t.select }
 }
 </script>

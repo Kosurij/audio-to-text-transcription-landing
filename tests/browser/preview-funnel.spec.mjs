@@ -1,0 +1,155 @@
+import { test, expect } from '@playwright/test';
+
+const file = { name:'private.wav', mimeType:'audio/wav', buffer:Buffer.from('test') };
+const transcript = {text:'Confidential example.', processedSeconds:3, hasMoreAudio:false};
+const config = { enabled:true, dailySeconds:3600, maxFileBytes:104857600, supportedExtensions:['mp3','wav','mp4'] };
+const goals = page => page.evaluate(() => window.goals);
+
+test.beforeEach(async ({page, baseURL}) => {
+  await page.route('**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin
+    ? route.continue() : route.abort());
+  await page.route('**/web/preview-config', route => route.fulfill({ json:config }));
+  await page.addInitScript(() => {
+    window.goals = [];
+    window.ym = (id, method, goal, params) => {
+      if (id === 105283733 && method === 'reachGoal') window.goals.push([goal, params]);
+    };
+  });
+});
+
+async function open(page, path = '/') {
+  await page.goto(path);
+  await page.locator('astro-island:not([ssr]) #try-transcription').waitFor();
+}
+
+test('invalid file, transient failure, retry and clipboard permission produce distinct outcomes', async ({page}) => {
+  const replies = [
+    {status:503, json:{code:'PREVIEW_BUSY', message:'Please try later.'}},
+    {json:transcript},
+  ];
+  await page.route('**/web/transcribe-preview', route => route.fulfill(replies.shift()));
+  await open(page, '/ru/');
+  const picker = page.locator('#try-transcription input[type=file]');
+  await picker.setInputFiles({...file, name:'bad.txt'});
+  await expect(page.locator('.validation-error')).toBeVisible();
+  expect(await goals(page)).toEqual([]);
+  await picker.setInputFiles(file);
+  await page.locator('.transcribe-button').click();
+  await page.locator('.retry-button').click();
+  const copy = page.locator('.result-actions button');
+  await page.evaluate(() => {navigator.clipboard.writeText = async () => { throw new Error('Denied'); };});
+  await copy.click();
+  await expect(page.locator('.result [role=alert]')).toBeVisible();
+  await page.evaluate(() => {navigator.clipboard.writeText = async () => {};});
+  await copy.click();
+  const props = {page:'home', locale:'ru', source:'file'};
+  expect(await goals(page)).toEqual([
+    ['preview_file_selected', props], ['preview_started', props],
+    ['preview_failed', {...props, stage:'response', reason:'PREVIEW_BUSY'}],
+    ['preview_started', props], ['preview_succeeded', {...props, kind:'audio'}],
+    ['preview_copy', {...props, kind:'full'}],
+  ]);
+});
+
+test('bad audio offers file replacement, daily limit offers the extension without a retry', async ({page}) => {
+  const replies = ['NO_AUDIO_TRACK', 'DAILY_PREVIEW_LIMIT'];
+  await page.route('**/web/transcribe-preview', route => route.fulfill({ status:429, json:{code:replies.shift()} }));
+  await open(page);
+  await page.locator('#try-transcription input[type=file]').setInputFiles(file);
+  await page.locator('.transcribe-button').click();
+  const choose = page.waitForEvent('filechooser');
+  await page.locator('.retry-button').click();
+  await (await choose).setFiles({...file, name:'second.wav'});
+  await page.locator('.transcribe-button').click();
+  await expect(page.locator('.limit-cta')).toBeVisible();
+  await expect(page.locator('.retry-button')).toHaveCount(0);
+  expect((await goals(page)).filter(([goal]) => goal === 'preview_failed')
+    .map(([,params]) => params.reason)).toEqual(['NO_AUDIO_TRACK','DAILY_PREVIEW_LIMIT']);
+});
+
+test('an unavailable counter does not block a transcript', async ({page}) => {
+  await page.route('**/web/transcribe-preview', route => route.fulfill({json:transcript}));
+  await open(page);
+  await page.evaluate(() => { window.ym = () => { throw new Error('Blocked'); }; });
+  await page.locator('#try-transcription input[type=file]').setInputFiles(file);
+  await page.locator('.transcribe-button').click();
+  await expect(page.locator('.transcript-text')).toHaveText(transcript.text);
+});
+
+test('manual copy after a failed link never sends private input or counts pasted text as an API success', async ({page}) => {
+  await page.route('**/web/youtube-transcript', route => route.fulfill({status:503, json:{error:'private.wav'}}));
+  await open(page, '/tools/video-to-text/');
+  await page.locator('#clip-url').fill('https://youtu.be/P26AE7NLx4Q?t=335&si=private');
+  await page.locator('.link-box .transcribe').click();
+  await page.locator('.link-box summary').click();
+  await page.locator('.link-box textarea').fill('0:00\nPrivate words');
+  await page.evaluate(() => { navigator.clipboard.writeText = async () => {}; });
+  await page.getByText('Copy all text').click();
+  const context = {page:'video_to_text', locale:'en', source:'youtube'};
+  expect(await goals(page)).toEqual([
+    ['preview_started', context],
+    ['preview_failed', {...context, stage:'lookup', reason:'unknown'}],
+    ['preview_copy', {...context, source:'manual', kind:'full'}],
+  ]);
+});
+
+test('switching sources cancels the link lookup without logging a failure', async ({page}) => {
+  const pending = Promise.withResolvers();
+  await page.route('**/web/youtube-transcript', async route => {
+    await pending.promise;
+    await route.fulfill({ status:503, json:{error:'login_required'} });
+  });
+  await open(page, '/tools/youtube-video-transcript/');
+  await page.locator('#clip-url').fill('https://youtu.be/P26AE7NLx4Q');
+  const requested = page.waitForRequest('**/web/youtube-transcript');
+  await page.locator('.link-box .transcribe').click();
+  await requested;
+  await page.locator('.source button').last().click();
+  await expect(page.locator('.file-area')).toBeVisible();
+  pending.resolve();
+  await page.locator('#try-transcription input[type=file]').setInputFiles({...file,name:'test.mp4',mimeType:'video/mp4'});
+  expect((await goals(page)).map(([goal]) => goal)).toEqual(['preview_started','preview_file_selected']);
+});
+
+test('RSS choice and fallback requests count once per episode', async ({page}) => {
+  const body = '<rss xmlns:podcast="https://podcastindex.org/namespace/1.0"><channel>' +
+    '<item><title>A</title><guid>1</guid><podcast:transcript type="text/vtt" url="https://example.org/a.vtt"/>' +
+    '<podcast:transcript type="text/plain" url="https://example.org/a.txt"/></item>' +
+    '<item><title>B</title><guid>2</guid></item></channel></rss>';
+  await page.route('**/*.rss', route => route.fulfill({body, contentType:'application/rss+xml'}));
+  await page.route('**/a.vtt', route => route.fulfill({status:404}));
+  await page.route('**/a.txt', route => route.fulfill({body:'First line', contentType:'text/plain'}));
+  await open(page, '/tools/podcast-transcript/');
+  await page.locator('#podcast-source').fill('https://example.org/show.rss');
+  await page.locator('.podcast .transcribe').click();
+  await expect(page.locator('#episode')).toBeVisible();
+  expect(await goals(page)).toEqual([]);
+  await page.locator('#episode').selectOption({label:'A'});
+  await expect(page.locator('.finder')).toBeVisible();
+  const context = {page:'podcast_transcript', locale:'en', source:'podcast'};
+  expect(await goals(page)).toEqual([
+    ['preview_started', context], ['preview_succeeded', {...context, kind:'published'}],
+  ]);
+});
+
+test('link captions, successful quote copy and guide install have separate attribution', async ({page}) => {
+  await page.route('**/web/youtube-transcript', route => route.fulfill({ json:{
+    id:'P26AE7NLx4Q', cues:[{seconds:5, text:'Find the private quote.'}],
+  }}));
+  await open(page, '/tools/video-to-text/');
+  await page.locator('#clip-url').fill('https://youtu.be/P26AE7NLx4Q');
+  await page.locator('.link-box .transcribe').click();
+  await page.locator('.finder input').fill('private');
+  await page.evaluate(() => {navigator.clipboard.writeText = async () => {};});
+  await page.locator('.finder button').first().click();
+  const link = page.locator('[data-cws-placement=guide]');
+  await link.evaluate(a => a.addEventListener('click', e => e.preventDefault(), { once:true }));
+  await link.click();
+  const context = {page:'video_to_text', locale:'en', source:'youtube'};
+  expect(await goals(page)).toEqual([
+    ['preview_started', context],
+    ['preview_succeeded', {...context, kind:'captions'}],
+    ['preview_copy', {...context, kind:'quote'}],
+    ['cws_install_click', {page:'video_to_text', placement:'guide', locale:'en'}],
+  ]);
+});

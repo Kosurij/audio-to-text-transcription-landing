@@ -31,7 +31,7 @@ Pode carregar ficheiros MP4, MOV, WebM e M4V até **500 MB** e ficheiros MPEG at
 
 Procura uma frase numa gravação do ecrã? Com a ferramenta [MP4 para texto](/pt/tools/mp4-to-text/), pode pesquisar uma palavra, voltar a ver o excerto e copiar apenas essa frase.
 
-Se o MPEG for maior, exporte-o como MP4 ou carregue-o através da [nossa extensão para Chrome](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=pt-PT), que aceita ficheiros MPEG até **500 MB**. Se ultrapassar esse limite, corte o vídeo e carregue apenas o excerto de que precisa.
+Se o MPEG for maior, exporte-o como MP4 ou carregue-o através da <a href="https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=pt-PT&amp;utm_source=site&amp;utm_medium=cpc&amp;utm_campaign=install_video_to_text&amp;utm_content=guide" data-cws-page="video_to_text" data-cws-placement="guide" target="_blank" rel="noopener noreferrer">nossa extensão para Chrome</a>, que aceita ficheiros MPEG até **500 MB**. Se ultrapassar esse limite, corte o vídeo e carregue apenas o excerto de que precisa.
 
 ## E se só tiver uma ligação para o vídeo?
 

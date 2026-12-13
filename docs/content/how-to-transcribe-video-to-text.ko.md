@@ -31,7 +31,7 @@ MP4, MOV, WebM, M4V 파일은 **500 MB**까지, MPEG 파일은 **100 MB**까지 
 
 화면 녹화에서 특정 문장만 찾으시나요? [MP4 텍스트 변환](/ko/tools/mp4-to-text/)에서 단어를 검색하고 영상을 다시 재생한 뒤 해당 문장만 복사할 수 있습니다.
 
-용량이 큰 MPEG 파일은 MP4로 내보내거나, **500 MB**까지 MPEG 파일을 지원하는 [Chrome 확장 프로그램](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=ko)으로 업로드하세요. 그래도 용량이 초과되면 필요한 부분만 잘라서 올리세요.
+용량이 큰 MPEG 파일은 MP4로 내보내거나, **500 MB**까지 MPEG 파일을 지원하는 <a href="https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=ko&amp;utm_source=site&amp;utm_medium=cpc&amp;utm_campaign=install_video_to_text&amp;utm_content=guide" data-cws-page="video_to_text" data-cws-placement="guide" target="_blank" rel="noopener noreferrer">Chrome 확장 프로그램</a>으로 업로드하세요. 그래도 용량이 초과되면 필요한 부분만 잘라서 올리세요.
 
 ## 동영상 링크만 있다면?
 

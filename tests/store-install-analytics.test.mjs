@@ -5,7 +5,7 @@ import test from 'node:test';
 async function storeLinks(path) {
   const html = await readFile(new URL(`../dist/${path}index.html`, import.meta.url), 'utf8');
   return [...html.matchAll(/<a\s[^>]*>/g)].filter(([anchor]) =>
-    /href="https:\/\/chromewebstore\.google\.com\/detail\/[^"]*pkfoaaglghblmjjjpbniicjcpehfbmgd\?/.test(anchor));
+    /href="https:\/\/chromewebstore\.google\.com\/detail\/[^"]*pkfoaaglghblmjjjpbniicjcpehfbmgd(?:\?|")/.test(anchor));
 }
 
 test('every rendered install link identifies the page and placement', async () => {
@@ -20,7 +20,7 @@ test('every rendered install link identifies the page and placement', async () =
     'legal/refund/': ['header', 'bottom'],
     'legal/terms/': ['header', 'bottom'],
     'tools/': ['header', 'bottom'],
-    'tools/video-to-text/': ['header', 'tool_badge', 'bottom'],
+    'tools/video-to-text/': ['header', 'tool_badge', 'guide', 'bottom'],
     'tools/youtube-video-transcript/': ['header', 'tool_badge', 'bottom'],
     'tools/voice-memos-to-text/': ['header', 'tool_badge', 'bottom'],
     'tools/speech-to-text/': ['header', 'tool_badge', 'bottom'],
@@ -30,6 +30,9 @@ test('every rendered install link identifies the page and placement', async () =
     'tools/instagram-transcript/': ['header', 'tool_badge', 'bottom'],
   };
 
+  for (const locale of ['ru', 'de', 'fr', 'es', 'pt', 'ja', 'ko']) {
+    pages[locale + '/tools/video-to-text/'] = pages['tools/video-to-text/'];
+  }
   for (const [path, expectedPlacements] of Object.entries(pages)) {
     const page = path.split('/').at(-2)?.replaceAll('-', '_') || 'home';
     const links = await storeLinks(path);
@@ -40,6 +43,8 @@ test('every rendered install link identifies the page and placement', async () =
       assert.ok(anchor.includes(`data-cws-page="${page}"`));
       assert.ok(anchor.includes('target="_blank"'));
       const url = new URL(anchor.match(/href="([^"]+)"/)[1].replaceAll('&amp;', '&'));
+      const locale = path.match(/^([a-z]{2})\//)?.[1] ?? 'en';
+      assert.equal(url.searchParams.get('hl'), locale === 'pt' ? 'pt-PT' : locale);
       assert.equal(url.searchParams.get('utm_source'), 'site');
       assert.equal(url.searchParams.get('utm_medium'), 'cpc');
       assert.equal(url.searchParams.get('utm_campaign'), `install_${page}`);

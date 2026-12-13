@@ -8,8 +8,8 @@ export function localizedError(locale: Locale, message: string, code = '') {
   const { errors, ui } = messages[locale];
   if (!errors) return message;
   const time = message.match(/Try again after (.+)\.$/)?.[1];
-  if (errors[code]) return errors[code] + (time ? ' ' + ui.after.replace('{time}', time) : '');
-  if (errors[message]) return errors[message];
+  if (Object.hasOwn(errors, code)) return errors[code] + (time ? ' ' + ui.after.replace('{time}', time) : '');
+  if (Object.hasOwn(errors, message)) return errors[message];
   if (message.startsWith('Choose a non-empty')) return errors.EMPTY_FILE;
   if (message.startsWith('This file format')) return errors.UNSUPPORTED_FORMAT;
   if (message.startsWith('This browser')) return ui.browser;

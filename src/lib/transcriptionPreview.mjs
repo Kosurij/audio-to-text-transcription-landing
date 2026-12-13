@@ -87,23 +87,37 @@ export function uploadPreview(file, signal, onProgress, onUploaded) {
     xhr.onload = () => {
       cleanup();
       let data;
-      try { data = JSON.parse(xhr.responseText); } catch { reject(new Error('The preview service returned an unexpected response. Please try again.')); return; }
+      try { data = JSON.parse(xhr.responseText); } catch { /* Proxies can return HTML error pages. */ }
       if (xhr.status < 200 || xhr.status >= 300) {
-        let message = data.message || 'The preview could not be completed. Please try again.';
-        if (data.retryAfterSeconds && data.code !== 'DAILY_PREVIEW_LIMIT') message += ` Try again after ${new Date(Date.now() + data.retryAfterSeconds * 1000).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'})}.`;
-        reject(Object.assign(new Error(message), {code:typeof data.code === 'string' ? data.code : ''})); return;
+        const fallback = xhr.status === 413 ? 'FILE_TOO_LARGE' : xhr.status === 429 ? 'REQUEST_RATE_LIMIT' : 'PREVIEW_UNAVAILABLE';
+        const code = typeof data?.code === 'string' && data.code ? data.code : fallback;
+        let message = typeof data?.message === 'string' && data.message.trim()
+          ? data.message : 'The preview could not be completed. Please try again.';
+        if (Number.isFinite(data?.retryAfterSeconds) && data.retryAfterSeconds > 0 && code !== 'DAILY_PREVIEW_LIMIT') {
+          const time = new Date(Date.now() + data.retryAfterSeconds * 1000);
+          message += ' Try again after ' + time.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'}) + '.';
+        }
+        reject(Object.assign(new Error(message), {code, stage:'response'}));
+        return;
       }
-      if (typeof data.text !== 'string' || typeof data.hasMoreAudio !== 'boolean' || !(data.processedSeconds > 0 && data.processedSeconds <= previewDurationLimitSeconds)) {
-        reject(new Error('The preview service returned an unexpected response.')); return;
+      if (typeof data?.text !== 'string' || !data.text.trim() || typeof data.hasMoreAudio !== 'boolean'
+        || !Number.isFinite(data.processedSeconds) || data.processedSeconds <= 0 || data.processedSeconds > previewDurationLimitSeconds) {
+        reject(Object.assign(new Error('The preview service returned an unexpected response. Please try again.'), {code:'INVALID_RESPONSE', stage:'response'}));
+        return;
       }
       resolve(data);
     };
-    xhr.onerror = () => { cleanup(); reject(new Error('Could not connect. Check your connection and try again.')); };
-    xhr.ontimeout = () => { cleanup(); reject(new Error('The preview timed out. Please try again.')); };
+    xhr.onerror = () => { cleanup(); reject(Object.assign(new Error('Could not connect. Check your connection and try again.'), {code:'NETWORK_ERROR'})); };
+    xhr.ontimeout = () => { cleanup(); reject(Object.assign(new Error('The preview timed out. Please try again.'), {code:'PREVIEW_TIMEOUT'})); };
     xhr.onabort = () => { cleanup(); reject(new Error('Upload cancelled.')); };
     const body = new FormData(); body.append('audio', file); xhr.send(body);
   });
 }
+export function needsNewFile(code) {
+  return ['EMPTY_FILE', 'FILE_TOO_LARGE', 'INVALID_AUDIO', 'AUDIO_TOO_LONG', 'UNSUPPORTED_FORMAT',
+    'NO_AUDIO_TRACK', 'NO_SPEECH_DETECTED', 'INVALID_FILE'].includes(code);
+}
+
 export function initialPreviewState() {
   return {config:null, file:null, status:'loading', error:'', errorCode:'', progress:0, result:null};
 }
@@ -143,7 +157,12 @@ export function createPreviewController(options = {}) {
       const mode = options.mode ?? 'all';
       const config = state.config ?? previewFileDefaults;
       state.error = validatePreviewFile(state.file, config, mode);
-      if (state.error) return;
+      if (state.error) {
+        state.errorCode = 'INVALID_FILE';
+        state.status = 'error';
+        return;
+      }
+      options.onStart?.();
       state.errorCode = '';
       current = new AbortController();
       const { signal } = current;
@@ -161,8 +180,18 @@ export function createPreviewController(options = {}) {
         const result = await transcribe(uploadFile, signal,
           value => { if (!disposed) state.progress = value; },
           () => { if (!disposed) state.status = 'processing'; });
-        if (!disposed) { state.result = result; state.status = 'success'; }
-      } catch (e) { if (!disposed) { state.error = e.message; state.errorCode = e.code || ''; state.status = 'error'; } }
+        if (disposed) return;
+        state.result = result;
+        state.status = 'success';
+      } catch (e) {
+        if (disposed) return;
+        const stage = e.stage === 'response' ? 'response' : state.status;
+        state.error = e.message;
+        state.errorCode = e.code || '';
+        state.status = 'error';
+        return { stage, error: state.errorCode };
+      }
+      return { stage: 'success' };
     },
     dispose() { disposed = true; current?.abort(); configController?.abort(); },
   };

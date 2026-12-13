@@ -48,6 +48,7 @@
 </template>
 
 <script setup>
+import { needsNewFile } from '../lib/transcriptionPreview.mjs'
 import { localizedError } from '../i18n/errors'
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
@@ -72,7 +73,7 @@ const seconds = ref(0)
 const idleBars = [6, 10, 8, 15, 32, 18, 12, 24, 48, 73, 55, 33, 17, 25, 50, 84, 100, 62, 32, 50, 28, 12, 8, 6]
 const bars = ref(idleBars)
 const busy = computed(() => ['uploading', 'processing'].includes(props.state.status))
-const canTranscribe = computed(() => props.state.file && !props.state.result && props.state.errorCode !== 'DAILY_PREVIEW_LIMIT')
+const canTranscribe = computed(() => props.state.file && !props.state.result && props.state.errorCode !== 'DAILY_PREVIEW_LIMIT' && !needsNewFile(props.state.errorCode))
 const time = computed(() => {
   const count = Math.floor(seconds.value)
   return [Math.floor(count / 60), count % 60].map(n => String(n).padStart(2, '0')).join(':')

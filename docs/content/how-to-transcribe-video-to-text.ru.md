@@ -31,7 +31,7 @@
 
 Ищете одну реплику в записи экрана? Откройте [«MP4 в текст»](/ru/tools/mp4-to-text/), найдите слово, пересмотрите фрагмент и скопируйте только нужное предложение.
 
-Большой MPEG можно сохранить в формате MP4 или загрузить в [наше расширение для Chrome](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=ru). Оно принимает MPEG до **500 МБ**. Если файл ещё больше, вырежьте нужный фрагмент и загрузите его отдельно.
+Большой MPEG можно сохранить в формате MP4 или загрузить в <a href="https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=ru&amp;utm_source=site&amp;utm_medium=cpc&amp;utm_campaign=install_video_to_text&amp;utm_content=guide" data-cws-page="video_to_text" data-cws-placement="guide" target="_blank" rel="noopener noreferrer">наше расширение для Chrome</a>. Оно принимает MPEG до **500 МБ**. Если файл ещё больше, вырежьте нужный фрагмент и загрузите его отдельно.
 
 ## Что делать, если есть только ссылка на видео?
 

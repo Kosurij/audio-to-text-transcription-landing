@@ -13,7 +13,7 @@
         <slot name="source" :state="state" :busy="busy" />
         <slot v-if="mode === 'microphone'" name="recorder" :state="state" :select="select" :submit="submit" />
         <form v-else @submit.prevent="submit" :aria-busy="busy">
-          <input ref="fileInput" class="sr-only" tabindex="-1" type="file" :accept="accept" aria-hidden="true" @change="choose" />
+          <input ref="fileInput" class="sr-only ym-disable-keys" tabindex="-1" type="file" :accept="accept" aria-hidden="true" @change="choose" />
           <div class="file-area" :class="{'has-file': state.file, 'is-dragging': dragging}" @dragover.prevent @drop.prevent>
             <div class="file-track">
               <button ref="dropArea" type="button" class="file-pane drop-pane" :inert="!!state.file" :aria-hidden="state.file ? 'true' : undefined" :aria-label="filePickerLabel" aria-describedby="preview-file-limits" @click="openFileDialog" @dragover.prevent="dragging = canChoose && !state.file" @dragleave.prevent="dragging = false" @drop.prevent.stop="drop">
@@ -55,6 +55,7 @@
                   <template v-else-if="state.error && state.file">
                     <p class="error-message" role="alert"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v6m0 3v1"/></svg><span>{{ localizedError(locale, state.error, state.errorCode) }}</span></p>
                     <button v-if="state.errorCode === 'PREVIEW_TOOLS_LOAD_FAILED'" class="retry-button" type="button" @click="reloadPage">{{ t.reload }}</button>
+                    <button v-else-if="needsNewFile(state.errorCode)" class="retry-button" type="button" @click="fileInput.click()">{{ filePickerLabel }}</button>
                     <button v-else class="retry-button" type="submit">{{ t.retry }}</button>
                   </template>
                   <span v-else-if="state.result" class="success-status" role="status">✓ {{ t.ready }}</span>
@@ -75,7 +76,7 @@
           <div class="result-heading">
             <div class="result-actions"><button type="button" @click="copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>{{ actionStatus ? t.copied : t.copy }}</button></div>
           </div>
-          <slot name="transcript" :text="state.result.text" :file="state.file">
+          <slot name="transcript" :text="state.result.text" :file="state.file" :copyQuote="copyQuote">
             <div class="transcript-scroll" tabindex="0" role="region" :aria-label="t.text"><p class="transcript-text">{{ state.result.text }}</p></div>
           </slot>
           <Teleport to="body"><div class="copy-notification" :class="{'is-visible': actionStatus}" role="status" aria-live="polite" aria-atomic="true"><span v-if="actionStatus"><span aria-hidden="true">✓</span> {{ actionStatus }}</span></div></Teleport>
@@ -108,7 +109,8 @@ import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import TranscribeButton from './TranscribeButton.vue'
 import {computed,onMounted,onBeforeUnmount,reactive,ref,watch,nextTick} from 'vue'
-import {createPreviewController,getMpegPreviewFileLimit,getPreviewExtensions,initialPreviewState,previewFileDefaults,videoPreviewMaxBytes} from '../lib/transcriptionPreview.mjs'
+import { previewAnalytics } from '../lib/previewAnalytics'
+import {needsNewFile,createPreviewController,getMpegPreviewFileLimit,getPreviewExtensions,initialPreviewState,previewFileDefaults,videoPreviewMaxBytes} from '../lib/transcriptionPreview.mjs'
 import {storeInstallLink} from '../lib/storeInstall'
 
 const props = defineProps({
@@ -121,7 +123,15 @@ const locale = useLocale(props.locale)
 const { ui } = messages[locale];
 const t = messages[locale].upload;
 const state=reactive(initialPreviewState())
-const controller=createPreviewController({ state, get mode() { return props.mode } })
+const analytics = computed(() => {
+  const source = props.mode !== 'microphone' ? 'file' : props.page === 'speech_to_text' ? 'microphone' : 'tab'
+  return previewAnalytics(props.page, locale, source)
+})
+const controller = createPreviewController({
+  state,
+  get mode() { return props.mode },
+  onStart() { analytics.value.track('preview_started') },
+})
 const dropArea=ref(null)
 const fileInput=ref(null), dragging=ref(false), actionStatus=ref(''),copyError=ref(false)
 const duration=ref(null), readingDuration=ref(false)
@@ -194,16 +204,23 @@ const filePickerLabel = computed(() => fileLabels[props.mode]?.filePickerLabel)
 const resultStoreLink = storeInstallLink('preview_result', props.page, 'referral', locale)
 const limitStoreLink = storeInstallLink('preview_limit', props.page, 'referral', locale)
 const mpegExtensionOption = computed(() => state.errorCode === 'MPEG_EXTENSION_OPTION')
-function track(event) { try { if(typeof window.ym==='function') window.ym(105283733,'reachGoal',event) } catch { /* Analytics must never interrupt transcription. */ } }
+function track(event, kind) { analytics.value.track(event, kind) }
+function copyQuote() { track('preview_copy', 'quote') }
 function select(file) { controller.select(file); if(state.file) track('preview_file_selected') }
 function choose(event) { const file=event.target.files?.[0];if(file)select(file);event.target.value='' }
 function drop(event) { dragging.value=false; if(canChoose.value && !state.file) { if(event.dataTransfer.files.length!==1) {state.errorCode='SINGLE_FILE';state.error=t.single;return} select(event.dataTransfer.files[0]) } }
 function openFileDialog() { if(canChoose.value && !state.file) fileInput.value?.click() }
 function reloadPage() { window.location.reload() }
 async function remove() { if(busy.value)return;lastDuration.value=durationLabel.value;controller.select(null);await nextTick();dropArea.value?.focus({preventScroll:true}) }
-async function submit() { if(busy.value||readingDuration.value||!state.file)return; track('preview_started');await controller.submit();track(state.status==='success'?'preview_succeeded':'preview_failed') }
+async function submit() {
+  if (busy.value || readingDuration.value || !state.file || needsNewFile(state.errorCode)) return
+  const outcome = await controller.submit()
+  if (!outcome) return // Validation failed, or this component was disposed.
+  if (outcome.stage === 'success') track('preview_succeeded', 'audio')
+  else analytics.value.failed(outcome.stage, outcome.error)
+}
 function formatSize(bytes) {return bytes<1024*1024?`${Math.ceil(bytes/1024)} ${ui.kb}`:`${(bytes/1024/1024).toFixed(1)} ${t.unit}`}
-async function copy() {const copiedResult=state.result;if(!copiedResult)return;copyError.value=false;actionStatus.value='';try {await navigator.clipboard.writeText(copiedResult.text);if(state.result!==copiedResult)return;clearTimeout(notificationTimer);actionStatus.value=t.success;notificationTimer=setTimeout(()=>{actionStatus.value=''},3000);track('preview_copy')}catch{if(state.result===copiedResult)copyError.value=true}}
+async function copy() {const copiedResult=state.result;if(!copiedResult)return;copyError.value=false;actionStatus.value='';try {await navigator.clipboard.writeText(copiedResult.text);if(state.result!==copiedResult)return;clearTimeout(notificationTimer);actionStatus.value=t.success;notificationTimer=setTimeout(()=>{actionStatus.value=''},3000);track('preview_copy', 'full')}catch{if(state.result===copiedResult)copyError.value=true}}
 onMounted(()=>controller.init())
 onBeforeUnmount(()=>{controller.dispose();clearTimeout(notificationTimer)})
 </script>
