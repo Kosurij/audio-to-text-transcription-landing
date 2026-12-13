@@ -1,4 +1,12 @@
 {
+  "AudioSample": {
+    "title": "Aufnahme und Transkript vergleichen",
+    "source": "Für dieses Beispiel haben wir eine sechs Sekunden lange Aufnahme mit einer synthetischen englischen Stimme in der Online-Demo transkribiert.",
+    "download": "MP3 herunterladen",
+    "original": "Unbearbeitetes Transkript",
+    "edit": "Für eine Besprechungsnotiz kannst du „4.30 this afternoon“ zu „4:30 p.m.“ kürzen.",
+    "export": "Kopiere den Text von der Website in deine Notizen, um ihn dort zu bearbeiten. In der Chrome-Erweiterung kannst du das Transkript direkt bearbeiten und als TXT-Datei herunterladen."
+  },
   "DemoGuideSection": {
     "title": "So nutzt du die Online-Demo",
     "intro": "In drei Schritten von deiner Aufnahme zum kopierten Text.",

@@ -350,3 +350,20 @@ test('YouTube and podcast tools ship their caption search guides', async () => {
     }
   }
 });
+
+test('all homepages pair the English recording with its original, unedited transcript', async () => {
+  for (const locale of ['', 'de', 'es', 'fr', 'ja', 'ko', 'pt', 'ru']) {
+    const { html, graph } = await readPage(locale);
+    const { audio } = graph.find(node => node['@type'] === 'WebPage');
+    assert.equal(audio['@type'], 'AudioObject');
+    assert.equal(audio.inLanguage, 'en');
+    assert.equal(audio.encodingFormat, 'audio/mpeg');
+    const src = html.match(/<audio\b[^>]*src="([^"]+)"/)[1];
+    await access(new URL('../dist' + src, import.meta.url));
+    assert.equal(audio.contentUrl, origin + src);
+    const quote = html.match(/<blockquote\b[^>]*id="sample-transcript"[^>]*>(.*?)<\/blockquote>/s)[1];
+    assert.equal(audio.transcript, text(quote));
+    assert.ok(audio.transcript.includes('4.30 this afternoon'));
+    assert.ok(html.includes('4:30 p.m.'));
+  }
+});

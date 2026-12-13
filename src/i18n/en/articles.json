@@ -1,4 +1,12 @@
 {
+  "AudioSample": {
+    "title": "Compare the audio with the transcript",
+    "source": "We ran this six-second recording of a synthetic English voice through the online demo.",
+    "download": "Download MP3",
+    "original": "Unedited transcript",
+    "edit": "For meeting notes, you could shorten “4.30 this afternoon” to “4:30 p.m.”",
+    "export": "On the website, copy the text and edit it in your notes. In the Chrome extension, you can edit the transcript directly and download it as a TXT file."
+  },
   "DemoGuideSection": {
     "title": "How to use the online demo",
     "intro": "Try your recording and copy the transcript in three simple steps.",

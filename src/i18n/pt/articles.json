@@ -1,4 +1,12 @@
 {
+  "AudioSample": {
+    "title": "Compare o áudio com a transcrição",
+    "source": "Usámos a demonstração online para transcrever seis segundos de uma voz sintética em inglês.",
+    "download": "Descarregar MP3",
+    "original": "Transcrição sem alterações",
+    "edit": "Nas notas de uma reunião, pode abreviar «4.30 this afternoon» para «4:30 p.m.».",
+    "export": "No site, copie o texto e edite-o nas suas notas. Na extensão do Chrome, pode editar a transcrição diretamente e descarregá-la em formato TXT."
+  },
   "DemoGuideSection": {
     "title": "Como usar a demonstração online",
     "intro": "Experimente com uma gravação sua e copie a transcrição em três passos.",

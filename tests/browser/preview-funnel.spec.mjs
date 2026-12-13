@@ -189,3 +189,15 @@ test('the first screen opens the same picker, respects live limits and never aut
     'preview_hero_click','preview_file_selected','preview_started','preview_succeeded','preview_hero_click',
   ]);
 });
+
+test('the sample plays locally and copying it is separate from preview conversions', async ({page}) => {
+  await open(page, '/fr/');
+  await page.evaluate(() => {navigator.clipboard.writeText = async value => { window.copied = value; };});
+  const player = page.locator('.audio-example audio');
+  await player.evaluate(async audio => { await audio.play(); audio.pause(); });
+  expect(await player.evaluate(audio => audio.duration)).toBeCloseTo(6, 0);
+  await page.locator('#copy-example').click();
+  await expect(page.locator('#sample-status')).not.toBeEmpty();
+  expect(await page.evaluate(() => window.copied)).toEqual(await page.locator('#sample-transcript').textContent());
+  expect(await goals(page)).toEqual([]);
+});

@@ -2,6 +2,8 @@
 import { localeFromPath, languages, locales, localPath } from '../i18n/locale';
 import 'modern-normalize/modern-normalize.css';
 import { messages } from '../i18n/messages';
+import { previewSample } from '../data/previewSample';
+import { getArticles } from '../i18n/pages';
 import { planOffers } from '../data/pricing';
 import { getBreadcrumbs } from '../data/siteSections';
 
@@ -79,7 +81,19 @@ const jsonLd = {
       "isPartOf": { "@id": `${siteUrl}/#website` },
       "publisher": { "@id": `${siteUrl}/#organization` },
       "inLanguage": tag,
-      ...(isHome ? { "mainEntity": { "@id": `${siteUrl}/#software` } } : {
+      ...(isHome ? {
+        "mainEntity": { "@id": `${siteUrl}/#software` },
+        "audio": {
+          "@type": "AudioObject",
+          "name": getArticles(locale).AudioSample.title,
+          "description": getArticles(locale).AudioSample.source,
+          "contentUrl": new URL(previewSample.src, Astro.site).href,
+          "encodingFormat": "audio/mpeg",
+          "inLanguage": "en",
+          "duration": previewSample.duration,
+          "transcript": previewSample.transcript
+        }
+      } : {
         "breadcrumb": { "@id": `${pageUrl}#breadcrumb` },
         ...(mainEntity && { "mainEntity": { "@id": mainEntity['@id'] } })
       })

@@ -1,4 +1,12 @@
 {
+  "AudioSample": {
+    "title": "Comparez l’enregistrement et la transcription",
+    "source": "Nous avons transcrit ces six secondes de voix de synthèse en anglais avec la démo en ligne.",
+    "download": "Télécharger le MP3",
+    "original": "Transcription brute",
+    "edit": "Dans un compte rendu, vous pourriez abréger « 4.30 this afternoon » en « 4:30 p.m. ».",
+    "export": "Sur le site, copiez le texte dans vos notes pour le modifier. Dans l’extension Chrome, vous pouvez corriger la transcription directement et la télécharger au format TXT."
+  },
   "DemoGuideSection": {
     "title": "Comment utiliser la démo en ligne",
     "intro": "Trois étapes pour transcrire votre enregistrement et copier le texte.",

@@ -138,6 +138,10 @@ for (const lang of localized) {
         const url = new URL(href.replaceAll('&amp;', '&'), origin + path);
         if (anchor.includes('data-cws-placement=')) assert.equal(url.searchParams.get('hl'), tag, path);
         if (url.origin !== origin || anchor.includes('hreflang=')) continue;
+        if (/\sdownload(?:\s|=|>)/.test(anchor)) {
+          await access(new URL(url.pathname.slice(1), dist));
+          continue;
+        }
         const target = pages.get(url.pathname);
         assert.ok(target, `${path} → ${href}`);
         if (url.hash) assert.ok(target.includes(`id="${decodeURIComponent(url.hash.slice(1))}"`), `${path} → ${href}`);
