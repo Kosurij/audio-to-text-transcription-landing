@@ -1,5 +1,5 @@
 <template>
-  <UploadRecordSection video-only :page="page">
+  <UploadRecordSection :mode="mode" :title-id="titleId" :page="page">
     <template #banner="{ mpegExtensionOption }">
       <aside class="extension-banner" :class="{ 'extension-banner--mpeg': mpegExtensionOption }" aria-label="Chrome extension">
         <div class="extension-banner-icon" aria-hidden="true"><Logo /></div>
@@ -30,7 +30,7 @@ import InstallButton from './InstallButton.vue'
 import Logo from './Logo.vue'
 import UploadRecordSection from './UploadRecordSection.vue'
 
-defineProps<{ page: string }>()
+defineProps<{ page: string; mode: 'audio' | 'video'; titleId: string }>()
 </script>
 
 <style scoped>

@@ -1,8 +1,8 @@
 <template>
   <slot name="banner" :mpegExtensionOption="mpegExtensionOption" />
-  <section id="try-transcription" class="preview-section" :class="{ 'preview-section--embedded': videoOnly }" :aria-labelledby="videoOnly ? 'video-to-text-title' : 'preview-title'">
+  <section id="try-transcription" class="preview-section" :class="{ 'preview-section--embedded': mode !== 'all' }" :aria-labelledby="titleId">
     <div class="preview-container">
-      <div v-if="!videoOnly" class="section-heading">
+      <div v-if="mode === 'all'" class="section-heading">
         <h2 id="preview-title">Turn your audio into text</h2>
         <p>Try it free. No account or installation needed.</p>
       </div>
@@ -16,15 +16,17 @@
             <div class="file-track">
               <button ref="dropArea" type="button" class="file-pane drop-pane" :inert="!!state.file" :aria-hidden="state.file ? 'true' : undefined" :aria-label="filePickerLabel" aria-describedby="preview-file-limits" @click="openFileDialog" @dragover.prevent="dragging = canChoose && !state.file" @dragleave.prevent="dragging = false" @drop.prevent.stop="drop">
                 <svg class="upload-icon" aria-hidden="true" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path stroke-linecap="round" stroke-linejoin="round" d="M12 16V4m-4 4 4-4 4 4M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4" /></svg>
-                <span class="drop-heading">{{ videoOnly ? 'Drop your video here' : 'Drop your audio or video here' }}</span>
+                <span class="drop-heading">{{ dropHeading }}</span>
                 <span class="primary-link choose-file">{{ filePickerLabel }}</span>
-                <span v-if="videoOnly && extensions.length" id="preview-file-limits" class="size-badge video-limits">
+                <span v-if="mode === 'video' && extensions.length" id="preview-file-limits" class="size-badge video-limits">
                   <span v-if="videoFormats">{{ videoFormats }} up to {{ videoMaxSize }} MB</span>
                   <span v-if="extensions.includes('mpeg')" class="mpeg-limit" :class="{ 'mpeg-limit--active': mpegExtensionOption }">
                     MPEG up to {{ mpegMaxSize }} MB
                   </span>
                 </span>
-                <span v-else id="preview-file-limits" class="size-badge">Max {{ maxSize }} MB</span>
+                <span v-else id="preview-file-limits" class="size-badge">
+                  <template v-if="mode === 'audio' && commonFormats">{{ commonFormats }} · </template>Max {{ maxSize }} MB
+                </span>
               </button>
               <div class="file-pane selected-pane" :inert="!state.file" :aria-hidden="state.file ? undefined : 'true'">
                 <button class="remove-file" type="button" :disabled="busy" aria-label="Remove file" @click="remove">
@@ -104,11 +106,12 @@ import {computed,onMounted,onBeforeUnmount,reactive,ref,watch,nextTick} from 'vu
 import {createPreviewController,getMpegPreviewFileLimit,getPreviewExtensions,initialPreviewState,previewFileDefaults,videoPreviewMaxBytes} from '../lib/transcriptionPreview.mjs'
 import {storeInstallLink} from '../lib/storeInstall'
 const props = defineProps({
-  videoOnly: Boolean,
+  mode: { type: String, default: 'all' },
+  titleId: { type: String, default: 'preview-title' },
   page: { type: String, default: 'home' },
 })
 const state=reactive(initialPreviewState())
-const controller=createPreviewController({ state, videoOnly: props.videoOnly })
+const controller=createPreviewController({ state, mode: props.mode })
 const dropArea=ref(null)
 const fileInput=ref(null), dragging=ref(false), actionStatus=ref(''),copyError=ref(false)
 const duration=ref(null), readingDuration=ref(false)
@@ -155,7 +158,8 @@ const processingMessage = computed(() => {
 })
 const canChoose=computed(()=>!busy.value)
 const maxSize=computed(()=>Math.round((state.config?.maxFileBytes||previewFileDefaults.maxFileBytes)/1024/1024))
-const extensions = computed(() => getPreviewExtensions(state.config, props.videoOnly))
+const extensions = computed(() => getPreviewExtensions(state.config, props.mode))
+const commonFormats = computed(() => extensions.value.slice(0, 3).join(', ').toUpperCase())
 const accept = computed(() => extensions.value.map(extension => `.${extension}`).join(','))
 const videoMaxSize = videoPreviewMaxBytes / 1024 / 1024
 const mpegMaxSize = computed(() => Math.round(getMpegPreviewFileLimit(state.config ?? undefined) / 1024 / 1024))
@@ -163,7 +167,11 @@ const videoFormats = computed(() => extensions.value
   .filter(extension => extension !== 'mpeg')
   .map(extension => extension === 'webm' ? 'WebM' : extension.toUpperCase())
   .join(', '))
-const filePickerLabel = computed(() => props.videoOnly ? 'Choose a video' : 'Choose a file')
+const { dropHeading, filePickerLabel } = {
+  all: { dropHeading: 'Drop your audio or video here', filePickerLabel: 'Choose a file' },
+  video: { dropHeading: 'Drop your video here', filePickerLabel: 'Choose a video' },
+  audio: { dropHeading: 'Drop your voice memo here', filePickerLabel: 'Choose a recording' },
+}[props.mode]
 const resultStoreLink = storeInstallLink('preview_result', props.page, 'referral')
 const limitStoreLink = storeInstallLink('preview_limit', props.page, 'referral')
 const mpegExtensionOption = computed(() => state.errorCode === 'MPEG_EXTENSION_OPTION')

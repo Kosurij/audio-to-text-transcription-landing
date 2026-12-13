@@ -29,7 +29,7 @@ test('section indexes link to their pages and match visible and structured bread
   const sections = {
     legal: ['privacy', 'terms', 'refund'],
     company: ['about', 'contact'],
-    tools: ['video-to-text'],
+    tools: ['video-to-text', 'voice-memos-to-text'],
   };
   const { html: home } = await readPage();
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
@@ -132,4 +132,51 @@ test('store testimonials remain visible without imported review rich-result mark
   const body = html.slice(html.indexOf('<body'));
   assert.match(text(body), /76 ratings/);
   assert.match(text(body), /Robert Edge/);
+});
+
+test('Voice Memos to Text has a discoverable audio tool and linked device instructions', async () => {
+  const path = 'tools/voice-memos-to-text';
+  const url = `${origin}/${path}/`;
+  const { html, graph } = await readPage(path);
+  const app = graph.find(item => item['@type'] === 'WebApplication');
+  assert.equal(app.name, 'Voice Memos to Text');
+  assert.equal(app.url, url);
+  assert.equal(graph.find(item => item['@type'] === 'WebPage').mainEntity['@id'], app['@id']);
+  assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+  assert.ok(html.includes(`<meta property="og:url" content="${url}">`));
+  assert.equal(html.match(/<h1\b/g)?.length, 1);
+  const accept = html.match(/type="file"[^>]*accept="([^"]+)"/)[1].split(',');
+  for (const ext of ['.m4a', '.mp3', '.wav']) assert.ok(accept.includes(ext));
+  for (const ext of ['.mp4', '.mov', '.m4v', '.mpeg', '.webm']) assert.ok(!accept.includes(ext));
+  assert.ok(html.indexOf('type="file"') < html.indexOf('<h1'));
+  for (const device of ['iPhone', 'Android', 'Mac']) {
+    const heading = [...html.matchAll(/<h2[^>]*id="([^"]+)"[^>]*>([^<]+)<\/h2>/g)].find(m => m[2].includes(device));
+    assert.ok(heading && html.includes(`href="#${heading[1]}"`), device);
+  }
+  const { html: home } = await readPage();
+  assert.ok(home.split('<footer')[0].includes(`href="/${path}/"`));
+  assert.ok((await readFile(new URL('../dist/llms.txt', import.meta.url), 'utf8')).includes(url));
+});
+
+test('voice memo social card and themed screenshots ship with the page', async () => {
+  const { html, graph } = await readPage('tools/voice-memos-to-text');
+  const image = graph.find(node => node['@type'] === 'WebApplication').image;
+  assert.ok(html.includes(`<meta property="og:image" content="${image}">`));
+  assert.ok(html.includes(`<meta name="twitter:image" content="${image}">`));
+  await access(new URL('../dist' + new URL(image).pathname, import.meta.url));
+  const shots = [...html.matchAll(/data-(?:light|dark)-src="(\/voice-memos-guide\/[^"]+)"/g)];
+  assert.equal(new Set(shots.map(([, path]) => path)).size, 12);
+  for (const [, path] of shots) await access(new URL('../dist' + path, import.meta.url));
+  const examples = [...html.matchAll(/<figure class="device-shot">([\s\S]*?)<\/figure>/g)];
+  assert.equal(examples.length, 8);
+  const deviceImages = new Set();
+  for (const [, figure] of examples) {
+    const path = figure.match(/<img[^>]+src="(\/voice-memos-guide\/[^"]+)"/)?.[1];
+    assert.ok(path);
+    deviceImages.add(path);
+    assert.match(figure, /alt="[^"]+"/);
+    await access(new URL('../dist' + path, import.meta.url));
+    assert.doesNotMatch(figure, /<a\b/);
+  }
+  assert.equal(deviceImages.size, examples.length);
 });

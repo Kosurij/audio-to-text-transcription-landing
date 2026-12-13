@@ -1,6 +1,7 @@
 export const previewFileDefaults = {maxFileBytes:100*1024*1024,supportedExtensions:['flac','mp3','m4a','mpeg','mpga','ogg','opus','wav','aac','wma','webm','mov','mp4','m4v']};
 const apiBase = (import.meta.env?.PUBLIC_PREVIEW_API_URL || 'https://api.audio-to-text-transcription.com').replace(/\/$/, '');
 const largeVideoExtensions = ['mp4', 'mov', 'webm', 'm4v'];
+const audioExtensions = ['m4a', 'mp3', 'wav', 'aac', 'flac', 'mpga', 'ogg', 'opus', 'wma'];
 const videoExtensions = [...largeVideoExtensions, 'mpeg'];
 export const videoPreviewMaxBytes = 500 * 1024 * 1024;
 const previewDurationLimitSeconds = 3600;
@@ -30,15 +31,16 @@ async function prepareLargeVideo(file, signal, config) {
   });
 }
 
-export function getPreviewExtensions(config, videoOnly = false) {
-  const supportedExtensions = (config ?? previewFileDefaults).supportedExtensions;
-  return videoOnly
-    ? videoExtensions.filter(extension => supportedExtensions.includes(extension))
-    : supportedExtensions;
+export function getPreviewExtensions(config, mode = 'all') {
+  const supported = (config ?? previewFileDefaults).supportedExtensions;
+  if (mode === 'all') return supported;
+  const allowed = mode === 'video' ? videoExtensions : audioExtensions;
+  return allowed.filter(extension => supported.includes(extension));
 }
 
-export function validatePreviewFile(file, config = previewFileDefaults, videoOnly = false) {
-  const fileKind = videoOnly ? 'video file' : 'audio or video file';
+export function validatePreviewFile(file, config = previewFileDefaults, mode = 'all') {
+  const videoOnly = mode === 'video';
+  const fileKind = mode === 'all' ? 'audio or video file' : `${mode} file`;
   if (!file || !file.size) return `Choose a non-empty ${fileKind}.`;
   const extension = getFileExtension(file);
   if (videoOnly && isOversizeMpeg(file, config)) {
@@ -49,11 +51,15 @@ export function validatePreviewFile(file, config = previewFileDefaults, videoOnl
     ? videoPreviewMaxBytes
     : config.maxFileBytes;
   if (file.size > maxFileBytes) return `This file is too large. The preview limit is ${Math.round(maxFileBytes / 1024 / 1024)} MB.`;
-  const isAudio = file.type?.startsWith('audio/');
-  if (!getPreviewExtensions(config, videoOnly).includes(extension) || (videoOnly && isAudio)) {
-    return videoOnly
-      ? 'This file format is not supported. Choose a video file.'
-      : 'This file format is not supported. Choose an audio or video file.';
+  // Browsers can label audio-only WebM as video/webm. The mixed uploader accepts either.
+  if (mode === 'audio' && extension === 'webm') {
+    return 'For WebM recordings, use the audio and video uploader on the homepage.';
+  }
+  const wrongMediaType = (videoOnly && file.type?.startsWith('audio/'))
+    || (mode === 'audio' && file.type?.startsWith('video/'));
+  if (!getPreviewExtensions(config, mode).includes(extension) || wrongMediaType) {
+    const article = videoOnly ? 'a' : 'an';
+    return `This file format is not supported. Choose ${article} ${fileKind}.`;
   }
   return '';
 }
@@ -100,7 +106,8 @@ export function initialPreviewState() {
 }
 export function createPreviewController(options = {}) {
   const state = options.state || initialPreviewState();
-  const videoOnly = options.videoOnly ?? false;
+  const mode = options.mode ?? 'all';
+  const videoOnly = mode === 'video';
   const configRequest = options.getConfig || getConfig;
   const transcribe = options.transcribe || uploadPreview;
   const prepareVideo = options.prepareVideo || prepareLargeVideo;
@@ -120,7 +127,7 @@ export function createPreviewController(options = {}) {
     select(file) {
       if (disposed || busy()) return;
       const config = state.config ?? previewFileDefaults;
-      state.error = file ? validatePreviewFile(file, config, videoOnly) : '';
+      state.error = file ? validatePreviewFile(file, config, mode) : '';
       state.file = state.error ? null : file;
       state.errorCode = videoOnly && file && isOversizeMpeg(file, config) && file.size <= videoPreviewMaxBytes
         ? 'MPEG_EXTENSION_OPTION'
@@ -132,7 +139,7 @@ export function createPreviewController(options = {}) {
     async submit() {
       if (disposed || busy() || !state.file) return;
       const config = state.config ?? previewFileDefaults;
-      state.error = validatePreviewFile(state.file, config, videoOnly);
+      state.error = validatePreviewFile(state.file, config, mode);
       if (state.error) return;
       state.errorCode = '';
       current = new AbortController();

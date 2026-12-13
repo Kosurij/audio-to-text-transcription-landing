@@ -1,0 +1,27 @@
+---
+import TranscriptionToolLayout from '../../layouts/TranscriptionToolLayout.astro';
+import { Content, rawContent } from '../../../docs/content/how-to-transcribe-voice-memos.md';
+
+// Explicit IDs keep existing section links valid when the heading text changes.
+const sections = Array.from(
+  rawContent().matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g),
+  ([, slug, text]) => ({ slug, text })
+);
+const image = {
+  src: '/og-voice-memos-to-text.jpg',
+  type: 'image/jpeg',
+  width: 1200,
+  height: 630,
+  alt: 'Voice Memos to Text with an example of a transcribed reminder and the Copy text button.'
+};
+---
+
+<TranscriptionToolLayout
+  mode="audio"
+  title="How to Transcribe Voice Memos on iPhone, Android, and Mac"
+  heading="How to transcribe voice memos"
+  description="Turn a voice memo into text online for free. Upload an M4A, MP3, or WAV file up to 100 MB, or copy a transcript from your iPhone, Android phone, or Mac."
+  {image} {sections}
+>
+  <Content />
+</TranscriptionToolLayout>

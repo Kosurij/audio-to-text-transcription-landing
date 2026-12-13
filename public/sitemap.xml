@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://audio-to-text-transcription.com/</loc>
-    <lastmod>2026-12-12</lastmod>
+    <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
@@ -45,7 +45,7 @@
   </url>
   <url>
     <loc>https://audio-to-text-transcription.com/tools/</loc>
-    <lastmod>2026-11-30</lastmod>
+    <lastmod>2026-12-13</lastmod>
   </url>
   <url>
     <loc>https://audio-to-text-transcription.com/tools/video-to-text/</loc>
@@ -58,6 +58,19 @@
     </image:image>
     <image:image>
       <image:loc>https://audio-to-text-transcription.com/video-to-text-guide/copy-transcript.webp</image:loc>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://audio-to-text-transcription.com/tools/voice-memos-to-text/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/voice-memos-guide/choose-recording.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/voice-memos-guide/transcribe.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/voice-memos-guide/copy-text.webp</image:loc>
     </image:image>
   </url>
 </urlset>

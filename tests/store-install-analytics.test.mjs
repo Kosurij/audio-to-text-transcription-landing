@@ -20,10 +20,12 @@ test('every rendered install link identifies the page and placement', async () =
     'legal/refund/': ['header', 'bottom'],
     'legal/terms/': ['header', 'bottom'],
     'tools/': ['header', 'bottom'],
+    'tools/video-to-text/': ['header', 'tool_badge', 'bottom'],
+    'tools/voice-memos-to-text/': ['header', 'tool_badge', 'bottom'],
   };
 
   for (const [path, expectedPlacements] of Object.entries(pages)) {
-    const page = path.split('/').at(-2) || 'home';
+    const page = path.split('/').at(-2)?.replaceAll('-', '_') || 'home';
     const links = await storeLinks(path);
     assert.equal(links.length, expectedPlacements.length, path || '/');
     const placements = links.map(([anchor]) => {

@@ -90,7 +90,7 @@ test('API error codes survive upload and the demo limit has no reset-time suffix
 test('video preview only selects supported video formats and rechecks after config loads', async () => {
   const video = { name: 'clip.MP4', size: 100, type: 'video/mp4' };
   const c = createPreviewController({
-    videoOnly: true,
+    mode: 'video',
     getConfig: async () => ({ ...config, supportedExtensions: ['mov', 'wav'] }),
     transcribe: async () => assert.fail('An unsupported file must not be uploaded'),
   });
@@ -119,17 +119,17 @@ test('only the supported Video to Text formats get the 500 MB limit', () => {
 
   for (const extension of ['MP4', 'mov', 'webm', 'm4v']) {
     const video = { name: `clip.${extension}`, size: 500 * mb };
-    assert.equal(validatePreviewFile(video, previewConfig, true), '');
-    assert.match(validatePreviewFile({ ...video, size: video.size + 1 }, previewConfig, true), /500 MB/);
+    assert.equal(validatePreviewFile(video, previewConfig, 'video'), '');
+    assert.match(validatePreviewFile({ ...video, size: video.size + 1 }, previewConfig, 'video'), /500 MB/);
     assert.match(validatePreviewFile(video, previewConfig), /100 MB/);
   }
 
   const mpeg = { name: 'clip.MPEG', size: 100 * mb, type: 'video/mpeg' };
-  assert.equal(validatePreviewFile(mpeg, previewConfig, true), '');
-  assert.match(validatePreviewFile({ ...mpeg, size: mpeg.size + 1 }, previewConfig, true), /100 MB.*MP4/);
+  assert.equal(validatePreviewFile(mpeg, previewConfig, 'video'), '');
+  assert.match(validatePreviewFile({ ...mpeg, size: mpeg.size + 1 }, previewConfig, 'video'), /100 MB.*MP4/);
   assert.doesNotMatch(validatePreviewFile({ ...mpeg, size: mpeg.size + 1 }, previewConfig), /MP4/);
 
-  const tool = createPreviewController({ videoOnly: true });
+  const tool = createPreviewController({ mode: 'video' });
   tool.select({ ...mpeg, size: 500 * mb });
   assert.equal(tool.state.file, null);
   assert.equal(tool.state.errorCode, 'MPEG_EXTENSION_OPTION');
@@ -140,7 +140,7 @@ test('only the supported Video to Text formats get the 500 MB limit', () => {
   assert.equal(tool.state.errorCode, '');
 
   const audio = { name: 'clip.mp3', size: 500 * mb };
-  assert.match(validatePreviewFile(audio, previewConfig, true), /100 MB/);
+  assert.match(validatePreviewFile(audio, previewConfig, 'video'), /100 MB/);
 });
 
 test('only a video over 100 MB is prepared and its audio is uploaded instead of the video', async () => {
@@ -150,7 +150,7 @@ test('only a video over 100 MB is prepared and its audio is uploaded instead of 
   const uploaded = [];
   const prepared = [];
   const c = createPreviewController({
-    videoOnly: true,
+    mode: 'video',
     prepareVideo: async (file) => {
       assert.equal(c.state.status, 'preparing');
       prepared.push(file);
@@ -179,7 +179,7 @@ test('preparation errors and cancellation prevent uploading a large video', asyn
   const video = { name: 'clip.mp4', size: 200 * 1024 * 1024 };
   const transcribe = async () => assert.fail('No file should be uploaded');
   const failed = createPreviewController({
-    videoOnly: true,
+    mode: 'video',
     transcribe,
     prepareVideo: async () => { throw new Error('Audio could not be extracted'); },
   });
@@ -190,7 +190,7 @@ test('preparation errors and cancellation prevent uploading a large video', asyn
   let finish;
   let signal;
   const cancelled = createPreviewController({
-    videoOnly: true,
+    mode: 'video',
     transcribe,
     prepareVideo: async (_file, abortSignal) => {
       signal = abortSignal;
@@ -204,4 +204,49 @@ test('preparation errors and cancellation prevent uploading a large video', asyn
   finish({ name: 'audio.ogg', size: 1024 });
   await pending;
   assert.equal(cancelled.state.result, null);
+});
+
+test('voice memos accept supported audio, reject video and respect the API configuration', async () => {
+  const memo = { name: 'Interview.M4A', type: 'audio/mp4', size: 100 * 1024 * 1024 };
+  const uploads = [];
+  const c = createPreviewController({
+    mode: 'audio',
+    getConfig: async () => ({ ...config, supportedExtensions: ['mp3', 'mp4'] }),
+    transcribe: async file => { uploads.push(file); return result; },
+  });
+  for (const invalid of [
+    { ...memo, name: 'clip.mp4', type: '' },
+    { ...memo, name: 'clip.mov', type: 'video/quicktime' },
+    { ...memo, type: 'video/mp4' },
+    { ...memo, name: 'video.webm', type: 'video/webm' },
+    { ...memo, name: 'voice.webm', type: 'audio/webm' },
+    { ...memo, size: memo.size + 1 },
+    { ...memo, size: 0 },
+  ]) {
+    c.select(invalid);
+    assert.equal(c.state.file, null, invalid.name);
+    assert.ok(c.state.error);
+    await c.submit();
+  }
+  c.select(memo);
+  assert.equal(c.state.file, memo);
+  await c.submit();
+  assert.deepEqual(uploads, [memo]);
+  c.select({ ...memo, type: '', size: 128 });
+  assert.ok(c.state.file);
+  await c.init();
+  await c.submit();
+  assert.match(c.state.error, /audio file/i);
+  assert.equal(uploads.length, 1);
+  c.select({ name: 'memo.mp3', type: 'audio/mpeg', size: 500 });
+  await c.submit();
+  assert.equal(uploads.length, 2);
+});
+
+test('WebM recordings can use the mixed uploader even if the browser reports a video type', () => {
+  for (const type of ['audio/webm', 'video/webm', '']) {
+    const recording = { name: 'recording.webm', type, size: 100 };
+    assert.equal(validatePreviewFile(recording), '');
+    assert.match(validatePreviewFile(recording, undefined, 'audio'), /homepage/i);
+  }
 });

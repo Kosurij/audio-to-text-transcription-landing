@@ -8,6 +8,11 @@ export const siteSections = {
         name: 'Video to Text',
         href: '/tools/video-to-text/',
         description: 'Upload a video and copy the transcript. No account or installation required.'
+      },
+      {
+        name: 'Voice Memos to Text',
+        href: '/tools/voice-memos-to-text/',
+        description: 'Turn a saved voice memo from your phone or Mac into text you can copy.'
       }
     ]
   },
