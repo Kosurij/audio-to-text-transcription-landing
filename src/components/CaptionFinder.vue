@@ -13,7 +13,7 @@
       <p v-for="paragraph in paragraphs" :key="paragraph.first">
         <span v-for="(cue, i) in paragraph.lines" :key="i"
               :class="{ found: hit && paragraph.first + i >= hit.first && paragraph.first + i <= hit.last }"><span
-          v-if="!youtube && cue.seconds !== null" class="time">{{ timeLabel(cue.seconds) }}</span>{{ (i ? ' ' : '') + cue.text }}</span>
+          v-if="!asProse && cue.seconds !== null" class="time">{{ timeLabel(cue.seconds) }}</span>{{ (i ? ' ' : '') + cue.text }}</span>
       </p>
     </div>
     <div class="row">
@@ -29,10 +29,10 @@
 
 <script setup>
 import { ref, computed, watch, nextTick } from 'vue'
-import { timedLines, cueMatches, timeLabel } from '../lib/timedTranscript.mjs'
-import { cueAtStart } from '../lib/youtubeTranscript.mjs'
-const props = defineProps({ text: String, lines: Array, youtube: String, startAt: Number })
+import { cueAtStart, timedLines, cueMatches, timeLabel } from '../lib/timedTranscript.mjs'
+const props = defineProps({ text: String, lines: Array, youtube: String, startAt: Number, prose: Boolean })
 const cues = computed(() => props.lines || timedLines(props.text || ''))
+const asProse = computed(() => props.prose || !!props.youtube)
 const box = ref(null)
 const anchor = computed(() => cueAtStart(cues.value, props.startAt))
 const query = ref('')
@@ -41,14 +41,14 @@ const status = ref('')
 const matches = computed(() => cueMatches(cues.value, query.value))
 const hit = computed(() => matches.value[index.value])
 const matchTime = computed(() => hit.value ? cues.value[hit.value.first].seconds : null)
-// Keep the original cue indices for search and links, but read YouTube text as prose.
+// Keep the original cue indices for search and links, but read video text as prose.
 const paragraphs = computed(() => {
   const groups = []
   let first = 0
   let length = 0
   cues.value.forEach(({text}, i) => {
     length += text.length
-    if (!props.youtube || i === cues.value.length - 1 || (length >= 300 && /[.!?。！？]["’”)]?$/u.test(text))) {
+    if (!asProse.value || i === cues.value.length - 1 || (length >= 300 && /[.!?。！？]["’”)]?$/u.test(text))) {
       groups.push({ first, lines: cues.value.slice(first, i + 1) })
       first = i + 1
       length = 0
@@ -56,7 +56,7 @@ const paragraphs = computed(() => {
   })
   return groups
 })
-const fullText = computed(() => paragraphs.value.map(p => p.lines.map(c => c.text).join(' ')).join(props.youtube ? '\n\n' : ' '))
+const fullText = computed(() => paragraphs.value.map(p => p.lines.map(c => c.text).join(' ')).join(asProse.value ? '\n\n' : ' '))
 const selected = computed(() => hit.value ? cues.value.slice(hit.value.first, hit.value.last + 1).map(c => c.text).join(' ') : '')
 watch([query, cues], () => {
   const first = matches.value.findIndex(match => match.first >= anchor.value)
@@ -69,7 +69,7 @@ watch([hit, cues], async () => {
   const mark = pane.querySelector('.found')
   if (mark) {
     pane.scrollTop += mark.getBoundingClientRect().top - pane.getBoundingClientRect().top - (pane.clientHeight - mark.offsetHeight) / 2
-  } else if (props.youtube && !query.value.trim()) {
+  } else if (asProse.value && !query.value.trim()) {
     pane.scrollTop = 0
   }
 })

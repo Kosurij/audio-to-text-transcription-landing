@@ -49,8 +49,8 @@ import Logo from './Logo.vue'
 import UploadRecordSection from './UploadRecordSection.vue'
 import VideoLink from './VideoLink.vue'
 import PodcastFinder from './PodcastFinder.vue'
+import MicrophoneRecorder from './MicrophoneRecorder.vue'
 
-const MicrophoneRecorder = defineAsyncComponent(() => import('./MicrophoneRecorder.vue'))
 const TranscriptSearch = defineAsyncComponent(() => import('./TranscriptSearch.vue'))
 defineOptions({ inheritAttrs: false })
 const props = defineProps<{ page: string; mode: 'audio' | 'video' | 'microphone'; titleId: string }>()

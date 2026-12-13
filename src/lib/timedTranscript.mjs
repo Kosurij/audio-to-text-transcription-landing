@@ -58,3 +58,10 @@ export function cueMatches(cues, term) {
   }
   return matches;
 }
+
+// Anchor a timestamped link to the first caption at or after its start.
+export function cueAtStart(cues, start) {
+  if (!start) return 0;
+  const next = cues.findIndex(cue => cue.seconds >= start);
+  return next < 0 ? Math.max(0, cues.length - 1) : next;
+}

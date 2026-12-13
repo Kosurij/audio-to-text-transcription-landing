@@ -55,8 +55,10 @@ test('RSS selection loads the next available format and clears stale results', a
 
 test('audio replaces the link and only uploads on Transcribe', async ({page}) => {
   let calls = 0;
-  await page.route('**/web/transcribe-preview', route => {
+  const {promise,resolve} = Promise.withResolvers();
+  await page.route('**/web/transcribe-preview', async route => {
     calls++;
+    await promise;
     return route.fulfill({json:{text:'A complete recording.',processedSeconds:3,hasMoreAudio:false}});
   });
   const panel = page.locator('.preview-content');
@@ -67,8 +69,31 @@ test('audio replaces the link and only uploads on Transcribe', async ({page}) =>
   const submit = panel.getByRole('button',{name:'Transcribe',exact:true});
   await expect(submit).toBeVisible();
   expect(calls).toBe(0);
-  await submit.click();
+  await expect(submit).toBeEnabled();
+  await panel.locator('.file-track').evaluate(track => Promise.all(track.getAnimations().map(a => a.finished)));
+  const before = await submit.boundingBox();
+  try {
+    await submit.click();
+    const action = panel.locator('.transcribe-button');
+    await expect(action).toBeDisabled();
+    await expect(action.locator('.spinner')).toBeVisible();
+    expect(await action.boundingBox()).toEqual(before);
+  } finally { resolve(); }
   await expect(panel.getByRole('region',{name:'Transcript text'})).toHaveText('A complete recording.');
   expect(calls).toBe(1);
   await expect(panel.locator('video')).toHaveCount(0);
+});
+
+test('Buzzsprout uses the episode API even if the RSS feed is unavailable', async ({page}) => {
+  const calls = [];
+  await page.route('**/*.rss', route => route.abort());
+  await page.route('**/web/podcast-transcript', route => {
+    const data = route.request().postDataJSON();
+    calls.push(data);
+    return route.fulfill({json:{id:data.id,cues:[{seconds:0,text:'Intro.'},{seconds:370,text:'Last topic.'}]}});
+  });
+  await page.locator('#podcast-source').fill('https://weekly.podnews.net/1538779/episodes/20223122?tracking=ignored');
+  await page.getByRole('button',{name:'Transcribe',exact:true}).click();
+  await expect(page.getByRole('region',{name:'Full transcript'})).toContainText('Last topic.');
+  expect(calls).toEqual([{id:'1538779/20223122'}]);
 });

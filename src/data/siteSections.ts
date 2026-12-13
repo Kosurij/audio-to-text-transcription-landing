@@ -32,12 +32,12 @@ export const siteSections = {
       {
         name: 'Instagram Transcript',
         href: '/tools/instagram-transcript/',
-        description: 'Upload a saved Instagram video or record a Reel from a browser tab.'
+        description: 'Check a Reel link for a transcript, upload a video or record tab audio.'
       },
       {
         name: 'TikTok Transcript',
         href: '/tools/tiktok-transcript/',
-        description: 'Upload a saved TikTok video or record tab audio on a computer.'
+        description: 'Paste a TikTok link to find a public transcript, upload a video or record tab audio.'
       },
       {
         name: 'Podcast Transcript',

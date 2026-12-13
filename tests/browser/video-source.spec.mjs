@@ -115,7 +115,7 @@ test('an unavailable video offers manual entry without recording', async ({page}
   await page.locator('#clip-url').fill('https://youtu.be/P26AE7NLx4Q?t=335');
   await page.getByRole('button', {name:'Transcribe',exact:true}).click();
   await expect(page.locator('.link-box [role=alert]')).toContainText('retrieve');
-  await expect(page.locator('.youtube-result')).toHaveCount(0);
+  await expect(page.locator('.link-result')).toHaveCount(0);
   await expect(page.locator('.recorder')).toHaveCount(0);
   await page.locator('.link-box summary').click();
   await page.getByPlaceholder('Paste transcript with timestamps').fill('0:00\nWelcome\n5:37\ntaking a break\n7:10\nGoodbye');
@@ -126,3 +126,52 @@ test('an unavailable video offers manual entry without recording', async ({page}
   await expect(page.locator('.finder')).toHaveCount(0);
   await expect(page.locator('.link-box [role=alert]')).toHaveCount(0);
 });
+
+for (const [platform, path, id] of [
+  ['Instagram', 'https://instagram.com/reels/Demo123/?igsh=private', 'reel/Demo123'],
+  ['TikTok', 'https://vm.tiktok.com/demo/?sender=private', 'vm/demo']
+]) {
+  test(platform + ' looks up the complete text and keeps the recording fallback', async ({page}) => {
+    if (platform === 'Instagram') await page.setViewportSize({width:320,height:780});
+    const provider = platform.toLowerCase();
+    const requests = [];
+    const {promise, resolve} = Promise.withResolvers();
+    await page.route('**/web/' + provider + '-transcript', async route => {
+      requests.push(route.request().postDataJSON());
+      await promise;
+      if (requests.length > 1) return route.fulfill({status:503,json:{error:'not_listed'}});
+      return route.fulfill({json:{id,cues:[{seconds:0,text:'First line.'},{seconds:12,text:'Last line.'}]}});
+    });
+    await page.goto('/tools/' + provider + '-transcript/');
+    await page.waitForFunction(() => !document.querySelector('.source').closest('astro-island').hasAttribute('ssr'));
+    await page.evaluate(() => document.fonts.ready);
+    const input = page.locator('#clip-url');
+    await input.fill(path);
+    const button = page.locator('.link-box .transcribe');
+    const before = await button.boundingBox();
+    const animations = () => button.evaluate(b => b.getAnimations({subtree:true}).filter(a => a instanceof CSSAnimation).length);
+    try {
+      await button.click();
+      await expect(button).toBeDisabled();
+      await expect(button).toHaveAttribute('aria-busy','true');
+      await expect(button.locator('.spinner')).toBeVisible();
+      expect(await button.boundingBox()).toEqual(before);
+      await expect.poll(animations).toBeGreaterThan(0);
+      await page.emulateMedia({reducedMotion:'reduce'});
+      await expect.poll(animations).toBe(0);
+      await input.press('Enter');
+    } finally { resolve(); }
+    const result = page.getByRole('region',{name:'Full transcript'});
+    await expect(result).toHaveText('First line. Last line.');
+    await page.getByPlaceholder('Find a phrase').fill('line. Last');
+    await expect(result.locator('.found')).toHaveCount(2);
+    expect(requests).toEqual([{id}]);
+    await button.click();
+    await expect(page.locator('.link-box [role=alert]')).toBeVisible();
+    await expect(button).toBeEnabled();
+    await expect(button.locator('.spinner')).toHaveCount(0);
+    await expect(page.getByRole('link',{name:'Open ' + platform})).toBeVisible();
+    await expect(page.locator('.recorder')).toHaveCount(0);
+    await expect(result).toHaveCount(0);
+  });
+}

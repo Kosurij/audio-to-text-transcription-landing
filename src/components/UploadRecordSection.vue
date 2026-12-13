@@ -45,14 +45,9 @@
                   </div>
                 </div>
                 <div class="file-actions">
-                  <div v-if="state.status === 'uploading'" class="upload-progress">
-                    <span class="progress-label" role="status" aria-live="polite">Uploading your file… {{ state.progress }}%</span>
-                    <div class="progress-track" role="progressbar" aria-label="File upload progress" :aria-valuenow="state.progress" aria-valuemin="0" aria-valuemax="100"><span class="progress-fill" :style="{width: `${state.progress}%`}"></span></div>
-                  </div>
-                  <div v-else-if="processingMessage" class="processing-status" role="status" aria-live="polite">
-                    <span class="spinner" aria-hidden="true"></span>{{ processingMessage }}
-                  </div>
-                  <div v-else-if="state.errorCode === 'DAILY_PREVIEW_LIMIT'" class="demo-limit" role="status">
+                  <span class="sr-only" role="status">{{ processingMessage }}</span>
+                  <span v-if="state.status === 'uploading'" class="sr-only" role="progressbar" aria-label="File upload progress" :aria-valuenow="state.progress"></span>
+                  <div v-if="state.errorCode === 'DAILY_PREVIEW_LIMIT'" class="demo-limit" role="status">
                     <p class="limit-heading">Keep transcribing in Chrome</p>
                     <p class="limit-description">You’ve reached the free demo limit. Continue in the Chrome extension.</p>
                     <a v-bind="limitStoreLink" target="_blank" rel="noopener noreferrer" class="extension-cta limit-cta" @click="track('preview_limit_extension_click')"><span class="cta-label">Add to Chrome</span></a>
@@ -63,7 +58,9 @@
                     <button v-else class="retry-button" type="submit">Try again</button>
                   </template>
                   <span v-else-if="state.result" class="success-status" role="status">✓ Transcript ready</span>
-                  <button v-else class="primary-link transcribe-button" type="submit">Transcribe</button>
+                  <TranscribeButton v-else class="primary-link transcribe-button" type="submit"
+                    :busy="busy || readingDuration" :label="processingMessage"
+                    :progress="state.status === 'uploading' ? state.progress : undefined" />
                 </div>
               </div>
             </div>
@@ -106,6 +103,7 @@
 </template>
 
 <script setup>
+import TranscribeButton from './TranscribeButton.vue'
 import {computed,onMounted,onBeforeUnmount,reactive,ref,watch,nextTick} from 'vue'
 import {createPreviewController,getMpegPreviewFileLimit,getPreviewExtensions,initialPreviewState,previewFileDefaults,videoPreviewMaxBytes} from '../lib/transcriptionPreview.mjs'
 import {storeInstallLink} from '../lib/storeInstall'
@@ -162,9 +160,10 @@ watch(()=>state.file,(file,previous,onCleanup)=>{
 })
 const busy = computed(() => controller.busy)
 const processingMessage = computed(() => {
-  if (state.status === 'preparing') return 'Extracting audio from your video…'
-  if (state.status === 'processing') return 'Transcribing your recording…'
-  return state.file && readingDuration.value ? 'Reading your file…' : ''
+  if (state.status === 'preparing') return 'Extracting audio…'
+  if (state.status === 'uploading') return 'Uploading…'
+  if (state.status === 'processing') return 'Transcribing…'
+  return state.file && readingDuration.value ? 'Reading file…' : ''
 })
 const canChoose=computed(()=>!busy.value)
 const maxSize=computed(()=>Math.round((state.config?.maxFileBytes||previewFileDefaults.maxFileBytes)/1024/1024))
@@ -251,13 +250,6 @@ h2{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;letter-spacing:-.03em;li
 .primary-link{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:200px;max-width:100%;min-height:40px;padding:10px 24px;border:0;border-radius:11px;background:#2563eb;color:#fff;font-size:14px;font-weight:500;cursor:pointer;transition:background .15s,box-shadow .15s}
 .primary-link:hover{background:#1d4ed8;box-shadow:0 3px 12px #2563eb24}
 .primary-link:active{box-shadow:none}
-.processing-status{display:flex;justify-content:center;align-items:center;gap:8px;color:var(--color-text-secondary);font-size:13px;line-height:1.5}
-.spinner{display:inline-block;box-sizing:border-box;width:16px;height:16px;flex-shrink:0;border:2px solid var(--color-border);border-top-color:var(--accent-primary);border-radius:50%;animation:preview-spin .8s linear infinite}
-@keyframes preview-spin{to{transform:rotate(360deg)}}
-.upload-progress{width:100%;min-width:180px;max-width:430px;margin:auto}
-.progress-label{font-size:13px;line-height:1.5;color:var(--color-text-secondary)}
-.progress-track{height:6px;margin-top:10px;border-radius:10px;overflow:hidden;background:var(--color-border)}
-.progress-fill{display:block;height:100%;border-radius:inherit;background:var(--accent-primary);transition:width .2s}
 .error-message{margin:0 0 6px;font-size:13px;line-height:1.5;color:var(--color-text-secondary);text-align:center}
 .file-actions .error-message{display:flex;align-items:flex-start;gap:7px;width:fit-content;max-width:min(100%,45ch);margin-inline:auto;text-align:left}
 .error-message svg{width:17px;height:17px;flex:none;color:var(--color-error);margin-top:1px}
@@ -352,5 +344,5 @@ button:focus-visible,a:focus-visible,.transcript-scroll:focus-visible{outline:3p
     flex-direction: column;
   }
 }
-@media(prefers-reduced-motion:reduce){.file-track,.file-area,.progress-fill,.primary-link,.result-actions button,.copy-notification,.extension-cta{transition:none}.spinner{animation:none}.extension-cta::before{animation:none;display:none}}
+@media(prefers-reduced-motion:reduce){.file-track,.file-area,.primary-link,.result-actions button,.copy-notification,.extension-cta{transition:none}.extension-cta::before{animation:none;display:none}}
 </style>

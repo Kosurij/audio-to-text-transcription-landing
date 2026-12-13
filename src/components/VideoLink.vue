@@ -5,38 +5,40 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
         <path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2" />
       </svg>
-      <input id="clip-url" type="url" v-model="input" autocomplete="off" maxlength="2048" :placeholder="platform === 'Instagram' ? 'Paste a Reel or post link' : 'Paste a ' + platform + ' video link'" :disabled="locked" @keydown.enter.prevent="youtube && lookup()" />
+      <input id="clip-url" type="url" v-model="input" autocomplete="off" maxlength="2048" :placeholder="platform === 'Instagram' ? 'Paste a Reel or post link' : 'Paste a ' + platform + ' video link'" :disabled="locked" @keydown.enter.prevent="lookup" />
     </div>
     <p v-if="input.trim() && !url" role="alert">Use the full https link to a video on {{ platform }}.</p>
-    <template v-if="youtube">
-      <div class="action-row">
-        <p v-if="loading" role="status">Looking for the text of this video…</p>
-        <p v-else>Find a phrase and share a link to it.</p>
-        <button class="transcribe" type="button" :disabled="!url || locked || loading" @click="lookup">Transcribe</button>
-      </div>
-      <div v-if="result" class="youtube-result">
-        <p class="result-label" role="status"><a :href="url" target="_blank" rel="noopener noreferrer">{{ result.title || 'Open video on YouTube' }}</a></p>
-        <CaptionFinder :lines="result.cues" :youtube="url" :start-at="result.start" />
-      </div>
-      <template v-if="message">
-        <p role="alert">{{ message }}</p>
-        <details>
-          <summary>Use an existing YouTube transcript</summary>
-          <p>Open the video description, choose Show transcript and paste the lines with their times here.</p>
-          <textarea v-model="captions" rows="4" maxlength="500000" placeholder="Paste transcript with timestamps" aria-label="Paste transcript with timestamps" />
-          <CaptionFinder v-if="captions.trim()" :text="captions" :youtube="url" />
-        </details>
-      </template>
+    <div v-if="!opened" class="action-row">
+      <p class="hint" role="status">
+        <span :class="{hidden:loading}">{{ youtube ? 'Find a phrase and share a link to it.' : 'Use videos you’re allowed to transcribe.' }}</span>
+        <span v-if="loading">Looking for the transcript…</span>
+      </p>
+      <TranscribeButton class="transcribe" type="button" :disabled="!url || locked" :busy="loading" @click="lookup" />
+    </div>
+    <div v-if="result" class="link-result">
+      <p class="result-label" role="status"><a :href="url" target="_blank" rel="noopener noreferrer">{{ result.title || 'Open video on ' + platform }}</a></p>
+      <CaptionFinder :lines="result.cues" :youtube="youtube ? url : undefined" :start-at="result.start" prose />
+    </div>
+    <template v-if="message">
+      <p role="alert">{{ message }}</p>
+      <details v-if="youtube">
+        <summary>Use an existing YouTube transcript</summary>
+        <p>Open the video description, choose Show transcript and paste the lines with their times here.</p>
+        <textarea v-model="captions" rows="4" maxlength="500000" placeholder="Paste transcript with timestamps" aria-label="Paste transcript with timestamps" />
+        <CaptionFinder v-if="captions.trim()" :text="captions" :youtube="url" />
+      </details>
+      <p v-else><a :href="url" target="_blank" rel="noopener noreferrer" @click="opened = true">Open {{ platform }} ↗</a> in another tab on your computer. Pause the video and come back here to record the tab audio, or choose Video file.</p>
     </template>
-    <p v-else-if="url"><a :href="url" target="_blank" rel="noopener noreferrer" @click="opened = true">Open {{ platform }} ↗</a> in another tab. Pause where you want to start, then come back here.</p>
-    <p v-else>On a computer, open the link and record the sound from its tab as the video plays. Use videos you have permission to transcribe.</p>
   </div>
   <slot v-if="!youtube && opened" />
 </template>
 
 <script setup>
+import { getYoutubeTranscript } from '../lib/youtubeTranscript.mjs'
+import { requestTranscript } from '../lib/linkTranscript.mjs'
+import TranscribeButton from './TranscribeButton.vue'
 import { ref, shallowRef, computed, watch, defineAsyncComponent, onBeforeUnmount } from 'vue'
-import { videoLink } from '../lib/videoTranscript.mjs'
+import { socialVideoId, videoLink } from '../lib/videoTranscript.mjs'
 const CaptionFinder = defineAsyncComponent(() => import('./CaptionFinder.vue'))
 const props = defineProps({ platform: {type:String, required:true}, locked:Boolean })
 const input = ref('')
@@ -58,8 +60,15 @@ watch(url, () => {
 }, { flush: 'sync' })
 onBeforeUnmount(() => current?.abort())
 
+async function loadTranscript(link, signal) {
+  if (youtube.value) {
+    return getYoutubeTranscript(link, {signal})
+  }
+  return requestTranscript(props.platform.toLowerCase(), socialVideoId(link, props.platform), {signal})
+}
+
 async function lookup() {
-  if (!url.value || loading.value || props.locked) return
+  if (!url.value || loading.value || props.locked || opened.value) return
   const task = new AbortController()
   current = task
   loading.value = true
@@ -67,17 +76,16 @@ async function lookup() {
   result.value = null
   const link = url.value
   try {
-    const { getYoutubeTranscript } = await import('../lib/youtubeTranscript.mjs')
-    const transcript = await getYoutubeTranscript(link, { signal: task.signal })
+    const transcript = await loadTranscript(link, task.signal)
     if (!task.signal.aborted) result.value = transcript
   } catch (error) {
     if (task.signal.aborted) return
     const hint = {
-      no_captions: 'YouTube lists no text for this video.',
-      login_required: 'YouTube didn’t let us retrieve the text for this video.',
+      no_captions: 'No public transcript was listed for this video.',
+      login_required: props.platform + ' didn’t let us retrieve the text for this video.',
       rate_limited: 'Too many requests. Try again in a minute.'
     }[error.message] || 'We couldn’t retrieve the text for this video.'
-    message.value = hint + ' You can paste a transcript below.'
+    message.value = youtube.value ? hint + ' You can paste a transcript below.' : hint
   } finally {
     if (task === current) loading.value = false
   }
@@ -96,8 +104,11 @@ button { font:inherit; font-weight:550; color:white; background:#2563eb; border:
 button:disabled { opacity:.65; cursor:default; }
 p { font-size:.9375rem; line-height:1.5; margin:0; color:var(--color-text-secondary); }
 a { color:var(--accent-primary); font-weight:600; }
-.youtube-result, .action-row + [role="alert"] { margin-top:1rem }
+.link-result, .action-row + [role="alert"] { margin-top:1rem }
 .action-row { display:flex; align-items:center; gap:12px; min-height:46px }
+.hint { display:grid }
+.hint span { grid-area:1 / 1; align-self:center }
+.hint .hidden { visibility:hidden }
 .transcribe { margin-left:auto; padding:13px 24px; border-radius:10px }
 .result-label { overflow-wrap:anywhere; }
 @media(max-width:600px) {

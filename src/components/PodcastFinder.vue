@@ -10,9 +10,11 @@
                placeholder="Paste a podcast link" />
       </div>
       <div class="actions">
-        <p v-if="busy" role="status">Loading {{ episode ? 'the transcript' : 'episodes' }}…</p>
-        <p v-else>Read and search the published transcript.</p>
-        <button class="transcribe" type="submit" :disabled="busy || !input">Transcribe</button>
+        <p class="hint" role="status">
+          <span :class="{hidden:busy}">Read and search the published transcript.</span>
+          <span v-if="busy">Loading {{ episode ? 'the transcript' : 'episodes' }}…</span>
+        </p>
+        <TranscribeButton class="transcribe" type="submit" :disabled="!input" :busy="busy" />
       </div>
     </form>
     <div v-if="episodes.length > 1" class="picker">
@@ -31,6 +33,7 @@
           <a target="_blank" rel="noopener noreferrer" :href="episode.original">Check the publisher’s transcript</a>
           or choose Audio file to upload your recording.
         </template>
+        <template v-else-if="episode.id">Couldn’t retrieve the transcript. Check the episode link or choose Audio file.</template>
         <template v-else>This episode has no published transcript in the feed. Try the show notes or choose Audio file to upload your recording.</template>
       </p>
     </div>
@@ -39,8 +42,10 @@
 </template>
 
 <script setup>
+import TranscribeButton from './TranscribeButton.vue'
 import { ref, shallowRef, computed, watch, onBeforeUnmount, defineAsyncComponent } from 'vue'
-import { podcastSource, readPublicText, episodesFromRSS, podcastLines } from '../lib/podcastTranscript.mjs'
+import { requestTranscript } from '../lib/linkTranscript.mjs'
+import { buzzsproutId, podcastSource, readPublicText, episodesFromRSS, podcastLines } from '../lib/podcastTranscript.mjs'
 
 const CaptionFinder = defineAsyncComponent(() => import('./CaptionFinder.vue'))
 const input = ref('')
@@ -78,15 +83,23 @@ async function transcribe() {
   const task = request = new AbortController()
   busy.value = true
   try {
-    const xml = await readPublicText(source.feed, AbortSignal.any([task.signal, AbortSignal.timeout(20000)]))
+    const directId = buzzsproutId(source.feed, source.guid)
+    let items = []
+    try {
+      const xml = await readPublicText(source.feed, AbortSignal.any([task.signal, AbortSignal.timeout(directId ? 4000 : 20000)]))
+      items = episodesFromRSS(xml)
+    } catch (e) {
+      if (!directId) throw e
+    }
     if (task.signal.aborted) return
-    const items = episodesFromRSS(xml)
     const matches = source.guid ? items.filter(item => item.guid === source.guid) : items
+    // A valid episode can be older than the publisher’s current RSS window.
+    if (!matches.length && directId) matches.push({title:'Episode transcript', guid:source.guid, sources:[]})
     if (!matches.length) {
       error.value = 'No matching episode in this feed. Check the link or choose Audio file.'
       return
     }
-    episodes.value = matches
+    episodes.value = matches.map(item => ({...item, id:buzzsproutId(source.feed, item.guid)}))
     if (matches.length === 1) {
       index.value = 0
       return loadEpisode()
@@ -104,7 +117,18 @@ async function loadEpisode() {
   busy.value = true
   const signal = AbortSignal.any([task.signal, AbortSignal.timeout(20000)])
   try {
-    for (const { url, type } of episode.value.sources) {
+    const {id, sources} = episode.value
+    if (id) {
+      try {
+        const result = await requestTranscript('podcast', id, {signal})
+        if (!signal.aborted) lines.value = result.cues
+        return
+      } catch {
+        if (signal.aborted) return
+        // Try the publisher’s alternative text formats below.
+      }
+    }
+    for (const { url, type } of sources) {
       try {
         const text = await readPublicText(url, signal)
         if (signal.aborted) return
@@ -136,6 +160,9 @@ select { min-height:44px }
 button { font:inherit; font-weight:550; color:white; background:#2563eb; border:none; border-radius:8px; padding:10px 16px; cursor:pointer }
 button:disabled { opacity:.65; cursor:default }
 .actions { justify-content:space-between }
+.hint { display:grid }
+.hint span { grid-area:1 / 1; align-self:center }
+.hint .hidden { visibility:hidden }
 .transcribe { padding:13px 24px; border-radius:10px }
 .episode,.picker,[role=alert] { margin-top:1rem }
 .episode p { margin-top:.5rem }

@@ -1,6 +1,6 @@
 You’ve just weighed out 150 grams of flour for those blueberry pancakes you saw on TikTok. Then the cook mentions a tablespoon of flour for the berries. Does that come out of the 150 grams, or do you need an extra spoonful?
 
-Upload the saved video above or [record the tab audio](#video-link) in Chrome on a computer. Search the TikTok transcript for both mentions of flour to check what the cook said about that spoonful.
+Upload the saved video above or [paste the TikTok link](#video-link). Search the TikTok transcript for both mentions of flour to check what the cook said about that spoonful.
 
 <h2 id="saved-video">Quick instructions</h2>
 
@@ -56,9 +56,9 @@ If the video is all music and on-screen instructions, check the post description
 
 <h2 id="video-link">How to get a TikTok transcript from a link</h2>
 
-If a friend sent you the recipe link, you can play it in Chrome on your computer and record the sound. Check that you have permission to transcribe the video.
+If a friend sent you the recipe, copy the TikTok link from your chat. You can check what the cook said without replaying the whole clip when a public transcript is available.
 
-1. Choose TikTok link above and paste the address of the video.
+1. Choose TikTok link above, paste the address and click Transcribe.
 
    <figure class="video-guide-shot">
      <img class="video-guide-wide" src="/tiktok-transcript-guide/link.webp" data-light-src="/tiktok-transcript-guide/link.webp" data-dark-src="/tiktok-transcript-guide/link.dark.webp" alt="Paste the video address into the TikTok video link box." width="1480" height="618" loading="lazy" decoding="async" />
@@ -66,6 +66,10 @@ If a friend sent you the recipe link, you can play it in Chrome on your computer
      <figcaption>Paste the video address into the TikTok video link box.</figcaption>
    </figure>
 
-2. Click Open TikTok. Pause the video at the start, turn the sound on and come back to this tab.
-3. Click Record tab audio. In the browser’s sharing window, select the TikTok tab, turn on Share tab audio and click Share. The recorder keeps only the sound.
-4. Play the video once. Come back here and click Stop recording before it loops. Listen back, then click Transcribe.
+2. If you see the transcript, type “flour” in Find a phrase. Use the arrows to jump between mentions, or click Copy all text to keep the whole recipe.
+
+If the text isn’t available, you can record the sound in Chrome on a computer. Only do this for videos you own or have permission to transcribe.
+
+1. Click Open TikTok. Pause the video at the start, turn the sound on and come back to this tab.
+2. Click Record tab audio. In the browser’s sharing window, select the TikTok tab, turn on Share tab audio and click Share. The recorder keeps only the sound.
+3. Play the video once. Come back here and click Stop recording before it loops. Listen back, then click Transcribe.

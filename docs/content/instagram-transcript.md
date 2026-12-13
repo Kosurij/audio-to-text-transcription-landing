@@ -1,6 +1,6 @@
 “Do you close at five or six on Saturday?” Someone in the group chat just watched your Instagram Reel about the photo show. You mentioned both times, one for the last tour and one for closing.
 
-Upload your saved video above to get an Instagram video transcript. If you only have a link, you can [record the Reel’s audio](#reels) in Chrome on a computer. Then copy just the sentence with the date and opening hours into the chat.
+Upload your saved video above to get an Instagram video transcript. If you only have a link, [try the Reel’s address](#reels). Then copy just the sentence with the date and opening hours into the chat.
 
 <h2 id="video-file">Quick instructions</h2>
 
@@ -24,9 +24,9 @@ Upload your saved video above to get an Instagram video transcript. If you only 
 
 <h2 id="reels">How to get an Instagram Reels transcript from a link</h2>
 
-Have the link but no video file? In Chrome on a computer you can record the sound as your Reel plays. Use a video you own or have permission to transcribe.
+A friend sent you the Reel in a chat? Copy the link and try it here first. Instagram sometimes shows captions in the app without sharing the text on the public page.
 
-1. Choose Instagram link above and paste the address of the Reel.
+1. Choose Instagram link above, paste the address and click Transcribe.
 
    <figure class="video-guide-shot">
      <img class="video-guide-wide" src="/instagram-transcript-guide/link.webp" data-light-src="/instagram-transcript-guide/link.webp" data-dark-src="/instagram-transcript-guide/link.dark.webp" alt="Paste the Reel’s address into the Instagram video link box." width="1480" height="618" loading="lazy" decoding="async" />
@@ -34,9 +34,13 @@ Have the link but no video file? In Chrome on a computer you can record the soun
      <figcaption>Paste the Reel’s address into the Instagram video link box.</figcaption>
    </figure>
 
-2. Click Open Instagram. Pause the Reel at the start, turn the sound on and come back to this tab.
-3. Click Record tab audio. In the browser’s sharing window, select the Instagram tab, turn on Share tab audio and click Share. The recorder keeps only the sound.
-4. Play the Reel once. Come back here and click Stop recording before it loops. Listen back, then click Transcribe.
+2. If the text appears, type “Saturday” in Find a phrase to jump to the opening hours. Click Copy all text for the whole invitation.
+
+If the text isn’t available, you can record the sound in Chrome on a computer. Only do this for videos you own or have permission to transcribe.
+
+1. Click Open Instagram. Pause the Reel at the start, turn the sound on and come back to this tab.
+2. Click Record tab audio. In the browser’s sharing window, select the Instagram tab, turn on Share tab audio and click Share. The recorder keeps only the sound.
+3. Play the Reel once. Come back here and click Stop recording before it loops. Listen back, then click Transcribe.
 
 On your phone, try these two places for a copy of the video.
 

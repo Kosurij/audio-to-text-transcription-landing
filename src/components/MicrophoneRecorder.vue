@@ -29,17 +29,15 @@
     </template>
     <template v-else>
       <audio ref="player" aria-label="Listen to your recording" :src="url" controls preload="metadata" @loadedmetadata="checkDuration"></audio>
-      <div v-if="busy" class="progress" role="status">
-        {{ state.status === 'uploading' ? 'Uploading… ' + state.progress + '%' : 'Transcribing your recording…' }}
-      </div>
-      <div v-else class="actions">
-        <button type="button" class="secondary" @click="start">
+      <div class="actions">
+        <button type="button" class="secondary" :disabled="busy" @click="start">
           <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2">
             <path d="M3 5v6h6M3 11a9 9 0 1 1 2.2 7"/>
           </svg>
           Record again
         </button>
-        <button v-if="canTranscribe" type="button" class="primary" @click="transcribe">Transcribe</button>
+        <TranscribeButton v-if="canTranscribe" type="button" class="primary" :busy="busy"
+          :progress="state.status === 'uploading' ? state.progress : undefined" label="Transcribing…" @click="transcribe" />
         <a v-if="!canTranscribe || state.error" class="secondary" :download="recording.name" :href="url">Save audio</a>
       </div>
       <p v-if="info" class="note">{{ info }}</p>
@@ -50,6 +48,7 @@
 </template>
 
 <script setup>
+import TranscribeButton from './TranscribeButton.vue'
 import { computed, onMounted, onBeforeUnmount, ref, shallowRef, watch } from 'vue'
 import { createMicrophoneRecorder, recordingFormat } from '../lib/microphoneRecorder.mjs'
 
@@ -77,7 +76,7 @@ const title = computed(() => ({
   requesting: props.tabAudio ? 'Choose the tab playing your video' : 'Waiting for microphone access',
   recording: props.tabAudio ? 'Recording tab audio' : 'Recording',
   stopping: 'Finishing recording…',
-  review: 'Your recording'
+  review: busy.value ? (props.state.status === 'uploading' ? 'Uploading…' : 'Transcribing your recording…') : 'Your recording'
 })[phase.value])
 const hint = computed(() => {
   if (props.tabAudio) {
@@ -242,12 +241,12 @@ onBeforeUnmount(() => {
 :global(html[data-theme='dark']) .recorder audio {color-scheme:dark}
 .note {font-size:.875rem;line-height:1.45;margin:0;color:var(--color-text-secondary);max-width:52ch}
 .note[role="alert"] {color:var(--color-error)}
-.progress {min-height:46px;display:grid;place-items:center}
 @media (max-width:480px) {
   .recorder {padding:1.25rem .875rem;min-height:235px;gap:1rem}
   .wave span:nth-child(-n+8) {display:none}
   .recorder .actions {width:100%;gap:.5rem;}
   .recorder .actions > * {flex:1;min-width:0;padding:.625rem .3rem;font-size:.875rem}
   .actions svg {display:none}
+  .actions .primary[aria-busy=true] {font-size:.75rem}
 }
 </style>

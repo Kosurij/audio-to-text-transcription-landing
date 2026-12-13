@@ -23,7 +23,14 @@ export function podcastSource(input) {
   return { feed:valid, guid:'' };
 }
 
-// Only the browser reads the public feed and captions. Never request episode audio.
+// Only send numeric Buzzsprout identifiers to the API. Other hosts stay in the browser.
+export function buzzsproutId(feed, guid) {
+  const show = feed.match(/^https:\/\/rss\.buzzsprout\.com\/(\d{1,18})\.rss$/)?.[1];
+  const episode = guid?.match(/^Buzzsprout-(\d{1,18})$/)?.[1];
+  return show && episode ? show + '/' + episode : '';
+}
+
+// Read only the public feed or published text, never the episode audio.
 export async function readPublicText(url, signal) {
   const link = publicLink(url);
   if (!link) throw new Error('Invalid URL');

@@ -31,6 +31,16 @@ export function videoLink(input, platform) {
   return '';
 }
 
+export function socialVideoId(input, platform) {
+  const normalized = videoLink(input, platform);
+  if (!normalized || !['Instagram','TikTok'].includes(platform)) return '';
+  const url = new URL(normalized);
+  const path = url.pathname.slice(1).replace(/\/$/, '');
+  if (platform === 'Instagram') return path.replace(/^reels\//, 'reel/');
+  const short = url.hostname.match(/^(vm|vt)\.tiktok\.com$/);
+  return short ? short[1] + '/' + path : path;
+}
+
 export function transcriptSentences(text) {
   if (typeof Intl.Segmenter === 'function') {
     const segmenter = new Intl.Segmenter('en', { granularity: 'sentence' });
