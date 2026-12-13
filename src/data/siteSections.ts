@@ -13,6 +13,11 @@ export const siteSections = {
         name: 'Voice Memos to Text',
         href: '/tools/voice-memos-to-text/',
         description: 'Turn a saved voice memo from your phone or Mac into text you can copy.'
+      },
+      {
+        name: 'Speech to Text',
+        href: '/tools/speech-to-text/',
+        description: 'Record a message with your microphone, listen back, and turn it into text.'
       }
     ]
   },

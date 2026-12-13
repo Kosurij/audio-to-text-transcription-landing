@@ -8,7 +8,7 @@ import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getBreadcrumbs } from '../data/siteSections';
 
 interface Props {
-  mode: 'video' | 'audio';
+  mode: 'video' | 'audio' | 'microphone';
   articleLang?: 'en' | 'ru';
   title: string;
   heading: string;
@@ -22,6 +22,7 @@ const { name, href } = getBreadcrumbs(Astro.url.pathname).at(-1)!;
 const slug = href.split('/').at(-2)!;
 const page = slug.replaceAll('-', '_');
 const titleId = `${slug}-title`;
+const articleId = { video: 'video-instructions', audio: 'voice-memo-instructions', microphone: 'speech-instructions' }[mode];
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const webApp = {
   '@type': 'WebApplication',
@@ -32,7 +33,9 @@ const webApp = {
   image: new URL(image.src, Astro.site).href,
   publisher: { '@id': new URL('/#organization', Astro.site).href },
   applicationCategory: 'MultimediaApplication',
-  browserRequirements: 'Requires a web browser with JavaScript enabled.',
+  browserRequirements: mode === 'microphone'
+    ? 'Requires a microphone and a browser with JavaScript and MediaRecorder support.'
+    : 'Requires a web browser with JavaScript enabled.',
   isAccessibleForFree: true,
   offers: { '@type': 'Offer', price: 0, priceCurrency: 'USD' }
 };
@@ -45,7 +48,7 @@ const webApp = {
       <TranscriptionTool page={page} mode={mode} titleId={titleId} client:load />
     </div>
     <div class="article-layout" lang={articleLang}>
-      <article class="instructions" id={mode === 'video' ? 'video-instructions' : 'voice-memo-instructions'}>
+      <article class="instructions" id={articleId}>
         <h1 id={titleId}>{heading}</h1>
         <slot />
       </article>
@@ -203,8 +206,21 @@ const webApp = {
 
   .instructions :global(p + p),
   .instructions :global(ol + p),
-  .instructions :global(p + ol) {
+  .instructions :global(p + ol),
+  .instructions :global(p + ul),
+  .instructions :global(ul + p) {
     margin-top: .875rem;
+  }
+
+  .instructions :global(ul) {
+    padding-inline-start: 1.65rem;
+  }
+
+  .instructions :global(blockquote) {
+    margin: 1.25rem 0;
+    padding-inline-start: 1.25rem;
+    border-left: 3px solid var(--accent-primary);
+    color: var(--color-text);
   }
 
   .instructions :global(li + li) {

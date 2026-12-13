@@ -9,8 +9,9 @@
 
       <div class="preview-panel ym-hide-content">
         <div class="preview-content">
-        <noscript><p>Enable JavaScript to select a file and use the demo.</p></noscript>
-        <form @submit.prevent="submit" :aria-busy="busy">
+        <noscript>Enable JavaScript to use this tool.</noscript>
+        <slot v-if="mode === 'microphone'" name="recorder" :state="state" :select="select" :submit="submit" />
+        <form v-else @submit.prevent="submit" :aria-busy="busy">
           <input ref="fileInput" class="sr-only" tabindex="-1" type="file" :accept="accept" aria-hidden="true" @change="choose" />
           <div class="file-area" :class="{'has-file': state.file, 'is-dragging': dragging}" @dragover.prevent @drop.prevent>
             <div class="file-track">
@@ -128,6 +129,7 @@ const durationLabel=computed(()=>{
 })
 watch(()=>state.file,(file,previous,onCleanup)=>{
   clearTimeout(notificationTimer);actionStatus.value='';copyError.value=false
+  if(props.mode === 'microphone') return
   duration.value=null
   readingDuration.value=!!file
   if(!file) return
@@ -171,7 +173,7 @@ const { dropHeading, filePickerLabel } = {
   all: { dropHeading: 'Drop your audio or video here', filePickerLabel: 'Choose a file' },
   video: { dropHeading: 'Drop your video here', filePickerLabel: 'Choose a video' },
   audio: { dropHeading: 'Drop your voice memo here', filePickerLabel: 'Choose a recording' },
-}[props.mode]
+}[props.mode] ?? {}
 const resultStoreLink = storeInstallLink('preview_result', props.page, 'referral')
 const limitStoreLink = storeInstallLink('preview_limit', props.page, 'referral')
 const mpegExtensionOption = computed(() => state.errorCode === 'MPEG_EXTENSION_OPTION')

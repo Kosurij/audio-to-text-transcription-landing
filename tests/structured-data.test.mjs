@@ -29,7 +29,7 @@ test('section indexes link to their pages and match visible and structured bread
   const sections = {
     legal: ['privacy', 'terms', 'refund'],
     company: ['about', 'contact'],
-    tools: ['video-to-text', 'voice-memos-to-text'],
+    tools: ['video-to-text', 'voice-memos-to-text', 'speech-to-text'],
   };
   const { html: home } = await readPage();
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
@@ -132,6 +132,39 @@ test('store testimonials remain visible without imported review rich-result mark
   const body = html.slice(html.indexOf('<body'));
   assert.match(text(body), /76 ratings/);
   assert.match(text(body), /Robert Edge/);
+});
+
+test('Speech to Text ships an English microphone tool and four illustrated steps', async () => {
+  const { html, graph } = await readPage('tools/speech-to-text');
+  const app = graph.find(node => node['@type'] === 'WebApplication');
+  assert.equal(app.name, 'Speech to Text');
+  assert.equal(app.url, origin + '/tools/speech-to-text/');
+  assert.match(app.browserRequirements, /microphone/);
+  assert.ok(html.includes(`<link rel="canonical" href="${app.url}">`));
+  assert.match(html, /<meta name="robots" content="index, follow">/);
+  assert.ok(html.includes(`<meta property="og:image" content="${app.image}">`));
+  await access(new URL('../dist' + new URL(app.image).pathname, import.meta.url));
+  assert.ok((await readFile(new URL('../dist/llms.txt', import.meta.url), 'utf8')).includes(app.url));
+  const { html: home } = await readPage();
+  assert.ok(home.split('<footer')[0].includes('href="/tools/speech-to-text/"'));
+  const main = html.match(/<main\b[\s\S]*?<\/main>/)[0];
+  assert.match(main, /Start recording[\s\S]+<h1\b/);
+  assert.doesNotMatch(main, /type="file"|[а-яё]/i);
+  const article = main.match(/<article\b[^>]*id="speech-instructions"[\s\S]*?<\/article>/)[0];
+  assert.match(article, /<blockquote>/);
+  assert.match(article, /<ul>/);
+  const headings = [...article.matchAll(/<h2[^>]*id="([^"]+)"/g)];
+  assert.equal(headings.length, 5);
+  for (const [, id] of headings) assert.ok(main.includes(`href="#${id}"`));
+  const figures = [...article.matchAll(/<figure\b[^>]*>([\s\S]*?)<\/figure>/g)];
+  assert.equal(figures.length, 4);
+  for (const [, figure] of figures) {
+    assert.match(figure, /<figcaption>[^<]+<\/figcaption>/);
+    assert.equal(figure.match(/alt="[^"]+"/g)?.length, 2);
+    const shots = [...figure.matchAll(/data-(?:light|dark)-src="(\/speech-to-text-guide\/[^"]+)"/g)];
+    assert.equal(new Set(shots.map(([, path]) => path)).size, 4);
+    for (const [, path] of shots) await access(new URL('../dist' + path, import.meta.url));
+  }
 });
 
 test('Voice Memos to Text has a discoverable audio tool and linked device instructions', async () => {

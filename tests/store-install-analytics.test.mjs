@@ -22,6 +22,7 @@ test('every rendered install link identifies the page and placement', async () =
     'tools/': ['header', 'bottom'],
     'tools/video-to-text/': ['header', 'tool_badge', 'bottom'],
     'tools/voice-memos-to-text/': ['header', 'tool_badge', 'bottom'],
+    'tools/speech-to-text/': ['header', 'tool_badge', 'bottom'],
   };
 
   for (const [path, expectedPlacements] of Object.entries(pages)) {

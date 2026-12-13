@@ -1,5 +1,8 @@
 <template>
   <UploadRecordSection :mode="mode" :title-id="titleId" :page="page">
+    <template v-if="mode === 'microphone'" #recorder="{ state, select, submit }">
+      <MicrophoneRecorder :state="state" @recorded="select" @transcribe="submit" />
+    </template>
     <template #banner="{ mpegExtensionOption }">
       <aside class="extension-banner" :class="{ 'extension-banner--mpeg': mpegExtensionOption }" aria-label="Chrome extension">
         <div class="extension-banner-icon" aria-hidden="true"><Logo /></div>
@@ -8,7 +11,7 @@
             {{ mpegExtensionOption ? 'Use the Chrome extension for this MPEG' : 'Transcribe audio and video on any site' }}
           </p>
           <p class="extension-banner-description">
-            {{ mpegExtensionOption ? 'Upload MPEG files up to 500 MB in the extension.' : 'Record audio from Chrome tabs or your microphone.' }}
+            {{ mpegExtensionOption ? 'Upload MPEG files up to 500 MB in the extension.' : mode === 'microphone' ? 'Record a Chrome tab and your microphone together.' : 'Record audio from Chrome tabs or your microphone.' }}
           </p>
         </div>
         <InstallButton
@@ -26,11 +29,14 @@
 </template>
 
 <script setup lang="ts">
+import { defineAsyncComponent } from 'vue'
 import InstallButton from './InstallButton.vue'
 import Logo from './Logo.vue'
 import UploadRecordSection from './UploadRecordSection.vue'
 
-defineProps<{ page: string; mode: 'audio' | 'video'; titleId: string }>()
+const MicrophoneRecorder = defineAsyncComponent(() => import('./MicrophoneRecorder.vue'))
+defineOptions({ inheritAttrs: false })
+defineProps<{ page: string; mode: 'audio' | 'video' | 'microphone'; titleId: string }>()
 </script>
 
 <style scoped>

@@ -2,6 +2,7 @@ export const previewFileDefaults = {maxFileBytes:100*1024*1024,supportedExtensio
 const apiBase = (import.meta.env?.PUBLIC_PREVIEW_API_URL || 'https://api.audio-to-text-transcription.com').replace(/\/$/, '');
 const largeVideoExtensions = ['mp4', 'mov', 'webm', 'm4v'];
 const audioExtensions = ['m4a', 'mp3', 'wav', 'aac', 'flac', 'mpga', 'ogg', 'opus', 'wma'];
+const microphoneExtensions = ['webm', 'm4a', 'ogg'];
 const videoExtensions = [...largeVideoExtensions, 'mpeg'];
 export const videoPreviewMaxBytes = 500 * 1024 * 1024;
 const previewDurationLimitSeconds = 3600;
@@ -34,13 +35,14 @@ async function prepareLargeVideo(file, signal, config) {
 export function getPreviewExtensions(config, mode = 'all') {
   const supported = (config ?? previewFileDefaults).supportedExtensions;
   if (mode === 'all') return supported;
+  if (mode === 'microphone') return microphoneExtensions.filter(extension => supported.includes(extension));
   const allowed = mode === 'video' ? videoExtensions : audioExtensions;
   return allowed.filter(extension => supported.includes(extension));
 }
 
 export function validatePreviewFile(file, config = previewFileDefaults, mode = 'all') {
   const videoOnly = mode === 'video';
-  const fileKind = mode === 'all' ? 'audio or video file' : `${mode} file`;
+  const fileKind = mode === 'all' ? 'audio or video file' : videoOnly ? 'video file' : 'audio file';
   if (!file || !file.size) return `Choose a non-empty ${fileKind}.`;
   const extension = getFileExtension(file);
   if (videoOnly && isOversizeMpeg(file, config)) {
@@ -56,7 +58,8 @@ export function validatePreviewFile(file, config = previewFileDefaults, mode = '
     return 'For WebM recordings, use the audio and video uploader on the homepage.';
   }
   const wrongMediaType = (videoOnly && file.type?.startsWith('audio/'))
-    || (mode === 'audio' && file.type?.startsWith('video/'));
+    || (mode === 'audio' && file.type?.startsWith('video/'))
+    || (mode === 'microphone' && !file.type?.startsWith('audio/'));
   if (!getPreviewExtensions(config, mode).includes(extension) || wrongMediaType) {
     const article = videoOnly ? 'a' : 'an';
     return `This file format is not supported. Choose ${article} ${fileKind}.`;

@@ -10,6 +10,7 @@
 - [Tools](https://audio-to-text-transcription.com/tools/): Online transcription tools
 - [Video to Text](https://audio-to-text-transcription.com/tools/video-to-text/): Upload a video and copy its transcript. The web tool is free up to its daily limit and requires no account or extension. MP4, MOV, WebM, and M4V files can be up to 500 MB, and MPEG files up to 100 MB.
 - [Voice Memos to Text](https://audio-to-text-transcription.com/tools/voice-memos-to-text/): Transcribe a saved voice memo up to 100 MB, or copy an existing transcript on iPhone, Android, or Mac.
+- [Speech to Text](https://audio-to-text-transcription.com/tools/speech-to-text/): Record a message with your microphone, listen back, then transcribe it and copy the text into an email.
 
 ## Legal
 - [Legal](https://audio-to-text-transcription.com/legal/): Privacy, terms, and refund information

@@ -73,4 +73,20 @@
       <image:loc>https://audio-to-text-transcription.com/voice-memos-guide/copy-text.webp</image:loc>
     </image:image>
   </url>
+  <url>
+    <loc>https://audio-to-text-transcription.com/tools/speech-to-text/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/speech-to-text-guide/start.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/speech-to-text-guide/stop.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/speech-to-text-guide/review.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/speech-to-text-guide/copy.webp</image:loc>
+    </image:image>
+  </url>
 </urlset>
