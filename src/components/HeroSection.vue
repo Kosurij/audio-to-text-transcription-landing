@@ -316,8 +316,12 @@ html[data-theme='dark'] .hero-screenshot {
   }
 
   .hero-left, .hero-cta { width: 100%; }
-  .hero-cta { flex-direction: column; align-items: stretch; max-width: 340px; }
-  .hero-cta .hero-install-btn { order: 1; justify-content: center; }
+  .hero-cta {
+    flex-direction: column;
+    align-self: center;
+    align-items: stretch;
+    max-width: 340px;
+  }
   #hero-file-info { flex-basis: auto; text-align: center; }
 
   .hero-stats {

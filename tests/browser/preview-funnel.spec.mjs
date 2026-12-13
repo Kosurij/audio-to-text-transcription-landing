@@ -154,6 +154,22 @@ test('link captions, successful quote copy and guide install have separate attri
   ]);
 });
 
+test('mobile hero centers the install button above the file picker and its hint', async ({page}) => {
+  await open(page);
+  for (const width of [320, 407, 768]) {
+    await page.setViewportSize({width, height:844});
+    const install = await page.locator('.hero-install-btn').boundingBox();
+    const picker = await page.locator('.hero-preview-btn').boundingBox();
+    const hint = await page.locator('#hero-file-info').boundingBox();
+    for (const box of [install, picker, hint]) {
+      expect(box.x + box.width / 2).toBeCloseTo(width / 2, 0);
+    }
+    expect(install.width).toBe(picker.width);
+    expect(install.y + install.height).toBeLessThan(picker.y);
+    expect(picker.y + picker.height).toBeLessThan(hint.y);
+  }
+});
+
 test('the first screen opens the same picker, respects live limits and never auto-uploads', async ({page}) => {
   const calls = [];
   await page.route('**/web/preview-config', route => route.fulfill({ json:{...config, maxFileBytes:52428800} }));
