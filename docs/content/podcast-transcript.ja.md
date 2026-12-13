@@ -9,24 +9,24 @@
 1. 上のエピソードを開いてブラウザからURLをコピーします。ここに戻って「ポッドキャストリンク」の下の欄に貼り付けます。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/lookup.webp" data-light-src="/podcast-transcript-guide/lookup.webp" data-dark-src="/podcast-transcript-guide/lookup.dark.webp" alt="Podnewsのエピソードへのリンクが入りました。「文字起こし」をクリックします。" width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/lookup.mobile.dark.webp" alt="Podnewsのエピソードへのリンクが入りました。「文字起こし」をクリックします。" width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/ja/lookup.webp" data-light-src="/podcast-transcript-guide/ja/lookup.webp" data-dark-src="/podcast-transcript-guide/ja/lookup.dark.webp" alt="Podnewsのエピソードへのリンクが入りました。「文字起こし」をクリックします。" width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/ja/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/ja/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/ja/lookup.mobile.dark.webp" alt="Podnewsのエピソードへのリンクが入りました。「文字起こし」をクリックします。" width="716" height="686" loading="lazy" decoding="async" />
      <figcaption>Podnewsのエピソードへのリンクが入りました。「文字起こし」をクリックします。</figcaption>
    </figure>
 
 2. 「文字起こし」をクリックすると、エピソード名の下に全文が表示されます。スクロールして読むことも、「全文をコピー」で会話全体をクリップボードに保存することもできます。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/episode.webp" data-light-src="/podcast-transcript-guide/episode.webp" data-dark-src="/podcast-transcript-guide/episode.dark.webp" alt="インタビューの冒頭と各行のタイムスタンプ。" width="1480" height="1270" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/episode.mobile.webp" data-light-src="/podcast-transcript-guide/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/episode.mobile.dark.webp" alt="インタビューの冒頭と各行のタイムスタンプ。" width="716" height="1320" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/ja/episode.webp" data-light-src="/podcast-transcript-guide/ja/episode.webp" data-dark-src="/podcast-transcript-guide/ja/episode.dark.webp" alt="インタビューの冒頭と各行のタイムスタンプ。" width="1480" height="1266" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/ja/episode.mobile.webp" data-light-src="/podcast-transcript-guide/ja/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/ja/episode.mobile.dark.webp" alt="インタビューの冒頭と各行のタイムスタンプ。" width="716" height="1316" loading="lazy" decoding="async" />
      <figcaption>インタビューの冒頭と各行のタイムスタンプ。</figcaption>
    </figure>
 
 3. 「フレーズを検索」に「one plus one」と入力します。6:10の行まで文字起こしがスクロールされ、そのすぐ下に司会者の次の質問も表示されます。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/result.webp" data-light-src="/podcast-transcript-guide/result.webp" data-dark-src="/podcast-transcript-guide/result.dark.webp" alt="6:10の1行が「one plus one」に一致しました。" width="1480" height="1188" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/result.mobile.webp" data-light-src="/podcast-transcript-guide/result.mobile.webp" data-dark-src="/podcast-transcript-guide/result.mobile.dark.webp" alt="6:10の1行が「one plus one」に一致しました。" width="716" height="1188" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/ja/result.webp" data-light-src="/podcast-transcript-guide/ja/result.webp" data-dark-src="/podcast-transcript-guide/ja/result.dark.webp" alt="6:10の1行が「one plus one」に一致しました。" width="1480" height="866" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/ja/result.mobile.webp" data-light-src="/podcast-transcript-guide/ja/result.mobile.webp" data-dark-src="/podcast-transcript-guide/ja/result.mobile.dark.webp" alt="6:10の1行が「one plus one」に一致しました。" width="716" height="864" loading="lazy" decoding="async" />
      <figcaption>6:10の1行が「one plus one」に一致しました。</figcaption>
    </figure>
 

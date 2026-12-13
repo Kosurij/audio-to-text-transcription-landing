@@ -1,4 +1,12 @@
 {
+  "sample": {
+    "transcript": "Transcrição",
+    "summary": "Resumo",
+    "copy": "Copiar texto",
+    "download": "Transferir texto",
+    "intro": "Instale a extensão do Chrome. Grave o som do microfone ou de um separador do navegador. Também pode carregar um ficheiro.",
+    "reply": "A transcrição inclui marcas de tempo? Assim posso ir diretamente ao momento da reunião que me interessa, confirmar uma citação e copiá-la para as minhas notas."
+  },
   "home": {
     "badge": "Reconhecimento de voz com IA",
     "title": "Transcrever",
@@ -227,6 +235,8 @@
     "https": "Abra esta página através de HTTPS para usar o microfone."
   },
   "welcome": {
+    "extensions": "Extensões",
+    "pinButton": "Fixar",
     "icon": "Ícone da peça de puzzle",
     "click": "Clique no ícone da peça de puzzle",
     "toolbar": "na barra de ferramentas do navegador",

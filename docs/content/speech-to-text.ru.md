@@ -15,24 +15,24 @@
 1. Нажмите «Начать запись» вверху страницы. Если браузер запросит доступ к микрофону, нажмите «Разрешить».
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/start.webp" data-light-src="/speech-to-text-guide/start.webp" data-dark-src="/speech-to-text-guide/start.dark.webp" alt="Кнопка «Начать запись» с микрофоном под таймером." width="1480" height="512" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/start.mobile.webp" data-light-src="/speech-to-text-guide/start.mobile.webp" data-dark-src="/speech-to-text-guide/start.mobile.dark.webp" alt="Кнопка «Начать запись» с микрофоном под таймером." width="716" height="502" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/ru/start.webp" data-light-src="/speech-to-text-guide/ru/start.webp" data-dark-src="/speech-to-text-guide/ru/start.dark.webp" alt="Кнопка «Начать запись» с микрофоном под таймером." width="1480" height="552" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/ru/start.mobile.webp" data-light-src="/speech-to-text-guide/ru/start.mobile.webp" data-dark-src="/speech-to-text-guide/ru/start.mobile.dark.webp" alt="Кнопка «Начать запись» с микрофоном под таймером." width="716" height="500" loading="lazy" decoding="async" />
      <figcaption>Кнопка «Начать запись» под таймером</figcaption>
    </figure>
 
 2. Когда появится красная точка и пойдёт отсчёт, говорите так, будто записываете Ире голосовое. Закончили? Нажмите «Остановить запись».
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/stop.webp" data-light-src="/speech-to-text-guide/stop.webp" data-dark-src="/speech-to-text-guide/stop.dark.webp" alt="Идёт запись. По обе стороны таймера видна звуковая волна, внизу — красная кнопка «Остановить запись»." width="1480" height="512" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/stop.mobile.webp" data-light-src="/speech-to-text-guide/stop.mobile.webp" data-dark-src="/speech-to-text-guide/stop.mobile.dark.webp" alt="Идёт запись. По обе стороны таймера видна звуковая волна, внизу — красная кнопка «Остановить запись»." width="716" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/ru/stop.webp" data-light-src="/speech-to-text-guide/ru/stop.webp" data-dark-src="/speech-to-text-guide/ru/stop.dark.webp" alt="Идёт запись. По обе стороны таймера видна звуковая волна, внизу — красная кнопка «Остановить запись»." width="1480" height="510" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/ru/stop.mobile.webp" data-light-src="/speech-to-text-guide/ru/stop.mobile.webp" data-dark-src="/speech-to-text-guide/ru/stop.mobile.dark.webp" alt="Идёт запись. По обе стороны таймера видна звуковая волна, внизу — красная кнопка «Остановить запись»." width="716" height="500" loading="lazy" decoding="async" />
      <figcaption>Во время записи синие полоски двигаются в такт голосу</figcaption>
    </figure>
 
 3. Нажмите на треугольник, чтобы послушать запись. Забыли сказать про пятницу? Нажмите «Записать заново» и запишите ответ заново. Если всё на месте, нажмите «Расшифровать». Только теперь запись отправится на расшифровку.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/review.webp" data-light-src="/speech-to-text-guide/review.webp" data-dark-src="/speech-to-text-guide/review.dark.webp" alt="Плеер и две кнопки под ним. Слева «Записать заново», справа «Расшифровать»." width="1480" height="508" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/review.mobile.webp" data-light-src="/speech-to-text-guide/review.mobile.webp" data-dark-src="/speech-to-text-guide/review.mobile.dark.webp" alt="Плеер и две кнопки под ним. Слева «Записать заново», справа «Расшифровать»." width="716" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/ru/review.webp" data-light-src="/speech-to-text-guide/ru/review.webp" data-dark-src="/speech-to-text-guide/ru/review.dark.webp" alt="Плеер и две кнопки под ним. Слева «Записать заново», справа «Расшифровать»." width="1480" height="508" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/ru/review.mobile.webp" data-light-src="/speech-to-text-guide/ru/review.mobile.webp" data-dark-src="/speech-to-text-guide/ru/review.mobile.dark.webp" alt="Плеер и две кнопки под ним. Слева «Записать заново», справа «Расшифровать»." width="716" height="470" loading="lazy" decoding="async" />
      <figcaption>Здесь можно переслушать, перезаписать или расшифровать ответ</figcaption>
    </figure>
 

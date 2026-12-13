@@ -14,21 +14,21 @@ Learn English With TV Seriesの[トム・ホランドについての英語レッ
 
 <figure class="video-guide-shot">
   <img src="/youtube-video-transcript-guide/lesson.webp" width="1880" height="1254" alt="トム・ホランドのレッスンを5:35で一時停止したYouTubeプレーヤー。動画の下に共有の矢印があります。" loading="lazy" decoding="async" />
-  <figcaption>画面が狭い場合は、低評価ボタンの隣にある曲がった矢印を探してください。</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → 共有</span><br />画面が狭い場合は、低評価ボタンの隣にある曲がった矢印を探してください。</figcaption>
 </figure>
 
 「開始位置 5:35」にチェックを入れて「コピー」をクリックします。レッスンの全文を読みたいだけなら、チェックは不要です。
 
 <figure class="video-guide-shot">
   <img src="/youtube-video-transcript-guide/copy.webp" width="940" height="370" alt="YouTubeの共有画面。「開始位置 5:35」にチェックが入り、リンクの隣に「コピー」があります。" loading="lazy" decoding="async" />
-  <figcaption>開始時刻は検索の起点になります。文字起こしは動画の冒頭から取得できます。</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Start at 5:35</span> → 開始位置 5:35</span> <span class="control-translation"><span lang="en">Copy</span> → コピー</span><br />開始時刻は検索の起点になります。文字起こしは動画の冒頭から取得できます。</figcaption>
 </figure>
 
 このタブに戻り、「YouTube動画のリンク」欄にリンクを貼り付けます。WindowsならCtrl + V、MacならCommand + Vを押します。続いて「文字起こし」をクリックします。
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/link.webp" data-light-src="/youtube-video-transcript-guide/link.webp" data-dark-src="/youtube-video-transcript-guide/link.dark.webp" alt="短いyoutu.beのリンクも、ブラウザのアドレスバーのURLと同じように使えます。" width="1480" height="618" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/link.mobile.webp" data-light-src="/youtube-video-transcript-guide/link.mobile.webp" data-dark-src="/youtube-video-transcript-guide/link.mobile.dark.webp" alt="短いyoutu.beのリンクも、ブラウザのアドレスバーのURLと同じように使えます。" width="716" height="666" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/ja/link.webp" data-light-src="/youtube-video-transcript-guide/ja/link.webp" data-dark-src="/youtube-video-transcript-guide/ja/link.dark.webp" alt="短いyoutu.beのリンクも、ブラウザのアドレスバーのURLと同じように使えます。" width="1480" height="616" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/ja/link.mobile.webp" data-light-src="/youtube-video-transcript-guide/ja/link.mobile.webp" data-dark-src="/youtube-video-transcript-guide/ja/link.mobile.dark.webp" alt="短いyoutu.beのリンクも、ブラウザのアドレスバーのURLと同じように使えます。" width="716" height="664" loading="lazy" decoding="async" />
   <figcaption>短いyoutu.beのリンクも、ブラウザのアドレスバーのURLと同じように使えます。</figcaption>
 </figure>
 
@@ -39,8 +39,8 @@ Learn English With TV Seriesの[トム・ホランドについての英語レッ
 5:37で「I’m taking a break from social media.」と聞こえます。探していたのは「from」でした。
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/result.webp" data-light-src="/youtube-video-transcript-guide/result.webp" data-dark-src="/youtube-video-transcript-guide/result.dark.webp" alt="「再生位置 5:37」を押すとYouTubeでレッスンが開きます。このページでは引き続き全文を読めます。" width="1348" height="1264" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/result.mobile.webp" data-light-src="/youtube-video-transcript-guide/result.mobile.webp" data-dark-src="/youtube-video-transcript-guide/result.mobile.dark.webp" alt="「再生位置 5:37」を押すとYouTubeでレッスンが開きます。このページでは引き続き全文を読めます。" width="648" height="1408" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/ja/result.webp" data-light-src="/youtube-video-transcript-guide/ja/result.webp" data-dark-src="/youtube-video-transcript-guide/ja/result.dark.webp" alt="「再生位置 5:37」を押すとYouTubeでレッスンが開きます。このページでは引き続き全文を読めます。" width="1348" height="942" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/ja/result.mobile.webp" data-light-src="/youtube-video-transcript-guide/ja/result.mobile.webp" data-dark-src="/youtube-video-transcript-guide/ja/result.mobile.dark.webp" alt="「再生位置 5:37」を押すとYouTubeでレッスンが開きます。このページでは引き続き全文を読めます。" width="648" height="1086" loading="lazy" decoding="async" />
   <figcaption>「再生位置 5:37」を押すとYouTubeでレッスンが開きます。このページでは引き続き全文を読めます。</figcaption>
 </figure>
 
@@ -61,8 +61,8 @@ YouTubeで動画の説明を開きます。「文字起こしを表示」があ�
 はい。「動画ファイル」を選択して、録画を枠内にドロップします。こちらは短い英語レッスンをMP4で保存した例です。
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/file.webp" data-light-src="/youtube-video-transcript-guide/file.webp" data-dark-src="/youtube-video-transcript-guide/file.dark.webp" alt="「文字起こし」をクリックしてenglish-lesson.mp4の音声を文字にします。" width="1480" height="482" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/file.mobile.webp" data-light-src="/youtube-video-transcript-guide/file.mobile.webp" data-dark-src="/youtube-video-transcript-guide/file.mobile.dark.webp" alt="「文字起こし」をクリックしてenglish-lesson.mp4の音声を文字にします。" width="716" height="530" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/ja/file.webp" data-light-src="/youtube-video-transcript-guide/ja/file.webp" data-dark-src="/youtube-video-transcript-guide/ja/file.dark.webp" alt="「文字起こし」をクリックしてenglish-lesson.mp4の音声を文字にします。" width="1480" height="478" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/ja/file.mobile.webp" data-light-src="/youtube-video-transcript-guide/ja/file.mobile.webp" data-dark-src="/youtube-video-transcript-guide/ja/file.mobile.dark.webp" alt="「文字起こし」をクリックしてenglish-lesson.mp4の音声を文字にします。" width="716" height="528" loading="lazy" decoding="async" />
   <figcaption>「文字起こし」をクリックしてenglish-lesson.mp4の音声を文字にします。</figcaption>
 </figure>
 

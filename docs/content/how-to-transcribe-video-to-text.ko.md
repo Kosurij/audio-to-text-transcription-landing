@@ -7,22 +7,22 @@
 1. **동영상 파일**을 선택하세요. **동영상 선택**을 클릭하거나 파일을 업로드 영역으로 드래그하세요.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/choose-video.webp" data-light-src="/video-to-text-guide/choose-video.webp" data-dark-src="/video-to-text-guide/choose-video.dark.webp" alt="1. 동영상을 놓으세요. 예시 MP4 파일을 강조 표시된 업로드 영역으로 드래그하는 모습입니다." width="1400" height="478" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/choose-video.mobile.webp" data-light-src="/video-to-text-guide/choose-video.mobile.webp" data-dark-src="/video-to-text-guide/choose-video.mobile.dark.webp" alt="1. 동영상을 놓으세요. 예시 MP4 파일을 강조 표시된 업로드 영역으로 드래그하는 모습입니다." width="636" height="374" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/ko/choose-video.webp" data-light-src="/video-to-text-guide/ko/choose-video.webp" data-dark-src="/video-to-text-guide/ko/choose-video.dark.webp" alt="1. 동영상을 놓으세요. 예시 MP4 파일을 강조 표시된 업로드 영역으로 드래그하는 모습입니다." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/ko/choose-video.mobile.webp" data-light-src="/video-to-text-guide/ko/choose-video.mobile.webp" data-dark-src="/video-to-text-guide/ko/choose-video.mobile.dark.webp" alt="1. 동영상을 놓으세요. 예시 MP4 파일을 강조 표시된 업로드 영역으로 드래그하는 모습입니다." width="716" height="664" loading="lazy" decoding="async" />
    </figure>
 
 2. **텍스트로 변환**을 클릭하세요.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/click-transcribe.webp" data-light-src="/video-to-text-guide/click-transcribe.webp" data-dark-src="/video-to-text-guide/click-transcribe.dark.webp" alt="2. 텍스트로 변환하세요. 강조 표시된 ‘텍스트로 변환’ 버튼 위에 선택한 MP4 파일이 보입니다." width="1400" height="478" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/click-transcribe.mobile.webp" data-light-src="/video-to-text-guide/click-transcribe.mobile.webp" data-dark-src="/video-to-text-guide/click-transcribe.mobile.dark.webp" alt="2. 텍스트로 변환하세요. 강조 표시된 ‘텍스트로 변환’ 버튼 위에 선택한 MP4 파일이 보입니다." width="636" height="308" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/ko/click-transcribe.webp" data-light-src="/video-to-text-guide/ko/click-transcribe.webp" data-dark-src="/video-to-text-guide/ko/click-transcribe.dark.webp" alt="2. 텍스트로 변환하세요. 강조 표시된 ‘텍스트로 변환’ 버튼 위에 선택한 MP4 파일이 보입니다." width="1480" height="480" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/ko/click-transcribe.mobile.webp" data-light-src="/video-to-text-guide/ko/click-transcribe.mobile.webp" data-dark-src="/video-to-text-guide/ko/click-transcribe.mobile.dark.webp" alt="2. 텍스트로 변환하세요. 강조 표시된 ‘텍스트로 변환’ 버튼 위에 선택한 MP4 파일이 보입니다." width="716" height="528" loading="lazy" decoding="async" />
    </figure>
 
 3. 변환이 끝나면 **텍스트 복사**를 클릭해 필요한 곳에 붙여넣으세요.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/copy-transcript.webp" data-light-src="/video-to-text-guide/copy-transcript.webp" data-dark-src="/video-to-text-guide/copy-transcript.dark.webp" alt="3. 텍스트를 복사하세요. 회의 내용을 옮긴 텍스트 위에 ‘텍스트 복사’ 버튼이 강조 표시되어 있습니다." width="1400" height="374" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/copy-transcript.mobile.webp" data-light-src="/video-to-text-guide/copy-transcript.mobile.webp" data-dark-src="/video-to-text-guide/copy-transcript.mobile.dark.webp" alt="3. 텍스트를 복사하세요. 회의 내용을 옮긴 텍스트 위에 ‘텍스트 복사’ 버튼이 강조 표시되어 있습니다." width="636" height="258" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/ko/copy-transcript.webp" data-light-src="/video-to-text-guide/ko/copy-transcript.webp" data-dark-src="/video-to-text-guide/ko/copy-transcript.dark.webp" alt="3. 텍스트를 복사하세요. 회의 내용을 옮긴 텍스트 위에 ‘텍스트 복사’ 버튼이 강조 표시되어 있습니다." width="1480" height="340" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/ko/copy-transcript.mobile.webp" data-light-src="/video-to-text-guide/ko/copy-transcript.mobile.webp" data-dark-src="/video-to-text-guide/ko/copy-transcript.mobile.dark.webp" alt="3. 텍스트를 복사하세요. 회의 내용을 옮긴 텍스트 위에 ‘텍스트 복사’ 버튼이 강조 표시되어 있습니다." width="716" height="452" loading="lazy" decoding="async" />
    </figure>
 
 ## 어떤 동영상을 업로드할 수 있나요?
@@ -38,8 +38,8 @@ MP4, MOV, WebM, M4V 파일은 **500 MB**까지, MPEG 파일은 **100 MB**까지 
 ‘YouTube 링크’를 클릭하고 주소를 붙여넣은 뒤 ‘텍스트로 변환’을 클릭하세요. 자막을 가져올 수 있으면 여기에서 전체 텍스트를 읽을 수 있습니다. 기억나는 단어를 검색한 뒤 해당 부분부터 재생되는 링크를 복사할 수도 있습니다.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/video-to-text-guide/youtube-link.webp" data-light-src="/video-to-text-guide/youtube-link.webp" data-dark-src="/video-to-text-guide/youtube-link.dark.webp" alt="YouTube 링크를 붙여넣으면 동영상 전체를 재생하지 않아도 인용할 부분을 찾을 수 있습니다." width="1480" height="618" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/video-to-text-guide/youtube-link.mobile.webp" data-light-src="/video-to-text-guide/youtube-link.mobile.webp" data-dark-src="/video-to-text-guide/youtube-link.mobile.dark.webp" alt="YouTube 링크를 붙여넣으면 동영상 전체를 재생하지 않아도 인용할 부분을 찾을 수 있습니다." width="716" height="666" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/video-to-text-guide/ko/youtube-link.webp" data-light-src="/video-to-text-guide/ko/youtube-link.webp" data-dark-src="/video-to-text-guide/ko/youtube-link.dark.webp" alt="YouTube 링크를 붙여넣으면 동영상 전체를 재생하지 않아도 인용할 부분을 찾을 수 있습니다." width="1480" height="616" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/video-to-text-guide/ko/youtube-link.mobile.webp" data-light-src="/video-to-text-guide/ko/youtube-link.mobile.webp" data-dark-src="/video-to-text-guide/ko/youtube-link.mobile.dark.webp" alt="YouTube 링크를 붙여넣으면 동영상 전체를 재생하지 않아도 인용할 부분을 찾을 수 있습니다." width="716" height="664" loading="lazy" decoding="async" />
   <figcaption>YouTube 링크를 붙여넣으면 동영상 전체를 재생하지 않아도 인용할 부분을 찾을 수 있습니다.</figcaption>
 </figure>
 

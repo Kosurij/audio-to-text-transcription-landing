@@ -55,6 +55,41 @@ for (const lang of localized) {
   const root = '/' + lang + '/';
   const tag = tags[lang];
 
+  test(`${tag} uses its own guide screenshots, social cards and extension illustrations`, async () => {
+    const copy = await settings(lang, 'copy');
+    const home = await page(root);
+    for (const text of Object.values(copy.sample)) {
+      assert.ok(home.includes(text.replaceAll('&', '&amp;')), text);
+    }
+    const welcome = await page(root + 'welcome/');
+    assert.ok(welcome.includes(copy.welcome.pinButton));
+    assert.ok(!welcome.includes('how_to_pin.gif'));
+    const images = new Set();
+    const cards = new Set();
+    for (const path of localPages) {
+      const html = await page(path);
+      const slug = path.match(/\/tools\/([^/]+)\/$/)?.[1];
+      const card = `social/${lang}/og-${slug ?? 'image-neutral'}.jpg`;
+      assert.ok(html.includes(`<meta property="og:image" content="${origin}/${card}">`), path);
+      assert.ok(html.includes(`<meta name="twitter:image" content="${origin}/${card}">`), path);
+      cards.add(card);
+      const entry = sitemap.split(`<loc>${origin}${path}</loc>`)[1].split('</url>')[0];
+      for (const [img] of html.matchAll(/<img [^>]+data-light-src="\/[^"]+-guide\/[^"]+"[^>]*>/g)) {
+        const src = img.match(/ data-light-src="([^"]+)"/)[1];
+        if (src.startsWith('/transcription-guide/')) continue;
+        assert.ok(src.includes(`-guide/${lang}/`), src);
+        assert.ok(img.includes(` src="${src}"`), src);
+        const dark = src.replace(/\.webp$/, '.dark.webp');
+        assert.ok(img.includes(`data-dark-src="${dark}"`), src);
+        images.add(src).add(dark);
+        if (!src.includes('.mobile.')) assert.ok(entry.includes(`<image:loc>${origin}${src}</image:loc>`), src);
+      }
+    }
+    assert.equal(images.size, 114);
+    assert.equal(cards.size, 9);
+    for (const file of cards) await access(new URL(file, dist));
+  });
+
   test(`${tag} headings and structured data describe the localized page`, async () => {
     const ui = await settings(lang, 'ui');
     for (const path of localPages) {

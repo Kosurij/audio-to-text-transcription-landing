@@ -14,21 +14,21 @@ Abre <a href="https://www.tiktok.com/@bbclearningenglish/video/77102012688027190
 
 <figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
   <img src="/tiktok-transcript-guide/lesson.webp" width="1536" height="1556" alt="George, de BBC Learning English, junto a un autobús rojo, con la flecha de Compartir a la derecha." loading="lazy" decoding="async" />
-  <figcaption>Busca la flecha de Compartir justo debajo del marcador, a la derecha.</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → Compartir</span><br />Busca la flecha de Compartir justo debajo del marcador, a la derecha.</figcaption>
 </figure>
 
 Pulsa Copiar en el menú Compartir en. Si tienes la clase abierta en un navegador, también puedes copiar la dirección directamente de la barra de direcciones.
 
 <figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
   <img src="/tiktok-transcript-guide/copy.webp" width="1016" height="416" alt="Pulsa el icono azul de la cadena con la etiqueta Copiar. En el móvil, busca Copiar enlace." loading="lazy" decoding="async" />
-  <figcaption>Pulsa el icono azul de la cadena con la etiqueta Copiar. En el móvil, busca Copiar enlace.</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Copy</span> → Copiar</span><br />Pulsa el icono azul de la cadena con la etiqueta Copiar. En el móvil, busca Copiar enlace.</figcaption>
 </figure>
 
 Pega el enlace en el cuadro de arriba y pulsa Transcribir. Puedes dejar el vídeo en pausa.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/link.webp" data-dark-src="/tiktok-transcript-guide/link.dark.webp" src="/tiktok-transcript-guide/link.webp" width="1480" height="618" alt="El enlace va en el campo Enlace al vídeo de TikTok." loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/link.mobile.dark.webp" src="/tiktok-transcript-guide/link.mobile.webp" width="716" height="666" alt="El enlace va en el campo Enlace al vídeo de TikTok." loading="lazy" decoding="async" />
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/es/link.webp" data-dark-src="/tiktok-transcript-guide/es/link.dark.webp" src="/tiktok-transcript-guide/es/link.webp" width="1480" height="616" alt="El enlace va en el campo Enlace al vídeo de TikTok." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/es/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/es/link.mobile.dark.webp" src="/tiktok-transcript-guide/es/link.mobile.webp" width="716" height="664" alt="El enlace va en el campo Enlace al vídeo de TikTok." loading="lazy" decoding="async" />
   <figcaption>El enlace va en el campo Enlace al vídeo de TikTok.</figcaption>
 </figure>
 
@@ -37,8 +37,8 @@ Pega el enlace en el cuadro de arriba y pulsa Transcribir. Puedes dejar el víde
 Escribe «work» en Buscar una frase. Lo más evidente sería buscar «get», pero así te perderías el segundo ejemplo. Ahí George dice «got».
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/result.webp" data-dark-src="/tiktok-transcript-guide/result.dark.webp" src="/tiktok-transcript-guide/result.webp" width="1348" height="440" alt="«1 de 2» indica que estás en la primera coincidencia. El resto de la clase sigue aquí." loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/result.mobile.webp" data-dark-src="/tiktok-transcript-guide/result.mobile.dark.webp" src="/tiktok-transcript-guide/result.mobile.webp" width="648" height="648" alt="«1 de 2» indica que estás en la primera coincidencia. El resto de la clase sigue aquí." loading="lazy" decoding="async" />
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/es/result.webp" data-dark-src="/tiktok-transcript-guide/es/result.dark.webp" src="/tiktok-transcript-guide/es/result.webp" width="1348" height="438" alt="«1 de 2» indica que estás en la primera coincidencia. El resto de la clase sigue aquí." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/es/result.mobile.webp" data-dark-src="/tiktok-transcript-guide/es/result.mobile.dark.webp" src="/tiktok-transcript-guide/es/result.mobile.webp" width="648" height="644" alt="«1 de 2» indica que estás en la primera coincidencia. El resto de la clase sigue aquí." loading="lazy" decoding="async" />
   <figcaption>«1 de 2» indica que estás en la primera coincidencia. El resto de la clase sigue aquí.</figcaption>
 </figure>
 
@@ -59,8 +59,8 @@ Primero comprueba que el enlace abra el vídeo que querías compartir. Si te lle
 Si tienes la grabación original en el móvil o el ordenador, selecciona Archivo de vídeo y pulsa Elegir vídeo. Aquí tienes una breve clase de inglés guardada como MP4.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/file.webp" data-dark-src="/tiktok-transcript-guide/file.dark.webp" src="/tiktok-transcript-guide/file.webp" width="1480" height="482" alt="Pulsa Transcribir para pasar a texto lo que se dice en english-lesson.mp4." loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/file.mobile.webp" data-dark-src="/tiktok-transcript-guide/file.mobile.dark.webp" src="/tiktok-transcript-guide/file.mobile.webp" width="716" height="530" alt="Pulsa Transcribir para pasar a texto lo que se dice en english-lesson.mp4." loading="lazy" decoding="async" />
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/es/file.webp" data-dark-src="/tiktok-transcript-guide/es/file.dark.webp" src="/tiktok-transcript-guide/es/file.webp" width="1480" height="480" alt="Pulsa Transcribir para pasar a texto lo que se dice en english-lesson.mp4." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/es/file.mobile.webp" data-dark-src="/tiktok-transcript-guide/es/file.mobile.dark.webp" src="/tiktok-transcript-guide/es/file.mobile.webp" width="716" height="528" alt="Pulsa Transcribir para pasar a texto lo que se dice en english-lesson.mp4." loading="lazy" decoding="async" />
   <figcaption>Pulsa Transcribir para pasar a texto lo que se dice en english-lesson.mp4.</figcaption>
 </figure>
 

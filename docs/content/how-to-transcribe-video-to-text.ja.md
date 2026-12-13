@@ -7,22 +7,22 @@
 1. **動画ファイル** を選びます。**動画を選択** をクリックするか、ファイルをアップロード欄にドラッグします。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/choose-video.webp" data-light-src="/video-to-text-guide/choose-video.webp" data-dark-src="/video-to-text-guide/choose-video.dark.webp" alt="1. 動画をドロップします。サンプルのMP4ファイルを、強調表示されたアップロード欄にドラッグしているところです。" width="1400" height="478" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/choose-video.mobile.webp" data-light-src="/video-to-text-guide/choose-video.mobile.webp" data-dark-src="/video-to-text-guide/choose-video.mobile.dark.webp" alt="1. 動画をドロップします。サンプルのMP4ファイルを、強調表示されたアップロード欄にドラッグしているところです。" width="636" height="374" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/ja/choose-video.webp" data-light-src="/video-to-text-guide/ja/choose-video.webp" data-dark-src="/video-to-text-guide/ja/choose-video.dark.webp" alt="1. 動画をドロップします。サンプルのMP4ファイルを、強調表示されたアップロード欄にドラッグしているところです。" width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/ja/choose-video.mobile.webp" data-light-src="/video-to-text-guide/ja/choose-video.mobile.webp" data-dark-src="/video-to-text-guide/ja/choose-video.mobile.dark.webp" alt="1. 動画をドロップします。サンプルのMP4ファイルを、強調表示されたアップロード欄にドラッグしているところです。" width="716" height="664" loading="lazy" decoding="async" />
    </figure>
 
 2. **文字起こし** をクリックします。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/click-transcribe.webp" data-light-src="/video-to-text-guide/click-transcribe.webp" data-dark-src="/video-to-text-guide/click-transcribe.dark.webp" alt="2. 文字起こしを開始します。選択したMP4ファイルの下に「文字起こし」ボタンが強調表示されています。" width="1400" height="478" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/click-transcribe.mobile.webp" data-light-src="/video-to-text-guide/click-transcribe.mobile.webp" data-dark-src="/video-to-text-guide/click-transcribe.mobile.dark.webp" alt="2. 文字起こしを開始します。選択したMP4ファイルの下に「文字起こし」ボタンが強調表示されています。" width="636" height="308" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/ja/click-transcribe.webp" data-light-src="/video-to-text-guide/ja/click-transcribe.webp" data-dark-src="/video-to-text-guide/ja/click-transcribe.dark.webp" alt="2. 文字起こしを開始します。選択したMP4ファイルの下に「文字起こし」ボタンが強調表示されています。" width="1480" height="480" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/ja/click-transcribe.mobile.webp" data-light-src="/video-to-text-guide/ja/click-transcribe.mobile.webp" data-dark-src="/video-to-text-guide/ja/click-transcribe.mobile.dark.webp" alt="2. 文字起こしを開始します。選択したMP4ファイルの下に「文字起こし」ボタンが強調表示されています。" width="716" height="528" loading="lazy" decoding="async" />
    </figure>
 
 3. 文字起こしが完了したら、**テキストをコピー** をクリックして、必要な場所に貼り付けます。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/copy-transcript.webp" data-light-src="/video-to-text-guide/copy-transcript.webp" data-dark-src="/video-to-text-guide/copy-transcript.dark.webp" alt="3. テキストをコピーします。会議の文字起こし例の上に「テキストをコピー」ボタンが強調表示されています。" width="1400" height="374" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/copy-transcript.mobile.webp" data-light-src="/video-to-text-guide/copy-transcript.mobile.webp" data-dark-src="/video-to-text-guide/copy-transcript.mobile.dark.webp" alt="3. テキストをコピーします。会議の文字起こし例の上に「テキストをコピー」ボタンが強調表示されています。" width="636" height="258" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/ja/copy-transcript.webp" data-light-src="/video-to-text-guide/ja/copy-transcript.webp" data-dark-src="/video-to-text-guide/ja/copy-transcript.dark.webp" alt="3. テキストをコピーします。会議の文字起こし例の上に「テキストをコピー」ボタンが強調表示されています。" width="1480" height="396" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/ja/copy-transcript.mobile.webp" data-light-src="/video-to-text-guide/ja/copy-transcript.mobile.webp" data-dark-src="/video-to-text-guide/ja/copy-transcript.mobile.dark.webp" alt="3. テキストをコピーします。会議の文字起こし例の上に「テキストをコピー」ボタンが強調表示されています。" width="716" height="508" loading="lazy" decoding="async" />
    </figure>
 
 ## アップロードできる動画は？
@@ -38,8 +38,8 @@ MP4、MOV、WebM、M4Vは **500 MB** まで、MPEGは **100 MB** までアップ
 「YouTubeリンク」をクリックしてURLを貼り付け、「文字起こし」をクリックします。文字起こしを取得できる場合は、ここに全文が表示されます。覚えている言葉で検索して、その言葉が出てくる時点へのリンクをコピーできます。
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/video-to-text-guide/youtube-link.webp" data-light-src="/video-to-text-guide/youtube-link.webp" data-dark-src="/video-to-text-guide/youtube-link.dark.webp" alt="YouTubeのリンクを貼り付けると、動画を最初から最後まで再生せずに、引用したい発言を探せます。" width="1480" height="618" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/video-to-text-guide/youtube-link.mobile.webp" data-light-src="/video-to-text-guide/youtube-link.mobile.webp" data-dark-src="/video-to-text-guide/youtube-link.mobile.dark.webp" alt="YouTubeのリンクを貼り付けると、動画を最初から最後まで再生せずに、引用したい発言を探せます。" width="716" height="666" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/video-to-text-guide/ja/youtube-link.webp" data-light-src="/video-to-text-guide/ja/youtube-link.webp" data-dark-src="/video-to-text-guide/ja/youtube-link.dark.webp" alt="YouTubeのリンクを貼り付けると、動画を最初から最後まで再生せずに、引用したい発言を探せます。" width="1480" height="616" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/video-to-text-guide/ja/youtube-link.mobile.webp" data-light-src="/video-to-text-guide/ja/youtube-link.mobile.webp" data-dark-src="/video-to-text-guide/ja/youtube-link.mobile.dark.webp" alt="YouTubeのリンクを貼り付けると、動画を最初から最後まで再生せずに、引用したい発言を探せます。" width="716" height="664" loading="lazy" decoding="async" />
   <figcaption>YouTubeのリンクを貼り付けると、動画を最初から最後まで再生せずに、引用したい発言を探せます。</figcaption>
 </figure>
 

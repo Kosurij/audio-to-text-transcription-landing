@@ -14,21 +14,21 @@
 
 <figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
   <img src="/tiktok-transcript-guide/lesson.webp" width="1536" height="1556" alt="Джордж из BBC Learning English рядом с красным автобусом. Справа видна стрелка «Поделиться»." loading="lazy" decoding="async" />
-  <figcaption>Стрелка «Поделиться» находится справа, под значком закладки.</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → Поделиться</span><br />Стрелка «Поделиться» находится справа, под значком закладки.</figcaption>
 </figure>
 
-Нажмите Copy в меню Share to. На компьютере можно просто скопировать адрес из строки браузера.
+В меню «Поделиться» нажмите «Копировать». На компьютере можно просто скопировать адрес из строки браузера.
 
 <figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
-  <img src="/tiktok-transcript-guide/copy.webp" width="1016" height="416" alt="Нажмите на синюю кнопку с цепочкой и подписью Copy. На телефоне выберите «Скопировать ссылку»." loading="lazy" decoding="async" />
-  <figcaption>Нажмите на синюю кнопку с цепочкой и подписью Copy. На телефоне выберите «Скопировать ссылку».</figcaption>
+  <img src="/tiktok-transcript-guide/copy.webp" width="1016" height="416" alt="Нажмите на синюю кнопку с цепочкой и подписью «Копировать» (Copy). На телефоне выберите «Скопировать ссылку»." loading="lazy" decoding="async" />
+  <figcaption><span class="control-translation"><span lang="en">Copy</span> → Копировать</span><br />Нажмите на синюю кнопку с цепочкой и подписью Copy. На телефоне выберите «Скопировать ссылку».</figcaption>
 </figure>
 
 Вставьте ссылку в поле выше и нажмите «Расшифровать». Видео можно оставить на паузе.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/link.webp" data-dark-src="/tiktok-transcript-guide/link.dark.webp" src="/tiktok-transcript-guide/link.webp" width="1480" height="618" alt="Вставьте адрес урока в поле «Ссылка на видео TikTok»." loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/link.mobile.dark.webp" src="/tiktok-transcript-guide/link.mobile.webp" width="716" height="666" alt="Вставьте адрес урока в поле «Ссылка на видео TikTok»." loading="lazy" decoding="async" />
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/ru/link.webp" data-dark-src="/tiktok-transcript-guide/ru/link.dark.webp" src="/tiktok-transcript-guide/ru/link.webp" width="1480" height="616" alt="Вставьте адрес урока в поле «Ссылка на видео TikTok»." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/ru/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/ru/link.mobile.dark.webp" src="/tiktok-transcript-guide/ru/link.mobile.webp" width="716" height="664" alt="Вставьте адрес урока в поле «Ссылка на видео TikTok»." loading="lazy" decoding="async" />
   <figcaption>Вставьте адрес урока в поле «Ссылка на видео TikTok».</figcaption>
 </figure>
 
@@ -37,9 +37,9 @@
 Введите в поле «Найти фразу» слово work. Первым делом хочется поискать get, ведь именно ему посвящён урок. Но тогда вы пропустите второй пример. Там Джордж говорит got.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/result.webp" data-dark-src="/tiktok-transcript-guide/result.dark.webp" src="/tiktok-transcript-guide/result.webp" width="1348" height="440" alt="«1 of 2» означает, что выделено первое из двух совпадений. Весь урок остаётся на экране." loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/result.mobile.webp" data-dark-src="/tiktok-transcript-guide/result.mobile.dark.webp" src="/tiktok-transcript-guide/result.mobile.webp" width="648" height="648" alt="«1 of 2» означает, что выделено первое из двух совпадений. Весь урок остаётся на экране." loading="lazy" decoding="async" />
-  <figcaption>«1 of 2» означает, что выделено первое из двух совпадений. Весь урок остаётся на экране.</figcaption>
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/ru/result.webp" data-dark-src="/tiktok-transcript-guide/ru/result.dark.webp" src="/tiktok-transcript-guide/ru/result.webp" width="1348" height="438" alt="«1 из 2» означает, что выделено первое из двух совпадений. Весь урок остаётся на экране." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/ru/result.mobile.webp" data-dark-src="/tiktok-transcript-guide/ru/result.mobile.dark.webp" src="/tiktok-transcript-guide/ru/result.mobile.webp" width="648" height="742" alt="«1 из 2» означает, что выделено первое из двух совпадений. Весь урок остаётся на экране." loading="lazy" decoding="async" />
+  <figcaption>«1 из 2» означает, что выделено первое из двух совпадений. Весь урок остаётся на экране.</figcaption>
 </figure>
 
 Первое совпадение — «I get the bus to work». Джордж ездит на работу на автобусе. Нажмите стрелку вниз. Теперь он говорит «I’ve just got to work». То есть он только что добрался до работы.
@@ -59,8 +59,8 @@
 Если у вас есть исходная запись, выберите «Видеофайл» и нажмите «Выбрать видео». Для примера возьмём короткий урок английского в формате MP4.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/file.webp" data-dark-src="/tiktok-transcript-guide/file.dark.webp" src="/tiktok-transcript-guide/file.webp" width="1480" height="482" alt="Нажмите «Расшифровать», чтобы расшифровать речь из файла english-lesson.mp4." loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/file.mobile.webp" data-dark-src="/tiktok-transcript-guide/file.mobile.dark.webp" src="/tiktok-transcript-guide/file.mobile.webp" width="716" height="530" alt="Нажмите «Расшифровать», чтобы расшифровать речь из файла english-lesson.mp4." loading="lazy" decoding="async" />
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/ru/file.webp" data-dark-src="/tiktok-transcript-guide/ru/file.dark.webp" src="/tiktok-transcript-guide/ru/file.webp" width="1480" height="480" alt="Нажмите «Расшифровать», чтобы расшифровать речь из файла english-lesson.mp4." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/ru/file.mobile.webp" data-dark-src="/tiktok-transcript-guide/ru/file.mobile.dark.webp" src="/tiktok-transcript-guide/ru/file.mobile.webp" width="716" height="528" alt="Нажмите «Расшифровать», чтобы расшифровать речь из файла english-lesson.mp4." loading="lazy" decoding="async" />
   <figcaption>Нажмите «Расшифровать», чтобы расшифровать речь из файла english-lesson.mp4.</figcaption>
 </figure>
 

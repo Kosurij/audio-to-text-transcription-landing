@@ -9,16 +9,16 @@ Collez le [lien du Reel](#reels) ci-dessus et cliquez sur Transcrire. Si la vid�
 1. Sélectionnez Fichier vidéo, cliquez sur Choisir une vidéo et choisissez un fichier sur votre téléphone ou votre ordinateur, par exemple un MP4 ou un MOV.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/choose.webp" data-light-src="/instagram-transcript-guide/choose.webp" data-dark-src="/instagram-transcript-guide/choose.dark.webp" alt="Utilisez Fichier vidéo si le Reel est déjà sur votre téléphone ou votre ordinateur." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/choose.mobile.webp" data-light-src="/instagram-transcript-guide/choose.mobile.webp" data-dark-src="/instagram-transcript-guide/choose.mobile.dark.webp" alt="Utilisez Fichier vidéo si le Reel est déjà sur votre téléphone ou votre ordinateur." width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/fr/choose.webp" data-light-src="/instagram-transcript-guide/fr/choose.webp" data-dark-src="/instagram-transcript-guide/fr/choose.dark.webp" alt="Utilisez Fichier vidéo si le Reel est déjà sur votre téléphone ou votre ordinateur." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/fr/choose.mobile.webp" data-light-src="/instagram-transcript-guide/fr/choose.mobile.webp" data-dark-src="/instagram-transcript-guide/fr/choose.mobile.dark.webp" alt="Utilisez Fichier vidéo si le Reel est déjà sur votre téléphone ou votre ordinateur." width="716" height="664" loading="lazy" decoding="async" />
      <figcaption>Utilisez Fichier vidéo si le Reel est déjà sur votre téléphone ou votre ordinateur.</figcaption>
    </figure>
 
 2. Cliquez sur Transcrire. Gardez la page ouverte jusqu’à ce que le texte apparaisse.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/ready.webp" data-light-src="/instagram-transcript-guide/ready.webp" data-dark-src="/instagram-transcript-guide/ready.dark.webp" alt="Notre invitation de 16 secondes est prête à être transcrite." width="1480" height="474" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/ready.mobile.webp" data-light-src="/instagram-transcript-guide/ready.mobile.webp" data-dark-src="/instagram-transcript-guide/ready.mobile.dark.webp" alt="Notre invitation de 16 secondes est prête à être transcrite." width="716" height="418" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/fr/ready.webp" data-light-src="/instagram-transcript-guide/fr/ready.webp" data-dark-src="/instagram-transcript-guide/fr/ready.dark.webp" alt="Notre invitation de 16 secondes est prête à être transcrite." width="1480" height="480" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/fr/ready.mobile.webp" data-light-src="/instagram-transcript-guide/fr/ready.mobile.webp" data-dark-src="/instagram-transcript-guide/fr/ready.mobile.dark.webp" alt="Notre invitation de 16 secondes est prête à être transcrite." width="716" height="528" loading="lazy" decoding="async" />
      <figcaption>Notre invitation de 16 secondes est prête à être transcrite.</figcaption>
    </figure>
 
@@ -31,8 +31,8 @@ Si un ami vous a envoyé l’invitation dans une discussion, copiez le lien du R
 1. Choisissez Lien Instagram ci-dessus, collez l’adresse et cliquez sur Transcrire.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/link.webp" data-light-src="/instagram-transcript-guide/link.webp" data-dark-src="/instagram-transcript-guide/link.dark.webp" alt="Collez l’adresse du Reel dans le champ du lien vidéo Instagram." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/link.mobile.webp" data-light-src="/instagram-transcript-guide/link.mobile.webp" data-dark-src="/instagram-transcript-guide/link.mobile.dark.webp" alt="Collez l’adresse du Reel dans le champ du lien vidéo Instagram." width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/fr/link.webp" data-light-src="/instagram-transcript-guide/fr/link.webp" data-dark-src="/instagram-transcript-guide/fr/link.dark.webp" alt="Collez l’adresse du Reel dans le champ du lien vidéo Instagram." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/fr/link.mobile.webp" data-light-src="/instagram-transcript-guide/fr/link.mobile.webp" data-dark-src="/instagram-transcript-guide/fr/link.mobile.dark.webp" alt="Collez l’adresse du Reel dans le champ du lien vidéo Instagram." width="716" height="664" loading="lazy" decoding="async" />
      <figcaption>Collez l’adresse du Reel dans le champ du lien vidéo Instagram.</figcaption>
    </figure>
 
@@ -64,8 +64,8 @@ Voici la traduction française de la transcription de notre invitation.
 1. Dans Rechercher dans la transcription, saisissez « Saturday » pour l’exemple en anglais. Vous retrouverez les horaires même si les nombres figurent en toutes lettres, « ten » et « six ».
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/result.webp" data-light-src="/instagram-transcript-guide/result.webp" data-dark-src="/instagram-transcript-guide/result.dark.webp" alt="« Saturday » permet de retrouver les heures d’ouverture. L’heure de la visite figure dans la phrase suivante." width="1480" height="622" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/result.mobile.webp" data-light-src="/instagram-transcript-guide/result.mobile.webp" data-dark-src="/instagram-transcript-guide/result.mobile.dark.webp" alt="« Saturday » permet de retrouver les heures d’ouverture. L’heure de la visite figure dans la phrase suivante." width="716" height="1230" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/fr/result.webp" data-light-src="/instagram-transcript-guide/fr/result.webp" data-dark-src="/instagram-transcript-guide/fr/result.dark.webp" alt="« Saturday » permet de retrouver les heures d’ouverture. L’heure de la visite figure dans la phrase suivante." width="1480" height="620" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/fr/result.mobile.webp" data-light-src="/instagram-transcript-guide/fr/result.mobile.webp" data-dark-src="/instagram-transcript-guide/fr/result.mobile.dark.webp" alt="« Saturday » permet de retrouver les heures d’ouverture. L’heure de la visite figure dans la phrase suivante." width="716" height="1228" loading="lazy" decoding="async" />
      <figcaption>« Saturday » permet de retrouver les heures d’ouverture. L’heure de la visite figure dans la phrase suivante.</figcaption>
    </figure>
 

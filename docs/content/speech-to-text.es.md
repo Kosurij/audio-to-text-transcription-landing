@@ -15,32 +15,32 @@ Imagina que Maya acaba de enviarte dos diseños de portada. Te gusta el segundo,
 1. Pulsa Iniciar grabación. Si el navegador te pide permiso para usar el micrófono, pulsa Permitir.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/start.webp" data-light-src="/speech-to-text-guide/start.webp" data-dark-src="/speech-to-text-guide/start.dark.webp" alt="Icono del micrófono y botón Iniciar grabación debajo del contador." width="1480" height="512" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/start.mobile.webp" data-light-src="/speech-to-text-guide/start.mobile.webp" data-dark-src="/speech-to-text-guide/start.mobile.dark.webp" alt="Icono del micrófono y botón Iniciar grabación debajo del contador." width="716" height="502" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/es/start.webp" data-light-src="/speech-to-text-guide/es/start.webp" data-dark-src="/speech-to-text-guide/es/start.dark.webp" alt="Icono del micrófono y botón Iniciar grabación debajo del contador." width="1480" height="510" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/es/start.mobile.webp" data-light-src="/speech-to-text-guide/es/start.mobile.webp" data-dark-src="/speech-to-text-guide/es/start.mobile.dark.webp" alt="Icono del micrófono y botón Iniciar grabación debajo del contador." width="716" height="500" loading="lazy" decoding="async" />
      <figcaption>El contador se queda en 00:00 hasta que empieza la grabación.</figcaption>
    </figure>
 
 2. Cuando veas el punto rojo y el contador se ponga en marcha, háblale a Maya como si le dejaras un mensaje de voz. Pulsa Detener grabación al terminar.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/stop.webp" data-light-src="/speech-to-text-guide/stop.webp" data-dark-src="/speech-to-text-guide/stop.dark.webp" alt="La grabadora muestra un punto rojo, el contador en marcha y el botón Detener grabación." width="1480" height="512" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/stop.mobile.webp" data-light-src="/speech-to-text-guide/stop.mobile.webp" data-dark-src="/speech-to-text-guide/stop.mobile.dark.webp" alt="La grabadora muestra un punto rojo, el contador en marcha y el botón Detener grabación." width="716" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/es/stop.webp" data-light-src="/speech-to-text-guide/es/stop.webp" data-dark-src="/speech-to-text-guide/es/stop.dark.webp" alt="La grabadora muestra un punto rojo, el contador en marcha y el botón Detener grabación." width="1480" height="510" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/es/stop.mobile.webp" data-light-src="/speech-to-text-guide/es/stop.mobile.webp" data-dark-src="/speech-to-text-guide/es/stop.mobile.dark.webp" alt="La grabadora muestra un punto rojo, el contador en marcha y el botón Detener grabación." width="716" height="500" loading="lazy" decoding="async" />
      <figcaption>Las barras azules se mueven mientras hablas.</figcaption>
    </figure>
 
 3. Pulsa el botón de reproducción para escucharte. ¿Se te ha olvidado mencionar el viernes? Puedes empezar de nuevo con Volver a grabar o escribir la fecha después. Cuando estés conforme con la grabación, pulsa Transcribir.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/review.webp" data-light-src="/speech-to-text-guide/review.webp" data-dark-src="/speech-to-text-guide/review.dark.webp" alt="Reproductor de audio con los botones Volver a grabar y Transcribir debajo." width="1480" height="508" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/review.mobile.webp" data-light-src="/speech-to-text-guide/review.mobile.webp" data-dark-src="/speech-to-text-guide/review.mobile.dark.webp" alt="Reproductor de audio con los botones Volver a grabar y Transcribir debajo." width="716" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/es/review.webp" data-light-src="/speech-to-text-guide/es/review.webp" data-dark-src="/speech-to-text-guide/es/review.dark.webp" alt="Reproductor de audio con los botones Volver a grabar y Transcribir debajo." width="1480" height="508" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/es/review.mobile.webp" data-light-src="/speech-to-text-guide/es/review.mobile.webp" data-dark-src="/speech-to-text-guide/es/review.mobile.dark.webp" alt="Reproductor de audio con los botones Volver a grabar y Transcribir debajo." width="716" height="470" loading="lazy" decoding="async" />
      <figcaption>El audio se queda en tu dispositivo hasta que pulsas Transcribir.</figcaption>
    </figure>
 
 4. Cuando aparezca la transcripción debajo del reproductor, pulsa Copiar texto.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/copy.webp" data-light-src="/speech-to-text-guide/copy.webp" data-dark-src="/speech-to-text-guide/copy.dark.webp" alt="El botón Copiar texto encima de la transcripción en la que se pide a Maya una copia en alta resolución para el viernes." width="1480" height="296" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/copy.mobile.webp" data-light-src="/speech-to-text-guide/copy.mobile.webp" data-dark-src="/speech-to-text-guide/copy.mobile.dark.webp" alt="El botón Copiar texto encima de la transcripción en la que se pide a Maya una copia en alta resolución para el viernes." width="716" height="372" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/es/copy.webp" data-light-src="/speech-to-text-guide/es/copy.webp" data-dark-src="/speech-to-text-guide/es/copy.dark.webp" alt="El botón Copiar texto encima de la transcripción en la que se pide a Maya una copia en alta resolución para el viernes." width="1480" height="296" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/es/copy.mobile.webp" data-light-src="/speech-to-text-guide/es/copy.mobile.webp" data-dark-src="/speech-to-text-guide/es/copy.mobile.dark.webp" alt="El botón Copiar texto encima de la transcripción en la que se pide a Maya una copia en alta resolución para el viernes." width="716" height="372" loading="lazy" decoding="async" />
      <figcaption>Este fue el resultado de una grabación de 11 segundos.</figcaption>
    </figure>
 

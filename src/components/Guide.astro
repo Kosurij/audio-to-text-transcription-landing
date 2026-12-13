@@ -16,7 +16,8 @@ const { Content, rawContent, getHeadings } = await getArticle(slug, locale);
 const explicit = Array.from(rawContent().matchAll(/<h2 id="([^"]+)">([^<]+)<\/h2>/g),
   ([, slug, text]) => ({ slug, text }));
 const sections = explicit.length ? explicit : (await getHeadings()).filter(({ depth }) => depth === 2);
-const image = { src: `/og-${slug}.jpg`, type: 'image/jpeg', width: 1200, height: 630, alt };
+const folder = locale === 'en' ? '' : `/social/${locale}`;
+const image = { src: `${folder}/og-${slug}.jpg`, type: 'image/jpeg', width: 1200, height: 630, alt };
 ---
 
 <TranscriptionToolLayout {mode} {title} {heading} {description} {image} {sections}>

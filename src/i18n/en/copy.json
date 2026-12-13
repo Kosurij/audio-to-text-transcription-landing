@@ -19,6 +19,14 @@
     "drop": "Drag & drop, click, or paste to attach files",
     "remove": "Remove file"
   },
+  "sample": {
+    "transcript": "Transcription",
+    "summary": "Summary",
+    "copy": "Copy text",
+    "download": "Download text",
+    "intro": "Install the Chrome extension and record your microphone or a browser tab. You can also upload a file.",
+    "reply": "You get a transcript with timestamps. Click a time to hear that part of the recording, edit the text or save it for later."
+  },
   "home": {
     "badge": "Powered by AI",
     "title": "Audio to Text",
@@ -227,6 +235,8 @@
     "unit": "MB"
   },
   "welcome": {
+    "extensions": "Extensions",
+    "pinButton": "Pin",
     "icon": "Puzzle icon",
     "click": "Click the puzzle icon",
     "toolbar": "in your browser toolbar",

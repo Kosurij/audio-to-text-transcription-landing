@@ -9,24 +9,24 @@ Nehmen wir die [Folge von Podnews Weekly Review vom 4. Dezember](https://weekly.
 1. Öffne die verlinkte Folge und kopiere die Adresse aus dem Browser. Kehre hierher zurück und füge sie unter „Podcast-Link“ ein.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/lookup.webp" data-light-src="/podcast-transcript-guide/lookup.webp" data-dark-src="/podcast-transcript-guide/lookup.dark.webp" alt="Der Link zur Podnews-Folge ist eingefügt. Klicke auf „Transkribieren“." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/lookup.mobile.dark.webp" alt="Der Link zur Podnews-Folge ist eingefügt. Klicke auf „Transkribieren“." width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/de/lookup.webp" data-light-src="/podcast-transcript-guide/de/lookup.webp" data-dark-src="/podcast-transcript-guide/de/lookup.dark.webp" alt="Der Link zur Podnews-Folge ist eingefügt. Klicke auf „Transkribieren“." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/de/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/de/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/de/lookup.mobile.dark.webp" alt="Der Link zur Podnews-Folge ist eingefügt. Klicke auf „Transkribieren“." width="716" height="686" loading="lazy" decoding="async" />
      <figcaption>Der Link zur Podnews-Folge ist eingefügt. Klicke auf „Transkribieren“.</figcaption>
    </figure>
 
 2. Klicke auf „Transkribieren“. Unter dem Titel der Folge erscheint das vollständige Transkript. Scrolle durch den Text oder klicke auf „Gesamten Text kopieren“, um das komplette Gespräch in die Zwischenablage zu übernehmen.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/episode.webp" data-light-src="/podcast-transcript-guide/episode.webp" data-dark-src="/podcast-transcript-guide/episode.dark.webp" alt="Die ersten Zeilen des Interviews mit je einer Zeitmarke." width="1480" height="1270" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/episode.mobile.webp" data-light-src="/podcast-transcript-guide/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/episode.mobile.dark.webp" alt="Die ersten Zeilen des Interviews mit je einer Zeitmarke." width="716" height="1320" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/de/episode.webp" data-light-src="/podcast-transcript-guide/de/episode.webp" data-dark-src="/podcast-transcript-guide/de/episode.dark.webp" alt="Die ersten Zeilen des Interviews mit je einer Zeitmarke." width="1480" height="1266" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/de/episode.mobile.webp" data-light-src="/podcast-transcript-guide/de/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/de/episode.mobile.dark.webp" alt="Die ersten Zeilen des Interviews mit je einer Zeitmarke." width="716" height="1316" loading="lazy" decoding="async" />
      <figcaption>Die ersten Zeilen des Interviews mit je einer Zeitmarke.</figcaption>
    </figure>
 
 3. Gib unter „Phrase suchen“ die Wörter „one plus one“ ein. Das Transkript springt zur Zeile bei 6:10. Direkt darunter steht die nächste Frage des Moderators.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/result.webp" data-light-src="/podcast-transcript-guide/result.webp" data-dark-src="/podcast-transcript-guide/result.dark.webp" alt="Eine Zeile bei 6:10 enthält „one plus one“." width="1480" height="1188" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/result.mobile.webp" data-light-src="/podcast-transcript-guide/result.mobile.webp" data-dark-src="/podcast-transcript-guide/result.mobile.dark.webp" alt="Eine Zeile bei 6:10 enthält „one plus one“." width="716" height="1188" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/de/result.webp" data-light-src="/podcast-transcript-guide/de/result.webp" data-dark-src="/podcast-transcript-guide/de/result.dark.webp" alt="Eine Zeile bei 6:10 enthält „one plus one“." width="1480" height="864" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/de/result.mobile.webp" data-light-src="/podcast-transcript-guide/de/result.mobile.webp" data-dark-src="/podcast-transcript-guide/de/result.mobile.dark.webp" alt="Eine Zeile bei 6:10 enthält „one plus one“." width="716" height="866" loading="lazy" decoding="async" />
      <figcaption>Eine Zeile bei 6:10 enthält „one plus one“.</figcaption>
    </figure>
 

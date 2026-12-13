@@ -1,4 +1,12 @@
 {
+  "sample": {
+    "transcript": "Transkript",
+    "summary": "Zusammenfassung",
+    "copy": "Text kopieren",
+    "download": "Text herunterladen",
+    "intro": "Installiere die Chrome-Erweiterung. Nimm den Ton vom Mikrofon oder aus einem Tab auf. Du kannst auch eine Datei hochladen.",
+    "reply": "Hat das Transkript auch Zeitmarken? Dann kann ich direkt zur richtigen Stelle im Gespräch springen, das Zitat prüfen und es in meine Notizen kopieren."
+  },
   "home": {
     "badge": "Spracherkennung mit KI",
     "title": "Audio",
@@ -227,6 +235,8 @@
     "https": "Öffne diese Seite über HTTPS, um das Mikrofon zu verwenden."
   },
   "welcome": {
+    "extensions": "Erweiterungen",
+    "pinButton": "Anpinnen",
     "icon": "Puzzlesymbol",
     "click": "Klicke auf das Puzzlesymbol",
     "toolbar": "in der Symbolleiste deines Browsers",

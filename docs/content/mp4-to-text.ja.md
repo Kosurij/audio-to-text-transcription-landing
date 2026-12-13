@@ -7,16 +7,16 @@
 1. このページ上部の「動画を選択」をクリックし、スマートフォンやパソコンから.mp4ファイルを選びます。リンクで受け取った場合は、先に動画をダウンロードしてください。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/choose.webp" data-light-src="/mp4-to-text-guide/choose.webp" data-dark-src="/mp4-to-text-guide/choose.dark.webp" alt="MP4をここにドラッグするか、「動画を選択」をクリックします。" width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/choose.mobile.webp" data-light-src="/mp4-to-text-guide/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/choose.mobile.dark.webp" alt="MP4をここにドラッグするか、「動画を選択」をクリックします。" width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/ja/choose.webp" data-light-src="/mp4-to-text-guide/ja/choose.webp" data-dark-src="/mp4-to-text-guide/ja/choose.dark.webp" alt="MP4をここにドラッグするか、「動画を選択」をクリックします。" width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/ja/choose.mobile.webp" data-light-src="/mp4-to-text-guide/ja/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/ja/choose.mobile.dark.webp" alt="MP4をここにドラッグするか、「動画を選択」をクリックします。" width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>MP4をここにドラッグするか、「動画を選択」をクリックします。</figcaption>
    </figure>
 
 2. レポートの画面録画を文字に起こす準備ができました。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/ready.webp" data-light-src="/mp4-to-text-guide/ready.webp" data-dark-src="/mp4-to-text-guide/ready.dark.webp" alt="「文字起こし」をクリックし、結果が表示されるまでページを開いたままにします。" width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/ready.mobile.webp" data-light-src="/mp4-to-text-guide/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/ready.mobile.dark.webp" alt="「文字起こし」をクリックし、結果が表示されるまでページを開いたままにします。" width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/ja/ready.webp" data-light-src="/mp4-to-text-guide/ja/ready.webp" data-dark-src="/mp4-to-text-guide/ja/ready.dark.webp" alt="「文字起こし」をクリックし、結果が表示されるまでページを開いたままにします。" width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/ja/ready.mobile.webp" data-light-src="/mp4-to-text-guide/ja/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/ja/ready.mobile.dark.webp" alt="「文字起こし」をクリックし、結果が表示されるまでページを開いたままにします。" width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>「文字起こし」をクリックし、結果が表示されるまでページを開いたままにします。</figcaption>
    </figure>
 
@@ -29,8 +29,8 @@
 1. 「文字起こし内を検索」に「Export」と入力します。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/result.webp" data-light-src="/mp4-to-text-guide/result.webp" data-dark-src="/mp4-to-text-guide/result.dark.webp" alt="「Export」で検索すると、Fileメニューの該当するコマンドが見つかります。" width="1480" height="464" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/result.mobile.webp" data-light-src="/mp4-to-text-guide/result.mobile.webp" data-dark-src="/mp4-to-text-guide/result.mobile.dark.webp" alt="「Export」で検索すると、Fileメニューの該当するコマンドが見つかります。" width="716" height="1174" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/ja/result.webp" data-light-src="/mp4-to-text-guide/ja/result.webp" data-dark-src="/mp4-to-text-guide/ja/result.dark.webp" alt="「Export」で検索すると、Fileメニューの該当するコマンドが見つかります。" width="1480" height="464" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/ja/result.mobile.webp" data-light-src="/mp4-to-text-guide/ja/result.mobile.webp" data-dark-src="/mp4-to-text-guide/ja/result.mobile.dark.webp" alt="「Export」で検索すると、Fileメニューの該当するコマンドが見つかります。" width="716" height="1172" loading="lazy" decoding="async" />
      <figcaption>プレーヤーにはアップロードしたMP4の一場面が表示されています。Fileメニューの「Export as PDF」が青色に、そのコマンド名を読み上げている部分が文字起こし内で黄色に強調表示されています。</figcaption>
    </figure>
 

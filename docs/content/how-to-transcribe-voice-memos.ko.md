@@ -7,24 +7,24 @@
 1. ‘녹음 선택’을 클릭하고 오디오 파일을 여세요. 업로드 영역으로 끌어다 놓아도 됩니다. 아직 메모가 녹음 앱에 있다면 아래의 iPhone, Android, Mac 사용 방법을 참고하세요.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/voice-memos-guide/choose-recording.webp" data-light-src="/voice-memos-guide/choose-recording.webp" data-dark-src="/voice-memos-guide/choose-recording.dark.webp" alt="음성 메모 업로드 영역에서 ‘녹음 선택’이 강조 표시되어 있습니다." width="1400" height="446" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/voice-memos-guide/choose-recording.mobile.webp" data-light-src="/voice-memos-guide/choose-recording.mobile.webp" data-dark-src="/voice-memos-guide/choose-recording.mobile.dark.webp" alt="음성 메모 업로드 영역에서 ‘녹음 선택’이 강조 표시되어 있습니다." width="636" height="514" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/ko/choose-recording.webp" data-light-src="/voice-memos-guide/ko/choose-recording.webp" data-dark-src="/voice-memos-guide/ko/choose-recording.dark.webp" alt="음성 메모 업로드 영역에서 ‘녹음 선택’이 강조 표시되어 있습니다." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/ko/choose-recording.mobile.webp" data-light-src="/voice-memos-guide/ko/choose-recording.mobile.webp" data-dark-src="/voice-memos-guide/ko/choose-recording.mobile.dark.webp" alt="음성 메모 업로드 영역에서 ‘녹음 선택’이 강조 표시되어 있습니다." width="716" height="400" loading="lazy" decoding="async" />
      <figcaption>여기에서 오디오 파일을 선택합니다</figcaption>
    </figure>
 
 2. ‘텍스트로 변환’을 클릭하세요. 텍스트가 나타날 때까지 페이지를 열어 두세요.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/voice-memos-guide/transcribe.webp" data-light-src="/voice-memos-guide/transcribe.webp" data-dark-src="/voice-memos-guide/transcribe.dark.webp" alt="6초짜리 녹음 Friday note.m4a 아래에 ‘텍스트로 변환’ 버튼이 강조 표시되어 있습니다." width="1400" height="446" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/voice-memos-guide/transcribe.mobile.webp" data-light-src="/voice-memos-guide/transcribe.mobile.webp" data-dark-src="/voice-memos-guide/transcribe.mobile.dark.webp" alt="6초짜리 녹음 Friday note.m4a 아래에 ‘텍스트로 변환’ 버튼이 강조 표시되어 있습니다." width="636" height="514" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/ko/transcribe.webp" data-light-src="/voice-memos-guide/ko/transcribe.webp" data-dark-src="/voice-memos-guide/ko/transcribe.dark.webp" alt="6초짜리 녹음 Friday note.m4a 아래에 ‘텍스트로 변환’ 버튼이 강조 표시되어 있습니다." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/ko/transcribe.mobile.webp" data-light-src="/voice-memos-guide/ko/transcribe.mobile.webp" data-dark-src="/voice-memos-guide/ko/transcribe.mobile.dark.webp" alt="6초짜리 녹음 Friday note.m4a 아래에 ‘텍스트로 변환’ 버튼이 강조 표시되어 있습니다." width="716" height="400" loading="lazy" decoding="async" />
      <figcaption>Friday note.m4a를 텍스트로 변환할 준비가 됐습니다</figcaption>
    </figure>
 
 3. ‘텍스트 복사’ 버튼을 클릭하세요. 이제 메모에 붙여넣거나 단체 채팅방에 보내는 등 원하는 대로 활용할 수 있습니다 :)
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/voice-memos-guide/copy-text.webp" data-light-src="/voice-memos-guide/copy-text.webp" data-dark-src="/voice-memos-guide/copy-text.dark.webp" alt="도서관에서 알렉스를 만나기로 한 일정을 담은 텍스트 위에 ‘텍스트 복사’가 강조 표시되어 있습니다." width="1400" height="360" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/voice-memos-guide/copy-text.mobile.webp" data-light-src="/voice-memos-guide/copy-text.mobile.webp" data-dark-src="/voice-memos-guide/copy-text.mobile.dark.webp" alt="도서관에서 알렉스를 만나기로 한 일정을 담은 텍스트 위에 ‘텍스트 복사’가 강조 표시되어 있습니다." width="636" height="430" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/ko/copy-text.webp" data-light-src="/voice-memos-guide/ko/copy-text.webp" data-dark-src="/voice-memos-guide/ko/copy-text.dark.webp" alt="도서관에서 알렉스를 만나기로 한 일정을 담은 텍스트 위에 ‘텍스트 복사’가 강조 표시되어 있습니다." width="1480" height="242" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/ko/copy-text.mobile.webp" data-light-src="/voice-memos-guide/ko/copy-text.mobile.webp" data-dark-src="/voice-memos-guide/ko/copy-text.mobile.dark.webp" alt="도서관에서 알렉스를 만나기로 한 일정을 담은 텍스트 위에 ‘텍스트 복사’가 강조 표시되어 있습니다." width="716" height="272" loading="lazy" decoding="async" />
      <figcaption>‘텍스트 복사’ 버튼은 변환 결과 바로 위에 있습니다</figcaption>
    </figure>
 
@@ -34,7 +34,7 @@
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/iphone-select-memo.png" width="843" height="900" loading="lazy" decoding="async" alt="‘모든 녹음’의 녹음 항목과 선택 시 나타나는 점 세 개 버튼을 화살표로 표시했습니다." />
-  <figcaption>녹음을 탭하면 점 세 개가 나타납니다</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">All Recordings</span> → 모든 녹음</span><br />녹음을 탭하면 점 세 개가 나타납니다</figcaption>
 </figure>
 
 [//]: # (Screenshot from Guiding Tech — https://www.guidingtech.com/transcribe-voice-memos-on-iphone/)
@@ -45,7 +45,7 @@
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/iphone-share.png" width="1529" height="1336" loading="lazy" decoding="async" alt="음성 메모의 더 보기 메뉴에서 ‘복사’ 아래에 있는 ‘공유’를 화살표로 표시했습니다." />
-  <figcaption>음성 메모 메뉴에서 ‘복사’ 바로 아래에 ‘공유’가 있습니다</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → 공유</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Guiding Tech — https://www.guidingtech.com/how-to-upload-voice-memos-to-google-drive/)
@@ -54,7 +54,7 @@
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/iphone-save-to-files.png" width="843" height="900" loading="lazy" decoding="async" alt="iPhone 공유 시트의 ‘파일에 저장’과 파일 앱의 ‘저장’ 버튼을 차례로 표시한 화면입니다." />
-  <figcaption>왼쪽은 ‘파일에 저장’, 오른쪽은 ‘저장’ 버튼입니다</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Save to Files</span> → 파일에 저장</span> <span class="control-translation"><span lang="en">Save</span> → 저장</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Guiding Tech — https://www.guidingtech.com/transcribe-voice-memos-on-iphone/)
@@ -67,7 +67,7 @@ Google Pixel에서는 이 페이지의 ‘녹음 선택’을 탭하세요. ‘�
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/pixel-recordings.jpg" width="1280" height="1000" loading="lazy" decoding="async" alt="Pixel 오디오 선택 화면의 ‘녹음’ 탭 아래에 M4A 파일이 표시되어 있습니다." />
-  <figcaption>‘녹음’ 탭의 M4A 파일</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Recordings</span> → 녹음</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from 9to5Google — https://9to5google.com/2026/09/29/pixel-recorder-files/)
@@ -76,7 +76,7 @@ Google Pixel에서는 이 페이지의 ‘녹음 선택’을 탭하세요. ‘�
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/pixel-recorder-access.jpg" width="1280" height="1170" loading="lazy" decoding="async" alt="Pixel 녹음기 설정에서 ‘다른 앱에서 녹음에 액세스’를 켠 상태입니다." />
-  <figcaption>녹음기 설정의 ‘다른 앱에서 녹음에 액세스’ 스위치</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Access recordings in other apps</span> → 다른 앱에서 녹음에 액세스</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from 9to5Google — https://9to5google.com/2026/09/29/pixel-recorder-files/)
@@ -87,7 +87,7 @@ Samsung Galaxy에서는 ‘음성 녹음’ 앱에서 녹음을 열고 ‘텍스
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/galaxy-transcribe.png" width="624" height="810" loading="lazy" decoding="async" alt="삼성 음성 녹음 앱의 재생 컨트롤 위에 ‘텍스트 변환’ 버튼이 강조 표시되어 있습니다." />
-  <figcaption>‘텍스트 변환’ 버튼은 재생 컨트롤 바로 위에 있습니다</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Transcribe</span> → 텍스트 변환</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Samsung — https://www.samsung.com/au/support/mobile-devices/how-to-use-transcribe-assist-on-the-galaxy-s24/)
@@ -96,7 +96,7 @@ Samsung Galaxy에서는 ‘음성 녹음’ 앱에서 녹음을 열고 ‘텍스
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/galaxy-share.jpg" width="420" height="325" loading="lazy" decoding="async" alt="삼성 음성 녹음 앱의 텍스트 변환 메뉴에서 ‘공유’가 강조 표시되어 있습니다." />
-  <figcaption>Samsung Galaxy의 텍스트 변환 메뉴에 있는 ‘공유’ 항목</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → 공유</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Samsung — https://www.samsung.com/us/support/answer/ANS10000942/)
@@ -111,7 +111,7 @@ Mac의 음성 메모 앱에서 녹음을 엽니다. 전사 버튼이 보이면 �
 
 <figure class="device-shot">
   <img class="desktop-shot" src="/voice-memos-guide/mac-drag-recording.jpg" width="610" height="392" loading="lazy" decoding="async" alt="음성 메모 사이드바에서 Mac 데스크탑으로 녹음을 드래그하는 방법을 화살표로 표시했습니다." />
-  <figcaption>음성 메모를 데스크탑으로 드래그하면 사본이 저장됩니다</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Voice Memos</span> → 음성 메모</span><br />음성 메모를 데스크탑으로 드래그하면 사본이 저장됩니다</figcaption>
 </figure>
 
 [//]: # (Screenshot from OS X Daily — https://osxdaily.com/2019/01/16/save-voice-memos-audio-file-mac/)

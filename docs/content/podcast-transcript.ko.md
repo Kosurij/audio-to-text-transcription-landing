@@ -9,24 +9,24 @@
 1. 위의 에피소드를 열고 브라우저에서 주소를 복사합니다. 여기로 돌아와 ‘팟캐스트 링크’ 아래 입력란에 붙여넣으세요.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/lookup.webp" data-light-src="/podcast-transcript-guide/lookup.webp" data-dark-src="/podcast-transcript-guide/lookup.dark.webp" alt="Podnews 에피소드 링크를 입력했습니다. ‘텍스트로 변환’을 클릭하세요." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/lookup.mobile.dark.webp" alt="Podnews 에피소드 링크를 입력했습니다. ‘텍스트로 변환’을 클릭하세요." width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/ko/lookup.webp" data-light-src="/podcast-transcript-guide/ko/lookup.webp" data-dark-src="/podcast-transcript-guide/ko/lookup.dark.webp" alt="Podnews 에피소드 링크를 입력했습니다. ‘텍스트로 변환’을 클릭하세요." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/ko/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/ko/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/ko/lookup.mobile.dark.webp" alt="Podnews 에피소드 링크를 입력했습니다. ‘텍스트로 변환’을 클릭하세요." width="716" height="664" loading="lazy" decoding="async" />
      <figcaption>Podnews 에피소드 링크를 입력했습니다. ‘텍스트로 변환’을 클릭하세요.</figcaption>
    </figure>
 
 2. ‘텍스트로 변환’을 클릭하면 에피소드 제목 아래에 전체 대본이 표시됩니다. 스크롤하며 읽거나 ‘전체 텍스트 복사’를 클릭해 대화 전체를 클립보드에 저장하세요.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/episode.webp" data-light-src="/podcast-transcript-guide/episode.webp" data-dark-src="/podcast-transcript-guide/episode.dark.webp" alt="인터뷰의 첫 몇 줄과 각 줄 옆의 타임스탬프입니다." width="1480" height="1270" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/episode.mobile.webp" data-light-src="/podcast-transcript-guide/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/episode.mobile.dark.webp" alt="인터뷰의 첫 몇 줄과 각 줄 옆의 타임스탬프입니다." width="716" height="1320" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/ko/episode.webp" data-light-src="/podcast-transcript-guide/ko/episode.webp" data-dark-src="/podcast-transcript-guide/ko/episode.dark.webp" alt="인터뷰의 첫 몇 줄과 각 줄 옆의 타임스탬프입니다." width="1480" height="1266" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/ko/episode.mobile.webp" data-light-src="/podcast-transcript-guide/ko/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/ko/episode.mobile.dark.webp" alt="인터뷰의 첫 몇 줄과 각 줄 옆의 타임스탬프입니다." width="716" height="1316" loading="lazy" decoding="async" />
      <figcaption>인터뷰의 첫 몇 줄과 각 줄 옆의 타임스탬프입니다.</figcaption>
    </figure>
 
 3. ‘문구 찾기’에 ‘one plus one’을 입력합니다. 대본이 6:10에 해당하는 줄로 이동합니다. 바로 아래에서 진행자의 다음 질문도 읽을 수 있습니다.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/result.webp" data-light-src="/podcast-transcript-guide/result.webp" data-dark-src="/podcast-transcript-guide/result.dark.webp" alt="6:10에 ‘one plus one’과 일치하는 문장이 하나 있습니다." width="1480" height="1188" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/result.mobile.webp" data-light-src="/podcast-transcript-guide/result.mobile.webp" data-dark-src="/podcast-transcript-guide/result.mobile.dark.webp" alt="6:10에 ‘one plus one’과 일치하는 문장이 하나 있습니다." width="716" height="1188" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/ko/result.webp" data-light-src="/podcast-transcript-guide/ko/result.webp" data-dark-src="/podcast-transcript-guide/ko/result.dark.webp" alt="6:10에 ‘one plus one’과 일치하는 문장이 하나 있습니다." width="1480" height="866" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/ko/result.mobile.webp" data-light-src="/podcast-transcript-guide/ko/result.mobile.webp" data-dark-src="/podcast-transcript-guide/ko/result.mobile.dark.webp" alt="6:10에 ‘one plus one’과 일치하는 문장이 하나 있습니다." width="716" height="866" loading="lazy" decoding="async" />
      <figcaption>6:10에 ‘one plus one’과 일치하는 문장이 하나 있습니다.</figcaption>
    </figure>
 

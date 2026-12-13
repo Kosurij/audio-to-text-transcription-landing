@@ -9,24 +9,24 @@ Veamos el [episodio del 4 de diciembre de Podnews Weekly Review](https://weekly.
 1. Abre el episodio del enlace anterior y copia la dirección del navegador. Vuelve aquí y pégala en el campo que hay debajo de Enlace del pódcast.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/lookup.webp" data-light-src="/podcast-transcript-guide/lookup.webp" data-dark-src="/podcast-transcript-guide/lookup.dark.webp" alt="El enlace del episodio de Podnews está listo. Pulsa Transcribir." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/lookup.mobile.dark.webp" alt="El enlace del episodio de Podnews está listo. Pulsa Transcribir." width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/es/lookup.webp" data-light-src="/podcast-transcript-guide/es/lookup.webp" data-dark-src="/podcast-transcript-guide/es/lookup.dark.webp" alt="El enlace del episodio de Podnews está listo. Pulsa Transcribir." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/es/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/es/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/es/lookup.mobile.dark.webp" alt="El enlace del episodio de Podnews está listo. Pulsa Transcribir." width="716" height="664" loading="lazy" decoding="async" />
      <figcaption>El enlace del episodio de Podnews está listo. Pulsa Transcribir.</figcaption>
    </figure>
 
 2. Pulsa Transcribir. La transcripción completa aparecerá debajo del título del episodio. Desplázate por ella o pulsa Copiar todo el texto para guardar la conversación en el portapapeles.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/episode.webp" data-light-src="/podcast-transcript-guide/episode.webp" data-dark-src="/podcast-transcript-guide/episode.dark.webp" alt="Las primeras líneas de la entrevista, cada una con su marca de tiempo." width="1480" height="1270" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/episode.mobile.webp" data-light-src="/podcast-transcript-guide/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/episode.mobile.dark.webp" alt="Las primeras líneas de la entrevista, cada una con su marca de tiempo." width="716" height="1320" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/es/episode.webp" data-light-src="/podcast-transcript-guide/es/episode.webp" data-dark-src="/podcast-transcript-guide/es/episode.dark.webp" alt="Las primeras líneas de la entrevista, cada una con su marca de tiempo." width="1480" height="1266" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/es/episode.mobile.webp" data-light-src="/podcast-transcript-guide/es/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/es/episode.mobile.dark.webp" alt="Las primeras líneas de la entrevista, cada una con su marca de tiempo." width="716" height="1316" loading="lazy" decoding="async" />
      <figcaption>Las primeras líneas de la entrevista, cada una con su marca de tiempo.</figcaption>
    </figure>
 
 3. Escribe «one plus one» en Buscar una frase. La transcripción saltará a la línea del minuto 6:10. Justo debajo podrás leer la siguiente pregunta del presentador.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/result.webp" data-light-src="/podcast-transcript-guide/result.webp" data-dark-src="/podcast-transcript-guide/result.dark.webp" alt="Una línea coincide con «one plus one» en el minuto 6:10." width="1480" height="1188" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/result.mobile.webp" data-light-src="/podcast-transcript-guide/result.mobile.webp" data-dark-src="/podcast-transcript-guide/result.mobile.dark.webp" alt="Una línea coincide con «one plus one» en el minuto 6:10." width="716" height="1188" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/es/result.webp" data-light-src="/podcast-transcript-guide/es/result.webp" data-dark-src="/podcast-transcript-guide/es/result.dark.webp" alt="Una línea coincide con «one plus one» en el minuto 6:10." width="1480" height="866" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/es/result.mobile.webp" data-light-src="/podcast-transcript-guide/es/result.mobile.webp" data-dark-src="/podcast-transcript-guide/es/result.mobile.dark.webp" alt="Una línea coincide con «one plus one» en el minuto 6:10." width="716" height="864" loading="lazy" decoding="async" />
      <figcaption>Una línea coincide con «one plus one» en el minuto 6:10.</figcaption>
    </figure>
 

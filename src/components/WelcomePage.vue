@@ -33,7 +33,27 @@
     <main class="welcome-content">
       <div class="instructions-card">
         <div class="gif-container">
-          <img src="/how_to_pin.gif" :alt="t.pin" class="welcome-gif" />
+          <img v-if="locale === 'en'" src="/how_to_pin.gif" :alt="t.pin" class="welcome-gif" />
+          <div v-else class="welcome-gif pin-demo" role="img" :aria-label="t.pin">
+            <div class="toolbar">
+              <span class="address"></span>
+              <img class="pinned" :src="logo" alt="" />
+              <img class="extensions" :src="puzzleIcon" alt="" />
+              <span>⋮</span>
+            </div>
+            <div class="popup">
+              <strong>{{ t.extensions }}</strong>
+              <div class="extension-row">
+                <img :src="logo" alt="" />
+                <span>Audio To Text Transcription</span>
+                <svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" fill="none">
+                  <path d="M7 3h10l-1.5 2v6l3.5 4H5l3.5-4V5ZM12 15v7"/>
+                </svg>
+                <span>⋮</span>
+              </div>
+              <span class="pin-label">{{ t.pinButton }}</span>
+            </div>
+          </div>
         </div>
         <div class="welcome-text">
           <p>
@@ -52,6 +72,7 @@ import type { Locale } from '../i18n/locale';
 import { onMounted } from 'vue'
 import { useConfetti } from '../composables/useConfetti'
 import puzzleIcon from '../assets/puzzle.svg?url'
+import logo from '../../assets/logo.png?url'
 
 const props = defineProps<{ locale: Locale }>();
 const locale = useLocale(props.locale);
@@ -305,6 +326,73 @@ html[data-theme='dark'] .big-arrow {
   border-radius: 12px;
   display: block;
   box-shadow: var(--shadow-sm);
+}
+
+.pin-demo {
+  container-type: inline-size;
+  aspect-ratio: 800 / 522;
+  background: linear-gradient(150deg, #f8fbff, #cce2ff);
+  color: #202124;
+  text-align: left;
+  overflow: hidden;
+}
+.toolbar, .extension-row {
+  display: flex;
+  align-items: center;
+  gap: 2cqw;
+  font: 500 3.6cqw/1.35 system-ui, sans-serif;
+}
+.toolbar {
+  background: white;
+  padding: 2.5cqw;
+  border-bottom: 1px solid #d5deea;
+}
+.address { flex: 1; background: #edf2fb; border-radius: 6cqw; height: 7cqw; }
+.pin-demo img, .pin-demo svg { width: 5cqw; height: 5cqw; flex-shrink: 0; }
+.extensions, .extension-row svg {
+  box-sizing: content-box;
+  padding: 1.6cqw;
+  border-radius: 50%;
+  background: #e6effe;
+}
+.popup {
+  background: white;
+  width: 83%;
+  margin: 1cqw 6cqw 0 auto;
+  font-size: 4cqw;
+  padding: 4cqw;
+  border-radius: 3cqw;
+  box-shadow: 0 1cqw 4cqw #17356330;
+}
+.extension-row { margin-top: 4cqw; font-size: 3.4cqw; }
+.extension-row svg { margin-left: auto; color: #2164da; }
+.pin-label {
+  display: block;
+  width: fit-content;
+  margin: 1.5cqw 1cqw 0 auto;
+  padding: .8cqw 2cqw;
+  color: white;
+  background: #2058be;
+  border-radius: 1cqw;
+  font-size: 3.2cqw;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .extensions { animation: point 5s 2; }
+  .extension-row svg { animation: point 5s 1.7s 2; }
+  .popup { animation: reveal 5s 2; }
+  .pinned { animation: pin 5s 2; }
+}
+@keyframes point {
+  10% { box-shadow: 0 0 0 1cqw #307af6; }
+  22% { box-shadow: 0 0 0 2cqw transparent; }
+}
+@keyframes reveal {
+  0%, 15% { opacity: 0; transform: translateY(-2cqw); }
+  22%, 100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes pin {
+  0%, 47% { opacity: 0; transform: scale(.6); }
+  56%, 100% { opacity: 1; transform: scale(1); }
 }
 
 .welcome-text {

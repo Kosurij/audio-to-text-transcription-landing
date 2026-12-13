@@ -7,16 +7,16 @@ Du kannst die MP4-Datei direkt hochladen. Du musst die Tonspur vorher weder extr
 1. Klicke oben auf „Video auswählen“ und wähle die MP4-Datei auf deinem Handy oder Computer. Hast du einen Link bekommen, lade das Video zuerst herunter.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/choose.webp" data-light-src="/mp4-to-text-guide/choose.webp" data-dark-src="/mp4-to-text-guide/choose.dark.webp" alt="Ziehe deine MP4-Datei hierher oder klicke auf „Video auswählen“." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/choose.mobile.webp" data-light-src="/mp4-to-text-guide/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/choose.mobile.dark.webp" alt="Ziehe deine MP4-Datei hierher oder klicke auf „Video auswählen“." width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/de/choose.webp" data-light-src="/mp4-to-text-guide/de/choose.webp" data-dark-src="/mp4-to-text-guide/de/choose.dark.webp" alt="Ziehe deine MP4-Datei hierher oder klicke auf „Video auswählen“." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/de/choose.mobile.webp" data-light-src="/mp4-to-text-guide/de/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/de/choose.mobile.dark.webp" alt="Ziehe deine MP4-Datei hierher oder klicke auf „Video auswählen“." width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>Ziehe deine MP4-Datei hierher oder klicke auf „Video auswählen“.</figcaption>
    </figure>
 
 2. Klicke auf „Transkribieren“ und lass die Seite geöffnet, bis das Transkript erscheint.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/ready.webp" data-light-src="/mp4-to-text-guide/ready.webp" data-dark-src="/mp4-to-text-guide/ready.dark.webp" alt="Die Aufnahme zum Bericht ist bereit für die Transkription." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/ready.mobile.webp" data-light-src="/mp4-to-text-guide/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/ready.mobile.dark.webp" alt="Die Aufnahme zum Bericht ist bereit für die Transkription." width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/de/ready.webp" data-light-src="/mp4-to-text-guide/de/ready.webp" data-dark-src="/mp4-to-text-guide/de/ready.dark.webp" alt="Die Aufnahme zum Bericht ist bereit für die Transkription." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/de/ready.mobile.webp" data-light-src="/mp4-to-text-guide/de/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/de/ready.mobile.dark.webp" alt="Die Aufnahme zum Bericht ist bereit für die Transkription." width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>Die Aufnahme zum Bericht ist bereit für die Transkription.</figcaption>
    </figure>
 
@@ -29,8 +29,8 @@ Unsere zehn Sekunden lange Bildschirmaufnahme zeigt, wie man einen Bericht als P
 1. Gib im Feld „Im Transkript suchen“ das Wort „Export“ ein.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/result.webp" data-light-src="/mp4-to-text-guide/result.webp" data-dark-src="/mp4-to-text-guide/result.dark.webp" alt="Die Suche nach „Export“ führt zum genauen Befehl im Menü „File“." width="1480" height="464" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/result.mobile.webp" data-light-src="/mp4-to-text-guide/result.mobile.webp" data-dark-src="/mp4-to-text-guide/result.mobile.dark.webp" alt="Die Suche nach „Export“ führt zum genauen Befehl im Menü „File“." width="716" height="1174" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/de/result.webp" data-light-src="/mp4-to-text-guide/de/result.webp" data-dark-src="/mp4-to-text-guide/de/result.dark.webp" alt="Die Suche nach „Export“ führt zum genauen Befehl im Menü „File“." width="1480" height="464" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/de/result.mobile.webp" data-light-src="/mp4-to-text-guide/de/result.mobile.webp" data-dark-src="/mp4-to-text-guide/de/result.mobile.dark.webp" alt="Die Suche nach „Export“ führt zum genauen Befehl im Menü „File“." width="716" height="1172" loading="lazy" decoding="async" />
      <figcaption>Der Player zeigt ein Standbild aus der hochgeladenen MP4-Datei. Im Menü „File“ ist „Export as PDF“ blau markiert. Im Transkript ist der Satz, in dem der Sprecher diesen Befehl nennt, gelb hervorgehoben.</figcaption>
    </figure>
 

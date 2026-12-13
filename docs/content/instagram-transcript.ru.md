@@ -9,16 +9,16 @@
 1. Откройте вкладку «Видеофайл», нажмите «Выбрать видео» и выберите сохранённое видео на телефоне или компьютере. Подойдёт, например, MP4 или MOV.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/choose.webp" data-light-src="/instagram-transcript-guide/choose.webp" data-dark-src="/instagram-transcript-guide/choose.dark.webp" alt="Для ролика на телефоне или компьютере выбрана вкладка «Видеофайл»." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/choose.mobile.webp" data-light-src="/instagram-transcript-guide/choose.mobile.webp" data-dark-src="/instagram-transcript-guide/choose.mobile.dark.webp" alt="Для ролика на телефоне или компьютере выбрана вкладка «Видеофайл»." width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ru/choose.webp" data-light-src="/instagram-transcript-guide/ru/choose.webp" data-dark-src="/instagram-transcript-guide/ru/choose.dark.webp" alt="Для ролика на телефоне или компьютере выбрана вкладка «Видеофайл»." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ru/choose.mobile.webp" data-light-src="/instagram-transcript-guide/ru/choose.mobile.webp" data-dark-src="/instagram-transcript-guide/ru/choose.mobile.dark.webp" alt="Для ролика на телефоне или компьютере выбрана вкладка «Видеофайл»." width="716" height="664" loading="lazy" decoding="async" />
      <figcaption>Для ролика на телефоне или компьютере выбрана вкладка «Видеофайл».</figcaption>
    </figure>
 
 2. Нажмите «Расшифровать». Оставьте страницу открытой, пока не появится текст.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/ready.webp" data-light-src="/instagram-transcript-guide/ready.webp" data-dark-src="/instagram-transcript-guide/ready.dark.webp" alt="Видео с приглашением готово к расшифровке." width="1480" height="474" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/ready.mobile.webp" data-light-src="/instagram-transcript-guide/ready.mobile.webp" data-dark-src="/instagram-transcript-guide/ready.mobile.dark.webp" alt="Видео с приглашением готово к расшифровке." width="716" height="418" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ru/ready.webp" data-light-src="/instagram-transcript-guide/ru/ready.webp" data-dark-src="/instagram-transcript-guide/ru/ready.dark.webp" alt="Видео с приглашением готово к расшифровке." width="1480" height="480" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ru/ready.mobile.webp" data-light-src="/instagram-transcript-guide/ru/ready.mobile.webp" data-dark-src="/instagram-transcript-guide/ru/ready.mobile.dark.webp" alt="Видео с приглашением готово к расшифровке." width="716" height="528" loading="lazy" decoding="async" />
      <figcaption>Видео с приглашением готово к расшифровке.</figcaption>
    </figure>
 
@@ -31,9 +31,9 @@
 1. Выберите «Ссылка на Instagram», вставьте ссылку и нажмите «Расшифровать».
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/link.webp" data-light-src="/instagram-transcript-guide/link.webp" data-dark-src="/instagram-transcript-guide/link.dark.webp" alt="Вставьте адрес ролика в поле Instagram video link." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/link.mobile.webp" data-light-src="/instagram-transcript-guide/link.mobile.webp" data-dark-src="/instagram-transcript-guide/link.mobile.dark.webp" alt="Вставьте адрес ролика в поле Instagram video link." width="716" height="666" loading="lazy" decoding="async" />
-     <figcaption>Вставьте адрес ролика в поле Instagram video link.</figcaption>
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ru/link.webp" data-light-src="/instagram-transcript-guide/ru/link.webp" data-dark-src="/instagram-transcript-guide/ru/link.dark.webp" alt="Вставьте адрес ролика в поле «Ссылка на видео Instagram»." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ru/link.mobile.webp" data-light-src="/instagram-transcript-guide/ru/link.mobile.webp" data-dark-src="/instagram-transcript-guide/ru/link.mobile.dark.webp" alt="Вставьте адрес ролика в поле «Ссылка на видео Instagram»." width="716" height="664" loading="lazy" decoding="async" />
+     <figcaption>Вставьте адрес ролика в поле «Ссылка на видео Instagram».</figcaption>
    </figure>
 
 2. Если появился текст, введите Saturday в поле «Найти фразу». Так вы сразу найдёте часы работы. Чтобы скопировать всё приглашение, нажмите «Скопировать весь текст».
@@ -64,8 +64,8 @@
 1. Введите в поле «Поиск по тексту» слово Saturday, как на скриншоте. Для записи на русском подойдёт «субботу». Так вы найдёте часы работы, даже если вместо цифр в тексте окажется «с десяти до шести».
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/result.webp" data-light-src="/instagram-transcript-guide/result.webp" data-dark-src="/instagram-transcript-guide/result.dark.webp" alt="Поиск по Saturday выделил часы работы. Время экскурсии осталось в следующем предложении." width="1480" height="622" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/result.mobile.webp" data-light-src="/instagram-transcript-guide/result.mobile.webp" data-dark-src="/instagram-transcript-guide/result.mobile.dark.webp" alt="Поиск по Saturday выделил часы работы. Время экскурсии осталось в следующем предложении." width="716" height="1230" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ru/result.webp" data-light-src="/instagram-transcript-guide/ru/result.webp" data-dark-src="/instagram-transcript-guide/ru/result.dark.webp" alt="Поиск по Saturday выделил часы работы. Время экскурсии осталось в следующем предложении." width="1480" height="620" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ru/result.mobile.webp" data-light-src="/instagram-transcript-guide/ru/result.mobile.webp" data-dark-src="/instagram-transcript-guide/ru/result.mobile.dark.webp" alt="Поиск по Saturday выделил часы работы. Время экскурсии осталось в следующем предложении." width="716" height="1228" loading="lazy" decoding="async" />
      <figcaption>Поиск по Saturday выделил часы работы. Время экскурсии осталось в следующем предложении.</figcaption>
    </figure>
 

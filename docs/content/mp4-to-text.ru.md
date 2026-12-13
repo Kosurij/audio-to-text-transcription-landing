@@ -7,16 +7,16 @@
 1. Нажмите «Выбрать видео» вверху страницы и выберите файл .mp4 на телефоне или компьютере. Если вам прислали ссылку, сначала скачайте видео.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/choose.webp" data-light-src="/mp4-to-text-guide/choose.webp" data-dark-src="/mp4-to-text-guide/choose.dark.webp" alt="Кнопка «Выбрать видео» открывает выбор файла." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/choose.mobile.webp" data-light-src="/mp4-to-text-guide/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/choose.mobile.dark.webp" alt="Кнопка «Выбрать видео» открывает выбор файла." width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/ru/choose.webp" data-light-src="/mp4-to-text-guide/ru/choose.webp" data-dark-src="/mp4-to-text-guide/ru/choose.dark.webp" alt="Кнопка «Выбрать видео» открывает выбор файла." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/ru/choose.mobile.webp" data-light-src="/mp4-to-text-guide/ru/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/ru/choose.mobile.dark.webp" alt="Кнопка «Выбрать видео» открывает выбор файла." width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>Кнопка «Выбрать видео» открывает выбор файла.</figcaption>
    </figure>
 
 2. Нажмите «Расшифровать» и оставьте страницу открытой, пока не появится текст.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/ready.webp" data-light-src="/mp4-to-text-guide/ready.webp" data-dark-src="/mp4-to-text-guide/ready.dark.webp" alt="Запись с инструкцией готова к расшифровке." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/ready.mobile.webp" data-light-src="/mp4-to-text-guide/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/ready.mobile.dark.webp" alt="Запись с инструкцией готова к расшифровке." width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/ru/ready.webp" data-light-src="/mp4-to-text-guide/ru/ready.webp" data-dark-src="/mp4-to-text-guide/ru/ready.dark.webp" alt="Запись с инструкцией готова к расшифровке." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/ru/ready.mobile.webp" data-light-src="/mp4-to-text-guide/ru/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/ru/ready.mobile.dark.webp" alt="Запись с инструкцией готова к расшифровке." width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>Запись с инструкцией готова к расшифровке.</figcaption>
    </figure>
 
@@ -29,8 +29,8 @@
 1. Введите Export в поле «Поиск по тексту».
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/result.webp" data-light-src="/mp4-to-text-guide/result.webp" data-dark-src="/mp4-to-text-guide/result.dark.webp" alt="Поиск по Export выделил фразу про команду в меню File." width="1480" height="464" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/result.mobile.webp" data-light-src="/mp4-to-text-guide/result.mobile.webp" data-dark-src="/mp4-to-text-guide/result.mobile.dark.webp" alt="Поиск по Export выделил фразу про команду в меню File." width="716" height="1174" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/ru/result.webp" data-light-src="/mp4-to-text-guide/ru/result.webp" data-dark-src="/mp4-to-text-guide/ru/result.dark.webp" alt="Поиск по Export выделил фразу про команду в меню File." width="1480" height="464" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/ru/result.mobile.webp" data-light-src="/mp4-to-text-guide/ru/result.mobile.webp" data-dark-src="/mp4-to-text-guide/ru/result.mobile.dark.webp" alt="Поиск по Export выделил фразу про команду в меню File." width="716" height="1172" loading="lazy" decoding="async" />
      <figcaption>В плеере виден кадр из загруженного MP4. Синим выделена команда Export as PDF в меню File, а жёлтым в расшифровке — фраза, в которой автор называет эту команду.</figcaption>
    </figure>
 

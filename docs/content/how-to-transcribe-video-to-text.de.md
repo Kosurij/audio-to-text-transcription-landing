@@ -7,22 +7,22 @@ Wenn du einen [YouTube-Link](#ich-habe-nur-einen-videolink) hast, füge ihn oben
 1. Wähle **Videodatei**. Klicke auf **Video auswählen** oder ziehe die Datei in das Upload-Feld.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/choose-video.webp" data-light-src="/video-to-text-guide/choose-video.webp" data-dark-src="/video-to-text-guide/choose-video.dark.webp" alt="1. Video ablegen. Die MP4-Beispieldatei wird in den markierten Bereich gezogen." width="1400" height="478" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/choose-video.mobile.webp" data-light-src="/video-to-text-guide/choose-video.mobile.webp" data-dark-src="/video-to-text-guide/choose-video.mobile.dark.webp" alt="1. Video ablegen. Die MP4-Beispieldatei wird in den markierten Bereich gezogen." width="636" height="374" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/de/choose-video.webp" data-light-src="/video-to-text-guide/de/choose-video.webp" data-dark-src="/video-to-text-guide/de/choose-video.dark.webp" alt="1. Video ablegen. Die MP4-Beispieldatei wird in den markierten Bereich gezogen." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/de/choose-video.mobile.webp" data-light-src="/video-to-text-guide/de/choose-video.mobile.webp" data-dark-src="/video-to-text-guide/de/choose-video.mobile.dark.webp" alt="1. Video ablegen. Die MP4-Beispieldatei wird in den markierten Bereich gezogen." width="716" height="664" loading="lazy" decoding="async" />
    </figure>
 
 2. Klicke auf **Transkribieren**.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/click-transcribe.webp" data-light-src="/video-to-text-guide/click-transcribe.webp" data-dark-src="/video-to-text-guide/click-transcribe.dark.webp" alt="2. Transkribieren. Unter der ausgewählten MP4-Datei ist die Schaltfläche „Transkribieren“ markiert." width="1400" height="478" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/click-transcribe.mobile.webp" data-light-src="/video-to-text-guide/click-transcribe.mobile.webp" data-dark-src="/video-to-text-guide/click-transcribe.mobile.dark.webp" alt="2. Transkribieren. Unter der ausgewählten MP4-Datei ist die Schaltfläche „Transkribieren“ markiert." width="636" height="308" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/de/click-transcribe.webp" data-light-src="/video-to-text-guide/de/click-transcribe.webp" data-dark-src="/video-to-text-guide/de/click-transcribe.dark.webp" alt="2. Transkribieren. Unter der ausgewählten MP4-Datei ist die Schaltfläche „Transkribieren“ markiert." width="1480" height="480" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/de/click-transcribe.mobile.webp" data-light-src="/video-to-text-guide/de/click-transcribe.mobile.webp" data-dark-src="/video-to-text-guide/de/click-transcribe.mobile.dark.webp" alt="2. Transkribieren. Unter der ausgewählten MP4-Datei ist die Schaltfläche „Transkribieren“ markiert." width="716" height="528" loading="lazy" decoding="async" />
    </figure>
 
 3. Sobald das Transkript fertig ist, klicke auf **Text kopieren** und füge es an der gewünschten Stelle ein.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/copy-transcript.webp" data-light-src="/video-to-text-guide/copy-transcript.webp" data-dark-src="/video-to-text-guide/copy-transcript.dark.webp" alt="3. Text kopieren. Über dem Beispieltranskript einer Besprechung ist „Text kopieren“ hervorgehoben." width="1400" height="374" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/copy-transcript.mobile.webp" data-light-src="/video-to-text-guide/copy-transcript.mobile.webp" data-dark-src="/video-to-text-guide/copy-transcript.mobile.dark.webp" alt="3. Text kopieren. Über dem Beispieltranskript einer Besprechung ist „Text kopieren“ hervorgehoben." width="636" height="258" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/de/copy-transcript.webp" data-light-src="/video-to-text-guide/de/copy-transcript.webp" data-dark-src="/video-to-text-guide/de/copy-transcript.dark.webp" alt="3. Text kopieren. Über dem Beispieltranskript einer Besprechung ist „Text kopieren“ hervorgehoben." width="1480" height="396" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/de/copy-transcript.mobile.webp" data-light-src="/video-to-text-guide/de/copy-transcript.mobile.webp" data-dark-src="/video-to-text-guide/de/copy-transcript.mobile.dark.webp" alt="3. Text kopieren. Über dem Beispieltranskript einer Besprechung ist „Text kopieren“ hervorgehoben." width="716" height="564" loading="lazy" decoding="async" />
    </figure>
 
 ## Welche Videos kann ich hochladen?
@@ -38,8 +38,8 @@ Größere MPEG-Dateien kannst du als MP4 exportieren oder mit [unserer Chrome-Er
 Klicke auf „YouTube-Link“, füge die Adresse ein und klicke auf „Transkribieren“. Ist ein Transkript verfügbar, siehst du hier den gesamten Text. Suche nach ein paar Wörtern und kopiere den Link zur passenden Stelle im Video.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/video-to-text-guide/youtube-link.webp" data-light-src="/video-to-text-guide/youtube-link.webp" data-dark-src="/video-to-text-guide/youtube-link.dark.webp" alt="Füge einen YouTube-Link ein, um ein Zitat zu finden, ohne das ganze Video anzusehen." width="1480" height="618" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/video-to-text-guide/youtube-link.mobile.webp" data-light-src="/video-to-text-guide/youtube-link.mobile.webp" data-dark-src="/video-to-text-guide/youtube-link.mobile.dark.webp" alt="Füge einen YouTube-Link ein, um ein Zitat zu finden, ohne das ganze Video anzusehen." width="716" height="666" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/video-to-text-guide/de/youtube-link.webp" data-light-src="/video-to-text-guide/de/youtube-link.webp" data-dark-src="/video-to-text-guide/de/youtube-link.dark.webp" alt="Füge einen YouTube-Link ein, um ein Zitat zu finden, ohne das ganze Video anzusehen." width="1480" height="616" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/video-to-text-guide/de/youtube-link.mobile.webp" data-light-src="/video-to-text-guide/de/youtube-link.mobile.webp" data-dark-src="/video-to-text-guide/de/youtube-link.mobile.dark.webp" alt="Füge einen YouTube-Link ein, um ein Zitat zu finden, ohne das ganze Video anzusehen." width="716" height="664" loading="lazy" decoding="async" />
   <figcaption>Füge einen YouTube-Link ein, um ein Zitat zu finden, ohne das ganze Video anzusehen.</figcaption>
 </figure>
 

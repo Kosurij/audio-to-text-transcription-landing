@@ -1,4 +1,12 @@
 {
+  "sample": {
+    "transcript": "Transcription",
+    "summary": "Résumé",
+    "copy": "Copier le texte",
+    "download": "Télécharger le texte",
+    "intro": "Installez l’extension Chrome et enregistrez le son du micro ou d’un onglet. Vous pouvez aussi importer un fichier.",
+    "reply": "La transcription indique aussi le minutage ? Je pourrai alors réécouter un passage précis de la réunion, vérifier une citation et la copier dans mes notes."
+  },
   "home": {
     "badge": "Reconnaissance vocale par IA",
     "title": "Transcription audio",
@@ -227,6 +235,8 @@
     "https": "Ouvrez cette page en HTTPS pour utiliser le micro."
   },
   "welcome": {
+    "extensions": "Extensions",
+    "pinButton": "Épingler",
     "icon": "Icône en forme de pièce de puzzle",
     "click": "Cliquez sur la pièce de puzzle",
     "toolbar": "dans la barre d’outils du navigateur",

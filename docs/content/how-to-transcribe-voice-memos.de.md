@@ -7,24 +7,24 @@ Möchtest du die nächsten Schritte im Teamchat teilen? Du musst die Aufnahme da
 1. Klicke auf „Aufnahme auswählen“ und öffne deine Audiodatei. Du kannst sie auch in das Upload-Feld ziehen. Ist die Notiz noch in der Aufnahme-App, findest du weiter unten Anleitungen für iPhone, Android und Mac.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/voice-memos-guide/choose-recording.webp" data-light-src="/voice-memos-guide/choose-recording.webp" data-dark-src="/voice-memos-guide/choose-recording.dark.webp" alt="„Aufnahme auswählen“ ist im Upload-Feld für Sprachmemos markiert." width="1400" height="446" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/voice-memos-guide/choose-recording.mobile.webp" data-light-src="/voice-memos-guide/choose-recording.mobile.webp" data-dark-src="/voice-memos-guide/choose-recording.mobile.dark.webp" alt="„Aufnahme auswählen“ ist im Upload-Feld für Sprachmemos markiert." width="636" height="514" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/de/choose-recording.webp" data-light-src="/voice-memos-guide/de/choose-recording.webp" data-dark-src="/voice-memos-guide/de/choose-recording.dark.webp" alt="„Aufnahme auswählen“ ist im Upload-Feld für Sprachmemos markiert." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/de/choose-recording.mobile.webp" data-light-src="/voice-memos-guide/de/choose-recording.mobile.webp" data-dark-src="/voice-memos-guide/de/choose-recording.mobile.dark.webp" alt="„Aufnahme auswählen“ ist im Upload-Feld für Sprachmemos markiert." width="716" height="400" loading="lazy" decoding="async" />
      <figcaption>Hier wählst du die Audiodatei aus</figcaption>
    </figure>
 
 2. Klicke auf „Transkribieren“. Lass die Seite geöffnet, bis das Transkript erscheint.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/voice-memos-guide/transcribe.webp" data-light-src="/voice-memos-guide/transcribe.webp" data-dark-src="/voice-memos-guide/transcribe.dark.webp" alt="Unter der sechs Sekunden langen Aufnahme Friday note.m4a ist „Transkribieren“ hervorgehoben." width="1400" height="446" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/voice-memos-guide/transcribe.mobile.webp" data-light-src="/voice-memos-guide/transcribe.mobile.webp" data-dark-src="/voice-memos-guide/transcribe.mobile.dark.webp" alt="Unter der sechs Sekunden langen Aufnahme Friday note.m4a ist „Transkribieren“ hervorgehoben." width="636" height="514" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/de/transcribe.webp" data-light-src="/voice-memos-guide/de/transcribe.webp" data-dark-src="/voice-memos-guide/de/transcribe.dark.webp" alt="Unter der sechs Sekunden langen Aufnahme Friday note.m4a ist „Transkribieren“ hervorgehoben." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/de/transcribe.mobile.webp" data-light-src="/voice-memos-guide/de/transcribe.mobile.webp" data-dark-src="/voice-memos-guide/de/transcribe.mobile.dark.webp" alt="Unter der sechs Sekunden langen Aufnahme Friday note.m4a ist „Transkribieren“ hervorgehoben." width="716" height="400" loading="lazy" decoding="async" />
      <figcaption>Friday note.m4a ist bereit für die Transkription</figcaption>
    </figure>
 
 3. Klicke auf „Text kopieren“. Jetzt kannst du das Transkript in deine Notizen einfügen, an einen Gruppenchat senden oder damit machen, was du willst :)
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/voice-memos-guide/copy-text.webp" data-light-src="/voice-memos-guide/copy-text.webp" data-dark-src="/voice-memos-guide/copy-text.dark.webp" alt="„Text kopieren“ ist über dem Transkript einer Erinnerung an ein Treffen mit Alex in der Bibliothek markiert." width="1400" height="360" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/voice-memos-guide/copy-text.mobile.webp" data-light-src="/voice-memos-guide/copy-text.mobile.webp" data-dark-src="/voice-memos-guide/copy-text.mobile.dark.webp" alt="„Text kopieren“ ist über dem Transkript einer Erinnerung an ein Treffen mit Alex in der Bibliothek markiert." width="636" height="430" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/de/copy-text.webp" data-light-src="/voice-memos-guide/de/copy-text.webp" data-dark-src="/voice-memos-guide/de/copy-text.dark.webp" alt="„Text kopieren“ ist über dem Transkript einer Erinnerung an ein Treffen mit Alex in der Bibliothek markiert." width="1480" height="296" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/de/copy-text.mobile.webp" data-light-src="/voice-memos-guide/de/copy-text.mobile.webp" data-dark-src="/voice-memos-guide/de/copy-text.mobile.dark.webp" alt="„Text kopieren“ ist über dem Transkript einer Erinnerung an ein Treffen mit Alex in der Bibliothek markiert." width="716" height="322" loading="lazy" decoding="async" />
      <figcaption>Die Schaltfläche „Text kopieren“ steht direkt über dem Transkript</figcaption>
    </figure>
 
@@ -34,7 +34,7 @@ Möchtest du die nächsten Schritte im Teamchat teilen? Du musst die Aufnahme da
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/iphone-select-memo.png" width="843" height="900" loading="lazy" decoding="async" alt="Pfeile zeigen auf eine Aufnahme in „Alle Aufnahmen“ und auf die drei Punkte, die bei der Auswahl erscheinen." />
-  <figcaption>Die drei Punkte erscheinen, wenn du auf eine Aufnahme tippst</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">All Recordings</span> → Alle Aufnahmen</span><br />Die drei Punkte erscheinen, wenn du auf eine Aufnahme tippst</figcaption>
 </figure>
 
 [//]: # (Screenshot from Guiding Tech — https://www.guidingtech.com/transcribe-voice-memos-on-iphone/)
@@ -45,7 +45,7 @@ Fehlt diese Option, tippe auf „Teilen“, um die Audiodatei zu sichern.
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/iphone-share.png" width="1529" height="1336" loading="lazy" decoding="async" alt="Im Menü „Mehr“ von „Sprachmemos“ zeigt ein Pfeil auf „Teilen“ unter „Kopieren“." />
-  <figcaption>Im Menü von „Sprachmemos“ findest du „Teilen“ direkt unter „Kopieren“</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → Teilen</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Guiding Tech — https://www.guidingtech.com/how-to-upload-voice-memos-to-google-drive/)
@@ -54,7 +54,7 @@ Scrolle zu „In Dateien sichern“ und tippe darauf. Wähle einen Ordner und ti
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/iphone-save-to-files.png" width="843" height="900" loading="lazy" decoding="async" alt="Im Teilen-Menü des iPhones ist „In Dateien sichern“ markiert, danach die Taste „Sichern“ in „Dateien“." />
-  <figcaption>Links „In Dateien sichern“, rechts die Taste „Sichern“</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Save to Files</span> → In Dateien sichern</span> <span class="control-translation"><span lang="en">Save</span> → Sichern</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Guiding Tech — https://www.guidingtech.com/transcribe-voice-memos-on-iphone/)
@@ -67,7 +67,7 @@ Auf einem Google Pixel tippst du hier auf „Aufnahme auswählen“. Öffne unte
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/pixel-recordings.jpg" width="1280" height="1000" loading="lazy" decoding="async" alt="Der Tab „Aufnahmen“ in der Audioauswahl auf einem Pixel mit einer M4A-Datei in der Liste." />
-  <figcaption>Eine M4A-Datei im Tab „Aufnahmen“</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Recordings</span> → Aufnahmen</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from 9to5Google — https://9to5google.com/2026/09/29/pixel-recorder-files/)
@@ -76,7 +76,7 @@ Du findest den Tab „Aufnahmen“ nicht? Öffne die Einstellungen in der Rekord
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/pixel-recorder-access.jpg" width="1280" height="1170" loading="lazy" decoding="async" alt="In den Pixel-Rekordereinstellungen ist der Zugriff auf Aufnahmen in anderen Apps aktiviert." />
-  <figcaption>Der Schalter für den Zugriff auf Aufnahmen in anderen Apps in den Einstellungen des Rekorders</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Access recordings in other apps</span> → Zugriff auf Aufnahmen in anderen Apps</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from 9to5Google — https://9to5google.com/2026/09/29/pixel-recorder-files/)
@@ -87,7 +87,7 @@ Fehlt diese Einstellung, halte die Aufnahme im Rekorder gedrückt. Tippe auf „
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/galaxy-transcribe.png" width="624" height="810" loading="lazy" decoding="async" alt="„Transkribieren“ ist über den Wiedergabetasten im Samsung-Diktiergerät markiert." />
-  <figcaption>„Transkribieren“ steht direkt über den Wiedergabetasten</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Transcribe</span> → Transkribieren</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Samsung — https://www.samsung.com/au/support/mobile-devices/how-to-use-transcribe-assist-on-the-galaxy-s24/)
@@ -96,7 +96,7 @@ Erscheint eine Sprachliste, wähle die Sprache der Aufnahme und tippe erneut auf
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/galaxy-share.jpg" width="420" height="325" loading="lazy" decoding="async" alt="„Teilen“ ist im Transkriptmenü des Samsung-Diktiergeräts hervorgehoben." />
-  <figcaption>Die Option „Teilen“ im Transkriptmenü eines Samsung Galaxy</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → Teilen</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Samsung — https://www.samsung.com/us/support/answer/ANS10000942/)
@@ -111,7 +111,7 @@ Fehlt die Taste „Transkription“, ziehe die Aufnahme aus der Liste links auf 
 
 <figure class="device-shot">
   <img class="desktop-shot" src="/voice-memos-guide/mac-drag-recording.jpg" width="610" height="392" loading="lazy" decoding="async" alt="Ein Pfeil zeigt, wie man eine Aufnahme aus der Seitenleiste von „Sprachmemos“ auf den Mac-Schreibtisch zieht." />
-  <figcaption>Ziehe eine Sprachmemo auf den Schreibtisch, um eine Kopie zu sichern</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Voice Memos</span> → Sprachmemos</span><br />Ziehe eine Sprachmemo auf den Schreibtisch, um eine Kopie zu sichern</figcaption>
 </figure>
 
 [//]: # (Screenshot from OS X Daily — https://osxdaily.com/2019/01/16/save-voice-memos-audio-file-mac/)

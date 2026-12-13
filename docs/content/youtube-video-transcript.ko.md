@@ -14,21 +14,21 @@ Learn English With TV Series의 [톰 홀랜드를 주제로 한 영어 수업](h
 
 <figure class="video-guide-shot">
   <img src="/youtube-video-transcript-guide/lesson.webp" width="1880" height="1254" alt="톰 홀랜드 수업을 5:35에서 일시 정지한 YouTube 플레이어와 동영상 아래의 공유 화살표입니다." loading="lazy" decoding="async" />
-  <figcaption>화면이 좁다면 싫어요 버튼 옆에 있는 휘어진 화살표를 찾으세요.</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → 공유</span><br />화면이 좁다면 싫어요 버튼 옆에 있는 휘어진 화살표를 찾으세요.</figcaption>
 </figure>
 
 ‘시작 시간 5:35’를 체크하고 ‘복사’를 클릭합니다. 수업 전체 내용을 읽기만 하려면 체크하지 않아도 됩니다.
 
 <figure class="video-guide-shot">
   <img src="/youtube-video-transcript-guide/copy.webp" width="940" height="370" alt="YouTube 공유 창에 ‘시작 시간 5:35’가 체크되어 있고 링크 옆에 ‘복사’가 있습니다." loading="lazy" decoding="async" />
-  <figcaption>시작 시간에 따라 검색을 시작할 위치가 정해집니다. 텍스트는 영상의 처음부터 모두 가져옵니다.</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Start at 5:35</span> → 시작 시간 5:35</span> <span class="control-translation"><span lang="en">Copy</span> → 복사</span><br />시작 시간에 따라 검색을 시작할 위치가 정해집니다. 텍스트는 영상의 처음부터 모두 가져옵니다.</figcaption>
 </figure>
 
 이 탭으로 돌아와 ‘YouTube 동영상 링크’ 입력란에 링크를 붙여넣으세요. Windows에서는 Ctrl + V, Mac에서는 Command + V를 누릅니다. 그런 다음 ‘텍스트로 변환’을 클릭하세요.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/link.webp" data-light-src="/youtube-video-transcript-guide/link.webp" data-dark-src="/youtube-video-transcript-guide/link.dark.webp" alt="짧은 youtu.be 링크도 브라우저 주소와 똑같이 사용할 수 있습니다." width="1480" height="618" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/link.mobile.webp" data-light-src="/youtube-video-transcript-guide/link.mobile.webp" data-dark-src="/youtube-video-transcript-guide/link.mobile.dark.webp" alt="짧은 youtu.be 링크도 브라우저 주소와 똑같이 사용할 수 있습니다." width="716" height="666" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/ko/link.webp" data-light-src="/youtube-video-transcript-guide/ko/link.webp" data-dark-src="/youtube-video-transcript-guide/ko/link.dark.webp" alt="짧은 youtu.be 링크도 브라우저 주소와 똑같이 사용할 수 있습니다." width="1480" height="616" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/ko/link.mobile.webp" data-light-src="/youtube-video-transcript-guide/ko/link.mobile.webp" data-dark-src="/youtube-video-transcript-guide/ko/link.mobile.dark.webp" alt="짧은 youtu.be 링크도 브라우저 주소와 똑같이 사용할 수 있습니다." width="716" height="664" loading="lazy" decoding="async" />
   <figcaption>짧은 youtu.be 링크도 브라우저 주소와 똑같이 사용할 수 있습니다.</figcaption>
 </figure>
 
@@ -39,8 +39,8 @@ Learn English With TV Series의 [톰 홀랜드를 주제로 한 영어 수업](h
 5:37에서 “I’m taking a break from social media.”라고 말합니다. 찾았습니다. 놓쳤던 단어는 ‘from’이었습니다.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/result.webp" data-light-src="/youtube-video-transcript-guide/result.webp" data-dark-src="/youtube-video-transcript-guide/result.dark.webp" alt="‘재생 위치 5:37’을 누르면 YouTube에서 수업이 열립니다. 이 페이지에서는 계속 전체 스크립트를 읽을 수 있습니다." width="1348" height="1264" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/result.mobile.webp" data-light-src="/youtube-video-transcript-guide/result.mobile.webp" data-dark-src="/youtube-video-transcript-guide/result.mobile.dark.webp" alt="‘재생 위치 5:37’을 누르면 YouTube에서 수업이 열립니다. 이 페이지에서는 계속 전체 스크립트를 읽을 수 있습니다." width="648" height="1408" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/ko/result.webp" data-light-src="/youtube-video-transcript-guide/ko/result.webp" data-dark-src="/youtube-video-transcript-guide/ko/result.dark.webp" alt="‘재생 위치 5:37’을 누르면 YouTube에서 수업이 열립니다. 이 페이지에서는 계속 전체 스크립트를 읽을 수 있습니다." width="1348" height="942" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/ko/result.mobile.webp" data-light-src="/youtube-video-transcript-guide/ko/result.mobile.webp" data-dark-src="/youtube-video-transcript-guide/ko/result.mobile.dark.webp" alt="‘재생 위치 5:37’을 누르면 YouTube에서 수업이 열립니다. 이 페이지에서는 계속 전체 스크립트를 읽을 수 있습니다." width="648" height="1084" loading="lazy" decoding="async" />
   <figcaption>‘재생 위치 5:37’을 누르면 YouTube에서 수업이 열립니다. 이 페이지에서는 계속 전체 스크립트를 읽을 수 있습니다.</figcaption>
 </figure>
 
@@ -61,8 +61,8 @@ YouTube에서 동영상 설명을 여세요. ‘스크립트 표시’가 보이
 네. ‘동영상 파일’을 선택하고 녹화 파일을 입력 영역에 끌어다 놓으세요. 짧은 영어 수업을 MP4로 저장한 예입니다.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/file.webp" data-light-src="/youtube-video-transcript-guide/file.webp" data-dark-src="/youtube-video-transcript-guide/file.dark.webp" alt="‘텍스트로 변환’을 클릭해 english-lesson.mp4의 음성을 텍스트로 옮기세요." width="1480" height="482" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/file.mobile.webp" data-light-src="/youtube-video-transcript-guide/file.mobile.webp" data-dark-src="/youtube-video-transcript-guide/file.mobile.dark.webp" alt="‘텍스트로 변환’을 클릭해 english-lesson.mp4의 음성을 텍스트로 옮기세요." width="716" height="530" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/ko/file.webp" data-light-src="/youtube-video-transcript-guide/ko/file.webp" data-dark-src="/youtube-video-transcript-guide/ko/file.dark.webp" alt="‘텍스트로 변환’을 클릭해 english-lesson.mp4의 음성을 텍스트로 옮기세요." width="1480" height="478" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/ko/file.mobile.webp" data-light-src="/youtube-video-transcript-guide/ko/file.mobile.webp" data-dark-src="/youtube-video-transcript-guide/ko/file.mobile.dark.webp" alt="‘텍스트로 변환’을 클릭해 english-lesson.mp4의 음성을 텍스트로 옮기세요." width="716" height="526" loading="lazy" decoding="async" />
   <figcaption>‘텍스트로 변환’을 클릭해 english-lesson.mp4의 음성을 텍스트로 옮기세요.</figcaption>
 </figure>
 

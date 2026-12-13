@@ -3,6 +3,11 @@ import { getArticles } from '../i18n/pages';
 import { localeFromPath } from '../i18n/locale';
 const locale = localeFromPath(Astro.url.pathname);
 const t = getArticles(locale).DemoGuideSection;
+const folder = locale === 'en' ? '/demo-guide' : `/demo-guide/${locale}`;
+function screenshot(name: string) {
+  const src = `${folder}/${name}.webp`;
+  return { src, 'data-light-src': src, 'data-dark-src': `${folder}/${name}.dark.webp` };
+}
 ---
 
 <section class="demo-guide" aria-labelledby="demo-guide-title">
@@ -23,7 +28,7 @@ const t = getArticles(locale).DemoGuideSection;
         </li>
       </ol>
       <figure>
-        <img src="/demo-guide/choose-file.webp" data-light-src="/demo-guide/choose-file.webp" data-dark-src="/demo-guide/choose-file.dark.webp" alt={t.fileAlt} width="1774" height="887" loading="lazy" decoding="async" />
+        <img {...screenshot('choose-file')} alt={t.fileAlt} width={locale === 'en' ? 1774 : 1480} height={locale === 'en' ? 887 : 472} loading="lazy" decoding="async" />
       </figure>
     </div>
 
@@ -38,7 +43,7 @@ const t = getArticles(locale).DemoGuideSection;
         </li>
       </ol>
       <figure>
-        <img src="/demo-guide/click-transcribe.webp" data-light-src="/demo-guide/click-transcribe.webp" data-dark-src="/demo-guide/click-transcribe.dark.webp" alt={t.transcribeAlt} width="1774" height="887" loading="lazy" decoding="async" />
+        <img {...screenshot('click-transcribe')} alt={t.transcribeAlt} width={locale === 'en' ? 1774 : 1480} height={locale === 'en' ? 887 : 472} loading="lazy" decoding="async" />
       </figure>
     </div>
 
@@ -53,7 +58,7 @@ const t = getArticles(locale).DemoGuideSection;
         </li>
       </ol>
       <figure>
-        <img src="/demo-guide/copy-transcript.webp" data-light-src="/demo-guide/copy-transcript.webp" data-dark-src="/demo-guide/copy-transcript.dark.webp" alt={t.resultAlt} width="1575" height="999" loading="lazy" decoding="async" />
+        <img {...screenshot('copy-transcript')} alt={t.resultAlt} width={locale === 'en' ? 1575 : 1480} height={locale === 'en' ? 999 : locale === 'ko' ? 242 : 296} loading="lazy" decoding="async" />
       </figure>
     </div>
 

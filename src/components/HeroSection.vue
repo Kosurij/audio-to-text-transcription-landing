@@ -56,6 +56,7 @@
         <div class="hero-panel">
           <img src="/hero_light.webp" :alt="t.screenshot" class="hero-screenshot hero-screenshot-light" width="1536" height="1024" fetchpriority="high" />
           <img src="/hero_dark.webp" :alt="t.screenshot" class="hero-screenshot hero-screenshot-dark" width="1536" height="1024" fetchpriority="high" />
+          <TranscriptIllustration v-if="locale !== 'en'" />
         </div>
       </div>
 
@@ -68,6 +69,7 @@ import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
 import InstallButton from './InstallButton.vue';
+import TranscriptIllustration from './TranscriptIllustration.vue';
 import { storeRating } from '../data/landingContent';
 
 const props = defineProps<{ locale: Locale }>();
@@ -229,17 +231,20 @@ html[data-theme='dark'] .hero-badge {
 }
 
 .hero-panel {
+  position: relative;
+  aspect-ratio: 3 / 2;
   width: 100%;
   mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 55%, transparent 100%);
   -webkit-mask-image: radial-gradient(ellipse 90% 90% at 50% 50%, black 55%, transparent 100%);
 }
 
-html[data-theme='dark'] .hero-panel {
+html[data-theme='dark'] .hero-screenshot-dark {
   mask-image: radial-gradient(ellipse 70% 70% at 55% 50%, black 30%, transparent 75%);
   -webkit-mask-image: radial-gradient(ellipse 70% 70% at 55% 50%, black 30%, transparent 75%);
 }
 
 .hero-screenshot {
+  display: block;
   width: 100%;
   height: auto;
   border-radius: 16px;
@@ -353,7 +358,7 @@ html[data-theme='dark'] .hero-screenshot-dark {
   }
 
   .hero-panel {
-    max-width: 100%;
+    max-width: 600px;
   }
 }
 </style>

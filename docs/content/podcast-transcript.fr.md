@@ -9,24 +9,24 @@ Prenons [l’épisode du 4 décembre de Podnews Weekly Review](https://weekly.po
 1. Ouvrez l’épisode ci-dessus et copiez l’adresse dans votre navigateur. Revenez ici et collez-la dans le champ sous Lien du podcast.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/lookup.webp" data-light-src="/podcast-transcript-guide/lookup.webp" data-dark-src="/podcast-transcript-guide/lookup.dark.webp" alt="Le lien de l’épisode de Podnews est en place. Cliquez sur Transcrire." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/lookup.mobile.dark.webp" alt="Le lien de l’épisode de Podnews est en place. Cliquez sur Transcrire." width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/fr/lookup.webp" data-light-src="/podcast-transcript-guide/fr/lookup.webp" data-dark-src="/podcast-transcript-guide/fr/lookup.dark.webp" alt="Le lien de l’épisode de Podnews est en place. Cliquez sur Transcrire." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/fr/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/fr/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/fr/lookup.mobile.dark.webp" alt="Le lien de l’épisode de Podnews est en place. Cliquez sur Transcrire." width="716" height="664" loading="lazy" decoding="async" />
      <figcaption>Le lien de l’épisode de Podnews est en place. Cliquez sur Transcrire.</figcaption>
    </figure>
 
 2. Cliquez sur Transcrire. La transcription complète s’affiche sous le titre de l’épisode. Faites défiler le texte ou cliquez sur Tout copier pour placer toute la conversation dans le presse-papiers.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/episode.webp" data-light-src="/podcast-transcript-guide/episode.webp" data-dark-src="/podcast-transcript-guide/episode.dark.webp" alt="Les premières lignes de l’entretien, chacune accompagnée d’un repère temporel." width="1480" height="1270" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/episode.mobile.webp" data-light-src="/podcast-transcript-guide/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/episode.mobile.dark.webp" alt="Les premières lignes de l’entretien, chacune accompagnée d’un repère temporel." width="716" height="1320" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/fr/episode.webp" data-light-src="/podcast-transcript-guide/fr/episode.webp" data-dark-src="/podcast-transcript-guide/fr/episode.dark.webp" alt="Les premières lignes de l’entretien, chacune accompagnée d’un repère temporel." width="1480" height="1266" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/fr/episode.mobile.webp" data-light-src="/podcast-transcript-guide/fr/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/fr/episode.mobile.dark.webp" alt="Les premières lignes de l’entretien, chacune accompagnée d’un repère temporel." width="716" height="1316" loading="lazy" decoding="async" />
      <figcaption>Les premières lignes de l’entretien, chacune accompagnée d’un repère temporel.</figcaption>
    </figure>
 
 3. Saisissez « one plus one » dans Rechercher une expression. La transcription défile jusqu’à la ligne à 6:10. La question suivante de l’animateur se trouve juste en dessous.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/result.webp" data-light-src="/podcast-transcript-guide/result.webp" data-dark-src="/podcast-transcript-guide/result.dark.webp" alt="Une ligne à 6:10 contient « one plus one »." width="1480" height="1188" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/result.mobile.webp" data-light-src="/podcast-transcript-guide/result.mobile.webp" data-dark-src="/podcast-transcript-guide/result.mobile.dark.webp" alt="Une ligne à 6:10 contient « one plus one »." width="716" height="1188" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/fr/result.webp" data-light-src="/podcast-transcript-guide/fr/result.webp" data-dark-src="/podcast-transcript-guide/fr/result.dark.webp" alt="Une ligne à 6:10 contient « one plus one »." width="1480" height="864" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/fr/result.mobile.webp" data-light-src="/podcast-transcript-guide/fr/result.mobile.webp" data-dark-src="/podcast-transcript-guide/fr/result.mobile.dark.webp" alt="Une ligne à 6:10 contient « one plus one »." width="716" height="864" loading="lazy" decoding="async" />
      <figcaption>Une ligne à 6:10 contient « one plus one ».</figcaption>
    </figure>
 

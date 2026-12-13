@@ -14,21 +14,21 @@
 
 <figure class="video-guide-shot">
   <img src="/youtube-video-transcript-guide/lesson.webp" width="1880" height="1254" alt="Урок про Тома Холланда на паузе в 5:35, под плеером видна стрелка «Поделиться»." loading="lazy" decoding="async" />
-  <figcaption>На узком экране ищите изогнутую стрелку рядом с кнопкой «Не нравится».</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → Поделиться</span><br />На узком экране ищите изогнутую стрелку рядом с кнопкой «Не нравится».</figcaption>
 </figure>
 
 Поставьте галочку Start at 5:35 и нажмите Copy. Если хотите просто прочитать урок целиком, галочку можно пропустить.
 
 <figure class="video-guide-shot">
   <img src="/youtube-video-transcript-guide/copy.webp" width="940" height="370" alt="Окно «Поделиться» с отметкой Start at 5:35 и кнопкой Copy рядом со ссылкой." loading="lazy" decoding="async" />
-  <figcaption>Отметка подскажет, откуда начать поиск. Текст урока вы получите с самого начала.</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Start at 5:35</span> → Начало с 5:35</span> <span class="control-translation"><span lang="en">Copy</span> → Копировать</span><br />Отметка подскажет, откуда начать поиск. Текст урока вы получите с самого начала.</figcaption>
 </figure>
 
 Вернитесь на эту вкладку и вставьте ссылку в поле «Ссылка на видео YouTube». В Windows нажмите Ctrl+V, а на Mac — Command+V. Затем нажмите «Расшифровать».
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/link.webp" data-light-src="/youtube-video-transcript-guide/link.webp" data-dark-src="/youtube-video-transcript-guide/link.dark.webp" alt="Подойдёт и короткая ссылка youtu.be, и адрес из строки браузера." width="1480" height="618" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/link.mobile.webp" data-light-src="/youtube-video-transcript-guide/link.mobile.webp" data-dark-src="/youtube-video-transcript-guide/link.mobile.dark.webp" alt="Подойдёт и короткая ссылка youtu.be, и адрес из строки браузера." width="716" height="666" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/ru/link.webp" data-light-src="/youtube-video-transcript-guide/ru/link.webp" data-dark-src="/youtube-video-transcript-guide/ru/link.dark.webp" alt="Подойдёт и короткая ссылка youtu.be, и адрес из строки браузера." width="1480" height="616" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/ru/link.mobile.webp" data-light-src="/youtube-video-transcript-guide/ru/link.mobile.webp" data-dark-src="/youtube-video-transcript-guide/ru/link.mobile.dark.webp" alt="Подойдёт и короткая ссылка youtu.be, и адрес из строки браузера." width="716" height="664" loading="lazy" decoding="async" />
   <figcaption>Подойдёт и короткая ссылка youtu.be, и адрес из строки браузера.</figcaption>
 </figure>
 
@@ -39,8 +39,8 @@
 На 5:37 слышно «I’m taking a break from social media». Вот и предлог, который мы искали, — from.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/result.webp" data-light-src="/youtube-video-transcript-guide/result.webp" data-dark-src="/youtube-video-transcript-guide/result.dark.webp" alt="Нажмите «Слушать с 5:37», чтобы послушать фразу на YouTube. Весь текст урока останется здесь." width="1348" height="1264" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/result.mobile.webp" data-light-src="/youtube-video-transcript-guide/result.mobile.webp" data-dark-src="/youtube-video-transcript-guide/result.mobile.dark.webp" alt="Нажмите «Слушать с 5:37», чтобы послушать фразу на YouTube. Весь текст урока останется здесь." width="648" height="1408" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/ru/result.webp" data-light-src="/youtube-video-transcript-guide/ru/result.webp" data-dark-src="/youtube-video-transcript-guide/ru/result.dark.webp" alt="Нажмите «Слушать с 5:37», чтобы послушать фразу на YouTube. Весь текст урока останется здесь." width="1348" height="1040" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/ru/result.mobile.webp" data-light-src="/youtube-video-transcript-guide/ru/result.mobile.webp" data-dark-src="/youtube-video-transcript-guide/ru/result.mobile.dark.webp" alt="Нажмите «Слушать с 5:37», чтобы послушать фразу на YouTube. Весь текст урока останется здесь." width="648" height="1182" loading="lazy" decoding="async" />
   <figcaption>Нажмите «Слушать с 5:37», чтобы послушать фразу на YouTube. Весь текст урока останется здесь.</figcaption>
 </figure>
 
@@ -61,8 +61,8 @@
 Выберите «Видеофайл» и перетащите запись в окно. Для примера возьмём короткий урок английского в формате MP4.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/file.webp" data-light-src="/youtube-video-transcript-guide/file.webp" data-dark-src="/youtube-video-transcript-guide/file.dark.webp" alt="Нажмите «Расшифровать», чтобы расшифровать речь из файла english-lesson.mp4." width="1480" height="482" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/file.mobile.webp" data-light-src="/youtube-video-transcript-guide/file.mobile.webp" data-dark-src="/youtube-video-transcript-guide/file.mobile.dark.webp" alt="Нажмите «Расшифровать», чтобы расшифровать речь из файла english-lesson.mp4." width="716" height="530" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/ru/file.webp" data-light-src="/youtube-video-transcript-guide/ru/file.webp" data-dark-src="/youtube-video-transcript-guide/ru/file.dark.webp" alt="Нажмите «Расшифровать», чтобы расшифровать речь из файла english-lesson.mp4." width="1480" height="478" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/ru/file.mobile.webp" data-light-src="/youtube-video-transcript-guide/ru/file.mobile.webp" data-dark-src="/youtube-video-transcript-guide/ru/file.mobile.dark.webp" alt="Нажмите «Расшифровать», чтобы расшифровать речь из файла english-lesson.mp4." width="716" height="526" loading="lazy" decoding="async" />
   <figcaption>Нажмите «Расшифровать», чтобы расшифровать речь из файла english-lesson.mp4.</figcaption>
 </figure>
 

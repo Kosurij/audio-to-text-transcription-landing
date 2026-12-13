@@ -9,16 +9,16 @@
 1. ‘동영상 파일’을 선택하고 ‘동영상 선택’을 클릭한 뒤 휴대폰이나 컴퓨터에서 MP4, MOV 등의 파일을 선택합니다.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/choose.webp" data-light-src="/instagram-transcript-guide/choose.webp" data-dark-src="/instagram-transcript-guide/choose.dark.webp" alt="릴스가 이미 휴대폰이나 컴퓨터에 있다면 ‘동영상 파일’을 사용하세요." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/choose.mobile.webp" data-light-src="/instagram-transcript-guide/choose.mobile.webp" data-dark-src="/instagram-transcript-guide/choose.mobile.dark.webp" alt="릴스가 이미 휴대폰이나 컴퓨터에 있다면 ‘동영상 파일’을 사용하세요." width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ko/choose.webp" data-light-src="/instagram-transcript-guide/ko/choose.webp" data-dark-src="/instagram-transcript-guide/ko/choose.dark.webp" alt="릴스가 이미 휴대폰이나 컴퓨터에 있다면 ‘동영상 파일’을 사용하세요." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ko/choose.mobile.webp" data-light-src="/instagram-transcript-guide/ko/choose.mobile.webp" data-dark-src="/instagram-transcript-guide/ko/choose.mobile.dark.webp" alt="릴스가 이미 휴대폰이나 컴퓨터에 있다면 ‘동영상 파일’을 사용하세요." width="716" height="664" loading="lazy" decoding="async" />
      <figcaption>릴스가 이미 휴대폰이나 컴퓨터에 있다면 ‘동영상 파일’을 사용하세요.</figcaption>
    </figure>
 
 2. ‘텍스트로 변환’을 클릭하고 텍스트가 나타날 때까지 페이지를 열어 두세요.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/ready.webp" data-light-src="/instagram-transcript-guide/ready.webp" data-dark-src="/instagram-transcript-guide/ready.dark.webp" alt="16초짜리 초대 영상을 텍스트로 변환할 준비가 됐습니다." width="1480" height="474" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/ready.mobile.webp" data-light-src="/instagram-transcript-guide/ready.mobile.webp" data-dark-src="/instagram-transcript-guide/ready.mobile.dark.webp" alt="16초짜리 초대 영상을 텍스트로 변환할 준비가 됐습니다." width="716" height="418" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ko/ready.webp" data-light-src="/instagram-transcript-guide/ko/ready.webp" data-dark-src="/instagram-transcript-guide/ko/ready.dark.webp" alt="16초짜리 초대 영상을 텍스트로 변환할 준비가 됐습니다." width="1480" height="480" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ko/ready.mobile.webp" data-light-src="/instagram-transcript-guide/ko/ready.mobile.webp" data-dark-src="/instagram-transcript-guide/ko/ready.mobile.dark.webp" alt="16초짜리 초대 영상을 텍스트로 변환할 준비가 됐습니다." width="716" height="528" loading="lazy" decoding="async" />
      <figcaption>16초짜리 초대 영상을 텍스트로 변환할 준비가 됐습니다.</figcaption>
    </figure>
 
@@ -31,8 +31,8 @@
 1. 위에서 ‘Instagram 링크’를 선택하고 주소를 붙여넣은 뒤 ‘텍스트로 변환’을 클릭합니다.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/link.webp" data-light-src="/instagram-transcript-guide/link.webp" data-dark-src="/instagram-transcript-guide/link.dark.webp" alt="‘Instagram 동영상 링크’ 입력란에 릴스 주소를 붙여넣습니다." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/link.mobile.webp" data-light-src="/instagram-transcript-guide/link.mobile.webp" data-dark-src="/instagram-transcript-guide/link.mobile.dark.webp" alt="‘Instagram 동영상 링크’ 입력란에 릴스 주소를 붙여넣습니다." width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ko/link.webp" data-light-src="/instagram-transcript-guide/ko/link.webp" data-dark-src="/instagram-transcript-guide/ko/link.dark.webp" alt="‘Instagram 동영상 링크’ 입력란에 릴스 주소를 붙여넣습니다." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ko/link.mobile.webp" data-light-src="/instagram-transcript-guide/ko/link.mobile.webp" data-dark-src="/instagram-transcript-guide/ko/link.mobile.dark.webp" alt="‘Instagram 동영상 링크’ 입력란에 릴스 주소를 붙여넣습니다." width="716" height="664" loading="lazy" decoding="async" />
      <figcaption>‘Instagram 동영상 링크’ 입력란에 릴스 주소를 붙여넣습니다.</figcaption>
    </figure>
 
@@ -64,8 +64,8 @@
 1. ‘변환된 텍스트에서 찾기’에 ‘Saturday’를 입력합니다. 시간에 숫자 대신 ‘ten’과 ‘six’가 쓰여 있어도 관람 시간을 찾을 수 있습니다.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/result.webp" data-light-src="/instagram-transcript-guide/result.webp" data-dark-src="/instagram-transcript-guide/result.dark.webp" alt="‘Saturday’를 검색하면 관람 시간이 나옵니다. 투어 시간은 다음 문장에 있습니다." width="1480" height="622" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/result.mobile.webp" data-light-src="/instagram-transcript-guide/result.mobile.webp" data-dark-src="/instagram-transcript-guide/result.mobile.dark.webp" alt="‘Saturday’를 검색하면 관람 시간이 나옵니다. 투어 시간은 다음 문장에 있습니다." width="716" height="1230" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ko/result.webp" data-light-src="/instagram-transcript-guide/ko/result.webp" data-dark-src="/instagram-transcript-guide/ko/result.dark.webp" alt="‘Saturday’를 검색하면 관람 시간이 나옵니다. 투어 시간은 다음 문장에 있습니다." width="1480" height="620" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ko/result.mobile.webp" data-light-src="/instagram-transcript-guide/ko/result.mobile.webp" data-dark-src="/instagram-transcript-guide/ko/result.mobile.dark.webp" alt="‘Saturday’를 검색하면 관람 시간이 나옵니다. 투어 시간은 다음 문장에 있습니다." width="716" height="1228" loading="lazy" decoding="async" />
      <figcaption>‘Saturday’를 검색하면 관람 시간이 나옵니다. 투어 시간은 다음 문장에 있습니다.</figcaption>
    </figure>
 

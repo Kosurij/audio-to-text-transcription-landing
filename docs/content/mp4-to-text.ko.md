@@ -7,16 +7,16 @@
 1. 이 페이지 상단의 ‘동영상 선택’을 클릭하고 휴대폰이나 컴퓨터에서 .mp4 파일을 선택하세요. 링크를 받았다면 먼저 영상을 다운로드합니다.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/choose.webp" data-light-src="/mp4-to-text-guide/choose.webp" data-dark-src="/mp4-to-text-guide/choose.dark.webp" alt="여기로 MP4를 드래그하거나 ‘동영상 선택’을 클릭하세요." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/choose.mobile.webp" data-light-src="/mp4-to-text-guide/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/choose.mobile.dark.webp" alt="여기로 MP4를 드래그하거나 ‘동영상 선택’을 클릭하세요." width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/ko/choose.webp" data-light-src="/mp4-to-text-guide/ko/choose.webp" data-dark-src="/mp4-to-text-guide/ko/choose.dark.webp" alt="여기로 MP4를 드래그하거나 ‘동영상 선택’을 클릭하세요." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/ko/choose.mobile.webp" data-light-src="/mp4-to-text-guide/ko/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/ko/choose.mobile.dark.webp" alt="여기로 MP4를 드래그하거나 ‘동영상 선택’을 클릭하세요." width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>여기로 MP4를 드래그하거나 ‘동영상 선택’을 클릭하세요.</figcaption>
    </figure>
 
 2. 보고서 화면 녹화를 텍스트로 변환할 준비가 됐습니다.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/ready.webp" data-light-src="/mp4-to-text-guide/ready.webp" data-dark-src="/mp4-to-text-guide/ready.dark.webp" alt="‘텍스트로 변환’을 클릭하고 변환 결과가 나올 때까지 페이지를 열어 두세요." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/ready.mobile.webp" data-light-src="/mp4-to-text-guide/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/ready.mobile.dark.webp" alt="‘텍스트로 변환’을 클릭하고 변환 결과가 나올 때까지 페이지를 열어 두세요." width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/ko/ready.webp" data-light-src="/mp4-to-text-guide/ko/ready.webp" data-dark-src="/mp4-to-text-guide/ko/ready.dark.webp" alt="‘텍스트로 변환’을 클릭하고 변환 결과가 나올 때까지 페이지를 열어 두세요." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/ko/ready.mobile.webp" data-light-src="/mp4-to-text-guide/ko/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/ko/ready.mobile.dark.webp" alt="‘텍스트로 변환’을 클릭하고 변환 결과가 나올 때까지 페이지를 열어 두세요." width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>‘텍스트로 변환’을 클릭하고 변환 결과가 나올 때까지 페이지를 열어 두세요.</figcaption>
    </figure>
 
@@ -29,8 +29,8 @@
 1. ‘변환된 텍스트에서 찾기’에 ‘Export’를 입력합니다.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/result.webp" data-light-src="/mp4-to-text-guide/result.webp" data-dark-src="/mp4-to-text-guide/result.dark.webp" alt="‘Export’를 검색하면 File 메뉴에 있는 정확한 명령을 찾을 수 있습니다." width="1480" height="464" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/result.mobile.webp" data-light-src="/mp4-to-text-guide/result.mobile.webp" data-dark-src="/mp4-to-text-guide/result.mobile.dark.webp" alt="‘Export’를 검색하면 File 메뉴에 있는 정확한 명령을 찾을 수 있습니다." width="716" height="1174" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/ko/result.webp" data-light-src="/mp4-to-text-guide/ko/result.webp" data-dark-src="/mp4-to-text-guide/ko/result.dark.webp" alt="‘Export’를 검색하면 File 메뉴에 있는 정확한 명령을 찾을 수 있습니다." width="1480" height="464" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/ko/result.mobile.webp" data-light-src="/mp4-to-text-guide/ko/result.mobile.webp" data-dark-src="/mp4-to-text-guide/ko/result.mobile.dark.webp" alt="‘Export’를 검색하면 File 메뉴에 있는 정확한 명령을 찾을 수 있습니다." width="716" height="1172" loading="lazy" decoding="async" />
      <figcaption>플레이어에는 업로드한 MP4의 한 장면이 보입니다. File 메뉴에서 ‘Export as PDF’는 파란색으로 표시되어 있습니다. 설명자가 그 명령을 말하는 문장은 변환된 텍스트에 노란색으로 표시됩니다.</figcaption>
    </figure>
 

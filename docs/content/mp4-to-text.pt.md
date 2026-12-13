@@ -7,16 +7,16 @@ Pode carregar o ficheiro .mp4 tal como está. Não precisa de extrair o áudio n
 1. Clique em Escolher vídeo no topo desta página e selecione o ficheiro .mp4 no telemóvel ou no computador. Se lhe enviaram uma ligação, transfira primeiro o vídeo.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/choose.webp" data-light-src="/mp4-to-text-guide/choose.webp" data-dark-src="/mp4-to-text-guide/choose.dark.webp" alt="Pode arrastar o MP4 para aqui ou clicar em Escolher vídeo." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/choose.mobile.webp" data-light-src="/mp4-to-text-guide/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/choose.mobile.dark.webp" alt="Pode arrastar o MP4 para aqui ou clicar em Escolher vídeo." width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/pt/choose.webp" data-light-src="/mp4-to-text-guide/pt/choose.webp" data-dark-src="/mp4-to-text-guide/pt/choose.dark.webp" alt="Pode arrastar o MP4 para aqui ou clicar em Escolher vídeo." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/pt/choose.mobile.webp" data-light-src="/mp4-to-text-guide/pt/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/pt/choose.mobile.dark.webp" alt="Pode arrastar o MP4 para aqui ou clicar em Escolher vídeo." width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>Pode arrastar o MP4 para aqui ou clicar em Escolher vídeo.</figcaption>
    </figure>
 
 2. Clique em Transcrever e mantenha a página aberta até aparecer a transcrição.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/ready.webp" data-light-src="/mp4-to-text-guide/ready.webp" data-dark-src="/mp4-to-text-guide/ready.dark.webp" alt="A gravação sobre o relatório está pronta para ser transcrita." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/ready.mobile.webp" data-light-src="/mp4-to-text-guide/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/ready.mobile.dark.webp" alt="A gravação sobre o relatório está pronta para ser transcrita." width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/pt/ready.webp" data-light-src="/mp4-to-text-guide/pt/ready.webp" data-dark-src="/mp4-to-text-guide/pt/ready.dark.webp" alt="A gravação sobre o relatório está pronta para ser transcrita." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/pt/ready.mobile.webp" data-light-src="/mp4-to-text-guide/pt/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/pt/ready.mobile.dark.webp" alt="A gravação sobre o relatório está pronta para ser transcrita." width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>A gravação sobre o relatório está pronta para ser transcrita.</figcaption>
    </figure>
 
@@ -29,8 +29,8 @@ A nossa gravação do ecrã dura dez segundos e mostra como enviar um relatório
 1. Escreva Export em Procurar na transcrição. O exemplo está em inglês.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/result.webp" data-light-src="/mp4-to-text-guide/result.webp" data-dark-src="/mp4-to-text-guide/result.dark.webp" alt="Ao pesquisar Export, encontra o comando exato no menu File." width="1480" height="464" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/result.mobile.webp" data-light-src="/mp4-to-text-guide/result.mobile.webp" data-dark-src="/mp4-to-text-guide/result.mobile.dark.webp" alt="Ao pesquisar Export, encontra o comando exato no menu File." width="716" height="1174" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/pt/result.webp" data-light-src="/mp4-to-text-guide/pt/result.webp" data-dark-src="/mp4-to-text-guide/pt/result.dark.webp" alt="Ao pesquisar Export, encontra o comando exato no menu File." width="1480" height="464" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/pt/result.mobile.webp" data-light-src="/mp4-to-text-guide/pt/result.mobile.webp" data-dark-src="/mp4-to-text-guide/pt/result.mobile.dark.webp" alt="Ao pesquisar Export, encontra o comando exato no menu File." width="716" height="1172" loading="lazy" decoding="async" />
      <figcaption>O leitor mostra um fotograma do MP4 carregado. No menu File, a opção Export as PDF está realçada a azul. O realce amarelo na transcrição assinala a frase em que o narrador indica o nome desse comando.</figcaption>
    </figure>
 

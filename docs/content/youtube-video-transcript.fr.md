@@ -14,21 +14,21 @@ Ouvrez [ce cours d’anglais sur Tom Holland](https://www.youtube.com/watch?v=P2
 
 <figure class="video-guide-shot">
   <img src="/youtube-video-transcript-guide/lesson.webp" width="1880" height="1254" alt="Le lecteur YouTube est en pause à 5:35 dans le cours sur Tom Holland, avec la flèche de partage sous la vidéo." loading="lazy" decoding="async" />
-  <figcaption>Sur un petit écran, cherchez la flèche courbée à côté du pouce vers le bas.</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → Partager</span><br />Sur un petit écran, cherchez la flèche courbée à côté du pouce vers le bas.</figcaption>
 </figure>
 
 Cochez « Démarrer à 5:35 » et cliquez sur Copier. Si vous voulez simplement lire le cours en entier, inutile de cocher cette case.
 
 <figure class="video-guide-shot">
   <img src="/youtube-video-transcript-guide/copy.webp" width="940" height="370" alt="La fenêtre de partage YouTube avec « Démarrer à 5:35 » coché et le bouton Copier à côté du lien." loading="lazy" decoding="async" />
-  <figcaption>Le point de départ indique où commencer la recherche. Vous obtenez quand même le texte depuis le début de la vidéo.</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Start at 5:35</span> → Démarrer à 5:35</span> <span class="control-translation"><span lang="en">Copy</span> → Copier</span><br />Le point de départ indique où commencer la recherche. Vous obtenez quand même le texte depuis le début de la vidéo.</figcaption>
 </figure>
 
 Revenez dans cet onglet et collez le lien dans le champ Lien vidéo YouTube avec Ctrl + V sous Windows ou Commande + V sur Mac. Cliquez ensuite sur Transcrire.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/link.webp" data-light-src="/youtube-video-transcript-guide/link.webp" data-dark-src="/youtube-video-transcript-guide/link.dark.webp" alt="Le lien court youtu.be fonctionne comme l’adresse affichée dans votre navigateur." width="1480" height="618" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/link.mobile.webp" data-light-src="/youtube-video-transcript-guide/link.mobile.webp" data-dark-src="/youtube-video-transcript-guide/link.mobile.dark.webp" alt="Le lien court youtu.be fonctionne comme l’adresse affichée dans votre navigateur." width="716" height="666" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/fr/link.webp" data-light-src="/youtube-video-transcript-guide/fr/link.webp" data-dark-src="/youtube-video-transcript-guide/fr/link.dark.webp" alt="Le lien court youtu.be fonctionne comme l’adresse affichée dans votre navigateur." width="1480" height="616" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/fr/link.mobile.webp" data-light-src="/youtube-video-transcript-guide/fr/link.mobile.webp" data-dark-src="/youtube-video-transcript-guide/fr/link.mobile.dark.webp" alt="Le lien court youtu.be fonctionne comme l’adresse affichée dans votre navigateur." width="716" height="664" loading="lazy" decoding="async" />
   <figcaption>Le lien court youtu.be fonctionne comme l’adresse affichée dans votre navigateur.</figcaption>
 </figure>
 
@@ -39,8 +39,8 @@ Saisissez « taking a break » dans Rechercher une expression. Avec le lien à 5
 À 5:37, vous entendez « I’m taking a break from social media. » Le voilà ! Le mot qui manquait était « from ».
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/result.webp" data-light-src="/youtube-video-transcript-guide/result.webp" data-dark-src="/youtube-video-transcript-guide/result.dark.webp" alt="« Lire à 5:37 » ouvre le cours sur YouTube. Vous pouvez toujours lire la transcription complète ici." width="1348" height="1264" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/result.mobile.webp" data-light-src="/youtube-video-transcript-guide/result.mobile.webp" data-dark-src="/youtube-video-transcript-guide/result.mobile.dark.webp" alt="« Lire à 5:37 » ouvre le cours sur YouTube. Vous pouvez toujours lire la transcription complète ici." width="648" height="1408" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/fr/result.webp" data-light-src="/youtube-video-transcript-guide/fr/result.webp" data-dark-src="/youtube-video-transcript-guide/fr/result.dark.webp" alt="« Lire à 5:37 » ouvre le cours sur YouTube. Vous pouvez toujours lire la transcription complète ici." width="1348" height="942" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/fr/result.mobile.webp" data-light-src="/youtube-video-transcript-guide/fr/result.mobile.webp" data-dark-src="/youtube-video-transcript-guide/fr/result.mobile.dark.webp" alt="« Lire à 5:37 » ouvre le cours sur YouTube. Vous pouvez toujours lire la transcription complète ici." width="648" height="1084" loading="lazy" decoding="async" />
   <figcaption>« Lire à 5:37 » ouvre le cours sur YouTube. Vous pouvez toujours lire la transcription complète ici.</figcaption>
 </figure>
 
@@ -61,8 +61,8 @@ Ouvrez la description de la vidéo sur YouTube. Si vous voyez Afficher la transc
 Oui. Choisissez Fichier vidéo et glissez l’enregistrement dans le champ. Voici un petit cours d’anglais enregistré au format MP4.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/youtube-video-transcript-guide/file.webp" data-light-src="/youtube-video-transcript-guide/file.webp" data-dark-src="/youtube-video-transcript-guide/file.dark.webp" alt="Cliquez sur Transcrire pour convertir les paroles de la vidéo english-lesson.mp4 en texte." width="1480" height="482" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/file.mobile.webp" data-light-src="/youtube-video-transcript-guide/file.mobile.webp" data-dark-src="/youtube-video-transcript-guide/file.mobile.dark.webp" alt="Cliquez sur Transcrire pour convertir les paroles de la vidéo english-lesson.mp4 en texte." width="716" height="530" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/youtube-video-transcript-guide/fr/file.webp" data-light-src="/youtube-video-transcript-guide/fr/file.webp" data-dark-src="/youtube-video-transcript-guide/fr/file.dark.webp" alt="Cliquez sur Transcrire pour convertir les paroles de la vidéo english-lesson.mp4 en texte." width="1480" height="478" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/youtube-video-transcript-guide/fr/file.mobile.webp" data-light-src="/youtube-video-transcript-guide/fr/file.mobile.webp" data-dark-src="/youtube-video-transcript-guide/fr/file.mobile.dark.webp" alt="Cliquez sur Transcrire pour convertir les paroles de la vidéo english-lesson.mp4 en texte." width="716" height="526" loading="lazy" decoding="async" />
   <figcaption>Cliquez sur Transcrire pour convertir les paroles de la vidéo english-lesson.mp4 en texte.</figcaption>
 </figure>
 

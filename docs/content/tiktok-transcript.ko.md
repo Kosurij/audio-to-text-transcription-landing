@@ -14,21 +14,21 @@
 
 <figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
   <img src="/tiktok-transcript-guide/lesson.webp" width="1536" height="1556" alt="빨간 버스 옆에 BBC Learning English의 조지가 서 있고 오른쪽에 공유 화살표가 보입니다." loading="lazy" decoding="async" />
-  <figcaption>오른쪽 북마크 버튼 바로 아래에서 공유 화살표를 찾으세요.</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → 공유</span><br />오른쪽 북마크 버튼 바로 아래에서 공유 화살표를 찾으세요.</figcaption>
 </figure>
 
 공유 대상 메뉴에서 ‘복사’를 클릭합니다. 브라우저에서 수업을 열었다면 주소 표시줄에서 바로 주소를 복사해도 됩니다.
 
 <figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
   <img src="/tiktok-transcript-guide/copy.webp" width="1016" height="416" alt="‘복사’라고 표시된 파란색 체인 아이콘을 클릭하세요. 휴대폰에서는 ‘링크 복사’를 찾으세요." loading="lazy" decoding="async" />
-  <figcaption>‘복사’라고 표시된 파란색 체인 아이콘을 클릭하세요. 휴대폰에서는 ‘링크 복사’를 찾으세요.</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Copy</span> → 복사</span><br />‘복사’라고 표시된 파란색 체인 아이콘을 클릭하세요. 휴대폰에서는 ‘링크 복사’를 찾으세요.</figcaption>
 </figure>
 
 위의 입력란에 링크를 붙여넣고 ‘텍스트로 변환’을 클릭합니다. 영상은 일시 정지한 채로 두셔도 됩니다.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/link.webp" data-dark-src="/tiktok-transcript-guide/link.dark.webp" src="/tiktok-transcript-guide/link.webp" width="1480" height="618" alt="‘TikTok 동영상 링크’ 입력란에 링크를 넣으세요." loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/link.mobile.dark.webp" src="/tiktok-transcript-guide/link.mobile.webp" width="716" height="666" alt="‘TikTok 동영상 링크’ 입력란에 링크를 넣으세요." loading="lazy" decoding="async" />
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/ko/link.webp" data-dark-src="/tiktok-transcript-guide/ko/link.dark.webp" src="/tiktok-transcript-guide/ko/link.webp" width="1480" height="616" alt="‘TikTok 동영상 링크’ 입력란에 링크를 넣으세요." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/ko/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/ko/link.mobile.dark.webp" src="/tiktok-transcript-guide/ko/link.mobile.webp" width="716" height="664" alt="‘TikTok 동영상 링크’ 입력란에 링크를 넣으세요." loading="lazy" decoding="async" />
   <figcaption>‘TikTok 동영상 링크’ 입력란에 링크를 넣으세요.</figcaption>
 </figure>
 
@@ -37,8 +37,8 @@
 ‘문구 찾기’에 ‘work’를 입력하세요. ‘get’을 검색하는 게 당연해 보이지만 그러면 두 번째 예문을 놓치게 됩니다. 그 문장에서 조지는 ‘got’이라고 말하거든요.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/result.webp" data-dark-src="/tiktok-transcript-guide/result.dark.webp" src="/tiktok-transcript-guide/result.webp" width="1348" height="440" alt="‘1 / 2’는 검색 결과 두 개 중 첫 번째를 보고 있다는 뜻입니다. 수업 전체 내용도 그대로 남아 있습니다." loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/result.mobile.webp" data-dark-src="/tiktok-transcript-guide/result.mobile.dark.webp" src="/tiktok-transcript-guide/result.mobile.webp" width="648" height="648" alt="‘1 / 2’는 검색 결과 두 개 중 첫 번째를 보고 있다는 뜻입니다. 수업 전체 내용도 그대로 남아 있습니다." loading="lazy" decoding="async" />
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/ko/result.webp" data-dark-src="/tiktok-transcript-guide/ko/result.dark.webp" src="/tiktok-transcript-guide/ko/result.webp" width="1348" height="438" alt="‘1 / 2’는 검색 결과 두 개 중 첫 번째를 보고 있다는 뜻입니다. 수업 전체 내용도 그대로 남아 있습니다." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/ko/result.mobile.webp" data-dark-src="/tiktok-transcript-guide/ko/result.mobile.dark.webp" src="/tiktok-transcript-guide/ko/result.mobile.webp" width="648" height="644" alt="‘1 / 2’는 검색 결과 두 개 중 첫 번째를 보고 있다는 뜻입니다. 수업 전체 내용도 그대로 남아 있습니다." loading="lazy" decoding="async" />
   <figcaption>‘1 / 2’는 검색 결과 두 개 중 첫 번째를 보고 있다는 뜻입니다. 수업 전체 내용도 그대로 남아 있습니다.</figcaption>
 </figure>
 
@@ -59,8 +59,8 @@
 휴대폰이나 컴퓨터에 원본 녹화 영상이 있다면 ‘동영상 파일’을 선택하고 ‘동영상 선택’을 클릭하세요. 짧은 영어 수업을 MP4로 저장한 예입니다.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/file.webp" data-dark-src="/tiktok-transcript-guide/file.dark.webp" src="/tiktok-transcript-guide/file.webp" width="1480" height="482" alt="‘텍스트로 변환’을 클릭하면 english-lesson.mp4의 음성이 텍스트로 바뀝니다." loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/file.mobile.webp" data-dark-src="/tiktok-transcript-guide/file.mobile.dark.webp" src="/tiktok-transcript-guide/file.mobile.webp" width="716" height="530" alt="‘텍스트로 변환’을 클릭하면 english-lesson.mp4의 음성이 텍스트로 바뀝니다." loading="lazy" decoding="async" />
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/ko/file.webp" data-dark-src="/tiktok-transcript-guide/ko/file.dark.webp" src="/tiktok-transcript-guide/ko/file.webp" width="1480" height="480" alt="‘텍스트로 변환’을 클릭하면 english-lesson.mp4의 음성이 텍스트로 바뀝니다." loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/ko/file.mobile.webp" data-dark-src="/tiktok-transcript-guide/ko/file.mobile.dark.webp" src="/tiktok-transcript-guide/ko/file.mobile.webp" width="716" height="528" alt="‘텍스트로 변환’을 클릭하면 english-lesson.mp4의 음성이 텍스트로 바뀝니다." loading="lazy" decoding="async" />
   <figcaption>‘텍스트로 변환’을 클릭하면 english-lesson.mp4의 음성이 텍스트로 바뀝니다.</figcaption>
 </figure>
 

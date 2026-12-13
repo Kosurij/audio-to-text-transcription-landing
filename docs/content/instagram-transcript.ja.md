@@ -9,16 +9,16 @@
 1. 「動画ファイル」を選び、「動画を選択」をクリックして、スマートフォンやパソコンからMP4やMOVなどのファイルを選びます。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/choose.webp" data-light-src="/instagram-transcript-guide/choose.webp" data-dark-src="/instagram-transcript-guide/choose.dark.webp" alt="リールをスマートフォンやパソコンに保存している場合は「動画ファイル」を使います。" width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/choose.mobile.webp" data-light-src="/instagram-transcript-guide/choose.mobile.webp" data-dark-src="/instagram-transcript-guide/choose.mobile.dark.webp" alt="リールをスマートフォンやパソコンに保存している場合は「動画ファイル」を使います。" width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ja/choose.webp" data-light-src="/instagram-transcript-guide/ja/choose.webp" data-dark-src="/instagram-transcript-guide/ja/choose.dark.webp" alt="リールをスマートフォンやパソコンに保存している場合は「動画ファイル」を使います。" width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ja/choose.mobile.webp" data-light-src="/instagram-transcript-guide/ja/choose.mobile.webp" data-dark-src="/instagram-transcript-guide/ja/choose.mobile.dark.webp" alt="リールをスマートフォンやパソコンに保存している場合は「動画ファイル」を使います。" width="716" height="664" loading="lazy" decoding="async" />
      <figcaption>リールをスマートフォンやパソコンに保存している場合は「動画ファイル」を使います。</figcaption>
    </figure>
 
 2. 「文字起こし」をクリックし、結果が表示されるまでページを開いたままにします。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/ready.webp" data-light-src="/instagram-transcript-guide/ready.webp" data-dark-src="/instagram-transcript-guide/ready.dark.webp" alt="16秒の案内動画の文字起こしを開始できる状態です。" width="1480" height="474" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/ready.mobile.webp" data-light-src="/instagram-transcript-guide/ready.mobile.webp" data-dark-src="/instagram-transcript-guide/ready.mobile.dark.webp" alt="16秒の案内動画の文字起こしを開始できる状態です。" width="716" height="418" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ja/ready.webp" data-light-src="/instagram-transcript-guide/ja/ready.webp" data-dark-src="/instagram-transcript-guide/ja/ready.dark.webp" alt="16秒の案内動画の文字起こしを開始できる状態です。" width="1480" height="480" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ja/ready.mobile.webp" data-light-src="/instagram-transcript-guide/ja/ready.mobile.webp" data-dark-src="/instagram-transcript-guide/ja/ready.mobile.dark.webp" alt="16秒の案内動画の文字起こしを開始できる状態です。" width="716" height="528" loading="lazy" decoding="async" />
      <figcaption>16秒の案内動画の文字起こしを開始できる状態です。</figcaption>
    </figure>
 
@@ -31,8 +31,8 @@
 1. 上の「Instagramリンク」を選び、URLを貼り付けて「文字起こし」をクリックします。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/link.webp" data-light-src="/instagram-transcript-guide/link.webp" data-dark-src="/instagram-transcript-guide/link.dark.webp" alt="Instagram動画のリンク欄にリールのURLを貼り付けます。" width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/link.mobile.webp" data-light-src="/instagram-transcript-guide/link.mobile.webp" data-dark-src="/instagram-transcript-guide/link.mobile.dark.webp" alt="Instagram動画のリンク欄にリールのURLを貼り付けます。" width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ja/link.webp" data-light-src="/instagram-transcript-guide/ja/link.webp" data-dark-src="/instagram-transcript-guide/ja/link.dark.webp" alt="Instagram動画のリンク欄にリールのURLを貼り付けます。" width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ja/link.mobile.webp" data-light-src="/instagram-transcript-guide/ja/link.mobile.webp" data-dark-src="/instagram-transcript-guide/ja/link.mobile.dark.webp" alt="Instagram動画のリンク欄にリールのURLを貼り付けます。" width="716" height="664" loading="lazy" decoding="async" />
      <figcaption>Instagram動画のリンク欄にリールのURLを貼り付けます。</figcaption>
    </figure>
 
@@ -64,8 +64,8 @@
 1. 「文字起こし内を検索」に「Saturday」と入力します。時刻が数字ではなく「ten」「six」と表記されていても、開館時間が見つかります。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/instagram-transcript-guide/result.webp" data-light-src="/instagram-transcript-guide/result.webp" data-dark-src="/instagram-transcript-guide/result.dark.webp" alt="「Saturday」で開館時間を見つけられます。ツアーの開始時刻はその次の文です。" width="1480" height="622" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/instagram-transcript-guide/result.mobile.webp" data-light-src="/instagram-transcript-guide/result.mobile.webp" data-dark-src="/instagram-transcript-guide/result.mobile.dark.webp" alt="「Saturday」で開館時間を見つけられます。ツアーの開始時刻はその次の文です。" width="716" height="1230" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/instagram-transcript-guide/ja/result.webp" data-light-src="/instagram-transcript-guide/ja/result.webp" data-dark-src="/instagram-transcript-guide/ja/result.dark.webp" alt="「Saturday」で開館時間を見つけられます。ツアーの開始時刻はその次の文です。" width="1480" height="620" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/instagram-transcript-guide/ja/result.mobile.webp" data-light-src="/instagram-transcript-guide/ja/result.mobile.webp" data-dark-src="/instagram-transcript-guide/ja/result.mobile.dark.webp" alt="「Saturday」で開館時間を見つけられます。ツアーの開始時刻はその次の文です。" width="716" height="1228" loading="lazy" decoding="async" />
      <figcaption>「Saturday」で開館時間を見つけられます。ツアーの開始時刻はその次の文です。</figcaption>
    </figure>
 

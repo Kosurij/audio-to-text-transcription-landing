@@ -7,24 +7,24 @@ Vous voulez partager la suite du programme dans la discussion de votre équipe ?
 1. Cliquez sur « Choisir un enregistrement » et ouvrez votre fichier audio. Vous pouvez aussi le faire glisser dans la zone de dépôt. Si votre note est encore dans votre application d’enregistrement, consultez les instructions pour iPhone, Android et Mac ci-dessous.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/voice-memos-guide/choose-recording.webp" data-light-src="/voice-memos-guide/choose-recording.webp" data-dark-src="/voice-memos-guide/choose-recording.dark.webp" alt="« Choisir un enregistrement » est en surbrillance dans la zone de dépôt des notes vocales." width="1400" height="446" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/voice-memos-guide/choose-recording.mobile.webp" data-light-src="/voice-memos-guide/choose-recording.mobile.webp" data-dark-src="/voice-memos-guide/choose-recording.mobile.dark.webp" alt="« Choisir un enregistrement » est en surbrillance dans la zone de dépôt des notes vocales." width="636" height="514" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/fr/choose-recording.webp" data-light-src="/voice-memos-guide/fr/choose-recording.webp" data-dark-src="/voice-memos-guide/fr/choose-recording.dark.webp" alt="« Choisir un enregistrement » est en surbrillance dans la zone de dépôt des notes vocales." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/fr/choose-recording.mobile.webp" data-light-src="/voice-memos-guide/fr/choose-recording.mobile.webp" data-dark-src="/voice-memos-guide/fr/choose-recording.mobile.dark.webp" alt="« Choisir un enregistrement » est en surbrillance dans la zone de dépôt des notes vocales." width="716" height="400" loading="lazy" decoding="async" />
      <figcaption>Où sélectionner votre fichier audio</figcaption>
    </figure>
 
 2. Cliquez sur Transcrire. Gardez la page ouverte jusqu’à ce que la transcription apparaisse.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/voice-memos-guide/transcribe.webp" data-light-src="/voice-memos-guide/transcribe.webp" data-dark-src="/voice-memos-guide/transcribe.dark.webp" alt="Le bouton Transcrire est en surbrillance sous l’enregistrement de six secondes Friday note.m4a." width="1400" height="446" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/voice-memos-guide/transcribe.mobile.webp" data-light-src="/voice-memos-guide/transcribe.mobile.webp" data-dark-src="/voice-memos-guide/transcribe.mobile.dark.webp" alt="Le bouton Transcrire est en surbrillance sous l’enregistrement de six secondes Friday note.m4a." width="636" height="514" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/fr/transcribe.webp" data-light-src="/voice-memos-guide/fr/transcribe.webp" data-dark-src="/voice-memos-guide/fr/transcribe.dark.webp" alt="Le bouton Transcrire est en surbrillance sous l’enregistrement de six secondes Friday note.m4a." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/fr/transcribe.mobile.webp" data-light-src="/voice-memos-guide/fr/transcribe.mobile.webp" data-dark-src="/voice-memos-guide/fr/transcribe.mobile.dark.webp" alt="Le bouton Transcrire est en surbrillance sous l’enregistrement de six secondes Friday note.m4a." width="716" height="400" loading="lazy" decoding="async" />
      <figcaption>Friday note.m4a est prêt à être transcrit</figcaption>
    </figure>
 
 3. Cliquez sur « Copier le texte ». Vous pouvez maintenant coller la transcription dans vos notes, l’envoyer dans une conversation de groupe ou en faire ce que vous voulez :)
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/voice-memos-guide/copy-text.webp" data-light-src="/voice-memos-guide/copy-text.webp" data-dark-src="/voice-memos-guide/copy-text.dark.webp" alt="Le bouton Copier le texte est en surbrillance au-dessus de la transcription d’un rappel de rendez-vous avec Alex à la bibliothèque." width="1400" height="360" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/voice-memos-guide/copy-text.mobile.webp" data-light-src="/voice-memos-guide/copy-text.mobile.webp" data-dark-src="/voice-memos-guide/copy-text.mobile.dark.webp" alt="Le bouton Copier le texte est en surbrillance au-dessus de la transcription d’un rappel de rendez-vous avec Alex à la bibliothèque." width="636" height="430" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/fr/copy-text.webp" data-light-src="/voice-memos-guide/fr/copy-text.webp" data-dark-src="/voice-memos-guide/fr/copy-text.dark.webp" alt="Le bouton Copier le texte est en surbrillance au-dessus de la transcription d’un rappel de rendez-vous avec Alex à la bibliothèque." width="1480" height="296" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/fr/copy-text.mobile.webp" data-light-src="/voice-memos-guide/fr/copy-text.mobile.webp" data-dark-src="/voice-memos-guide/fr/copy-text.mobile.dark.webp" alt="Le bouton Copier le texte est en surbrillance au-dessus de la transcription d’un rappel de rendez-vous avec Alex à la bibliothèque." width="716" height="322" loading="lazy" decoding="async" />
      <figcaption>Le bouton Copier le texte se trouve juste au-dessus de la transcription</figcaption>
    </figure>
 
@@ -34,7 +34,7 @@ Ouvrez Dictaphone et touchez votre enregistrement. Touchez ensuite les trois poi
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/iphone-select-memo.png" width="843" height="900" loading="lazy" decoding="async" alt="Des flèches indiquent un enregistrement dans la liste de tous les enregistrements et les trois points qui apparaissent quand on le sélectionne." />
-  <figcaption>Les trois points apparaissent quand vous touchez un enregistrement</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">All Recordings</span> → Tous les enregistrements</span><br />Les trois points apparaissent quand vous touchez un enregistrement</figcaption>
 </figure>
 
 [//]: # (Screenshot from Guiding Tech — https://www.guidingtech.com/transcribe-voice-memos-on-iphone/)
@@ -45,7 +45,7 @@ Si cette option manque, touchez Partager pour enregistrer le fichier audio.
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/iphone-share.png" width="1529" height="1336" loading="lazy" decoding="async" alt="Dans le menu des options de Dictaphone, une flèche indique Partager sous Copier." />
-  <figcaption>Dans le menu de Dictaphone, Partager se trouve juste sous Copier</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → Partager</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Guiding Tech — https://www.guidingtech.com/how-to-upload-voice-memos-to-google-drive/)
@@ -54,7 +54,7 @@ Faites défiler jusqu’à « Enregistrer dans Fichiers » et touchez cette opti
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/iphone-save-to-files.png" width="843" height="900" loading="lazy" decoding="async" alt="L’option Enregistrer dans Fichiers est en surbrillance dans la feuille de partage de l’iPhone, suivie du bouton Enregistrer dans l’application Fichiers." />
-  <figcaption>À gauche, Enregistrer dans Fichiers. À droite, le bouton Enregistrer</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Save to Files</span> → Enregistrer dans Fichiers</span> <span class="control-translation"><span lang="en">Save</span> → Enregistrer</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Guiding Tech — https://www.guidingtech.com/transcribe-voice-memos-on-iphone/)
@@ -67,7 +67,7 @@ Sur un Google Pixel, touchez « Choisir un enregistrement » sur cette page. Dan
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/pixel-recordings.jpg" width="1280" height="1000" loading="lazy" decoding="async" alt="L’onglet Enregistrements du sélecteur audio du Pixel avec un fichier M4A dans la liste." />
-  <figcaption>Un fichier M4A dans l’onglet Enregistrements</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Recordings</span> → Enregistrements</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from 9to5Google — https://9to5google.com/2026/09/29/pixel-recorder-files/)
@@ -76,7 +76,7 @@ Vous ne trouvez pas l’onglet Enregistrements ? Dans les paramètres de l’app
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/pixel-recorder-access.jpg" width="1280" height="1170" loading="lazy" decoding="async" alt="L’accès aux enregistrements depuis les autres applications est activé dans les paramètres de l’enregistreur du Pixel." />
-  <figcaption>L’option d’accès aux enregistrements depuis les autres applications dans les paramètres de l’enregistreur</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Access recordings in other apps</span> → Accès aux enregistrements depuis d’autres applications</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from 9to5Google — https://9to5google.com/2026/09/29/pixel-recorder-files/)
@@ -87,7 +87,7 @@ Sur un Samsung Galaxy, ouvrez l’enregistrement dans l’application Enregistre
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/galaxy-transcribe.png" width="624" height="810" loading="lazy" decoding="async" alt="Le bouton Transcrire est en surbrillance au-dessus des commandes de lecture de l’enregistreur vocal Samsung." />
-  <figcaption>Le bouton Transcrire se trouve juste au-dessus des commandes de lecture</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Transcribe</span> → Transcrire</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Samsung — https://www.samsung.com/au/support/mobile-devices/how-to-use-transcribe-assist-on-the-galaxy-s24/)
@@ -96,7 +96,7 @@ Si une liste de langues s’affiche, choisissez la langue de l’enregistrement 
 
 <figure class="device-shot">
   <img src="/voice-memos-guide/galaxy-share.jpg" width="420" height="325" loading="lazy" decoding="async" alt="L’option Partager est en surbrillance dans le menu de la transcription sur l’enregistreur vocal Samsung." />
-  <figcaption>L’option Partager dans le menu de la transcription sur Samsung Galaxy</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → Partager</span></figcaption>
 </figure>
 
 [//]: # (Screenshot from Samsung — https://www.samsung.com/us/support/answer/ANS10000942/)
@@ -111,7 +111,7 @@ Si le bouton Transcription manque, faites glisser l’enregistrement depuis la l
 
 <figure class="device-shot">
   <img class="desktop-shot" src="/voice-memos-guide/mac-drag-recording.jpg" width="610" height="392" loading="lazy" decoding="async" alt="Une flèche montre comment glisser un enregistrement de la barre latérale de Dictaphone vers le bureau du Mac." />
-  <figcaption>Faites glisser une note vocale sur le bureau pour en enregistrer une copie</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Voice Memos</span> → Dictaphone</span><br />Faites glisser une note vocale sur le bureau pour en enregistrer une copie</figcaption>
 </figure>
 
 [//]: # (Screenshot from OS X Daily — https://osxdaily.com/2019/01/16/save-voice-memos-audio-file-mac/)

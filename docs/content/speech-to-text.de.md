@@ -15,32 +15,32 @@ Angenommen, Maya hat dir zwei Entwürfe für ein Cover geschickt. Dir gefällt d
 1. Klicke auf „Aufnahme starten“. Fragt der Browser nach Zugriff auf dein Mikrofon, klicke auf „Zulassen“.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/start.webp" data-light-src="/speech-to-text-guide/start.webp" data-dark-src="/speech-to-text-guide/start.dark.webp" alt="Mikrofonsymbol und Schaltfläche „Aufnahme starten“ unter dem Zähler." width="1480" height="512" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/start.mobile.webp" data-light-src="/speech-to-text-guide/start.mobile.webp" data-dark-src="/speech-to-text-guide/start.mobile.dark.webp" alt="Mikrofonsymbol und Schaltfläche „Aufnahme starten“ unter dem Zähler." width="716" height="502" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/de/start.webp" data-light-src="/speech-to-text-guide/de/start.webp" data-dark-src="/speech-to-text-guide/de/start.dark.webp" alt="Mikrofonsymbol und Schaltfläche „Aufnahme starten“ unter dem Zähler." width="1480" height="552" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/de/start.mobile.webp" data-light-src="/speech-to-text-guide/de/start.mobile.webp" data-dark-src="/speech-to-text-guide/de/start.mobile.dark.webp" alt="Mikrofonsymbol und Schaltfläche „Aufnahme starten“ unter dem Zähler." width="716" height="500" loading="lazy" decoding="async" />
      <figcaption>Bis die Aufnahme startet, steht der Zähler auf 00:00.</figcaption>
    </figure>
 
 2. Wenn der rote Punkt erscheint und die Zeit läuft, sprich mit Maya, als würdest du ihr eine Sprachnachricht hinterlassen. Klicke anschließend auf „Aufnahme stoppen“.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/stop.webp" data-light-src="/speech-to-text-guide/stop.webp" data-dark-src="/speech-to-text-guide/stop.dark.webp" alt="Der Rekorder zeigt einen roten Punkt, die laufende Zeit und die Schaltfläche „Aufnahme stoppen“." width="1480" height="512" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/stop.mobile.webp" data-light-src="/speech-to-text-guide/stop.mobile.webp" data-dark-src="/speech-to-text-guide/stop.mobile.dark.webp" alt="Der Rekorder zeigt einen roten Punkt, die laufende Zeit und die Schaltfläche „Aufnahme stoppen“." width="716" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/de/stop.webp" data-light-src="/speech-to-text-guide/de/stop.webp" data-dark-src="/speech-to-text-guide/de/stop.dark.webp" alt="Der Rekorder zeigt einen roten Punkt, die laufende Zeit und die Schaltfläche „Aufnahme stoppen“." width="1480" height="510" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/de/stop.mobile.webp" data-light-src="/speech-to-text-guide/de/stop.mobile.webp" data-dark-src="/speech-to-text-guide/de/stop.mobile.dark.webp" alt="Der Rekorder zeigt einen roten Punkt, die laufende Zeit und die Schaltfläche „Aufnahme stoppen“." width="716" height="470" loading="lazy" decoding="async" />
      <figcaption>Die blauen Balken bewegen sich beim Sprechen.</figcaption>
    </figure>
 
 3. Drücke die Wiedergabetaste, um die Aufnahme anzuhören. Freitag vergessen? Mit „Neu aufnehmen“ kannst du von vorn anfangen oder das Datum später einfach eintippen. Bist du zufrieden, klicke auf „Transkribieren“.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/review.webp" data-light-src="/speech-to-text-guide/review.webp" data-dark-src="/speech-to-text-guide/review.dark.webp" alt="Audioplayer mit „Neu aufnehmen“ und „Transkribieren“ darunter." width="1480" height="508" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/review.mobile.webp" data-light-src="/speech-to-text-guide/review.mobile.webp" data-dark-src="/speech-to-text-guide/review.mobile.dark.webp" alt="Audioplayer mit „Neu aufnehmen“ und „Transkribieren“ darunter." width="716" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/de/review.webp" data-light-src="/speech-to-text-guide/de/review.webp" data-dark-src="/speech-to-text-guide/de/review.dark.webp" alt="Audioplayer mit „Neu aufnehmen“ und „Transkribieren“ darunter." width="1480" height="508" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/de/review.mobile.webp" data-light-src="/speech-to-text-guide/de/review.mobile.webp" data-dark-src="/speech-to-text-guide/de/review.mobile.dark.webp" alt="Audioplayer mit „Neu aufnehmen“ und „Transkribieren“ darunter." width="716" height="470" loading="lazy" decoding="async" />
      <figcaption>Deine Aufnahme bleibt auf deinem Gerät, bis du auf „Transkribieren“ klickst.</figcaption>
    </figure>
 
 4. Sobald das Transkript unter dem Player erscheint, klicke auf „Text kopieren“.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/copy.webp" data-light-src="/speech-to-text-guide/copy.webp" data-dark-src="/speech-to-text-guide/copy.dark.webp" alt="Über dem Transkript der Bitte an Maya, bis Freitag eine hochauflösende Datei zu schicken, steht „Text kopieren“." width="1480" height="296" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/copy.mobile.webp" data-light-src="/speech-to-text-guide/copy.mobile.webp" data-dark-src="/speech-to-text-guide/copy.mobile.dark.webp" alt="Über dem Transkript der Bitte an Maya, bis Freitag eine hochauflösende Datei zu schicken, steht „Text kopieren“." width="716" height="372" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/de/copy.webp" data-light-src="/speech-to-text-guide/de/copy.webp" data-dark-src="/speech-to-text-guide/de/copy.dark.webp" alt="Über dem Transkript der Bitte an Maya, bis Freitag eine hochauflösende Datei zu schicken, steht „Text kopieren“." width="1480" height="296" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/de/copy.mobile.webp" data-light-src="/speech-to-text-guide/de/copy.mobile.webp" data-dark-src="/speech-to-text-guide/de/copy.mobile.dark.webp" alt="Über dem Transkript der Bitte an Maya, bis Freitag eine hochauflösende Datei zu schicken, steht „Text kopieren“." width="716" height="422" loading="lazy" decoding="async" />
      <figcaption>Das war das Ergebnis unserer elf Sekunden langen Aufnahme.</figcaption>
    </figure>
 

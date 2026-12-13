@@ -7,22 +7,22 @@
 1. Выберите **«Видеофайл»**. Нажмите **«Выбрать видео»** или перетащите файл в область загрузки.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/choose-video.webp" data-light-src="/video-to-text-guide/choose-video.webp" data-dark-src="/video-to-text-guide/choose-video.dark.webp" alt="Перетаскивание видео в область загрузки." width="1400" height="478" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/choose-video.mobile.webp" data-light-src="/video-to-text-guide/choose-video.mobile.webp" data-dark-src="/video-to-text-guide/choose-video.mobile.dark.webp" alt="Перетаскивание видео в область загрузки." width="636" height="374" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/ru/choose-video.webp" data-light-src="/video-to-text-guide/ru/choose-video.webp" data-dark-src="/video-to-text-guide/ru/choose-video.dark.webp" alt="Перетаскивание видео в область загрузки." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/ru/choose-video.mobile.webp" data-light-src="/video-to-text-guide/ru/choose-video.mobile.webp" data-dark-src="/video-to-text-guide/ru/choose-video.mobile.dark.webp" alt="Перетаскивание видео в область загрузки." width="716" height="664" loading="lazy" decoding="async" />
    </figure>
 
 2. Нажмите **«Расшифровать»**.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/click-transcribe.webp" data-light-src="/video-to-text-guide/click-transcribe.webp" data-dark-src="/video-to-text-guide/click-transcribe.dark.webp" alt="Выбранный файл и кнопка расшифровки." width="1400" height="478" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/click-transcribe.mobile.webp" data-light-src="/video-to-text-guide/click-transcribe.mobile.webp" data-dark-src="/video-to-text-guide/click-transcribe.mobile.dark.webp" alt="Выбранный файл и кнопка расшифровки." width="636" height="308" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/ru/click-transcribe.webp" data-light-src="/video-to-text-guide/ru/click-transcribe.webp" data-dark-src="/video-to-text-guide/ru/click-transcribe.dark.webp" alt="Выбранный файл и кнопка расшифровки." width="1480" height="480" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/ru/click-transcribe.mobile.webp" data-light-src="/video-to-text-guide/ru/click-transcribe.mobile.webp" data-dark-src="/video-to-text-guide/ru/click-transcribe.mobile.dark.webp" alt="Выбранный файл и кнопка расшифровки." width="716" height="528" loading="lazy" decoding="async" />
    </figure>
 
 3. Когда появится расшифровка, нажмите **«Скопировать текст»** и вставьте его в документ или заметку.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/video-to-text-guide/copy-transcript.webp" data-light-src="/video-to-text-guide/copy-transcript.webp" data-dark-src="/video-to-text-guide/copy-transcript.dark.webp" alt="Готовая расшифровка и кнопка копирования." width="1400" height="374" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/video-to-text-guide/copy-transcript.mobile.webp" data-light-src="/video-to-text-guide/copy-transcript.mobile.webp" data-dark-src="/video-to-text-guide/copy-transcript.mobile.dark.webp" alt="Готовая расшифровка и кнопка копирования." width="636" height="258" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/video-to-text-guide/ru/copy-transcript.webp" data-light-src="/video-to-text-guide/ru/copy-transcript.webp" data-dark-src="/video-to-text-guide/ru/copy-transcript.dark.webp" alt="Готовая расшифровка и кнопка копирования." width="1480" height="396" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/video-to-text-guide/ru/copy-transcript.mobile.webp" data-light-src="/video-to-text-guide/ru/copy-transcript.mobile.webp" data-dark-src="/video-to-text-guide/ru/copy-transcript.mobile.dark.webp" alt="Готовая расшифровка и кнопка копирования." width="716" height="564" loading="lazy" decoding="async" />
    </figure>
 
 ## Какие видео можно загрузить?
@@ -38,8 +38,8 @@
 Выберите «Ссылка на YouTube», вставьте адрес и нажмите «Расшифровать». Если расшифровка доступна, здесь появится весь текст. Найдите несколько слов и скопируйте ссылку на тот момент, где они звучат.
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" src="/video-to-text-guide/youtube-link.webp" data-light-src="/video-to-text-guide/youtube-link.webp" data-dark-src="/video-to-text-guide/youtube-link.dark.webp" alt="Поиск фразы в видео по ссылке на YouTube." width="1480" height="618" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" src="/video-to-text-guide/youtube-link.mobile.webp" data-light-src="/video-to-text-guide/youtube-link.mobile.webp" data-dark-src="/video-to-text-guide/youtube-link.mobile.dark.webp" alt="Поиск фразы в видео по ссылке на YouTube." width="716" height="666" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" src="/video-to-text-guide/ru/youtube-link.webp" data-light-src="/video-to-text-guide/ru/youtube-link.webp" data-dark-src="/video-to-text-guide/ru/youtube-link.dark.webp" alt="Поиск фразы в видео по ссылке на YouTube." width="1480" height="616" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/video-to-text-guide/ru/youtube-link.mobile.webp" data-light-src="/video-to-text-guide/ru/youtube-link.mobile.webp" data-dark-src="/video-to-text-guide/ru/youtube-link.mobile.dark.webp" alt="Поиск фразы в видео по ссылке на YouTube." width="716" height="664" loading="lazy" decoding="async" />
   <figcaption>Вставьте ссылку на YouTube, чтобы найти цитату без просмотра всего видео.</figcaption>
 </figure>
 

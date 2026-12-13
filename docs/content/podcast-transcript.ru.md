@@ -9,24 +9,24 @@
 1. Откройте выпуск по ссылке выше и скопируйте адрес из строки браузера. Вернитесь сюда и вставьте его в поле на вкладке «Ссылка на подкаст».
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/lookup.webp" data-light-src="/podcast-transcript-guide/lookup.webp" data-dark-src="/podcast-transcript-guide/lookup.dark.webp" alt="Ссылка на выпуск Podnews уже в поле. Можно нажимать «Расшифровать»." width="1480" height="618" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/lookup.mobile.dark.webp" alt="Ссылка на выпуск Podnews уже в поле. Можно нажимать «Расшифровать»." width="716" height="666" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/ru/lookup.webp" data-light-src="/podcast-transcript-guide/ru/lookup.webp" data-dark-src="/podcast-transcript-guide/ru/lookup.dark.webp" alt="Ссылка на выпуск Podnews уже в поле. Можно нажимать «Расшифровать»." width="1480" height="616" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/ru/lookup.mobile.webp" data-light-src="/podcast-transcript-guide/ru/lookup.mobile.webp" data-dark-src="/podcast-transcript-guide/ru/lookup.mobile.dark.webp" alt="Ссылка на выпуск Podnews уже в поле. Можно нажимать «Расшифровать»." width="716" height="686" loading="lazy" decoding="async" />
      <figcaption>Ссылка на выпуск Podnews уже в поле. Можно нажимать «Расшифровать».</figcaption>
    </figure>
 
 2. Нажмите «Расшифровать». Под названием выпуска появится вся расшифровка. Прокручивайте её прямо здесь или нажмите «Скопировать весь текст», чтобы скопировать разговор целиком.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/episode.webp" data-light-src="/podcast-transcript-guide/episode.webp" data-dark-src="/podcast-transcript-guide/episode.dark.webp" alt="Начало интервью. Слева от каждой реплики указано время." width="1480" height="1270" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/episode.mobile.webp" data-light-src="/podcast-transcript-guide/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/episode.mobile.dark.webp" alt="Начало интервью. Слева от каждой реплики указано время." width="716" height="1320" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/ru/episode.webp" data-light-src="/podcast-transcript-guide/ru/episode.webp" data-dark-src="/podcast-transcript-guide/ru/episode.dark.webp" alt="Начало интервью. Слева от каждой реплики указано время." width="1480" height="1266" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/ru/episode.mobile.webp" data-light-src="/podcast-transcript-guide/ru/episode.mobile.webp" data-dark-src="/podcast-transcript-guide/ru/episode.mobile.dark.webp" alt="Начало интервью. Слева от каждой реплики указано время." width="716" height="1316" loading="lazy" decoding="async" />
      <figcaption>Начало интервью. Слева от каждой реплики указано время.</figcaption>
    </figure>
 
 3. В поле «Найти фразу» над текстом введите «one plus one» без кавычек. Расшифровка прокрутится до реплики на 6:10. Чуть ниже виден следующий вопрос ведущего.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/podcast-transcript-guide/result.webp" data-light-src="/podcast-transcript-guide/result.webp" data-dark-src="/podcast-transcript-guide/result.dark.webp" alt="На отметке 6:10 нашлась одна реплика со словами one plus one." width="1480" height="1188" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/podcast-transcript-guide/result.mobile.webp" data-light-src="/podcast-transcript-guide/result.mobile.webp" data-dark-src="/podcast-transcript-guide/result.mobile.dark.webp" alt="На отметке 6:10 нашлась одна реплика со словами one plus one." width="716" height="1188" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/podcast-transcript-guide/ru/result.webp" data-light-src="/podcast-transcript-guide/ru/result.webp" data-dark-src="/podcast-transcript-guide/ru/result.dark.webp" alt="На отметке 6:10 нашлась одна реплика со словами one plus one." width="1480" height="864" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/podcast-transcript-guide/ru/result.mobile.webp" data-light-src="/podcast-transcript-guide/ru/result.mobile.webp" data-dark-src="/podcast-transcript-guide/ru/result.mobile.dark.webp" alt="На отметке 6:10 нашлась одна реплика со словами one plus one." width="716" height="964" loading="lazy" decoding="async" />
      <figcaption>На отметке 6:10 нашлась одна реплика со словами one plus one.</figcaption>
    </figure>
 

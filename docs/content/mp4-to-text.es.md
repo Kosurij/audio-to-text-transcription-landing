@@ -7,16 +7,16 @@ Puedes subir el archivo .mp4 tal cual. No hace falta extraer el audio ni convert
 1. Pulsa Elegir vídeo al principio de esta página y selecciona el archivo .mp4 en el móvil o el ordenador. Si te han enviado un enlace, descarga primero el vídeo.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/choose.webp" data-light-src="/mp4-to-text-guide/choose.webp" data-dark-src="/mp4-to-text-guide/choose.dark.webp" alt="Puedes arrastrar aquí el MP4 o pulsar Elegir vídeo." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/choose.mobile.webp" data-light-src="/mp4-to-text-guide/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/choose.mobile.dark.webp" alt="Puedes arrastrar aquí el MP4 o pulsar Elegir vídeo." width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/es/choose.webp" data-light-src="/mp4-to-text-guide/es/choose.webp" data-dark-src="/mp4-to-text-guide/es/choose.dark.webp" alt="Puedes arrastrar aquí el MP4 o pulsar Elegir vídeo." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/es/choose.mobile.webp" data-light-src="/mp4-to-text-guide/es/choose.mobile.webp" data-dark-src="/mp4-to-text-guide/es/choose.mobile.dark.webp" alt="Puedes arrastrar aquí el MP4 o pulsar Elegir vídeo." width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>Puedes arrastrar aquí el MP4 o pulsar Elegir vídeo.</figcaption>
    </figure>
 
 2. Pulsa Transcribir y deja la página abierta hasta que aparezca la transcripción.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/ready.webp" data-light-src="/mp4-to-text-guide/ready.webp" data-dark-src="/mp4-to-text-guide/ready.dark.webp" alt="La grabación sobre el informe está lista para transcribirse." width="1480" height="472" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/ready.mobile.webp" data-light-src="/mp4-to-text-guide/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/ready.mobile.dark.webp" alt="La grabación sobre el informe está lista para transcribirse." width="716" height="416" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/es/ready.webp" data-light-src="/mp4-to-text-guide/es/ready.webp" data-dark-src="/mp4-to-text-guide/es/ready.dark.webp" alt="La grabación sobre el informe está lista para transcribirse." width="1480" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/es/ready.mobile.webp" data-light-src="/mp4-to-text-guide/es/ready.mobile.webp" data-dark-src="/mp4-to-text-guide/es/ready.mobile.dark.webp" alt="La grabación sobre el informe está lista para transcribirse." width="716" height="414" loading="lazy" decoding="async" />
      <figcaption>La grabación sobre el informe está lista para transcribirse.</figcaption>
    </figure>
 
@@ -29,8 +29,8 @@ Nuestra grabación de pantalla dura diez segundos y muestra cómo enviar por cor
 1. Escribe Export en Buscar en la transcripción. El ejemplo está en inglés.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/mp4-to-text-guide/result.webp" data-light-src="/mp4-to-text-guide/result.webp" data-dark-src="/mp4-to-text-guide/result.dark.webp" alt="Al buscar Export aparece el nombre exacto de la opción del menú File." width="1480" height="464" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/mp4-to-text-guide/result.mobile.webp" data-light-src="/mp4-to-text-guide/result.mobile.webp" data-dark-src="/mp4-to-text-guide/result.mobile.dark.webp" alt="Al buscar Export aparece el nombre exacto de la opción del menú File." width="716" height="1174" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/mp4-to-text-guide/es/result.webp" data-light-src="/mp4-to-text-guide/es/result.webp" data-dark-src="/mp4-to-text-guide/es/result.dark.webp" alt="Al buscar Export aparece el nombre exacto de la opción del menú File." width="1480" height="464" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/mp4-to-text-guide/es/result.mobile.webp" data-light-src="/mp4-to-text-guide/es/result.mobile.webp" data-dark-src="/mp4-to-text-guide/es/result.mobile.dark.webp" alt="Al buscar Export aparece el nombre exacto de la opción del menú File." width="716" height="1172" loading="lazy" decoding="async" />
      <figcaption>El reproductor muestra un fotograma del MP4 que has subido. La opción Export as PDF del menú File aparece resaltada en azul. El resaltado amarillo en la transcripción señala la frase donde se menciona esa opción.</figcaption>
    </figure>
 

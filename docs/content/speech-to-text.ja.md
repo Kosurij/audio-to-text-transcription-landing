@@ -15,32 +15,32 @@
 1. 「録音を開始」をクリックします。ブラウザがマイクの使用許可を求めたら「許可」をクリックします。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/start.webp" data-light-src="/speech-to-text-guide/start.webp" data-dark-src="/speech-to-text-guide/start.dark.webp" alt="タイマーの下にマイクのアイコンと「録音を開始」ボタンがあります。" width="1480" height="512" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/start.mobile.webp" data-light-src="/speech-to-text-guide/start.mobile.webp" data-dark-src="/speech-to-text-guide/start.mobile.dark.webp" alt="タイマーの下にマイクのアイコンと「録音を開始」ボタンがあります。" width="716" height="502" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/ja/start.webp" data-light-src="/speech-to-text-guide/ja/start.webp" data-dark-src="/speech-to-text-guide/ja/start.dark.webp" alt="タイマーの下にマイクのアイコンと「録音を開始」ボタンがあります。" width="1480" height="552" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/ja/start.mobile.webp" data-light-src="/speech-to-text-guide/ja/start.mobile.webp" data-dark-src="/speech-to-text-guide/ja/start.mobile.dark.webp" alt="タイマーの下にマイクのアイコンと「録音を開始」ボタンがあります。" width="716" height="500" loading="lazy" decoding="async" />
      <figcaption>録音が始まるまでタイマーは00:00のままです。</figcaption>
    </figure>
 
 2. 赤い点が表示されてタイマーが動き始めたら、マヤさんの留守番電話に伝言を残すつもりで話します。話し終わったら「録音を停止」をクリックします。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/stop.webp" data-light-src="/speech-to-text-guide/stop.webp" data-dark-src="/speech-to-text-guide/stop.dark.webp" alt="レコーダーに赤い点、動いているタイマー、「録音を停止」ボタンが表示されています。" width="1480" height="512" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/stop.mobile.webp" data-light-src="/speech-to-text-guide/stop.mobile.webp" data-dark-src="/speech-to-text-guide/stop.mobile.dark.webp" alt="レコーダーに赤い点、動いているタイマー、「録音を停止」ボタンが表示されています。" width="716" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/ja/stop.webp" data-light-src="/speech-to-text-guide/ja/stop.webp" data-dark-src="/speech-to-text-guide/ja/stop.dark.webp" alt="レコーダーに赤い点、動いているタイマー、「録音を停止」ボタンが表示されています。" width="1480" height="510" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/ja/stop.mobile.webp" data-light-src="/speech-to-text-guide/ja/stop.mobile.webp" data-dark-src="/speech-to-text-guide/ja/stop.mobile.dark.webp" alt="レコーダーに赤い点、動いているタイマー、「録音を停止」ボタンが表示されています。" width="716" height="468" loading="lazy" decoding="async" />
      <figcaption>話すと青いバーが動きます。</figcaption>
    </figure>
 
 3. 再生して録音を聞き直します。金曜日と言うのを忘れたら、「録音し直す」でやり直しても、あとから日付を入力しても構いません。内容に問題がなければ「文字起こし」をクリックします。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/review.webp" data-light-src="/speech-to-text-guide/review.webp" data-dark-src="/speech-to-text-guide/review.dark.webp" alt="音声プレーヤーの下に「録音し直す」と「文字起こし」があります。" width="1480" height="508" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/review.mobile.webp" data-light-src="/speech-to-text-guide/review.mobile.webp" data-dark-src="/speech-to-text-guide/review.mobile.dark.webp" alt="音声プレーヤーの下に「録音し直す」と「文字起こし」があります。" width="716" height="472" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/ja/review.webp" data-light-src="/speech-to-text-guide/ja/review.webp" data-dark-src="/speech-to-text-guide/ja/review.dark.webp" alt="音声プレーヤーの下に「録音し直す」と「文字起こし」があります。" width="1480" height="508" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/ja/review.mobile.webp" data-light-src="/speech-to-text-guide/ja/review.mobile.webp" data-dark-src="/speech-to-text-guide/ja/review.mobile.dark.webp" alt="音声プレーヤーの下に「録音し直す」と「文字起こし」があります。" width="716" height="468" loading="lazy" decoding="async" />
      <figcaption>「文字起こし」をクリックするまで、音声は端末内だけに保存されます。</figcaption>
    </figure>
 
 4. プレーヤーの下に文字起こしが表示されたら、「テキストをコピー」をクリックします。
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="/speech-to-text-guide/copy.webp" data-light-src="/speech-to-text-guide/copy.webp" data-dark-src="/speech-to-text-guide/copy.dark.webp" alt="マヤさんに金曜日までに高解像度のデータを送ってほしいと頼む文の上に「テキストをコピー」ボタンがあります。" width="1480" height="296" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="/speech-to-text-guide/copy.mobile.webp" data-light-src="/speech-to-text-guide/copy.mobile.webp" data-dark-src="/speech-to-text-guide/copy.mobile.dark.webp" alt="マヤさんに金曜日までに高解像度のデータを送ってほしいと頼む文の上に「テキストをコピー」ボタンがあります。" width="716" height="372" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/speech-to-text-guide/ja/copy.webp" data-light-src="/speech-to-text-guide/ja/copy.webp" data-dark-src="/speech-to-text-guide/ja/copy.dark.webp" alt="マヤさんに金曜日までに高解像度のデータを送ってほしいと頼む文の上に「テキストをコピー」ボタンがあります。" width="1480" height="296" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/speech-to-text-guide/ja/copy.mobile.webp" data-light-src="/speech-to-text-guide/ja/copy.mobile.webp" data-dark-src="/speech-to-text-guide/ja/copy.mobile.dark.webp" alt="マヤさんに金曜日までに高解像度のデータを送ってほしいと頼む文の上に「テキストをコピー」ボタンがあります。" width="716" height="372" loading="lazy" decoding="async" />
      <figcaption>11秒の録音から、こんな文章ができました。</figcaption>
    </figure>
 

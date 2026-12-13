@@ -1,4 +1,12 @@
 {
+  "sample": {
+    "transcript": "Transcripción",
+    "summary": "Resumen",
+    "copy": "Copiar texto",
+    "download": "Descargar texto",
+    "intro": "Instala la extensión de Chrome. Graba el audio del micrófono o de una pestaña del navegador. También puedes subir un archivo.",
+    "reply": "¿La transcripción incluye marcas de tiempo? Así puedo ir directamente al momento de la reunión que me interesa, comprobar una cita y copiarla en mis notas."
+  },
   "home": {
     "badge": "Reconocimiento de voz con IA",
     "title": "Transcribir",
@@ -227,6 +235,8 @@
     "https": "Abre esta página mediante HTTPS para usar el micrófono."
   },
   "welcome": {
+    "extensions": "Extensiones",
+    "pinButton": "Fijar",
     "icon": "Icono de la pieza de puzle",
     "click": "Pulsa el icono de la pieza de puzle",
     "toolbar": "en la barra de herramientas del navegador",

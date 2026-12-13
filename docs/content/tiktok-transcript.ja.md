@@ -14,21 +14,21 @@
 
 <figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
   <img src="/tiktok-transcript-guide/lesson.webp" width="1536" height="1556" alt="赤いバスの横にBBC Learning Englishのジョージが立ち、右側にはシェア用の矢印があります。" loading="lazy" decoding="async" />
-  <figcaption>右側のブックマークのすぐ下に「シェア」の矢印があります。</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Share</span> → 共有</span><br />右側のブックマークのすぐ下に「シェア」の矢印があります。</figcaption>
 </figure>
 
 シェア先のメニューで「コピー」をクリックします。ブラウザで見ている場合は、アドレスバーから直接URLをコピーしても構いません。
 
 <figure class="video-guide-shot" style="max-width: 470px; margin-inline: auto">
   <img src="/tiktok-transcript-guide/copy.webp" width="1016" height="416" alt="「コピー」と書かれた青い鎖のアイコンをクリックします。スマートフォンでは「リンクをコピー」を探してください。" loading="lazy" decoding="async" />
-  <figcaption>「コピー」と書かれた青い鎖のアイコンをクリックします。スマートフォンでは「リンクをコピー」を探してください。</figcaption>
+  <figcaption><span class="control-translation"><span lang="en">Copy</span> → コピー</span><br />「コピー」と書かれた青い鎖のアイコンをクリックします。スマートフォンでは「リンクをコピー」を探してください。</figcaption>
 </figure>
 
 上の欄にリンクを貼り付けて「文字起こし」をクリックします。動画は一時停止したままで大丈夫です。
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/link.webp" data-dark-src="/tiktok-transcript-guide/link.dark.webp" src="/tiktok-transcript-guide/link.webp" width="1480" height="618" alt="「TikTok動画のリンク」と書かれた欄にリンクを貼り付けます。" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/link.mobile.dark.webp" src="/tiktok-transcript-guide/link.mobile.webp" width="716" height="666" alt="「TikTok動画のリンク」と書かれた欄にリンクを貼り付けます。" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/ja/link.webp" data-dark-src="/tiktok-transcript-guide/ja/link.dark.webp" src="/tiktok-transcript-guide/ja/link.webp" width="1480" height="616" alt="「TikTok動画のリンク」と書かれた欄にリンクを貼り付けます。" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/ja/link.mobile.webp" data-dark-src="/tiktok-transcript-guide/ja/link.mobile.dark.webp" src="/tiktok-transcript-guide/ja/link.mobile.webp" width="716" height="664" alt="「TikTok動画のリンク」と書かれた欄にリンクを貼り付けます。" loading="lazy" decoding="async" />
   <figcaption>「TikTok動画のリンク」と書かれた欄にリンクを貼り付けます。</figcaption>
 </figure>
 
@@ -37,8 +37,8 @@
 「フレーズを検索」に「work」と入力します。「get」で検索したくなりますが、2つ目の例ではジョージは「got」と言っているので、見つかりません。
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/result.webp" data-dark-src="/tiktok-transcript-guide/result.dark.webp" src="/tiktok-transcript-guide/result.webp" width="1348" height="440" alt="「1 / 2」は2件中の1件目を表示しているという意味です。レッスンの全文はそのまま残っています。" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/result.mobile.webp" data-dark-src="/tiktok-transcript-guide/result.mobile.dark.webp" src="/tiktok-transcript-guide/result.mobile.webp" width="648" height="648" alt="「1 / 2」は2件中の1件目を表示しているという意味です。レッスンの全文はそのまま残っています。" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/ja/result.webp" data-dark-src="/tiktok-transcript-guide/ja/result.dark.webp" src="/tiktok-transcript-guide/ja/result.webp" width="1348" height="438" alt="「1 / 2」は2件中の1件目を表示しているという意味です。レッスンの全文はそのまま残っています。" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/ja/result.mobile.webp" data-dark-src="/tiktok-transcript-guide/ja/result.mobile.dark.webp" src="/tiktok-transcript-guide/ja/result.mobile.webp" width="648" height="644" alt="「1 / 2」は2件中の1件目を表示しているという意味です。レッスンの全文はそのまま残っています。" loading="lazy" decoding="async" />
   <figcaption>「1 / 2」は2件中の1件目を表示しているという意味です。レッスンの全文はそのまま残っています。</figcaption>
 </figure>
 
@@ -59,8 +59,8 @@
 スマートフォンやパソコンに元の録画がある場合は「動画ファイル」を選び、「動画を選択」をクリックします。こちらは短い英語のレッスンをMP4で保存した例です。
 
 <figure class="video-guide-shot">
-  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/file.webp" data-dark-src="/tiktok-transcript-guide/file.dark.webp" src="/tiktok-transcript-guide/file.webp" width="1480" height="482" alt="「文字起こし」をクリックしてenglish-lesson.mp4の音声を文字にします。" loading="lazy" decoding="async" />
-  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/file.mobile.webp" data-dark-src="/tiktok-transcript-guide/file.mobile.dark.webp" src="/tiktok-transcript-guide/file.mobile.webp" width="716" height="530" alt="「文字起こし」をクリックしてenglish-lesson.mp4の音声を文字にします。" loading="lazy" decoding="async" />
+  <img class="video-guide-wide" data-light-src="/tiktok-transcript-guide/ja/file.webp" data-dark-src="/tiktok-transcript-guide/ja/file.dark.webp" src="/tiktok-transcript-guide/ja/file.webp" width="1480" height="480" alt="「文字起こし」をクリックしてenglish-lesson.mp4の音声を文字にします。" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" data-light-src="/tiktok-transcript-guide/ja/file.mobile.webp" data-dark-src="/tiktok-transcript-guide/ja/file.mobile.dark.webp" src="/tiktok-transcript-guide/ja/file.mobile.webp" width="716" height="528" alt="「文字起こし」をクリックしてenglish-lesson.mp4の音声を文字にします。" loading="lazy" decoding="async" />
   <figcaption>「文字起こし」をクリックしてenglish-lesson.mp4の音声を文字にします。</figcaption>
 </figure>
 

@@ -18,10 +18,10 @@ interface Props {
 const { faqs, steps, home, ui, sections } = messages[locale];
 const tag = languages[locale].tag;
 const defaultImage = {
-  src: '/og-image-neutral.jpg',
+  src: locale === 'en' ? '/og-image-neutral.jpg' : `/social/${locale}/og-image-neutral.jpg`,
   type: 'image/jpeg',
-  width: 1730,
-  height: 909,
+  width: locale === 'en' ? 1730 : 1200,
+  height: locale === 'en' ? 909 : 630,
   alt: locale === 'en' ? 'Audio to Text Transcription — Chrome extension. A transcript with timestamps beside an illustrated video call.' : home.screenshot
 };
 const { title, description, image = defaultImage, noindex = false, mainEntity } = Astro.props;
