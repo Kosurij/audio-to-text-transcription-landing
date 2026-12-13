@@ -31,7 +31,33 @@ For a larger MPEG, export it as MP4 or upload it using [our Chrome extension](ht
 
 ## What if I only have a link to the video?
 
-If the site lets you download the recording, save the file and upload it here. If the site has no download option, [our Chrome extension](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd) can record audio from the tab and turn it into text.
+Say a colleague wants to know which tab to select to record a lecture. You remember seeing that step in a YouTube video. Click YouTube link above, paste the address and click Open YouTube.
+
+<figure class="video-guide-shot">
+  <img class="video-guide-wide" src="/video-to-text-guide/youtube-link.webp" data-light-src="/video-to-text-guide/youtube-link.webp" data-dark-src="/video-to-text-guide/youtube-link.dark.webp" alt="Open the YouTube video in a second tab." width="1480" height="658" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/video-to-text-guide/youtube-link.mobile.webp" data-light-src="/video-to-text-guide/youtube-link.mobile.webp" data-dark-src="/video-to-text-guide/youtube-link.mobile.dark.webp" alt="Open the YouTube video in a second tab." width="716" height="666" loading="lazy" decoding="async" />
+  <figcaption>Open the YouTube video in a second tab.</figcaption>
+</figure>
+
+Look for Show transcript in the video description. If it’s there, you can send your colleague straight to the right line.
+
+1. Copy a few lines from YouTube, including the timestamps.
+2. Come back here, expand Use an existing YouTube transcript and paste the lines.
+3. Search for a couple of words you remember. In our example, typing “your lecture” brings up the line at six seconds. Click Copy link to 0:06 and paste the link into your reply.
+
+<figure class="video-guide-shot">
+  <img class="video-guide-wide" src="/video-to-text-guide/youtube-quote.webp" data-light-src="/video-to-text-guide/youtube-quote.webp" data-dark-src="/video-to-text-guide/youtube-quote.dark.webp" alt="In this example, the link takes you to the line at 0:06." width="1348" height="460" loading="lazy" decoding="async" />
+  <img class="video-guide-mobile" src="/video-to-text-guide/youtube-quote.mobile.webp" data-light-src="/video-to-text-guide/youtube-quote.mobile.webp" data-dark-src="/video-to-text-guide/youtube-quote.mobile.dark.webp" alt="In this example, the link takes you to the line at 0:06." width="648" height="558" loading="lazy" decoding="async" />
+  <figcaption>In this example, the link takes you to the line at 0:06.</figcaption>
+</figure>
+
+No transcript? Pause the video just before the bit you need. If you have permission to record it, you can capture that part as it plays.
+
+- On a computer, click Record tab audio, select the YouTube tab and turn on Share tab audio.
+- Play the clip. Come back here and click Stop recording.
+- Listen back, then click Transcribe. A five-minute clip takes five minutes to record.
+
+For videos on other sites, save a copy if downloads are available and choose Video file above.
 
 ## What if the speech is hard to hear or there’s background noise?
 

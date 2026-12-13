@@ -1,0 +1,64 @@
+export function publicLink(value) {
+  try {
+    const url = new URL(value);
+    if (url.protocol !== 'https:' || url.username || url.password || url.port ||
+        !/^[a-z0-9.-]+\.[a-z]{2,}$/i.test(url.hostname) ||
+        /\.(localhost|internal|local|lan|home)$/i.test(url.hostname)) return '';
+    url.hash = '';
+    return url.href;
+  } catch { return ''; }
+}
+
+export function podcastSource(input) {
+  const valid = publicLink(input);
+  if (!valid) return null;
+  const { hostname, pathname } = new URL(valid);
+  if (['www.buzzsprout.com','buzzsprout.com','weekly.podnews.net'].includes(hostname)) {
+    const match = pathname.match(/^\/(\d+)\/(?:episodes\/)?(\d+)(?:-|\/|$)/);
+    if (match) return { feed: 'https://rss.buzzsprout.com/' + match[1] + '.rss', guid: 'Buzzsprout-' + match[2] };
+  }
+  if (['podcasts.apple.com', 'open.spotify.com'].includes(hostname)) return null;
+  return { feed:valid, guid:'' };
+}
+
+// Only the browser reads the public feed and captions. Never request episode audio.
+export async function readPublicText(url, signal) {
+  const link = publicLink(url);
+  if (!link) throw new Error('Invalid URL');
+  const response = await fetch(link,
+    {signal, credentials:'omit', referrerPolicy:'no-referrer'});
+  if (!response.ok || !response.body) throw new Error('Unavailable');
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let bytes = 0;
+  let text = '';
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return text + decoder.decode();
+    bytes += value.byteLength;
+    if (bytes > 8 * 1024 * 1024) {
+      await reader.cancel();
+      throw new Error('File too large');
+    }
+    text += decoder.decode(value, {stream:true});
+  }
+}
+
+export function episodesFromRSS(xml) {
+  if (/<!DOCTYPE|<!ENTITY/i.test(xml)) throw new Error('Invalid feed');
+  const doc = new DOMParser().parseFromString(xml, 'application/xml');
+  if (doc.querySelector('parsererror')) throw new Error('Invalid feed');
+  return Array.from(doc.querySelectorAll('rss > channel > item'), item => {
+    const links = Array.from(item.children)
+      .filter(el => el.localName === 'transcript' && (el.prefix === 'podcast' || el.namespaceURI?.includes('podcastindex.org/namespace/')))
+      .map(el => ({url:publicLink(el.getAttribute('url')),type:el.getAttribute('type')?.split(';')[0]}))
+      .filter(link => link.url);
+    const vtt = links.find(link => link.type === 'text/vtt')?.url;
+    return {
+      title: item.querySelector('title')?.textContent?.trim() || 'Untitled episode',
+      guid: item.querySelector('guid')?.textContent?.trim(),
+      original: links.find(link => link.type === 'text/html')?.url || links[0]?.url,
+      vtt
+    };
+  });
+}

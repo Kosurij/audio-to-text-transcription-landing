@@ -5,6 +5,19 @@ export function videoLink(input, platform) {
     if (url.protocol !== 'https:' || url.username || url.password || url.port) return '';
     const host = url.hostname.replace(/^(www|m)\./, '');
     const { pathname } = url;
+    if (platform === 'YouTube') {
+      let id;
+      if (host === 'youtu.be') id = pathname.match(/^\/([\w-]{11})\/?$/)?.[1];
+      if (host === 'youtube.com') {
+        id = pathname === '/watch' ? url.searchParams.get('v')
+          : pathname.match(/^\/(?:shorts|embed|live)\/([\w-]{11})\/?$/)?.[1];
+      }
+      if (!id || !/^[\w-]{11}$/.test(id)) return '';
+      const start = url.searchParams.get('t') || url.searchParams.get('start') || new URLSearchParams(url.hash.slice(1)).get('t') || '';
+      const parts = start.match(/^(?:(\d{1,4})h)?(?:(\d{1,5})m)?(?:(\d{1,7})s?)?$/);
+      const seconds = parts ? Number(parts[1] || 0) * 3600 + Number(parts[2] || 0) * 60 + Number(parts[3] || 0) : 0;
+      return 'https://www.youtube.com/watch?v=' + id + (seconds ? '&t=' + seconds + 's' : '');
+    }
     if (platform === 'Instagram' && host === 'instagram.com' &&
         /^\/(?:reels?|p|tv)\/[\w-]+\/?$/.test(pathname)) {
       return 'https://www.instagram.com' + pathname;

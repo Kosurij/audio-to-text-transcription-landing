@@ -29,7 +29,7 @@ test('section indexes link to their pages and match visible and structured bread
   const sections = {
     legal: ['privacy', 'terms', 'refund'],
     company: ['about', 'contact'],
-    tools: ['video-to-text', 'voice-memos-to-text', 'instagram-transcript', 'mp4-to-text', 'tiktok-transcript', 'speech-to-text'],
+    tools: ['video-to-text', 'voice-memos-to-text', 'instagram-transcript', 'mp4-to-text', 'tiktok-transcript', 'speech-to-text', 'podcast-transcript'],
   };
   const { html: home } = await readPage();
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
@@ -237,6 +237,36 @@ test('video transcript guides include the search steps, themed media and a consi
       assert.equal(new Set(urls).size, 4);
       assert.ok(sitemap.includes(origin+urls[0]));
       for (const path of urls) await access(new URL('../dist' + path, import.meta.url));
+    }
+  }
+});
+
+test('all tools link to Quick instructions without renaming existing anchors', async () => {
+  for (const [slug,anchor] of Object.entries({
+    'mp4-to-text':'mp4-to-text', 'instagram-transcript':'video-file',
+    'tiktok-transcript':'saved-video', 'speech-to-text':'record-a-message',
+    'voice-memos-to-text':'quick-instructions', 'video-to-text':'quick-instructions',
+    'podcast-transcript':'find-a-quote'
+  })) {
+    const { html } = await readPage('tools/' + slug);
+    assert.ok(html.includes('id="' + anchor + '">Quick instructions</h2>'), slug);
+    assert.match(html,new RegExp('href="#' + anchor + '"[^>]*>Quick instructions</a>'));
+  }
+});
+
+test('YouTube and podcast tools ship their caption search guides', async () => {
+  for (const [slug,images] of [
+    ['video-to-text',['youtube-link','youtube-quote']],
+    ['podcast-transcript',['lookup','episode','result']]
+  ]) {
+    const { html } = await readPage('tools/' + slug);
+    assert.ok(html.includes(slug === 'video-to-text' ? 'YouTube link' : 'Find a podcast transcript'));
+    for (const image of images) {
+      for (const theme of ['', '.dark', '.mobile', '.mobile.dark']) {
+        const path = '/' + slug + '-guide/' + image + theme + '.webp';
+        assert.ok(html.includes(path));
+        await access(new URL('../dist' + path, import.meta.url));
+      }
     }
   }
 });

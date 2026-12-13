@@ -180,7 +180,7 @@ const videoFormats = computed(() => extensions.value
 const { dropHeading, filePickerLabel } = {
   all: { dropHeading: 'Drop your audio or video here', filePickerLabel: 'Choose a file' },
   video: { dropHeading: 'Drop your video here', filePickerLabel: 'Choose a video' },
-  audio: { dropHeading: 'Drop your voice memo here', filePickerLabel: 'Choose a recording' },
+  audio: { dropHeading: props.page === 'podcast_transcript' ? 'Upload your own episode' : 'Drop your voice memo here', filePickerLabel: 'Choose a recording' },
 }[props.mode] ?? {}
 const resultStoreLink = storeInstallLink('preview_result', props.page, 'referral')
 const limitStoreLink = storeInstallLink('preview_limit', props.page, 'referral')

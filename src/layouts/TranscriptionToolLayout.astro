@@ -22,7 +22,7 @@ const { name, href } = getBreadcrumbs(Astro.url.pathname).at(-1)!;
 const slug = href.split('/').at(-2)!;
 const page = slug.replaceAll('-', '_');
 const titleId = `${slug}-title`;
-const articleId = { video: 'video-instructions', audio: 'voice-memo-instructions', microphone: 'speech-instructions' }[mode];
+const articleId = page === 'podcast_transcript' ? 'podcast-instructions' : { video: 'video-instructions', audio: 'voice-memo-instructions', microphone: 'speech-instructions' }[mode];
 const url = new URL(Astro.url.pathname, Astro.site).href;
 const webApp = {
   '@type': 'WebApplication',
@@ -45,6 +45,7 @@ const webApp = {
   <NavigationBar page={page} client:load />
   <main>
     <div class="tool">
+      <slot name="finder" />
       <TranscriptionTool page={page} mode={mode} titleId={titleId} client:load />
     </div>
     <div class="article-layout" lang={articleLang}>

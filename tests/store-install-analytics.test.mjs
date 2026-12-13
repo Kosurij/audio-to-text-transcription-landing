@@ -23,6 +23,7 @@ test('every rendered install link identifies the page and placement', async () =
     'tools/video-to-text/': ['header', 'tool_badge', 'bottom'],
     'tools/voice-memos-to-text/': ['header', 'tool_badge', 'bottom'],
     'tools/speech-to-text/': ['header', 'tool_badge', 'bottom'],
+    'tools/podcast-transcript/': ['header', 'tool_badge', 'bottom'],
     'tools/tiktok-transcript/': ['header', 'tool_badge', 'bottom'],
     'tools/mp4-to-text/': ['header', 'tool_badge', 'bottom'],
     'tools/instagram-transcript/': ['header', 'tool_badge', 'bottom'],

@@ -3,6 +3,7 @@ import { test, expect } from '@playwright/test';
 const sources = [
   ['instagram-transcript', 'Instagram'],
   ['tiktok-transcript', 'TikTok'],
+  ['video-to-text', 'YouTube'],
 ];
 
 for (const [slug, platform] of sources) {

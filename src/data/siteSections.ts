@@ -7,7 +7,7 @@ export const siteSections = {
       {
         name: 'Video to Text',
         href: '/tools/video-to-text/',
-        description: 'Upload a video and copy the transcript. No account or installation required.'
+        description: 'Upload a video, find a quote in YouTube captions or record audio from a tab.'
       },
       {
         name: 'Voice Memos to Text',
@@ -33,6 +33,11 @@ export const siteSections = {
         name: 'TikTok Transcript',
         href: '/tools/tiktok-transcript/',
         description: 'Upload a saved TikTok video or record tab audio on a computer.'
+      },
+      {
+        name: 'Podcast Transcript',
+        href: '/tools/podcast-transcript/',
+        description: 'Find a published transcript in a podcast feed or transcribe your own episode.'
       }
     ]
   },

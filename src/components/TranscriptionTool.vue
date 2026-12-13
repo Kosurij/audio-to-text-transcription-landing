@@ -51,7 +51,12 @@ const MicrophoneRecorder = defineAsyncComponent(() => import('./MicrophoneRecord
 const TranscriptSearch = defineAsyncComponent(() => import('./TranscriptSearch.vue'))
 defineOptions({ inheritAttrs: false })
 const props = defineProps<{ page: string; mode: 'audio' | 'video' | 'microphone'; titleId: string }>()
-const platform = computed(() => props.page === 'instagram_transcript' ? 'Instagram' : props.page === 'tiktok_transcript' ? 'TikTok' : '')
+const platforms: Record<string, string> = {
+  instagram_transcript: 'Instagram',
+  tiktok_transcript: 'TikTok',
+  video_to_text: 'YouTube',
+}
+const platform = computed(() => platforms[props.page] || '')
 const linkMode = ref(false)
 const capturing = ref(false)
 const inputMode = computed(() => linkMode.value ? 'microphone' : props.mode)
