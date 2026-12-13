@@ -1,4 +1,4 @@
-// Keep the link in the browser. The speech API only receives a user-selected file or recording.
+// Normalize links locally. Caption lookup sends only the video ID, never the whole link.
 export function videoLink(input, platform) {
   try {
     const url = new URL(input.trim());

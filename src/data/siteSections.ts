@@ -7,7 +7,7 @@ export const siteSections = {
       {
         name: 'Video to Text',
         href: '/tools/video-to-text/',
-        description: 'Upload a video, find a quote in YouTube captions or record audio from a tab.'
+        description: 'Upload a video or paste a YouTube link to get the transcript.'
       },
       {
         name: 'Voice Memos to Text',
@@ -23,6 +23,11 @@ export const siteSections = {
         name: 'MP4 to Text',
         href: '/tools/mp4-to-text/',
         description: 'Transcribe speech from an MP4 file up to 500 MB.'
+      },
+      {
+        name: 'YouTube Video Transcript',
+        href: '/tools/youtube-video-transcript/',
+        description: 'Find a phrase in a YouTube video and share a link to the moment you heard it.'
       },
       {
         name: 'Instagram Transcript',

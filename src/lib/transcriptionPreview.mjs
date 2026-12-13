@@ -1,5 +1,5 @@
 export const previewFileDefaults = {maxFileBytes:100*1024*1024,supportedExtensions:['flac','mp3','m4a','mpeg','mpga','ogg','opus','wav','aac','wma','webm','mov','mp4','m4v']};
-const apiBase = (import.meta.env?.PUBLIC_PREVIEW_API_URL || 'https://api.audio-to-text-transcription.com').replace(/\/$/, '');
+export const apiBase = (import.meta.env?.PUBLIC_PREVIEW_API_URL || 'https://api.audio-to-text-transcription.com').replace(/\/$/, '');
 const largeVideoExtensions = ['mp4', 'mov', 'webm', 'm4v'];
 const audioExtensions = ['m4a', 'mp3', 'wav', 'aac', 'flac', 'mpga', 'ogg', 'opus', 'wma'];
 const microphoneExtensions = ['webm', 'm4a', 'ogg'];

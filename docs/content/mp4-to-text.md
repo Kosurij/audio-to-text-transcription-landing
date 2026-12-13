@@ -50,3 +50,5 @@ If you can’t find Export, try searching for PDF. Sometimes the narrator just s
 If your file is over 500 MB or you don’t have enough minutes left for the whole recording, save a short clip of the part where the menu opens. Start a couple of seconds earlier so you don’t cut off the first few words.
 
 Did your screen recorder save a MOV or WebM file? You can upload it directly to [Video to Text](/tools/video-to-text/).
+
+Only have a YouTube link? Paste it into [YouTube Video Transcript](/tools/youtube-video-transcript/) to look up the full text without downloading the video.

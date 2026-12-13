@@ -2,13 +2,14 @@
   <UploadRecordSection :mode="inputMode" :title-id="titleId" :page="page">
     <template v-if="platform" #source="{ state, busy }">
       <div class="source" role="group" aria-label="Video source">
-        <button type="button" :aria-pressed="!linkMode" :disabled="busy || capturing" @click="changeSource(false, state.file)">Video file</button>
-        <button type="button" :aria-pressed="linkMode" :disabled="busy || capturing" @click="changeSource(true, state.file)">{{ platform }} link</button>
+        <button v-for="useLink in sourceOrder" :key="String(useLink)" type="button"
+          :aria-pressed="useLink === linkMode" :disabled="busy || capturing"
+          @click="changeSource(useLink, state.file)">{{ useLink ? platform + ' link' : 'Video file' }}</button>
       </div>
     </template>
     <template v-if="inputMode === 'microphone'" #recorder="{ state, select, submit }">
       <VideoLink v-if="platform" :platform="platform" :locked="capturing || !!state.file || !!state.error">
-        <MicrophoneRecorder tab-audio :state="state" @recorded="select" @transcribe="submit" @capturing="capturing = $event" />
+        <MicrophoneRecorder v-if="platform !== 'YouTube'" tab-audio :state="state" @recorded="select" @transcribe="submit" @capturing="capturing = $event" />
       </VideoLink>
       <MicrophoneRecorder v-else :state="state" @recorded="select" @transcribe="submit" />
     </template>
@@ -55,9 +56,11 @@ const platforms: Record<string, string> = {
   instagram_transcript: 'Instagram',
   tiktok_transcript: 'TikTok',
   video_to_text: 'YouTube',
+  youtube_video_transcript: 'YouTube',
 }
 const platform = computed(() => platforms[props.page] || '')
-const linkMode = ref(false)
+const sourceOrder = props.page === 'youtube_video_transcript' ? [true, false] : [false, true]
+const linkMode = ref(sourceOrder[0])
 const capturing = ref(false)
 const inputMode = computed(() => linkMode.value ? 'microphone' : props.mode)
 

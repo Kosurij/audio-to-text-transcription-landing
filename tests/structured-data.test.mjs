@@ -29,10 +29,12 @@ test('section indexes link to their pages and match visible and structured bread
   const sections = {
     legal: ['privacy', 'terms', 'refund'],
     company: ['about', 'contact'],
-    tools: ['video-to-text', 'voice-memos-to-text', 'instagram-transcript', 'mp4-to-text', 'tiktok-transcript', 'speech-to-text', 'podcast-transcript'],
+    tools: ['video-to-text', 'voice-memos-to-text', 'instagram-transcript', 'mp4-to-text', 'tiktok-transcript', 'speech-to-text', 'podcast-transcript', 'youtube-video-transcript'],
   };
   const { html: home } = await readPage();
   const footer = home.match(/<footer\b[\s\S]*?<\/footer>/)[0];
+  const toolLinks = [...footer.matchAll(/href="(\/tools\/[^"]+\/)"/g)].map(match => match[1]);
+  assert.equal(toolLinks[toolLinks.indexOf('/tools/mp4-to-text/') + 1], '/tools/youtube-video-transcript/');
   const sitemap = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
 
   for (const [section, paths] of Object.entries(sections)) {
@@ -60,6 +62,27 @@ test('section indexes link to their pages and match visible and structured bread
         assert.ok(footer.includes(`href="${href}"`));
       }
     }
+  }
+});
+
+test('YouTube transcript has a crawlable guide, app metadata and related tool links', async () => {
+  const path = '/tools/youtube-video-transcript/';
+  const url = origin + path;
+  const { html, graph } = await readPage('tools/youtube-video-transcript');
+  assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
+  assert.ok(html.includes(`<meta property="og:url" content="${url}">`));
+  assert.ok(html.includes('<meta name="robots" content="index, follow">'));
+  const app = graph.find(x => x['@type'] === 'WebApplication');
+  assert.equal(app.url, url);
+  assert.equal(graph.find(x => x['@type'] === 'WebPage').mainEntity['@id'], app['@id']);
+  assert.ok((await readFile(new URL('../dist/llms.txt', import.meta.url), 'utf8')).includes(url));
+  const robots = await readFile(new URL('../dist/robots.txt', import.meta.url), 'utf8');
+  assert.ok(robots.includes('Sitemap: ' + origin + '/sitemap.xml'));
+  assert.doesNotMatch(robots, /^Disallow:\s*\/(?:tools(?:\/.*)?)?\s*$/im);
+  for (const slug of ['video-to-text', 'mp4-to-text']) {
+    const related = await readPage('tools/' + slug);
+    assert.ok(related.html.split('<article')[1].split('</article>')[0].includes(`href="${path}"`));
+    assert.ok(html.split('<article')[1].split('</article>')[0].includes(`href="/tools/${slug}/"`));
   }
 });
 
@@ -150,7 +173,7 @@ test('guide images have a usable source before the theme script runs', async () 
 });
 
 test('published guides link to related tools and existing sections inside the article', async () => {
-  for (const slug of ['video-to-text', 'voice-memos-to-text', 'speech-to-text', 'mp4-to-text', 'instagram-transcript', 'tiktok-transcript', 'podcast-transcript']) {
+  for (const slug of ['video-to-text', 'voice-memos-to-text', 'speech-to-text', 'mp4-to-text', 'instagram-transcript', 'tiktok-transcript', 'podcast-transcript', 'youtube-video-transcript']) {
     const { html } = await readPage('tools/' + slug);
     const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
     const links = [...article.matchAll(/<a\b[^>]*href="(\/tools\/[^"]+|#[^"]+)"/g)];
@@ -275,7 +298,7 @@ test('all tools link to Quick instructions without renaming existing anchors', a
     'mp4-to-text':'mp4-to-text', 'instagram-transcript':'video-file',
     'tiktok-transcript':'saved-video', 'speech-to-text':'record-a-message',
     'voice-memos-to-text':'quick-instructions', 'video-to-text':'quick-instructions',
-    'podcast-transcript':'find-a-quote'
+    'podcast-transcript':'find-a-quote', 'youtube-video-transcript':'quick-instructions'
   })) {
     const { html } = await readPage('tools/' + slug);
     assert.ok(html.includes('id="' + anchor + '">Quick instructions</h2>'), slug);
@@ -285,11 +308,12 @@ test('all tools link to Quick instructions without renaming existing anchors', a
 
 test('YouTube and podcast tools ship their caption search guides', async () => {
   for (const [slug,images] of [
-    ['video-to-text',['youtube-link','youtube-quote']],
+    ['video-to-text',['youtube-link']],
+    ['youtube-video-transcript',['link','result','file']],
     ['podcast-transcript',['lookup','episode','result']]
   ]) {
     const { html } = await readPage('tools/' + slug);
-    assert.ok(html.includes(slug === 'video-to-text' ? 'YouTube link' : 'Find a podcast transcript'));
+    assert.ok(html.includes(slug === 'podcast-transcript' ? 'Find a podcast transcript' : 'YouTube link'));
     for (const image of images) {
       for (const theme of ['', '.dark', '.mobile', '.mobile.dark']) {
         const path = '/' + slug + '-guide/' + image + theme + '.webp';

@@ -177,11 +177,13 @@ const videoFormats = computed(() => extensions.value
   .filter(extension => extension !== 'mpeg')
   .map(extension => extension === 'webm' ? 'WebM' : extension.toUpperCase())
   .join(', '))
-const { dropHeading, filePickerLabel } = {
+const fileLabels = {
   all: { dropHeading: 'Drop your audio or video here', filePickerLabel: 'Choose a file' },
   video: { dropHeading: 'Drop your video here', filePickerLabel: 'Choose a video' },
   audio: { dropHeading: props.page === 'podcast_transcript' ? 'Upload your own episode' : 'Drop your voice memo here', filePickerLabel: 'Choose a recording' },
-}[props.mode] ?? {}
+}
+const dropHeading = computed(() => fileLabels[props.mode]?.dropHeading)
+const filePickerLabel = computed(() => fileLabels[props.mode]?.filePickerLabel)
 const resultStoreLink = storeInstallLink('preview_result', props.page, 'referral')
 const limitStoreLink = storeInstallLink('preview_limit', props.page, 'referral')
 const mpegExtensionOption = computed(() => state.errorCode === 'MPEG_EXTENSION_OPTION')

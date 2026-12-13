@@ -8,7 +8,8 @@
 
 ## Tools
 - [Tools](https://audio-to-text-transcription.com/tools/): Online transcription tools
-- [Video to Text](https://audio-to-text-transcription.com/tools/video-to-text/): Upload a video, paste YouTube captions to find a timestamped quote, or record tab audio on a computer. MP4, MOV, WebM, and M4V files can be up to 500 MB, and MPEG files up to 100 MB.
+- [Video to Text](https://audio-to-text-transcription.com/tools/video-to-text/): Upload a video or paste a YouTube link. MP4, MOV, WebM, and M4V files can be up to 500 MB, and MPEG files up to 100 MB.
+- [YouTube Video Transcript](https://audio-to-text-transcription.com/tools/youtube-video-transcript/): Read and copy the full transcript when available, search for a phrase, share a timestamp or upload a saved lesson.
 - [Voice Memos to Text](https://audio-to-text-transcription.com/tools/voice-memos-to-text/): Transcribe a saved voice memo up to 100 MB, or copy an existing transcript on iPhone, Android, or Mac.
 - [Speech to Text](https://audio-to-text-transcription.com/tools/speech-to-text/): Record a message with your microphone, listen back, then transcribe it and copy the text into an email.
 - [TikTok Transcript](https://audio-to-text-transcription.com/tools/tiktok-transcript/): Upload a saved TikTok video or record tab audio on a computer. Find the words you heard, replay the clip and copy one sentence or the whole transcript.

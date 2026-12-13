@@ -62,8 +62,24 @@
     <image:image>
       <image:loc>https://audio-to-text-transcription.com/video-to-text-guide/youtube-link.webp</image:loc>
     </image:image>
+  </url>
+  <url>
+    <loc>https://audio-to-text-transcription.com/tools/youtube-video-transcript/</loc>
+    <lastmod>2026-12-13</lastmod>
     <image:image>
-      <image:loc>https://audio-to-text-transcription.com/video-to-text-guide/youtube-quote.webp</image:loc>
+      <image:loc>https://audio-to-text-transcription.com/youtube-video-transcript-guide/lesson.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/youtube-video-transcript-guide/copy.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/youtube-video-transcript-guide/link.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/youtube-video-transcript-guide/result.webp</image:loc>
+    </image:image>
+    <image:image>
+      <image:loc>https://audio-to-text-transcription.com/youtube-video-transcript-guide/file.webp</image:loc>
     </image:image>
   </url>
   <url>

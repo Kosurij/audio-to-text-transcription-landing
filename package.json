@@ -24,8 +24,7 @@
     "embla-carousel": "^8.6.0",
     "mediabunny": "^1.66.5",
     "modern-normalize": "^3.0.1",
-    "vue": "^3.5.18",
-    "youtube-transcript-plus": "2.0.5"
+    "vue": "^3.5.18"
   },
   "devDependencies": {
     "@playwright/test": "1.58.2",
