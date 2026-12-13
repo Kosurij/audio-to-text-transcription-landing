@@ -46,6 +46,8 @@ Some sites won’t let your browser open their feeds from this page. In that cas
 
 If you recorded the interview and don’t have a transcript yet, you can upload your audio file here. Look for Upload your own episode just below the search tool.
 
+If you filmed the interview, [upload the video](/tools/video-to-text/) to transcribe it without extracting the audio first.
+
 1. Choose your MP3, M4A, or WAV file. If you remember roughly where the quote was, you can save just that clip in an audio editor first.
 2. Click Transcribe and keep the page open until the text appears.
 3. Click Copy text and paste the transcript into your notes. Search for a few words from the answer, then check the quote against the recording.

@@ -98,4 +98,4 @@ export const steps = [
 
 // Attributed Chrome Web Store display snapshot checked on 2026-10-12.
 // External store reviews are intentionally excluded from our JSON-LD.
-export const storeRating = { value: "5.0", count: "76" };
+export const storeRating = { value: "4.9", count: "83" };

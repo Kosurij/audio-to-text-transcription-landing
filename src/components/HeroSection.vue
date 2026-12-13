@@ -55,8 +55,8 @@
       <!-- Right column: floating panel -->
       <div class="hero-right">
         <div class="hero-panel">
-          <img src="/hero_light.webp" alt="Extension popup with transcription" class="hero-screenshot hero-screenshot-light" fetchpriority="high" />
-          <img src="/hero_dark.webp" alt="Extension popup with transcription" class="hero-screenshot hero-screenshot-dark" fetchpriority="high" />
+          <img src="/hero_light.webp" alt="Extension popup with transcription" class="hero-screenshot hero-screenshot-light" width="1536" height="1024" fetchpriority="high" />
+          <img src="/hero_dark.webp" alt="Extension popup with transcription" class="hero-screenshot hero-screenshot-dark" width="1536" height="1024" fetchpriority="high" />
         </div>
       </div>
 

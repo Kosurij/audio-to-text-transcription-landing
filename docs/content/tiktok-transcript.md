@@ -1,10 +1,10 @@
 You’ve just weighed out 150 grams of flour for those blueberry pancakes you saw on TikTok. Then the cook mentions a tablespoon of flour for the berries. Does that come out of the 150 grams, or do you need an extra spoonful?
 
-Upload the saved video at the top of this page to get a TikTok transcript. You can look up both mentions of flour and check exactly what the cook said about that spoonful.
+Upload the saved video above or [record the tab audio](#video-link) in Chrome on a computer. Search the TikTok transcript for both mentions of flour to check what the cook said about that spoonful.
 
 <h2 id="saved-video">Quick instructions</h2>
 
-On your phone, open the link in the TikTok app. If you’re on a computer, you can also record the tab audio. We’ll cover that below.
+On your phone, open the link in the TikTok app. If the recipe came from Instagram, follow the [steps for Reels](/tools/instagram-transcript/#reels).
 
 1. Tap Share next to the video, then Save video. If you already have the file on your phone or computer, skip to the next step.
 2. Click Choose a video at the top of this page and select the saved file, such as an MP4.
@@ -23,7 +23,7 @@ On your phone, open the link in the TikTok app. If you’re on a computer, you c
      <figcaption>The pancake video is ready to transcribe.</figcaption>
    </figure>
 
-4. Click Copy text to put the full recipe in your notes, or leave the transcript open to find the two lines about flour.
+4. Click Copy text to put the transcript in your notes, or use the search box to find the two lines about flour.
 
 If you don’t see Save video in TikTok, the creator doesn’t allow downloads. You can ask them for the file or the recipe. If you filmed it yourself, use the original from your camera roll.
 

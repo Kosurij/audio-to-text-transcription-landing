@@ -24,4 +24,5 @@
 
 ## Support
 - [Company](https://audio-to-text-transcription.com/company/): About the project and how to get in touch
+- [About Us](https://audio-to-text-transcription.com/company/about/): How the transcription tool was built and why
 - [Contact Us](https://audio-to-text-transcription.com/company/contact/): Get in touch with the team via a contact form

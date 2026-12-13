@@ -1,6 +1,6 @@
 Sometimes you know exactly what you want to say in an email. You could say it in ten seconds. So why have you been staring at “Hi Maya,” for the last five minutes?
 
-Try saying the rest out loud. Record your reply at the top of this page, then copy the words into your email. Maya won’t have to listen to a voice note :)
+Try saying the rest out loud. Record your reply at the top of this page, then copy the words into your email. Already recorded it on your phone? [Upload your voice memo](/tools/voice-memos-to-text/) to get the text.
 
 You can use the same trick for a few other things, too.
 

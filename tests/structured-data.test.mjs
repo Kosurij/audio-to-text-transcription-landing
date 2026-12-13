@@ -117,6 +117,7 @@ test('entity graph uses a real logo and does not invent ownership or search feat
   assert.ok(site['@id']);
   assert.equal(site.potentialAction, undefined);
   assert.equal(app.browserRequirements, undefined);
+  assert.equal(app.operatingSystem, undefined);
   assert.equal(app.softwareVersion, undefined);
   assert.equal(app.datePublished, undefined);
   assert.ok(app.sameAs.length >= 3);
@@ -130,8 +131,36 @@ test('store testimonials remain visible without imported review rich-result mark
   assert.equal(app.aggregateRating, undefined);
   assert.equal(app.review, undefined);
   const body = html.slice(html.indexOf('<body'));
-  assert.match(text(body), /76 ratings/);
+  assert.match(text(body), /★\s*4\.9\s*Chrome Store · 83 ratings/);
   assert.match(text(body), /Robert Edge/);
+});
+
+test('guide images have a usable source before the theme script runs', async () => {
+  for (const path of ['', 'tools/video-to-text', 'tools/voice-memos-to-text']) {
+    const { html } = await readPage(path);
+    const images = html.match(/<img\b[^>]*\bdata-light-src="[^"]+"[^>]*>/g);
+    assert.ok(images?.length, path);
+    for (const tag of images) {
+      const src = tag.match(/\ssrc="([^"]+)"/)?.[1];
+      assert.equal(src, tag.match(/data-light-src="([^"]+)"/)[1], path);
+      assert.ok(src.startsWith('/'), src);
+      await access(new URL('../dist' + src, import.meta.url));
+    }
+  }
+});
+
+test('published guides link to related tools and existing sections inside the article', async () => {
+  for (const slug of ['video-to-text', 'voice-memos-to-text', 'speech-to-text', 'mp4-to-text', 'instagram-transcript', 'tiktok-transcript', 'podcast-transcript']) {
+    const { html } = await readPage('tools/' + slug);
+    const article = html.match(/<article\b[^>]*>([\s\S]*?)<\/article>/)[1];
+    const links = [...article.matchAll(/<a\b[^>]*href="(\/tools\/[^"]+|#[^"]+)"/g)];
+    assert.ok(links.some(([, href]) => href.startsWith('/tools/') && !href.startsWith('/tools/' + slug + '/')), slug);
+    for (const [, href] of links) {
+      const [path, anchor] = href.split('#');
+      const target = path ? (await readPage(path.slice(1, -1))).html : html;
+      if (anchor) assert.ok(target.includes('id="' + anchor + '"'), href);
+    }
+  }
 });
 
 test('Speech to Text ships an English microphone tool and four illustrated steps', async () => {

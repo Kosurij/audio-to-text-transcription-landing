@@ -7,24 +7,24 @@ Want to share those next steps in your team chat? You don’t have to play back 
 1. Click “Choose a recording” and open your audio file. You can also drag it into the upload area. If your memo is still in your recorder app, see the instructions for iPhone, Android, and Mac below.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='446'/%3E" data-light-src="/voice-memos-guide/choose-recording.webp" data-dark-src="/voice-memos-guide/choose-recording.dark.webp" alt="Choose a recording is highlighted in the voice memo upload area." width="1400" height="446" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='636' height='514'/%3E" data-light-src="/voice-memos-guide/choose-recording.mobile.webp" data-dark-src="/voice-memos-guide/choose-recording.mobile.dark.webp" alt="Choose a recording is highlighted in the voice memo upload area." width="636" height="514" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/choose-recording.webp" data-light-src="/voice-memos-guide/choose-recording.webp" data-dark-src="/voice-memos-guide/choose-recording.dark.webp" alt="Choose a recording is highlighted in the voice memo upload area." width="1400" height="446" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/choose-recording.mobile.webp" data-light-src="/voice-memos-guide/choose-recording.mobile.webp" data-dark-src="/voice-memos-guide/choose-recording.mobile.dark.webp" alt="Choose a recording is highlighted in the voice memo upload area." width="636" height="514" loading="lazy" decoding="async" />
      <figcaption>Where to select your audio file</figcaption>
    </figure>
 
 2. Click Transcribe. Keep the page open until your transcript appears.
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='446'/%3E" data-light-src="/voice-memos-guide/transcribe.webp" data-dark-src="/voice-memos-guide/transcribe.dark.webp" alt="The Transcribe button is highlighted below the six-second recording Friday note.m4a." width="1400" height="446" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='636' height='514'/%3E" data-light-src="/voice-memos-guide/transcribe.mobile.webp" data-dark-src="/voice-memos-guide/transcribe.mobile.dark.webp" alt="The Transcribe button is highlighted below the six-second recording Friday note.m4a." width="636" height="514" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/transcribe.webp" data-light-src="/voice-memos-guide/transcribe.webp" data-dark-src="/voice-memos-guide/transcribe.dark.webp" alt="The Transcribe button is highlighted below the six-second recording Friday note.m4a." width="1400" height="446" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/transcribe.mobile.webp" data-light-src="/voice-memos-guide/transcribe.mobile.webp" data-dark-src="/voice-memos-guide/transcribe.mobile.dark.webp" alt="The Transcribe button is highlighted below the six-second recording Friday note.m4a." width="636" height="514" loading="lazy" decoding="async" />
      <figcaption>Friday note.m4a is ready to transcribe</figcaption>
    </figure>
 
 3. Click the “Copy text” button. Now you can paste the transcript into your notes, send it to a group chat, or do whatever you like with it :)
 
    <figure class="video-guide-shot">
-     <img class="video-guide-wide" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1400' height='360'/%3E" data-light-src="/voice-memos-guide/copy-text.webp" data-dark-src="/voice-memos-guide/copy-text.dark.webp" alt="Copy text is highlighted above the transcript of a reminder to meet Alex at the library." width="1400" height="360" loading="lazy" decoding="async" />
-     <img class="video-guide-mobile" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='636' height='430'/%3E" data-light-src="/voice-memos-guide/copy-text.mobile.webp" data-dark-src="/voice-memos-guide/copy-text.mobile.dark.webp" alt="Copy text is highlighted above the transcript of a reminder to meet Alex at the library." width="636" height="430" loading="lazy" decoding="async" />
+     <img class="video-guide-wide" src="/voice-memos-guide/copy-text.webp" data-light-src="/voice-memos-guide/copy-text.webp" data-dark-src="/voice-memos-guide/copy-text.dark.webp" alt="Copy text is highlighted above the transcript of a reminder to meet Alex at the library." width="1400" height="360" loading="lazy" decoding="async" />
+     <img class="video-guide-mobile" src="/voice-memos-guide/copy-text.mobile.webp" data-light-src="/voice-memos-guide/copy-text.mobile.webp" data-dark-src="/voice-memos-guide/copy-text.mobile.dark.webp" alt="Copy text is highlighted above the transcript of a reminder to meet Alex at the library." width="636" height="430" loading="lazy" decoding="async" />
      <figcaption>The Copy text button is right above your transcript</figcaption>
    </figure>
 
@@ -120,12 +120,14 @@ If there’s no Transcription button, drag the recording from the list on the le
 
 You can upload a voice memo, a voice message from a chat, or even a whole lecture. Upload one file at a time, up to 100 MB per file.
 
+If you haven’t recorded your note yet, you can [dictate it in your browser](/tools/speech-to-text/).
+
 We support M4A, MP3, WAV, AAC, FLAC, MPGA, OGG, Opus, and WMA. If you recorded your memo on an iPhone, you can upload the M4A file as is. There’s no need to convert it to MP3.
 
 <h2 id="is-it-free">Is it free?</h2>
 
 Yes. On this site, you can transcribe up to 60 minutes of audio for free every 24 hours. You don’t need to sign up or install an extension.
 
-If your recording is over 100 MB, try our Chrome extension. It accepts files up to 500 MB, five times the limit on the website. You get 100 free minutes when you sign in.
+If your recording is over 100 MB, try our Chrome extension. It accepts audio files up to 500 MB, five times the limit on this page. You get 100 free minutes when you sign in.
 
 The extension transcribes your audio in the background, so you can upload a lecture and get on with your day. We’ll email you when the transcript is ready. And when it’s time to study for the exam, you can use the extension to turn that lecture into a short summary.

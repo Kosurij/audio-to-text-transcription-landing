@@ -1,6 +1,6 @@
 “Do you close at five or six on Saturday?” Someone in the group chat just watched your Instagram Reel about the photo show. You mentioned both times, one for the last tour and one for closing.
 
-Upload the video at the top of this page to get an Instagram video transcript. You can copy just the sentence with the date and opening hours into the chat.
+Upload your saved video above to get an Instagram video transcript. If you only have a link, you can [record the Reel’s audio](#reels) in Chrome on a computer. Then copy just the sentence with the date and opening hours into the chat.
 
 <h2 id="video-file">Quick instructions</h2>
 
@@ -44,6 +44,8 @@ On your phone, try these two places for a copy of the video.
 - In Instagram, tap Share on your own Reel. If Download is available, tap it. Save just bookmarks the Reel in Instagram.
 
 Play the saved copy to check the sound, then choose Video file above.
+
+Did the invitation come as a TikTok link? You can also [record the sound from a TikTok video](/tools/tiktok-transcript/#video-link).
 
 <h2 id="opening-hours">How to copy the date and hours into the group chat</h2>
 
