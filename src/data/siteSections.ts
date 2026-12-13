@@ -20,14 +20,14 @@ export const siteSections = {
         description: 'Record a message with your microphone, listen back, and turn it into text.'
       },
       {
-        name: 'Instagram Transcript',
-        href: '/tools/instagram-transcript/',
-        description: 'Upload a saved Instagram video or record a Reel from a browser tab.'
-      },
-      {
         name: 'MP4 to Text',
         href: '/tools/mp4-to-text/',
         description: 'Transcribe speech from an MP4 file up to 500 MB.'
+      },
+      {
+        name: 'Instagram Transcript',
+        href: '/tools/instagram-transcript/',
+        description: 'Upload a saved Instagram video or record a Reel from a browser tab.'
       },
       {
         name: 'TikTok Transcript',
