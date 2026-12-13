@@ -81,6 +81,23 @@ test('Tools supports keyboard navigation and outside dismissal', async ({ page }
 test.describe('compact navigation', () => {
   test.use({ viewport: { width: 320, height: 480 }, hasTouch: true, colorScheme: 'dark' });
 
+  test('the active icon stays clear of the submenu from the first frame', async ({ page }) => {
+    const { nav, menu, tools } = await openPage(page);
+    await menu.tap();
+    const fullWidth = (await tools.boundingBox()).width;
+    for (const trigger of [tools, nav.locator('.language summary')]) {
+      const overlap = await trigger.evaluate(async button => {
+        button.click();
+        await new Promise(resolve => requestAnimationFrame(resolve));
+        const back = button.closest('nav').querySelector('.menu-back');
+        return button.getBoundingClientRect().right - back.getBoundingClientRect().left;
+      });
+      expect.soft(overlap).toBeLessThanOrEqual(0);
+      await nav.locator('.menu-back').tap();
+      await expect.poll(async () => (await tools.boundingBox()).width).toBe(fullWidth);
+    }
+  });
+
   test('Tools and languages open beside the same column of navigation icons', async ({ page }) => {
     const { nav, menu, tools, pricing, allTools } = await openPage(page);
     const language = nav.locator('.language summary');
@@ -90,7 +107,9 @@ test.describe('compact navigation', () => {
     await tools.tap();
     await expect.poll(async () => (await pricing.boundingBox()).width).toBeLessThanOrEqual(48);
     const icon = await pricing.boundingBox();
-    const panel = await nav.locator('#tool-links').boundingBox();
+    const toolLinks = nav.locator('#tool-links');
+    await toolLinks.evaluate(el => Promise.all(el.getAnimations().map(animation => animation.finished)));
+    const panel = await toolLinks.boundingBox();
     expect(panel.x).toBeGreaterThanOrEqual(icon.x + icon.width);
     expect(panel.x + panel.width).toBeLessThanOrEqual(320);
     const footer = await allTools.boundingBox();

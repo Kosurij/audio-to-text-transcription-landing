@@ -437,6 +437,12 @@ button[aria-expanded='true'],
     width: 100%;
   }
 
+  .tools-button,
+  .language summary,
+  .menu-back {
+    -webkit-tap-highlight-color: transparent;
+  }
+
   .section-links .nav-link {
     min-height: 48px;
     padding-inline: 14px;
@@ -543,18 +549,14 @@ button[aria-expanded='true'],
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .section-links {
-      transition: width 180ms ease-out;
-    }
-
     .tools-panel,
     .language[open] .language-list {
-      animation: reveal-list 180ms ease-out;
+      animation: reveal-list 240ms cubic-bezier(.22, .7, .3, 1);
     }
   }
 
   @keyframes reveal-list {
-    from { transform: translateX(24px); opacity: 0; }
+    from { transform: translateX(36px); opacity: 0; }
   }
 
   .navbar-cta.install-button {
