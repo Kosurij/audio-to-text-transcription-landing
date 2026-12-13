@@ -24,16 +24,14 @@ You can upload the .mp4 file as it is. There’s no need to extract the audio or
 
 <h2 id="copy-a-sentence">How to find and copy one sentence</h2>
 
-Our sample clip is ten seconds long. Here’s the transcript.
+Our ten-second screen recording shows how to email a report as a PDF.
 
-> Here's how to send a copy of the report. Open the file menu and choose Export as PDF. Save it to your desktop and attach it to your email.
-
-1. Type Export into Find in transcript. The second sentence gives you both the menu name and the exact command.
+1. Type Export into Find in transcript.
 
    <figure class="video-guide-shot">
      <img class="video-guide-wide" src="/mp4-to-text-guide/result.webp" data-light-src="/mp4-to-text-guide/result.webp" data-dark-src="/mp4-to-text-guide/result.dark.webp" alt="Searching for Export brings up the exact command in the File menu." width="1480" height="464" loading="lazy" decoding="async" />
      <img class="video-guide-mobile" src="/mp4-to-text-guide/result.mobile.webp" data-light-src="/mp4-to-text-guide/result.mobile.webp" data-dark-src="/mp4-to-text-guide/result.mobile.dark.webp" alt="Searching for Export brings up the exact command in the File menu." width="716" height="1174" loading="lazy" decoding="async" />
-     <figcaption>Searching for Export brings up the exact command in the File menu.</figcaption>
+     <figcaption>The player shows a frame from the uploaded MP4. In the File menu, Export as PDF is highlighted in blue. The yellow highlight in the transcript marks the sentence where the narrator names that command.</figcaption>
    </figure>
 
 2. Click Copy sentence and paste it into your reply. Here’s what you’ll get.

@@ -24,16 +24,14 @@
 
 <h2 id="copy-a-sentence">Как найти и скопировать одно предложение</h2>
 
-В учебном примере за кадром звучат три фразы.
+В этом десятисекундном ролике автор показывает, как отправить отчёт по электронной почте в формате PDF.
 
-> Here's how to send a copy of the report. Open the file menu and choose Export as PDF. Save it to your desktop and attach it to your email.
-
-1. Введите Export в поле Find in transcript. Во втором предложении есть и название меню, и точное название команды.
+1. Введите Export в поле Find in transcript.
 
    <figure class="video-guide-shot">
      <img class="video-guide-wide" src="../../public/mp4-to-text-guide/result.webp" data-light-src="../../public/mp4-to-text-guide/result.webp" data-dark-src="../../public/mp4-to-text-guide/result.dark.webp" alt="Поиск по Export выделил фразу про команду в меню File." width="1480" height="464" loading="lazy" decoding="async" />
      <img class="video-guide-mobile" src="../../public/mp4-to-text-guide/result.mobile.webp" data-light-src="../../public/mp4-to-text-guide/result.mobile.webp" data-dark-src="../../public/mp4-to-text-guide/result.mobile.dark.webp" alt="Поиск по Export выделил фразу про команду в меню File." width="716" height="1174" loading="lazy" decoding="async" />
-     <figcaption>Поиск по Export выделил фразу про команду в меню File.</figcaption>
+     <figcaption>В плеере виден кадр из загруженного MP4. Синим выделена команда Export as PDF в меню File, а жёлтым в расшифровке — фраза, в которой автор называет эту команду.</figcaption>
    </figure>
 
 2. Нажмите Copy sentence и вставьте текст в ответ коллеге. Вот что получится.
