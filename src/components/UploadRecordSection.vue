@@ -8,7 +8,7 @@
       </div>
 
       <div class="preview-panel ym-hide-content">
-        <div class="preview-content">
+        <div class="preview-content" :class="{ 'has-source-switch': !!$slots.source }">
         <noscript>Enable JavaScript to use this tool.</noscript>
         <slot name="source" :state="state" :busy="busy" />
         <slot v-if="mode === 'microphone'" name="recorder" :state="state" :select="select" :submit="submit" />
@@ -115,11 +115,16 @@ const props = defineProps({
   page: { type: String, default: 'home' },
 })
 const state=reactive(initialPreviewState())
-const controller=createPreviewController({ state, mode: props.mode })
+const controller=createPreviewController({ state, get mode() { return props.mode } })
 const dropArea=ref(null)
 const fileInput=ref(null), dragging=ref(false), actionStatus=ref(''),copyError=ref(false)
 const duration=ref(null), readingDuration=ref(false)
 const lastFile=ref(null), lastDuration=ref('Duration unavailable')
+watch(() => props.mode, () => {
+  if (state.file || state.error) controller.select(null)
+  lastFile.value = null
+  dragging.value = false
+})
 const displayFile=computed(()=>state.file || lastFile.value)
 const fileExtension=computed(()=>displayFile.value?.name.split('.').pop().toUpperCase() || '')
 const shownDuration=computed(()=>state.file ? durationLabel.value : lastDuration.value)
@@ -202,6 +207,11 @@ h2{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;letter-spacing:-.03em;li
 .section-heading p{font-size:1.125rem;line-height:1.6;color:var(--color-text-secondary);margin:0}
 .preview-panel{max-width:740px;margin:0 auto}
 .preview-panel button,.preview-panel input{font-family:inherit}
+.has-source-switch { --source-panel-height: 15rem }
+.has-source-switch .file-pane { min-height:calc(var(--source-panel-height) - 4px) }
+@media (max-width: 420px) {
+  .has-source-switch { --source-panel-height:16.5rem }
+}
 .file-area{box-sizing:border-box;overflow:hidden;border:2px dashed var(--color-border);border-radius:16px;background:var(--color-surface);transition:border-color .2s,background .2s}
 .file-area.has-file{border-style:solid;background:var(--color-surface-elevated)}
 .file-area:not(.has-file):hover,.file-area.is-dragging{border-color:var(--accent-primary);background:color-mix(in srgb,var(--accent-primary) 6%,var(--color-surface))}

@@ -36,7 +36,8 @@ async function paste() {
 </script>
 
 <style scoped>
-.link-box { padding:clamp(16px,4vw,32px); margin-bottom:12px; border:1px solid var(--color-border); border-radius:16px; background:var(--color-surface); color:var(--color-text); }
+.link-box { display:flex; flex-direction:column; justify-content:center; box-sizing:border-box; min-height:var(--source-panel-height); padding:clamp(16px,4vw,32px); border:1px solid var(--color-border); border-radius:16px; background:var(--color-surface); color:var(--color-text); }
+.link-box:not(:last-child) { margin-bottom:12px }
 label { font-size:1.125rem; font-weight:600; }
 .address { display:flex; align-items:center; gap:10px; padding:7px 8px 7px 14px; margin:14px 0; background:var(--color-background); border-radius:12px; border:1px solid var(--color-border-strong); }
 .address:focus-within { outline:2px solid var(--accent-primary); }

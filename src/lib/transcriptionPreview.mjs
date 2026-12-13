@@ -109,8 +109,6 @@ export function initialPreviewState() {
 }
 export function createPreviewController(options = {}) {
   const state = options.state || initialPreviewState();
-  const mode = options.mode ?? 'all';
-  const videoOnly = mode === 'video';
   const configRequest = options.getConfig || getConfig;
   const transcribe = options.transcribe || uploadPreview;
   const prepareVideo = options.prepareVideo || prepareLargeVideo;
@@ -129,10 +127,11 @@ export function createPreviewController(options = {}) {
     },
     select(file) {
       if (disposed || busy()) return;
+      const mode = options.mode ?? 'all';
       const config = state.config ?? previewFileDefaults;
       state.error = file ? validatePreviewFile(file, config, mode) : '';
       state.file = state.error ? null : file;
-      state.errorCode = videoOnly && file && isOversizeMpeg(file, config) && file.size <= videoPreviewMaxBytes
+      state.errorCode = mode === 'video' && file && isOversizeMpeg(file, config) && file.size <= videoPreviewMaxBytes
         ? 'MPEG_EXTENSION_OPTION'
         : '';
       state.result = null;
@@ -141,6 +140,7 @@ export function createPreviewController(options = {}) {
     },
     async submit() {
       if (disposed || busy() || !state.file) return;
+      const mode = options.mode ?? 'all';
       const config = state.config ?? previewFileDefaults;
       state.error = validatePreviewFile(state.file, config, mode);
       if (state.error) return;
@@ -150,7 +150,7 @@ export function createPreviewController(options = {}) {
       state.progress = 0;
       try {
         let uploadFile = state.file;
-        if (videoOnly && uploadFile.size > previewFileDefaults.maxFileBytes) {
+        if (mode === 'video' && uploadFile.size > previewFileDefaults.maxFileBytes) {
           state.status = 'preparing';
           uploadFile = await prepareVideo(uploadFile, signal, config);
           signal.throwIfAborted();

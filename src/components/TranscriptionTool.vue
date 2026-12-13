@@ -1,5 +1,5 @@
 <template>
-  <UploadRecordSection :key="inputMode" :mode="inputMode" :title-id="titleId" :page="page">
+  <UploadRecordSection :mode="inputMode" :title-id="titleId" :page="page">
     <template v-if="platform" #source="{ state, busy }">
       <div class="source" role="group" aria-label="Video source">
         <button type="button" :aria-pressed="!linkMode" :disabled="busy || capturing" @click="changeSource(false, state.file)">Video file</button>
@@ -45,9 +45,9 @@ import { computed, defineAsyncComponent, ref } from 'vue'
 import InstallButton from './InstallButton.vue'
 import Logo from './Logo.vue'
 import UploadRecordSection from './UploadRecordSection.vue'
+import VideoLink from './VideoLink.vue'
 
 const MicrophoneRecorder = defineAsyncComponent(() => import('./MicrophoneRecorder.vue'))
-const VideoLink = defineAsyncComponent(() => import('./VideoLink.vue'))
 const TranscriptSearch = defineAsyncComponent(() => import('./TranscriptSearch.vue'))
 defineOptions({ inheritAttrs: false })
 const props = defineProps<{ page: string; mode: 'audio' | 'video' | 'microphone'; titleId: string }>()

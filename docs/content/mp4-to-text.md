@@ -1,6 +1,6 @@
 “Which menu is Export in?” A coworker wants to email a report as a PDF. You have a short screen recording that shows how to do it. One sentence from the recording would answer the question.
 
-<h2 id="mp4-to-text">How to convert MP4 to text</h2>
+<h2 id="mp4-to-text">Quick instructions</h2>
 
 You can upload the .mp4 file as it is. There’s no need to extract the audio or convert it to MP3 first.
 
