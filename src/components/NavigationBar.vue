@@ -1,30 +1,10 @@
 <template>
-  <nav class="navbar" :class="{ expanded: panel }" aria-label="Main" @keydown.esc="dismiss">
+  <nav class="navbar" :class="{ expanded: menuOpen }" aria-label="Main" @keydown.esc="dismiss">
     <div class="navbar-inner">
       <a href="/" class="branding" aria-label="Audio To Text Transcription">
         <Logo />
         <span class="product-name">Audio To Text Transcription</span>
       </a>
-
-      <div ref="tools" class="tools">
-        <button
-          ref="toolsButton"
-          type="button"
-          class="nav-link tools-button"
-          :class="{ current: currentHref }"
-          aria-controls="tool-links"
-          :aria-expanded="panel === 'tools'"
-          @click="toggle('tools')"
-        >
-          {{ siteSections.tools.name }}
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </button>
-        <div v-show="panel === 'tools'" id="tool-links" class="tools-panel">
-          <ToolLinks :current-href="currentHref" @select="close" />
-        </div>
-      </div>
 
       <div ref="sections" class="sections">
         <button
@@ -33,14 +13,36 @@
           class="menu-button"
           aria-label="Toggle navigation"
           aria-controls="section-links"
-          :aria-expanded="panel === 'sections'"
-          @click="toggle('sections')"
+          :aria-expanded="menuOpen"
+          @click="toggleMenu"
         >
           <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <path :d="panel === 'sections' ? 'M5 5l14 14M19 5 5 19' : 'M3 5h18M3 12h18M3 19h18'" />
+            <path :d="menuOpen ? 'M5 5l14 14M19 5 5 19' : 'M3 5h18M3 12h18M3 19h18'" />
           </svg>
         </button>
-        <div id="section-links" class="section-links" :class="{ open: panel === 'sections' }">
+        <div id="section-links" class="section-links" :class="{ open: menuOpen }">
+          <div ref="tools" class="tools">
+            <button
+              ref="toolsButton"
+              type="button"
+              class="nav-link tools-button"
+              :class="{ current: currentHref }"
+              aria-controls="tool-links"
+              :aria-expanded="toolsOpen"
+              @click="toggleTools"
+            >
+              <svg class="tools-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 6.5 17.5 10l4.2-4.2a6.5 6.5 0 0 1-8.6 8.3l-7 7a2.3 2.3 0 0 1-3.2-3.2l7-7a6.5 6.5 0 0 1 8.3-8.6z" />
+              </svg>
+              {{ siteSections.tools.name }}
+              <svg class="chevron" width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="m4 6 4 4 4-4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <div v-show="toolsOpen" id="tool-links" class="tools-panel">
+              <ToolLinks :current-href="currentHref" @select="close" />
+            </div>
+          </div>
           <div class="page-links">
             <a v-for="link in links" :key="link.href" :href="link.href" class="nav-link" @click="close">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -76,34 +78,42 @@ const currentHref = page === 'tools'
   ? siteSections.tools.href
   : siteSections.tools.pages.find(tool => tool.href === `/tools/${page.replaceAll('_', '-')}/`)?.href;
 
-type Panel = 'tools' | 'sections';
-const panel = ref<Panel | null>(null);
+const menuOpen = ref(false);
+const toolsOpen = ref(false);
 const tools = ref<HTMLElement>();
 const sections = ref<HTMLElement>();
 const toolsButton = ref<HTMLButtonElement>();
 const menuButton = ref<HTMLButtonElement>();
 
-function toggle(name: Panel) {
-  // Safari doesn't focus buttons on pointer clicks. Keep Escape and Tab inside the disclosure.
-  const trigger = name === 'tools' ? toolsButton : menuButton;
-  trigger.value?.focus({ preventScroll: true });
-  panel.value = panel.value === name ? null : name;
+function toggleMenu() {
+  menuButton.value?.focus({ preventScroll: true });
+  menuOpen.value = !menuOpen.value;
+  toolsOpen.value = false;
+}
+
+function toggleTools() {
+  toolsButton.value?.focus({ preventScroll: true });
+  toolsOpen.value = !toolsOpen.value;
 }
 
 function close() {
-  panel.value = null;
+  toolsOpen.value = false;
+  menuOpen.value = false;
 }
 
 function dismiss() {
-  if (!panel.value) return;
-  const trigger = panel.value === 'tools' ? toolsButton : menuButton;
-  close();
-  trigger.value?.focus();
+  if (toolsOpen.value) {
+    toolsOpen.value = false;
+    toolsButton.value?.focus();
+  } else if (menuOpen.value) {
+    close();
+    menuButton.value?.focus();
+  }
 }
 
 function closeOutside(event: Event) {
-  if (!panel.value) return;
-  const container = panel.value === 'tools' ? tools : sections;
+  if (!menuOpen.value && !toolsOpen.value) return;
+  const container = menuOpen.value ? sections : tools;
   if (!container.value?.contains(event.target as Node)) close();
 }
 
@@ -217,7 +227,7 @@ button[aria-expanded='true'],
   padding-inline: 12px 9px;
 }
 
-.tools-button[aria-expanded='true'] svg {
+.tools-button[aria-expanded='true'] .chevron {
   transform: rotate(180deg);
 }
 
@@ -227,7 +237,8 @@ button[aria-expanded='true'],
   justify-content: center;
 }
 
-.section-links .nav-link svg {
+.tools-icon,
+.page-links svg {
   display: none;
 }
 
@@ -241,9 +252,18 @@ button[aria-expanded='true'],
   box-shadow: 0 4px 12px rgba(26, 115, 232, .2);
 }
 
-.tools-panel,
+@media (width > 62rem) {
+  .tools-panel {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 35rem;
+  }
+}
+
+.section-links:not(.open) .tools-panel,
 .section-links.open {
   position: absolute;
+  top: calc(100% + 6px);
   max-height: calc(100dvh - var(--bar-height) - 16px);
   overflow-y: auto;
   overscroll-behavior: contain;
@@ -251,13 +271,6 @@ button[aria-expanded='true'],
   border: 1px solid var(--color-border);
   border-radius: 18px;
   box-shadow: var(--shadow-xl);
-}
-
-.tools-panel {
-  top: calc(100% + 6px);
-  left: 50%;
-  transform: translateX(-50%);
-  width: 35rem;
 }
 
 @media (min-width: 62rem) and (max-width: 70rem) {
@@ -301,22 +314,19 @@ button[aria-expanded='true'],
     display: none;
   }
 
-  .tools-panel,
   .section-links.open {
-    top: calc(100% + 6px);
-    left: auto;
+    display: block;
     right: 8px;
-    transform: none;
-    max-width: calc(100% - 16px);
+    width: min(24rem, 100% - 16px);
+    padding: 12px;
   }
 
-  .section-links.open {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    width: 24rem;
-    padding: 12px;
-    gap: 0;
+  .tools-button {
+    width: 100%;
+  }
+
+  .chevron {
+    margin-left: auto;
   }
 
   .section-links .nav-link {
@@ -326,12 +336,15 @@ button[aria-expanded='true'],
     gap: 14px;
   }
 
-  .section-links .nav-link svg {
+  .tools-icon,
+  .page-links svg {
     display: block;
     color: var(--nav-accent);
   }
 
   .navbar-cta.install-button {
+    display: flex;
+    justify-self: stretch;
     margin: 12px 6px 6px;
     height: 46px;
   }
@@ -345,7 +358,6 @@ button[aria-expanded='true'],
 
   .product-name {
     font-size: .9375rem;
-    max-width: 8rem;
   }
 }
 

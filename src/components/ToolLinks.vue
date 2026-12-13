@@ -121,10 +121,19 @@ a:focus-visible {
   outline-offset: -2px;
 }
 
-@media (max-width: 36rem) {
+@media (max-width: 62rem) {
   .groups {
     grid-template-columns: 1fr;
-    gap: 16px;
+    gap: 12px;
+    padding: 14px 0 6px 12px;
+  }
+
+  .all-tools {
+    background: none;
+    padding: 0 0 6px 12px;
+    margin-bottom: 6px;
+    border-top: 0;
+    border-bottom: 1px solid var(--color-border);
   }
 }
 </style>

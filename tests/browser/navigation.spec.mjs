@@ -54,12 +54,21 @@ test('Tools matches the directory and supports keyboard navigation and outside d
 test.describe('compact navigation', () => {
   test.use({ viewport: { width: 320, height: 480 }, hasTouch: true, colorScheme: 'dark' });
 
-  test('Tools is directly accessible, scrollable and marks the active tool', async ({ page }) => {
+  test('the burger contains a scrollable Tools section and marks the active tool', async ({ page }) => {
     const { nav, tools, menu, allTools, pricing } = await openPage(page, '/tools/speech-to-text/');
+    await expect(nav.getByRole('button')).toHaveCount(1);
+    await expect(tools).toBeHidden();
+    await menu.tap();
+    await expect(tools).toHaveAttribute('aria-expanded', 'false');
+    await expect(pricing).toBeVisible();
     await tools.tap();
+    await expect(menu).toHaveAttribute('aria-expanded', 'true');
     await expect(nav.getByRole('link', { name: 'Speech to Text' })).toHaveAttribute('aria-current', 'page');
     await allTools.scrollIntoViewIfNeeded();
     await expect(allTools).toBeInViewport({ ratio: 1 });
+    await menu.tap();
+    await expect(allTools).toBeHidden();
+    await expect(tools).toBeHidden();
     await menu.tap();
     await expect(allTools).toBeHidden();
     await expect(pricing).toBeVisible();
@@ -68,6 +77,21 @@ test.describe('compact navigation', () => {
     await expect(pricing).toBeVisible();
     await page.setViewportSize({ width: 390, height: 844 });
     await expect(pricing).toBeHidden();
+  });
+
+  test('Escape collapses Tools before closing the burger', async ({ page }) => {
+    const { menu, tools, allTools } = await openPage(page);
+    await menu.press('Enter');
+    await page.keyboard.press('Tab');
+    await expect(tools).toBeFocused();
+    await tools.press('Enter');
+    await page.keyboard.press('Tab');
+    await page.keyboard.press('Escape');
+    await expect(allTools).toBeHidden();
+    await expect(tools).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(tools).toBeHidden();
+    await expect(menu).toBeFocused();
   });
 
   test('following a section link closes the menu and leaves the target visible', async ({ page }) => {
