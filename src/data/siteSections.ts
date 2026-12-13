@@ -7,57 +7,41 @@ export const siteSections = {
       {
         name: 'Video to Text',
         href: '/tools/video-to-text/',
-        group: 'Files & recording',
-        icon: 'video',
         description: 'Upload a video or paste a YouTube link to get the transcript.'
       },
       {
         name: 'Voice Memos to Text',
         href: '/tools/voice-memos-to-text/',
-        group: 'Files & recording',
-        icon: 'waveform',
         description: 'Turn a saved voice memo from your phone or Mac into text you can copy.'
       },
       {
         name: 'Speech to Text',
         href: '/tools/speech-to-text/',
-        group: 'Files & recording',
-        icon: 'microphone',
         description: 'Record a message with your microphone, listen back, and turn it into text.'
       },
       {
         name: 'MP4 to Text',
         href: '/tools/mp4-to-text/',
-        group: 'Files & recording',
-        icon: 'file',
         description: 'Transcribe speech from an MP4 file up to 500 MB.'
       },
       {
         name: 'YouTube Video Transcript',
         href: '/tools/youtube-video-transcript/',
-        group: 'Platforms & podcasts',
-        icon: 'youtube',
         description: 'Find a phrase in a YouTube video and share a link to the moment you heard it.'
       },
       {
         name: 'Instagram Transcript',
         href: '/tools/instagram-transcript/',
-        group: 'Platforms & podcasts',
-        icon: 'instagram',
         description: 'Transcribe a public Instagram Reel from a link, upload a file or record tab audio.'
       },
       {
         name: 'TikTok Transcript',
         href: '/tools/tiktok-transcript/',
-        group: 'Platforms & podcasts',
-        icon: 'tiktok',
         description: 'Transcribe a public TikTok video from a link, upload a file or record tab audio.'
       },
       {
         name: 'Podcast Transcript',
         href: '/tools/podcast-transcript/',
-        group: 'Platforms & podcasts',
-        icon: 'podcast',
         description: 'Find a published transcript in a podcast feed or transcribe your own episode.'
       }
     ]
