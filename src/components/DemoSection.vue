@@ -9,7 +9,7 @@
       <div ref="videoContainer" class="youtube-wrapper">
         <iframe
           v-if="videoLoaded"
-          :src="`https://www.youtube.com/embed/Jp9s63e7xqU?autoplay=0&mute=0&controls=1&showinfo=0&rel=0&modestbranding=1&iv_load_policy=3&fs=1&cc_load_policy=0&loop=0&hl=${languages[locale].tag}`"
+          :src="`${demoVideo.embedUrl}?rel=0&hl=${languages[locale].tag}`"
           :title="t.video"
           frameborder="0"
           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
@@ -22,6 +22,9 @@
           <div class="placeholder-text">{{ t.loading }}</div>
         </div>
       </div>
+      <a class="demo-link" :href="localPath('/demo/', locale)">
+        {{ messages[locale].sections['/demo/'][0] }} <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 </template>
@@ -29,7 +32,8 @@
 <script setup lang="ts">
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
-import { languages, type Locale } from '../i18n/locale';
+import { languages, localPath, type Locale } from '../i18n/locale';
+import { demoVideo } from '../data/demoVideo';
 import { ref, onMounted, onBeforeUnmount } from 'vue'
 
 const props = defineProps<{ locale: Locale }>();
@@ -71,6 +75,14 @@ onBeforeUnmount(() => {
   max-width: 900px;
   margin: 0 auto;
   padding: 0 24px;
+  text-align: center;
+}
+
+.demo-link {
+  display: inline-block;
+  margin-top: 20px;
+  color: var(--accent-primary-hover);
+  text-underline-offset: 4px;
 }
 
 .section-header {

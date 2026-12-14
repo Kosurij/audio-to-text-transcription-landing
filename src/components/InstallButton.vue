@@ -21,9 +21,11 @@ import { computed } from 'vue'
 import { storeInstallLink } from '../lib/storeInstall'
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale'
+import type { Locale } from '../i18n/locale'
 
 const props = withDefaults(defineProps<{
   placement: string
+  locale?: Locale
   page?: string
   medium?: string
   variant?: 'primary' | 'outline'
@@ -33,7 +35,7 @@ const props = withDefaults(defineProps<{
   showIcon: true,
 })
 
-const locale = useLocale()
+const locale = useLocale(props.locale)
 const chromeStoreLink = computed(() => storeInstallLink(props.placement, props.page, props.medium, locale))
 </script>
 

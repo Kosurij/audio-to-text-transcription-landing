@@ -43,6 +43,9 @@ export function getBreadcrumbs(pathname: string, fallbackName?: string) {
   const href = pathname.endsWith('/') ? pathname : pathname + '/';
   const locale = localeFromPath(href);
   const home = { name: messages[locale].ui.home, href: localPath('/', locale) };
+  if (href === localPath('/demo/', locale)) {
+    return [home, { name: messages[locale].videoDemo.label, href }];
+  }
   for (const section of Object.values(getSections(locale))) {
     if (href === section.href) return [home, section];
     const page = section.pages.find(page => page.href === href);

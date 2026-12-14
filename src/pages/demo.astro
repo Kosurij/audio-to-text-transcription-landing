@@ -1,0 +1,139 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NavigationBar from '../components/NavigationBar.vue';
+import AppFooter from '../components/AppFooter.vue';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import InstallButton from '../components/InstallButton.vue';
+import { demoVideo as video } from '../data/demoVideo';
+import { localeFromPath, localPath, languages } from '../i18n/locale';
+import { messages } from '../i18n/messages';
+
+const locale = localeFromPath(Astro.url.pathname);
+const { sections, home, videoDemo, steps } = messages[locale];
+const [heading, description] = sections['/demo/'];
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const image = { src: video.thumbnail, type: 'image/jpeg', width: 1280, height: 720, alt: heading };
+const mainEntity = {
+  '@type': 'VideoObject',
+  '@id': url + '#video',
+  mainEntityOfPage: { '@id': url + '#webpage' },
+  name: heading,
+  description,
+  thumbnailUrl: video.thumbnail,
+  embedUrl: video.embedUrl,
+  uploadDate: video.uploadDate,
+  duration: `PT${video.seconds}S`,
+  isAccessibleForFree: true,
+};
+---
+<Layout title={`${heading} | ${videoDemo.label}`} {description} {mainEntity} {image}>
+  <NavigationBar {locale} path={Astro.url.pathname} page="demo" client:load />
+  <main>
+    <header>
+      <div class="label">
+        <svg aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8">
+          <rect x="2" y="4" width="20" height="16" rx="4" />
+          <path d="M10 8v8l6-4z" fill="currentColor" stroke="none" />
+        </svg>
+        {videoDemo.label} <span aria-hidden="true">·</span> <time datetime={mainEntity.duration}>0:{video.seconds}</time>
+      </div>
+      <h1>{heading}</h1>
+    </header>
+    <div class="columns">
+      <figure>
+        <iframe id="video" src={video.embedUrl + '?rel=0&hl=' + languages[locale].tag}
+          title={heading} width="1280" height="720" allowfullscreen
+          allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        <figcaption>
+          <p>{description}</p>
+          <a href={video.watchUrl} target="_blank" rel="noopener">
+            {videoDemo.watch} <span aria-hidden="true">↗</span>
+          </a>
+        </figcaption>
+      </figure>
+      <section aria-labelledby="steps">
+        <h2 id="steps">{home.how}</h2>
+        <ol>
+          {steps.map(({title, description}, i) => (
+            <li>
+              <span class="number" aria-hidden="true">{i + 1}</span>
+              <div><h3>{title}</h3><p>{description}</p></div>
+            </li>
+          ))}
+        </ol>
+        <div class="actions">
+          <InstallButton {locale} page="demo" placement="video" />
+          <a href={localPath('/', locale) + '#try-transcription'}>{videoDemo.trial}</a>
+        </div>
+      </section>
+    </div>
+    <Breadcrumbs wide />
+  </main>
+  <AppFooter {locale} />
+</Layout>
+
+<style>
+  main {
+    width: min(100% - 48px, 1232px);
+    margin: 0 auto;
+    padding: clamp(32px, 4vw, 60px) 0 24px;
+  }
+  header { margin-bottom: clamp(20px, 2.6vw, 36px); }
+  .label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: .94rem;
+    color: var(--accent-primary-hover);
+    font-weight: 600;
+  }
+  time { font-variant-numeric: tabular-nums; font-weight: 600; }
+  h1, h2, h3 { font-weight: 700; text-wrap: balance; }
+  h1 { font-size: clamp(1.875rem, 3.6vw, 3rem); letter-spacing: -.04em; margin-top: 10px; line-height: 1.12; }
+  h2 { font-size: 1.375rem; letter-spacing: -.025em; }
+  h3 { font-size: 1.05rem; margin-bottom: 4px; }
+  .columns {
+    display: grid;
+    grid-template-columns: minmax(0, 2.15fr) minmax(300px, 1fr);
+    gap: clamp(28px, 4vw, 56px);
+    margin-bottom: 48px;
+  }
+  figure { min-width: 0; }
+  iframe {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    border-radius: 16px;
+    background: #0f172a;
+    box-shadow: 0 12px 36px rgb(15 23 42 / .14);
+  }
+  figcaption { padding-top: 20px; }
+  figcaption p { margin-bottom: 10px; }
+  p { color: var(--color-text-secondary); line-height: 1.6; }
+  a { color: var(--accent-primary-hover); font-weight: 500; text-underline-offset: 4px; }
+  ol { display: grid; gap: 22px; list-style: none; padding: 0; margin: 24px 0; }
+  li { display: grid; grid-template-columns: 32px 1fr; gap: 12px; }
+  li p { font-size: .95rem; }
+  .number {
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    background: color-mix(in srgb, var(--accent-primary) 12%, transparent);
+    color: var(--accent-primary-hover);
+    border-radius: 50%;
+    font-weight: 700;
+  }
+  .actions { display: grid; gap: 12px; text-align: center; }
+  .actions :global(.install-button) { min-height: 46px; height: auto; border-radius: 10px; font-size: 1rem; }
+  .actions a { padding: 8px; }
+  @media (max-width: 900px) {
+    main { width: min(100% - 32px, 720px); }
+    .columns { grid-template-columns: 1fr; }
+    .actions { max-width: 340px; margin-inline: auto; }
+    iframe { border-radius: 12px; }
+  }
+</style>

@@ -34,7 +34,7 @@
     "how": "Chrome拡張機能の使い方",
     "howText": "録音から文字起こしまでの手順",
     "watch": "動画で見る使い方",
-    "watchText": "アップロードから文字起こしまでを30秒以内でご紹介します",
+    "watchText": "44秒のデモ動画を見ながら、初めての文字起こしを試してみましょう。",
     "video": "Audio To Text Transcriptionの使い方｜Chrome拡張機能",
     "loading": "動画を読み込み中…",
     "reviews": "ご利用者の声",
@@ -406,6 +406,10 @@
     "/legal/refund/": [
       "返金ポリシー",
       "14日間の返金保証と申請方法について。"
+    ],
+    "/demo/": [
+      "Chrome で音声を文字起こしする方法",
+      "Chrome 拡張機能 Audio To Text Transcription の使い方を44秒の動画で紹介します。タブの音声を録音するか、ファイルをアップロードして、文字起こし結果をコピーしたり TXT 形式で保存したりできます。"
     ]
   },
   "errors": {
@@ -450,5 +454,10 @@
     "The microphone disconnected. Listen back before transcribing.": "マイクの接続が切れました。文字起こしの前に録音をご確認ください。",
     "Recording stopped at the time limit.": "時間制限に達したため録音を停止しました。",
     "Tab sharing didn’t start. Choose a tab with sound or use a saved video.": "タブの共有が始まりませんでした。音声のあるタブか保存済みの動画を選んでください。"
+  },
+  "videoDemo": {
+    "label": "デモ動画",
+    "trial": "自分のファイルで試す",
+    "watch": "YouTube で見る"
   }
 }

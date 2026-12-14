@@ -58,6 +58,7 @@
           <h3 class="footer-col-title">{{ t.product }}</h3>
           <ul class="footer-links">
             <li><a :href="home + '#try-transcription'">{{ t.demo }}</a></li>
+            <li><a :href="localPath('/demo/', locale)">{{ messages[locale].videoDemo.label }}</a></li>
             <li><a :href="home + '#features'">{{ t.features }}</a></li>
             <li><a :href="home + '#how-it-works'">{{ t.how }}</a></li>
             <li><a :href="home + '#testimonials'">{{ t.reviews }}</a></li>

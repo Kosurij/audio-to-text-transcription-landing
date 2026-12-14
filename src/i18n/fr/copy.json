@@ -34,7 +34,7 @@
     "how": "Comment utiliser l’extension Chrome",
     "howText": "De l’enregistrement au texte en trois étapes",
     "watch": "Découvrez l’extension en vidéo",
-    "watchText": "De l’importation à la transcription en moins de 30 secondes",
+    "watchText": "Regardez la démo et suivez les étapes pour obtenir votre première transcription.",
     "video": "Fonctionnement de l’extension Chrome Audio To Text Transcription",
     "loading": "Chargement de la vidéo…",
     "reviews": "Avis des utilisateurs",
@@ -310,6 +310,10 @@
     "/legal/refund/": [
       "Politique de remboursement",
       "Fonctionnement de la garantie et procédure de remboursement."
+    ],
+    "/demo/": [
+      "Comment transcrire un audio en texte dans Chrome",
+      "En 44 secondes, découvrez comment enregistrer le son d’un onglet ou importer un fichier dans Audio To Text Transcription, puis copier le texte ou le télécharger au format TXT."
     ]
   },
   "steps": [
@@ -450,5 +454,10 @@
       "question": "Comment continuer dans l’extension Chrome ?",
       "answer": "Installez l’extension Chrome sur votre ordinateur et importez-y le fichier d’origine. Les fichiers et transcriptions de la démo du site ne sont pas transférés automatiquement. La transcription dans l’extension utilise les minutes de votre formule."
     }
-  ]
+  ],
+  "videoDemo": {
+    "label": "Démo vidéo",
+    "trial": "Essayer avec mon fichier",
+    "watch": "Voir sur YouTube"
+  }
 }

@@ -8,7 +8,7 @@ const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
 const tags = { en: 'en', ru: 'ru', de: 'de', fr: 'fr', es: 'es', pt: 'pt-PT', ja: 'ja', ko: 'ko' };
 const localized = Object.keys(tags).filter(key => key !== 'en');
-const english = paths.filter(path => /^\/(?:$|tools\/|company\/|legal\/)/.test(path));
+const english = paths.filter(path => /^\/(?:$|demo\/|tools\/|company\/|legal\/)/.test(path));
 const localPath = (lang, path) => lang === 'en' ? path : '/' + lang + path;
 const settings = async (lang, name) => JSON.parse(await readFile(new URL(`../src/i18n/${lang}/${name}.json`, import.meta.url), 'utf8'));
 const page = path => readFile(new URL(path.slice(1) + 'index.html', dist), 'utf8');
@@ -35,7 +35,7 @@ test('all translations preserve fields, list lengths and interpolation tokens', 
 });
 
 test('all sitemap pages have self-canonicals and reciprocal language links', async () => {
-  assert.equal(english.length, 17);
+  assert.equal(english.length, 18);
   assert.deepEqual(paths.slice().sort(), Object.keys(tags).flatMap(lang => english.map(path => localPath(lang, path))).sort());
   for (const path of english) {
     const urls = Object.fromEntries(Object.entries(tags).map(([key, tag]) => [tag, origin + localPath(key, path)]));
@@ -70,9 +70,11 @@ for (const lang of localized) {
       const html = await page(path);
       const slug = path.match(/\/tools\/([^/]+)\/$/)?.[1];
       const card = `social/${lang}/og-${slug ?? 'image-neutral'}.jpg`;
-      assert.ok(html.includes(`<meta property="og:image" content="${origin}/${card}">`), path);
-      assert.ok(html.includes(`<meta name="twitter:image" content="${origin}/${card}">`), path);
-      cards.add(card);
+      const isDemo = path === root + 'demo/';
+      const preview = isDemo ? 'https://i.ytimg.com/vi/Jp9s63e7xqU/maxresdefault.jpg' : `${origin}/${card}`;
+      assert.ok(html.includes(`<meta property="og:image" content="${preview}">`), path);
+      assert.ok(html.includes(`<meta name="twitter:image" content="${preview}">`), path);
+      if (!isDemo) cards.add(card);
       const entry = sitemap.split(`<loc>${origin}${path}</loc>`)[1].split('</url>')[0];
       for (const [img] of html.matchAll(/<img [^>]+data-light-src="\/[^"]+-guide\/[^"]+"[^>]*>/g)) {
         const src = img.match(/ data-light-src="([^"]+)"/)[1];

@@ -4,6 +4,7 @@
 
 ## Product
 - [Homepage](https://audio-to-text-transcription.com/): Features, how it works, FAQ, and demo
+- [How to transcribe audio to text in Chrome](https://audio-to-text-transcription.com/demo/): A 44-second video demo and steps for recording, uploading and saving a transcript.
 - [Chrome Web Store listing](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd): Install the extension
 
 ## Tools

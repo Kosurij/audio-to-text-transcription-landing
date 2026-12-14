@@ -12,6 +12,7 @@ test('every rendered install link identifies the page and placement', async () =
   const pages = {
     '': ['header', 'hero', 'pricing_free',
       ...(process.env.PUBLIC_WEB_BILLING_ENABLED === 'false' ? ['pricing_basic', 'pricing_pro', 'pricing_max'] : []), 'bottom'],
+    'demo/': ['header', 'video'],
     'company/': ['header', 'bottom'],
     'company/about/': ['header', 'bottom'],
     'company/contact/': ['header', 'bottom'],

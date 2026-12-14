@@ -34,7 +34,7 @@
     "how": "Como usar a extensão para Chrome",
     "howText": "Da gravação à transcrição em três passos",
     "watch": "Veja como funciona",
-    "watchText": "Do carregamento do ficheiro à transcrição em menos de 30 segundos",
+    "watchText": "Veja o vídeo e siga os passos para obter a sua primeira transcrição.",
     "video": "Como funciona a extensão Audio To Text Transcription para Chrome",
     "loading": "A carregar o vídeo…",
     "reviews": "Opiniões dos utilizadores",
@@ -406,6 +406,10 @@
     "/legal/refund/": [
       "Política de reembolso",
       "Como funciona a garantia de reembolso e como pedir um reembolso."
+    ],
+    "/demo/": [
+      "Como transcrever áudio para texto no Chrome",
+      "Veja em 44 segundos como gravar o som de um separador ou carregar um ficheiro no Audio To Text Transcription e como copiar a transcrição ou guardá-la em TXT."
     ]
   },
   "errors": {
@@ -450,5 +454,10 @@
     "The microphone disconnected. Listen back before transcribing.": "O microfone foi desligado. Ouça a gravação antes de transcrever.",
     "Recording stopped at the time limit.": "A gravação parou ao atingir o limite de tempo.",
     "Tab sharing didn’t start. Choose a tab with sound or use a saved video.": "Não foi possível iniciar a partilha do separador. Escolha um separador com som ou use um vídeo guardado."
+  },
+  "videoDemo": {
+    "label": "Vídeo de demonstração",
+    "trial": "Experimentar com o meu ficheiro",
+    "watch": "Ver no YouTube"
   }
 }

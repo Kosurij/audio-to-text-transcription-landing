@@ -34,7 +34,7 @@
     "how": "So funktioniert die Chrome-Erweiterung",
     "howText": "In drei Schritten von der Aufnahme zum Transkript",
     "watch": "Die Erweiterung in Aktion",
-    "watchText": "Vom Upload zum Transkript in weniger als 30 Sekunden",
+    "watchText": "Sieh dir die Demo an und erstelle Schritt für Schritt dein erstes Transkript.",
     "video": "So funktioniert Audio To Text Transcription für Chrome",
     "loading": "Video wird geladen…",
     "reviews": "Das sagen unsere Nutzer",
@@ -310,6 +310,10 @@
     "/legal/refund/": [
       "Erstattungsbedingungen",
       "Wie die Geld-zurück-Garantie funktioniert und wie du eine Erstattung beantragst."
+    ],
+    "/demo/": [
+      "Audio in Chrome in Text umwandeln",
+      "Die 44-sekündige Demo zeigt, wie du mit Audio To Text Transcription einen Tab aufnimmst oder eine Datei hochlädst und das Transkript kopierst oder als TXT speicherst."
     ]
   },
   "steps": [
@@ -450,5 +454,10 @@
       "question": "Wie mache ich in der Chrome-Erweiterung weiter?",
       "answer": "Installiere die Erweiterung auf deinem Computer und lade die Originaldatei dort hoch. Dateien und Transkripte aus der Website-Demo werden nicht automatisch übertragen. Transkriptionen in der Erweiterung nutzen das Kontingent deines Erweiterungstarifs."
     }
-  ]
+  ],
+  "videoDemo": {
+    "label": "Videodemo",
+    "trial": "Eigene Datei ausprobieren",
+    "watch": "Auf YouTube ansehen"
+  }
 }

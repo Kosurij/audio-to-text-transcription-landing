@@ -54,7 +54,7 @@
     "how": "How to use the Chrome extension",
     "howText": "From recording to transcript in the Chrome extension",
     "watch": "See it in action",
-    "watchText": "From upload to transcript in under 30 seconds",
+    "watchText": "Watch the 44-second demo and follow the steps to get your first transcript.",
     "video": "Audio to Text Transcription — How It Works | Chrome Extension",
     "loading": "Loading video...",
     "reviews": "What Our Users Say",
@@ -406,6 +406,15 @@
     "/legal/refund/": [
       "Refund Policy",
       "See how our money-back guarantee works and how to request a refund."
+    ],
+    "/demo/": [
+      "How to transcribe audio to text in Chrome",
+      "Watch the 44-second demo of Audio To Text Transcription. Record a browser tab or upload a file, then copy the transcript or download it as a TXT file."
     ]
+  },
+  "videoDemo": {
+    "label": "Video demo",
+    "trial": "Try your own file",
+    "watch": "Watch on YouTube"
   }
 }
