@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@astrojs/vue": "^7.0.2",
+    "@fontsource-variable/google-sans": "5.3.5",
     "@monetize.software/sdk": "3.4.0",
     "@types/canvas-confetti": "^1.9.0",
     "astro": "^7.2.0",

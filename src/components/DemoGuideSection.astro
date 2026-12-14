@@ -69,7 +69,7 @@ function screenshot(name: string) {
       <div>
         <h3 id="sample-title">{sample.title}</h3>
         <p>{sample.source}</p>
-        <audio controls preload="metadata" src={previewSample.src} aria-labelledby="sample-title" aria-describedby="sample-transcript"></audio>
+        <audio controls preload="none" src={previewSample.src} aria-labelledby="sample-title" aria-describedby="sample-transcript"></audio>
         <a href={previewSample.src} download>{sample.download}</a>
       </div>
       <div>

@@ -68,7 +68,7 @@
         <div class="hero-panel">
           <picture>
             <source media="(prefers-color-scheme: dark)" srcset="/hero_dark.webp" />
-            <img src="/hero_light.webp" :alt="t.screenshot" class="hero-screenshot" width="1536" height="1024" fetchpriority="high" />
+            <img src="/hero_light.webp" :alt="t.screenshot" class="hero-screenshot" width="1536" height="1024" loading="lazy" decoding="async" />
           </picture>
           <TranscriptIllustration v-if="locale !== 'en'" />
         </div>

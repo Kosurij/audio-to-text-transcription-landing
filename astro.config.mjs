@@ -15,7 +15,7 @@ export default defineConfig({
   site: 'https://audio-to-text-transcription.com',
   redirects,
   // Netlify serves HTTP redirects from _redirects in the build output.
-  build: { redirects: false },
+  build: { redirects: false, inlineStylesheets: 'always' },
   vite: {
     optimizeDeps: { include: ['mediabunny'] },
     resolve: {

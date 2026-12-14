@@ -1,6 +1,10 @@
 ---
 import { localeFromPath, languages, locales, localPath } from '../i18n/locale';
 import 'modern-normalize/modern-normalize.css';
+import ranges from '@fontsource-variable/google-sans/unicode.json';
+import latinExtFont from '@fontsource-variable/google-sans/files/google-sans-latin-ext-wght-normal.woff2?url';
+import latinFont from '@fontsource-variable/google-sans/files/google-sans-latin-wght-normal.woff2?url';
+import cyrillicFont from '@fontsource-variable/google-sans/files/google-sans-cyrillic-wght-normal.woff2?url';
 import { messages } from '../i18n/messages';
 import { previewSample } from '../data/previewSample';
 import { getArticles } from '../i18n/pages';
@@ -8,6 +12,19 @@ import { planOffers } from '../data/pricing';
 import { getBreadcrumbs } from '../data/siteSections';
 
 const locale = localeFromPath(Astro.url.pathname);
+
+// Only ship the subsets used by the site. CJK glyphs use platform fonts.
+const fontFaces = [
+  [latinFont, ranges.latin],
+  [latinExtFont, ranges['latin-ext']],
+  [cyrillicFont, ranges.cyrillic],
+].map(([url, range]) => `@font-face {
+  font-family: 'Google Sans';
+  font-weight: 400 700;
+  font-display: swap;
+  src: url("${url}") format('woff2');
+  unicode-range: ${range};
+}`).join('');
 
 interface Props {
   title: string;
@@ -272,20 +289,16 @@ const jsonLd = {
       }
     </style>
     
-    <!-- Preload LCP images -->
+    <style is:inline set:html={fontFaces} />
+    <link rel="preload" as="font" href={latinFont} type="font/woff2" crossorigin />
+    {locale === 'ru' && <link rel="preload" as="font" href={cyrillicFont} type="font/woff2" crossorigin />}
+
+    <!-- The illustration follows the entire stats column on narrow screens. -->
     {isHome && <>
-      <link rel="preload" as="image" href="/hero_light.webp" media="(prefers-color-scheme: light)" fetchpriority="high" />
-      <link rel="preload" as="image" href="/hero_dark.webp" media="(prefers-color-scheme: dark)" fetchpriority="high" />
+      <link rel="preload" as="image" href="/hero_light.webp" media="(min-width: 769px) and (prefers-color-scheme: light)" fetchpriority="high" />
+      <link rel="preload" as="image" href="/hero_dark.webp" media="(min-width: 769px) and (prefers-color-scheme: dark)" fetchpriority="high" />
     </>}
 
-    <!-- Preconnect for performance -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    
-    <!-- Preload important fonts -->
-    <link rel="preload" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&family=Roboto:wght@300;400;500;700&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'" />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500&family=Roboto:wght@300;400;500;700&display=swap" /></noscript>
-    
     <script is:inline>
       const root = document.documentElement;
       const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
@@ -294,36 +307,6 @@ const jsonLd = {
 
       mediaQuery.addEventListener('change', (event) => {
         root.setAttribute('data-theme', event.matches ? 'dark' : 'light');
-      });
-
-      const readyThemeImages = new Set();
-      const updateThemeImage = (image) => {
-        const dark = root.getAttribute('data-theme') === 'dark';
-        const source = image.getAttribute(dark ? 'data-dark-src' : 'data-light-src');
-        if (source && image.getAttribute('src') !== source) image.setAttribute('src', source);
-      };
-      document.addEventListener('DOMContentLoaded', () => {
-        const images = document.querySelectorAll('img[data-light-src][data-dark-src]');
-        if (!('IntersectionObserver' in window)) {
-          images.forEach((image) => {
-            readyThemeImages.add(image);
-            updateThemeImage(image);
-          });
-          return;
-        }
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach(({ target, isIntersecting }) => {
-            if (!isIntersecting) return;
-            readyThemeImages.add(target);
-            updateThemeImage(target);
-            observer.unobserve(target);
-          });
-        }, { rootMargin: '300px 0px' });
-        images.forEach((image) => observer.observe(image));
-      });
-      new MutationObserver(() => readyThemeImages.forEach(updateThemeImage)).observe(root, {
-        attributes: true,
-        attributeFilter: ['data-theme'],
       });
     </script>
 
@@ -358,6 +341,21 @@ const jsonLd = {
   </head>
   <body>
     <slot />
+    <script is:inline>
+      // Select the theme before native lazy loading starts fetching nearby images.
+      const themeImages = document.querySelectorAll('img[data-light-src][data-dark-src]');
+      const updateThemeImages = () => {
+        const dark = document.documentElement.dataset.theme === 'dark';
+        themeImages.forEach(image => {
+          const source = dark ? image.dataset.darkSrc : image.dataset.lightSrc;
+          if (source && image.getAttribute('src') !== source) image.src = source;
+        });
+      };
+      updateThemeImages();
+      new MutationObserver(updateThemeImages).observe(document.documentElement, {
+        attributes: true, attributeFilter: ['data-theme'],
+      });
+    </script>
     {import.meta.env.DEV && (
       <button id="dev-theme-toggle" title="Toggle theme (dev only)">
         🌓

@@ -1,5 +1,5 @@
 <template>
-  <section class="features" id="features">
+  <section ref="section" class="features" id="features">
     <div class="features-container">
       <div class="section-header">
         <h2 class="section-title">{{ t.features }}</h2>
@@ -24,11 +24,10 @@
           <div v-if="feature.media" class="feature-media">
             <video
               v-if="feature.mediaType === 'video'"
-              :src="feature.media"
+              :data-src="feature.media"
               :width="feature.width"
               :height="feature.height"
               class="feature-gif"
-              autoplay
               loop
               :muted="true"
               playsinline
@@ -43,6 +42,7 @@
 </template>
 
 <script setup lang="ts">
+import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
@@ -50,6 +50,29 @@ import type { Locale } from '../i18n/locale';
 const props = defineProps<{ locale: Locale }>();
 const locale = useLocale(props.locale);
 const t = messages[locale].home;
+const section = ref<HTMLElement | null>(null);
+let observer: IntersectionObserver | undefined;
+
+onMounted(() => {
+  const videos = section.value!.querySelectorAll<HTMLVideoElement>('video[data-src]');
+  // Autoplay overrides preload="none". Attach each file only when its row is visible.
+  observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target as HTMLVideoElement;
+      if (!entry.isIntersecting) {
+        video.pause();
+        continue;
+      }
+      if (!video.src) video.src = video.dataset.src!;
+      video.muted = true;
+      video.play().catch(() => {});
+    }
+  });
+  videos.forEach(video => observer!.observe(video));
+});
+
+onBeforeUnmount(() => observer?.disconnect());
+
 const features = [
   {
     title: t.background,

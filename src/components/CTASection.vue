@@ -8,7 +8,7 @@
       :data-video-src="'/videos/cta-ribbons-' + theme + '.mp4'"
       :data-compact-src="'/videos/cta-ribbons-' + theme + '-compact.mp4'"
       :data-high-src="'/videos/cta-ribbons-' + theme + '-high.mp4'"
-      :poster="'/videos/cta-ribbons-' + theme + '.webp'"
+      :data-poster="'/videos/cta-ribbons-' + theme + '.webp'"
       aria-hidden="true"
       tabindex="-1"
       muted
@@ -68,7 +68,12 @@ onMounted(() => {
     else if (pixelWidth > 1850) sourceKey = 'highSrc';
 
     for (const video of videos) {
-      if (!visible || reducedMotion.matches || video.dataset.ctaTheme !== theme) {
+      if (!visible || video.dataset.ctaTheme !== theme) {
+        video.pause();
+        continue;
+      }
+      if (!video.poster && video.dataset.poster) video.poster = video.dataset.poster;
+      if (reducedMotion.matches) {
         video.pause();
         continue;
       }

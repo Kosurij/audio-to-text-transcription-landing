@@ -1,6 +1,6 @@
 <template>
   <div class="logo" :class="{ 'logo-compact': compact }">
-    <img :src="logoImage" alt="Audio To Text" class="logo-image" :loading="loading" />
+    <img :src="logoImage" alt="Audio To Text" class="logo-image" width="128" height="128" :loading="loading" />
   </div>
 </template>
 
