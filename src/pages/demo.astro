@@ -132,8 +132,12 @@ const mainEntity = {
   .actions a { padding: 8px; }
   @media (max-width: 900px) {
     main { width: min(100% - 32px, 720px); }
-    .columns { grid-template-columns: 1fr; }
+    .columns { grid-template-columns: minmax(0, 1fr); }
     .actions { max-width: 340px; margin-inline: auto; }
-    iframe { border-radius: 12px; }
+    iframe {
+      margin-inline: auto;
+      max-width: 100%;
+      border-radius: 12px;
+    }
   }
 </style>
