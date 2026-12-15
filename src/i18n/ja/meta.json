@@ -73,7 +73,8 @@
   },
   "about": {
     "title": "私たちについて - Audio To Text Transcription",
-    "description": "Audio To Text Transcriptionの開発者と、ブラウザのタブの音声を文字に起こす拡張機能を作ったきっかけをご紹介します。"
+    "description": "Audio To Text Transcriptionの開発者と、ブラウザのタブの音声を文字に起こす拡張機能を作ったきっかけをご紹介します。",
+    "interviewAlt": "Startup.Talk で Yuri Kosenko のインタビューを読む（英語）"
   },
   "contact": {
     "title": "お問い合わせ - Audio To Text Transcription",

@@ -73,7 +73,8 @@
   },
   "about": {
     "title": "소개 - Audio To Text Transcription",
-    "description": "Audio To Text Transcription 개발자와 브라우저 탭 소리를 텍스트로 바꾸는 확장 프로그램을 만든 계기를 소개합니다."
+    "description": "Audio To Text Transcription 개발자와 브라우저 탭 소리를 텍스트로 바꾸는 확장 프로그램을 만든 계기를 소개합니다.",
+    "interviewAlt": "Startup.Talk에서 Yuri Kosenko 인터뷰 읽기(영어)"
   },
   "contact": {
     "title": "문의하기 - Audio To Text Transcription",

@@ -73,7 +73,8 @@
   },
   "about": {
     "title": "About Us - Audio To Text Transcription",
-    "description": "Meet the developer behind Audio to Text Transcription and learn why it was built to transcribe audio from browser tabs."
+    "description": "Meet the developer behind Audio to Text Transcription and learn why it was built to transcribe audio from browser tabs.",
+    "interviewAlt": "Read the interview with Yuri Kosenko on Startup.Talk"
   },
   "contact": {
     "title": "Contact Us - Audio To Text Transcription",

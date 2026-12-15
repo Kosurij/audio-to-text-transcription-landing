@@ -37,7 +37,7 @@ export const GET: APIRoute = async ({ site }) => {
       const images = await screenshots(path, locale);
       return `  <url>
     <loc>${url.href}</loc>
-    <lastmod>${path === '/demo/' || path === '/' ? '2026-12-15' : '2026-12-13'}</lastmod>${path === '/demo/' ? videoEntry(locale) : ''}${images.map(src => `
+    <lastmod>${['/', '/demo/', '/company/about/'].includes(path) ? '2026-12-15' : '2026-12-13'}</lastmod>${path === '/demo/' ? videoEntry(locale) : ''}${images.map(src => `
     <image:image>
       <image:loc>${new URL(src, site).href}</image:loc>
     </image:image>`).join('')}

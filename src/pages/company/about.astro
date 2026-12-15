@@ -10,13 +10,30 @@ import CTASection from '../../components/CTASection.vue';
 const locale = localeFromPath(Astro.url.pathname);
 const { Content } = await getArticle('about-us', locale);
 
-const { title, description } = getMeta(locale).about;
+const { title, description, interviewAlt } = getMeta(locale).about;
 ---
 
 <Layout title={title} description={description}>
   <NavigationBar {locale} path={Astro.url.pathname} page="about" client:load />
   <main>
-    <article class="about-story"><Content /></article>
+    <article class="about-story">
+      <Content />
+      <a
+        class="interview-badge"
+        href="https://startup.talk/usa/audiototext/"
+        hreflang="en"
+        target="_blank"
+        rel="noopener"
+      >
+        <img
+          src="https://startup.talk/assets/spotlight/9nwx9g0p3k456ws0.png?v=2e1d7cd2"
+          alt={interviewAlt}
+          width="340"
+          height="102"
+          loading="lazy"
+        />
+      </a>
+    </article>
     <div class="about-breadcrumbs"><Breadcrumbs /></div>
     <CTASection {locale} page="about" sectionId="about-cta" client:visible />
   </main>
@@ -52,6 +69,18 @@ const { title, description } = getMeta(locale).about;
 
   .about-story :global(p + p) {
     margin-top: 1rem;
+  }
+
+  .interview-badge {
+    display: block;
+    width: min(100%, 340px);
+    margin-top: 2rem;
+  }
+
+  .interview-badge img {
+    display: block;
+    width: 100%;
+    height: auto;
   }
 
   .about-breadcrumbs {
