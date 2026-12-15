@@ -380,7 +380,7 @@ const displayedPlans = computed(() => plans.map(plan => ({
 .guarantee {
   margin-top: auto;
   padding-top: 24px;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: 0.8125rem;
   line-height: 1.5;
   text-align: center;

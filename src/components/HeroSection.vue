@@ -67,8 +67,9 @@
       <div class="hero-right">
         <div class="hero-panel">
           <picture>
-            <source media="(prefers-color-scheme: dark)" srcset="/hero_dark.webp" />
-            <img src="/hero_light.webp" :alt="t.screenshot" class="hero-screenshot" width="1536" height="1024" loading="lazy" decoding="async" />
+            <source media="(prefers-color-scheme: dark)" srcset="/scaled/720/hero_dark.webp 720w, /scaled/1080/hero_dark.webp 1080w, /hero_dark.webp 1536w" :sizes="heroSizes" />
+            <img src="/hero_light.webp" srcset="/scaled/720/hero_light.webp 720w, /scaled/1080/hero_light.webp 1080w, /hero_light.webp 1536w"
+              :sizes="heroSizes" :alt="t.screenshot" class="hero-screenshot" width="1536" height="1024" loading="lazy" decoding="async" />
           </picture>
           <TranscriptIllustration v-if="locale !== 'en'" />
         </div>
@@ -96,6 +97,8 @@ const locale = useLocale(props.locale);
 const { ui, upload } = messages[locale];
 const t = messages[locale].home;
 
+// Match the desktop preload and the mobile panel's 24px gutters and 600px cap.
+const heroSizes = '(max-width: 768px) min(600px, 100vw - 48px), 1536px';
 const analytics = previewAnalytics('home', locale, 'file');
 const uploader = ref<InstanceType<typeof UploadRecordSection> | null>(null);
 const defaultSize = Math.round(previewFileDefaults.maxFileBytes / 1024 / 1024);

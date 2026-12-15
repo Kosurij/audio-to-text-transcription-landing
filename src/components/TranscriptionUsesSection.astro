@@ -12,7 +12,7 @@ const t = getArticles(locale).TranscriptionUsesSection;
       <p>{t.intro}</p>
     </div>
     <div class="content-with-picture draft-intro">
-      <img class="draft-picture" style="align-self: center;" src="/transcription-guide/audio-to-draft-drawn.webp" data-light-src="/transcription-guide/audio-to-draft-drawn.webp" data-dark-src="/transcription-guide/audio-to-draft-drawn.dark-transparent.webp" alt={t.draftAlt} width="1536" height="1024" loading="lazy" decoding="async" />
+      <img class="draft-picture" style="align-self: center;" src="/transcription-guide/audio-to-draft-drawn.webp" data-light-src="/transcription-guide/audio-to-draft-drawn.webp" data-dark-src="/transcription-guide/audio-to-draft-drawn.dark-transparent.webp" data-widths="720" sizes="auto, 320px" alt={t.draftAlt} width="960" height="640" loading="lazy" decoding="async" />
       <ol class="use-cases">
           <li><Fragment set:html={t.full} /></li>
           <li><Fragment set:html={t.find} /></li>
@@ -31,14 +31,14 @@ const t = getArticles(locale).TranscriptionUsesSection;
       <li><Fragment set:html={t.tab} /></li>
       <li><Fragment set:html={t.both} /></li>
     </ul>
-      <img class="meeting-picture" style="align-self: center;" src="/transcription-guide/recording-source-choice.webp" data-light-src="/transcription-guide/recording-source-choice.webp" data-dark-src="/transcription-guide/recording-source-choice.dark.webp" alt={t.recordingAlt} width="1536" height="1024" loading="lazy" decoding="async" />
+      <img class="meeting-picture" style="align-self: center;" src="/transcription-guide/recording-source-choice.webp" data-light-src="/transcription-guide/recording-source-choice.webp" data-dark-src="/transcription-guide/recording-source-choice.dark.webp" data-widths="720" sizes="auto, 400px" alt={t.recordingAlt} width="960" height="640" loading="lazy" decoding="async" />
     </div>
   </section>
 
   <section aria-labelledby="transcript-and-recording-title">
     <h2 id="transcript-and-recording-title">{t.agreements}</h2>
     <div class="content-with-picture recording-intro">
-      <img class="paired-picture" src="/transcription-guide/meeting-key-points.webp" alt={t.meetingAlt} width="1536" height="1024" loading="lazy" decoding="async" />
+      <img class="paired-picture" src="/transcription-guide/meeting-key-points.webp" srcset="/scaled/720/transcription-guide/meeting-key-points.webp 720w, /transcription-guide/meeting-key-points.webp 960w" sizes="auto, 360px" alt={t.meetingAlt} width="960" height="640" loading="lazy" decoding="async" />
       <div class="section-description">
       <p>{t.summary}</p>
       <p>{t.compare}</p>

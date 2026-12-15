@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
 
 const page = path => readFile(new URL('../dist/' + path + 'index.html', import.meta.url), 'utf8');
@@ -28,5 +28,22 @@ test('landing and tool pages preload a local font and reserve logo dimensions', 
     const logos = html.match(/<img\b[^>]*class="logo-image"[^>]*>/g) ?? [];
     assert.ok(logos.length);
     for (const tag of logos) assert.match(tag, /width="\d+" height="\d+"/);
+  }
+});
+
+test('the mobile build ships smaller images in both themes for every locale', async () => {
+  const size = async path => (await stat(new URL('../dist/' + path, import.meta.url))).size;
+  for (const locale of ['', 'de/', 'es/', 'fr/', 'ja/', 'ko/', 'pt/', 'ru/']) {
+    const html = await page(locale);
+    const images = [...html.matchAll(/data-(?:light|dark)-src="\/(demo-guide\/[^"]+)"/g)];
+    assert.equal(images.length, 6, locale);
+    for (const [, src] of images) {
+      for (const width of [720, 1080]) {
+        assert.ok(await size(`scaled/${width}/${src}`) < await size(src), src);
+      }
+    }
+  }
+  for (const src of ['hero_dark.webp', 'hero_light.webp']) {
+    assert.ok(await size('scaled/720/' + src) < await size(src) / 2);
   }
 });

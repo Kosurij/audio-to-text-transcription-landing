@@ -5,7 +5,7 @@
 </template>
 
 <script setup lang="ts">
-import logoImage from '../../assets/logo.png?url';
+import logoImage from '../../assets/logo.webp?url';
 
 interface Props {
   compact?: boolean;

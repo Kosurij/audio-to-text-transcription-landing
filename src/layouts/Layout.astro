@@ -348,7 +348,17 @@ const jsonLd = {
         const dark = document.documentElement.dataset.theme === 'dark';
         themeImages.forEach(image => {
           const source = dark ? image.dataset.darkSrc : image.dataset.lightSrc;
-          if (source && image.getAttribute('src') !== source) image.src = source;
+          if (!source) return;
+          // Use the rendered width of lazy images. Each candidate follows the active theme.
+          const mobile = source.includes('.mobile.');
+          const widths = mobile ? '600' : image.dataset.widths;
+          if (widths) {
+            if (mobile) image.sizes = 'auto, calc(100vw - 32px)';
+            const variants = widths.split(' ').map(w => `/scaled/${w}${source} ${w}w`);
+            variants.push(`${source} ${image.getAttribute('width')}w`);
+            image.srcset = variants.join(', ');
+          }
+          if (image.getAttribute('src') !== source) image.src = source;
         });
       };
       updateThemeImages();
