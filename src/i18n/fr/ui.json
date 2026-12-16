@@ -92,6 +92,8 @@
     "33 % de minutes en moins en mode Haute précision"
   ],
   "checkout": {
+    "hint": "Après le paiement, connectez-vous à l’extension Chrome avec cette adresse e-mail pour utiliser votre abonnement.",
+    "continue": "Passer au paiement",
     "retry": "Impossible d’ouvrir la page de paiement. Réessayez.",
     "unavailable": "Cet abonnement n’est pas disponible dans votre région.",
     "trial": "Votre période d’essai est en cours. Vous pourrez vous abonner à son terme.",

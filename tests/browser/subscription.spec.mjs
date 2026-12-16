@@ -13,8 +13,8 @@ const catalog = offers.flatMap(([, name, minutes, month, year], i) =>
 );
 const buyer = {id:'buyer', email:'buyer@example.com', is_anonymous:false};
 
-// Use the real PaywallUI and AuthClient with an isolated provider and fresh browser context.
-async function fixture(page, {signed=true, active=false, visible=true, failOnce=false, plans=catalog, prices=catalog} = {}) {
+// Use the real PaywallUI with an isolated provider and fresh browser context.
+async function fixture(page, {signed=false, active=false, visible=true, failOnce=false, plans=catalog, prices=catalog} = {}) {
   const calls = [];
   const session = {access_token:'test',refresh_token:'mock',expires_at:Date.now()+3600000,user:buyer};
   if (signed) await page.addInitScript(value => {
@@ -43,17 +43,15 @@ async function fixture(page, {signed=true, active=false, visible=true, failOnce=
     const user = { ...buyer,has_active_subscription:active };
     if (pathname.endsWith('/bootstrap')) return reply({
       settings: {checkout_mode:'preauth', custom_domain:'platform.test',visibility:{visible}},
-      prices, layout:null, user:signed ? user : null, offers:[],
+      prices, layout:null, user:null, offers:[],
     });
-    if (pathname.endsWith('/user-state')) return reply(user);
+    if (pathname.endsWith('/user-state')) return reply({...user,has_active_subscription:active && req.headers()['x-user-email']===buyer.email});
+    if (pathname.endsWith('/start-checkout') && active && req.postDataJSON().email === buyer.email) {
+      return route.fulfill({ status:409, headers, json:{hasActivePurchase:true} });
+    }
     if (pathname.endsWith('/start-checkout')) return reply({
       sessionId:'session', userId:buyer.id, checkoutUrl:'https://checkout.test/payment',
     });
-    if (pathname.endsWith('/auth/otp/send')) return reply({ok:true});
-    if (pathname.endsWith('/auth/otp/verify') || pathname.endsWith('/auth/email/signin')) {
-      signed = true;
-      return reply({...session,expires_in:3600});
-    }
     return reply({});
   });
   await page.goto('/#pricing');
@@ -62,14 +60,20 @@ async function fixture(page, {signed=true, active=false, visible=true, failOnce=
   await page.locator('astro-island:has(#pricing):not([ssr])').waitFor({state:'attached'});
   return {
     calls,section,
-    pick: name => section.getByRole('button',{name:'Get '+name,exact:true}).click(),
+    pick: async (name,email=buyer.email) => {
+      await section.getByRole('button',{name:'Get '+name,exact:true}).click();
+      const dialog=page.getByRole('dialog',{name:new RegExp(name)});
+      await expect(dialog).toBeVisible();
+      await dialog.getByLabel('Email',{exact:true}).fill(email);
+      await dialog.getByRole('button',{name:'Continue to payment'}).click();
+    },
     submits: () => calls.filter(c => c.path.endsWith('/start-checkout')),
   };
 }
 
 for (const [label,name] of offers) {
   for (const interval of ['month','year']) {
-    test(label+' '+interval+' opens hosted payment directly for a signed-in buyer', async ({page}) => {
+    test(label+' '+interval+' opens hosted payment with email only', async ({page}) => {
       const {section,pick,submits,calls} = await fixture(page);
       expect(calls).toHaveLength(0);
       await section.getByRole('button',{name:interval === 'month' ? 'Monthly' : 'Yearly'}).click();
@@ -80,6 +84,9 @@ for (const [label,name] of offers) {
       expect(submits()).toHaveLength(1);
       const price = catalog.find(p => p.name === name && p.interval === interval);
       expect(submits()[0].body.priceId).toBe(Number(price.id));
+      expect(submits()[0].body.email).toBe(buyer.email);
+      expect(submits()[0].headers.authorization).toBeUndefined();
+      expect(calls.some(c=>c.path.includes('/auth/'))).toBe(false);
       expect(submits()[0].body.ignoreActivePurchase).not.toBe(true);
       expect(submits()[0].headers['x-api-key']).toBeUndefined();
       expect(calls[0].headers['x-extension-version']).toBeUndefined();
@@ -87,33 +94,52 @@ for (const [label,name] of offers) {
   }
 }
 
-test('Free keeps its installation attribution. A new customer sees the SDK login on the pricing page', async ({page}) => {
-  const {section,pick,submits} = await fixture(page,{signed:false});
+test('Free keeps installation attribution and a stale login cannot replace the entered email', async ({page}) => {
+  const {section,pick,submits,calls} = await fixture(page,{signed:true});
   await expect(section.getByRole('link',{name:'Add to Chrome'})).toHaveAttribute('href',/chromewebstore.*pricing_free/);
-  await pick('Pro');
-  await expect(page.locator('[data-paywall-host] input[type=email]').first()).toBeVisible();
-  await expect(page).toHaveURL(/\/#pricing$/);
-  expect(submits()).toHaveLength(0);
-
-  const dialog = page.locator('[data-paywall-host]');
-  await dialog.locator('input[type=email]').first().fill(buyer.email);
-  await dialog.getByRole('textbox',{name:'Password'}).fill('example-password');
   const popup = page.waitForEvent('popup',{timeout:8500});
-  await dialog.getByRole('button',{name:'Sign In',exact:true}).click();
+  await pick('Pro','other@example.com');
   await expect(await popup).toHaveURL('https://checkout.test/payment');
-  expect(submits()).toHaveLength(1);
-  expect(submits()[0].body.priceId).toBe(Number(catalog[3].id));
+  expect(submits()[0].body.email).toBe('other@example.com');
+  expect(submits()[0].body.userMeta).toBeUndefined();
+  expect(calls.some(c=>c.headers.authorization || c.path.includes('/auth/'))).toBe(false);
 });
 
-test('dismissing sign-in allows a different period and plan', async ({page}) => {
-  const {section,pick,submits} = await fixture(page,{signed:false});
-  await pick('Pro');
-  const dialog = page.locator('[data-paywall-host]');
-  await dialog.getByRole('button',{name:'Close',exact:true}).click();
+test('email dialog validates locally, shows full price and closes on Escape without a request', async ({page}) => {
+  await page.setViewportSize({width:390,height:720});
+  const {section,calls} = await fixture(page);
+  await section.getByRole('button',{name:'Get Pro'}).click();
+  const dialog=page.getByRole('dialog');
+  await expect(dialog).toContainText('$119.99');
+  await expect(dialog.locator('input')).toHaveCount(1);
+  const email=dialog.getByLabel('Email',{exact:true});
+  await expect(email).toBeFocused();
+  await email.fill('bad');
+  await email.press('Enter');
+  await expect(dialog).toBeVisible();
+  expect(await dialog.evaluate(el=>el.scrollWidth <= el.clientWidth && el.clientWidth <= innerWidth)).toBe(true);
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
   await section.getByRole('button',{name:'Monthly'}).click();
-  await pick('Basic');
-  await expect(dialog.locator('input[type=email]').first()).toBeVisible();
-  expect(submits()).toHaveLength(0);
+  await section.getByRole('button',{name:'Get Basic'}).click();
+  await expect(dialog).toContainText('$6.99');
+  await expect(email).toHaveValue('');
+  await dialog.getByRole('button',{name:'Cancel'}).click();
+  expect(calls).toHaveLength(0);
+});
+
+test('existing subscription is restored without a payment popup and another email can buy', async ({page}) => {
+  const {section,pick,submits,calls} = await fixture(page,{active:true});
+  await pick('Pro');
+  await expect(section.getByRole('status')).toContainText('already have a subscription');
+  expect(page.context().pages()).toHaveLength(1);
+  expect(submits()).toHaveLength(1);
+  expect(submits()[0].body.ignoreActivePurchase).not.toBe(true);
+  expect(calls.some(c=>c.path.includes('/auth/'))).toBe(false);
+  const popup=page.waitForEvent('popup',{timeout:8500});
+  await pick('Basic','another@example.com');
+  await expect(await popup).toHaveURL('https://checkout.test/payment');
+  expect(submits().at(-1).body.email).toBe('another@example.com');
 });
 
 test('temporary catalog error lets the customer retry without a duplicate checkout', async ({page}) => {
@@ -126,7 +152,6 @@ test('temporary catalog error lets the customer retry without a duplicate checko
 });
 
 for (const [scenario,options,notice] of [
-  ['existing subscriber',{active:true},'already have a subscription'],
   ['Monetize targeting',{visible:false},'unavailable in your region'],
   ['no annual price',{plans:catalog.filter(p=>p.interval==='month')},'offer is unavailable'],
   ['conflicting price IDs',{plans:[...catalog,catalog[3]]},'offer is unavailable'],

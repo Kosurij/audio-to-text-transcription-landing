@@ -92,6 +92,8 @@
     "High Accuracy uses 33% fewer minutes"
   ],
   "checkout": {
+    "hint": "After payment, sign in to the Chrome extension with this email to use your subscription.",
+    "continue": "Continue to payment",
     "retry": "We couldn’t open checkout. Please try again.",
     "unavailable": "This subscription is unavailable in your region.",
     "trial": "Your trial is still active. You can subscribe when it ends.",

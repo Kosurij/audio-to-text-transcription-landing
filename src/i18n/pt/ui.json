@@ -92,6 +92,8 @@
     "O modo Alta precisão consome menos 33 % de minutos"
   ],
   "checkout": {
+    "hint": "Após o pagamento, inicie sessão na extensão do Chrome com este endereço de e-mail para usar a sua subscrição.",
+    "continue": "Avançar para o pagamento",
     "retry": "Não foi possível abrir a página de pagamento. Tente novamente.",
     "unavailable": "Esta subscrição não está disponível na sua região.",
     "trial": "O período de avaliação ainda está ativo. Pode subscrever quando terminar.",

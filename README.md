@@ -62,10 +62,10 @@ npm run build
 
 ## Подписка на сайте
 
-Free ведёт в Chrome Web Store. При выборе Basic, Pro или Max сайт сверяет сумму и период с `/transcribe/plan-prices` и каталогом Monetize. Затем `PaywallUI.checkout(priceId)` открывает вход в Monetize, если он нужен, и оплату у провайдера. После покупки войдите в расширение с тем же аккаунтом. Страница `/payment-success.html` не подтверждает зачисление минут.
+Free ведёт в Chrome Web Store. При выборе Basic, Pro или Max сайт показывает полную сумму за выбранный период и одно поле email. После отправки формы сайт сверяет сумму, период и минуты с `/transcribe/plan-prices` и каталогом Monetize. `PaywallUI.checkout(priceId, { identity: { email } })` открывает оплату без входа на сайте. Если подписка уже действует, SDK возвращает `purchase_completed` с `restored: true`, и сайт предлагает открыть расширение. Для доступа и управления подпиской войдите в расширение с той же почтой. Страница `/payment-success.html` не подтверждает зачисление минут.
 
 Публичные параметры сборки — `PUBLIC_BILLING_API_URL` (по умолчанию `https://api.audio-to-text-transcription.com`), `PUBLIC_MONETIZE_API_ORIGIN` (`https://platform.audio-to-text-transcription.com`) и `PUBLIC_MONETIZE_PAYWALL_ID` (`860`). Сборка с `PUBLIC_WEB_BILLING_ENABLED=false` возвращает ссылки на Chrome Web Store.
 
-Сначала разверните [изменения бэкенда](https://github.com/Kosurij/audio-to-text-transcription/pull/86) с включённым `ANNUAL_PLANS_ENABLED`. Проверьте режим `preauth` и доступ Tier 3 в Monetize. Перед выпуском проверьте тестовую покупку и вход с той же почтой в расширении. Подробности в [описании интеграции](docs/superpowers/specs/2026-12-12-monetize-direct-design.md).
+Сначала разверните [изменения бэкенда](https://github.com/Kosurij/audio-to-text-transcription/pull/86) с включённым `ANNUAL_PLANS_ENABLED`. В расширении можно оставить `preauth`. На сайте не задавайте `auth` для PaywallUI. Проверьте доступ Tier 3 в Monetize. Перед выпуском проверьте тестовую покупку и вход с той же почтой в расширении. Подробности в [описании интеграции](docs/superpowers/specs/2026-12-12-monetize-direct-design.md).
 
-Запустите `npm test`, `npm run typecheck:billing` и `npm run test:billing`. Браузерные тесты используют локальный сервер на порту 4323 и подменяют API. Оплаты и отправки писем нет. Для установки Chromium выполните `npx playwright install chromium`.
+Запустите `npm test`, `npm run typecheck:billing` и `npm run test:billing -- subscription.spec.mjs`. Браузерные тесты используют локальный сервер на порту 4323 и подменяют API. Оплаты и отправки писем нет. Для установки Chromium выполните `npx playwright install chromium`.

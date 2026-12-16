@@ -39,7 +39,7 @@
             :variant="plan.popular ? 'primary' : 'secondary'"
             :disabled="!!pending"
             :aria-busy="pending === plan.name"
-            @click="buy(plan, billingInterval)"
+            @click="openCheckout(plan)"
           >{{ pending === plan.name ? ui.opening : ui.getPlan.replace('{plan}', plan.name) }}</AppButton>
           <InstallButton
             v-else
@@ -65,6 +65,19 @@
         </article>
       </div>
     </div>
+    <dialog v-if="webCheckoutEnabled" ref="checkoutDialog" class="checkout-dialog ym-hide-content"
+      aria-labelledby="checkout-title" aria-describedby="checkout-hint" @close="resetCheckout">
+      <form v-if="order" @submit.prevent="submitCheckout">
+        <h3 id="checkout-title">{{ order.name }} · {{ billingInterval === 'year' ? ui.year : ui.month }}</h3>
+        <p class="checkout-total">{{ amount(billingInterval === 'year' ? order.annualPrice! : order.monthlyPrice) }} USD</p>
+        <p id="checkout-hint">{{ ui.checkout.hint }}</p>
+        <label for="checkout-email">{{ contact.email }}</label>
+        <input id="checkout-email" ref="emailField" class="ym-disable-keys" type="email" autocomplete="email"
+          inputmode="email" autofocus required maxlength="254" aria-describedby="checkout-hint" />
+        <AppButton type="submit" :disabled="!!pending">{{ ui.checkout.continue }}</AppButton>
+        <button type="button" class="checkout-cancel" @click="checkoutDialog?.close()">{{ record.cancel }}</button>
+      </form>
+    </dialog>
   </section>
 </template>
 
@@ -72,9 +85,9 @@
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
 import AppButton from './AppButton.vue';
-import { computed, ref, watch } from 'vue';
+import { computed, nextTick, ref, watch } from 'vue';
 import InstallButton from './InstallButton.vue';
-import { plans } from '../data/pricing';
+import { plans, type Plan } from '../data/pricing';
 import { usePlanCheckout } from '../lib/subscriptionBilling';
 import { messages } from '../i18n/messages';
 import { languages } from '../i18n/locale';
@@ -82,7 +95,7 @@ import { languages } from '../i18n/locale';
 const props = defineProps<{ locale: Locale }>();
 const locale = useLocale(props.locale);
 
-const { ui, shared } = messages[locale];
+const { ui, shared, contact, record } = messages[locale];
 const { buy, pending, feedback, selected } = usePlanCheckout(locale);
 const numberLocale = languages[locale].tag;
 function amount(price: number) {
@@ -95,6 +108,29 @@ function amount(price: number) {
 const webCheckoutEnabled = import.meta.env.PUBLIC_WEB_BILLING_ENABLED !== 'false';
 
 const billingInterval = ref<'month' | 'year'>('year');
+const checkoutDialog = ref<HTMLDialogElement>();
+const emailField = ref<HTMLInputElement>();
+const order = ref<Plan>();
+
+async function openCheckout(plan: Plan) {
+  if (pending.value || checkoutDialog.value?.open) return;
+  feedback.value = '';
+  order.value = plan;
+  await nextTick();
+  checkoutDialog.value?.showModal();
+}
+
+function resetCheckout() {
+  order.value = undefined;
+}
+
+function submitCheckout() {
+  const email = emailField.value?.value.trim();
+  if (!order.value || !email || pending.value) return;
+  checkoutDialog.value?.close();
+  void buy(order.value, billingInterval.value, email);
+}
+
 watch(billingInterval, () => { feedback.value = ''; });
 const displayedPlans = computed(() => plans.map(plan => ({
   ...plan,
@@ -115,6 +151,46 @@ const displayedPlans = computed(() => plans.map(plan => ({
 </script>
 
 <style scoped>
+.checkout-dialog {
+  box-sizing: border-box;
+  width: min(420px, calc(100% - 32px));
+  margin: auto;
+  padding: clamp(20px, 5vw, 32px);
+  border-radius: 20px;
+  border: 1px solid var(--color-border);
+  color: var(--color-text);
+  background: var(--color-background);
+  box-shadow: var(--shadow-lg);
+}
+.checkout-dialog::backdrop { background: rgb(12 22 40 / 48%); }
+.checkout-dialog form { display: grid; gap: 12px; }
+.checkout-dialog h3, .checkout-dialog p { margin: 0; }
+.checkout-dialog h3 { font-size: 1.15rem; }
+.checkout-total { font-size: 1.85rem; font-weight: 700; letter-spacing: -.03em; }
+#checkout-hint { color: var(--color-text-secondary); line-height: 1.55; margin-bottom: 6px; }
+.checkout-dialog label { font-size: .9rem; font-weight: 600; }
+.checkout-dialog input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  background: var(--color-surface);
+  color: inherit;
+  font: inherit;
+  font-size: 1rem;
+  padding: 12px;
+  border: 1px solid var(--color-border);
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+.checkout-cancel {
+  cursor: pointer;
+  padding: 10px;
+  font: inherit;
+  color: var(--color-text-secondary);
+  border: 0;
+  background: transparent;
+}
+.checkout-dialog :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
 .plan-button.checkout-button { margin-top: 0; }
 .checkout-feedback { font-size: 0.9rem; line-height: 1.5; margin: 12px 0 0; color: var(--color-text); }
 .pricing {

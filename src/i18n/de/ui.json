@@ -92,6 +92,8 @@
     "33 % weniger Minutenverbrauch im Modus „Hohe Genauigkeit“"
   ],
   "checkout": {
+    "hint": "Melde dich nach der Zahlung mit dieser E-Mail-Adresse in der Chrome-Erweiterung an, um dein Abo zu nutzen.",
+    "continue": "Weiter zur Zahlung",
     "retry": "Die Zahlungsseite konnte nicht geöffnet werden. Versuche es erneut.",
     "unavailable": "Dieses Abo ist in deiner Region nicht verfügbar.",
     "trial": "Dein Testzeitraum läuft noch. Du kannst danach ein Abo abschließen.",
