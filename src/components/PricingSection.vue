@@ -16,10 +16,9 @@
           v-for="plan in displayedPlans"
           :key="plan.name"
           class="pricing-card"
-          :class="{ popular: plan.popular }"
         >
           <Transition name="savings">
-            <span v-if="plan.savings !== null" class="popular-badge">{{ ui.save }} {{ plan.savings }}%</span>
+            <span v-if="plan.savings !== null" class="savings-badge">{{ ui.save }} {{ plan.savings }}%</span>
           </Transition>
           <h3 class="plan-name">{{ plan.name }}</h3>
           <p class="plan-description">{{ plan.description }}</p>
@@ -298,11 +297,6 @@ const displayedPlans = computed(() => plans.map(plan => ({
   box-shadow: var(--shadow-sm);
 }
 
-.pricing-card.popular {
-  border-color: var(--accent-primary);
-  box-shadow: inset 0 0 0 1px var(--accent-primary), var(--shadow-lg);
-}
-
 .plan-details {
   display: flex;
   flex-direction: column;
@@ -321,7 +315,7 @@ const displayedPlans = computed(() => plans.map(plan => ({
   }
 }
 
-.popular-badge {
+.savings-badge {
   position: absolute;
   top: -15px;
   left: 50%;
@@ -489,7 +483,7 @@ html[data-theme='dark'] .pricing-card {
   background: var(--color-surface-elevated);
 }
 
-html[data-theme='dark'] .popular-badge {
+html[data-theme='dark'] .savings-badge {
   background: linear-gradient(135deg, #8B5CF6 0%, #F472B6 100%);
 }
 
