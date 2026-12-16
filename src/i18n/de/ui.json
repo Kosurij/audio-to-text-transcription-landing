@@ -68,7 +68,7 @@
   "checkoutTitle": "Zahlung",
   "returnTitle": "Auf dein Abo zugreifen",
   "extension": "Audio To Text Transcription öffnen",
-  "signIn": "Melde dich nach der Zahlung auf deinem Computer in der Chrome-Erweiterung mit demselben Konto an, das du beim Kauf verwendet hast.",
+  "signIn": "Melde dich in der Chrome-Erweiterung mit der E-Mail-Adresse an, die du beim Kauf angegeben hast. Wenn du noch kein Passwort hast, wähle „Passwort vergessen?“, um eines zu erstellen.",
   "installed": "Schon installiert? Prüfe dein Guthaben in der Erweiterung. Die Aktualisierung kann einen Moment dauern.",
   "nav": [
     "Demo",
@@ -92,6 +92,8 @@
     "33 % weniger Minutenverbrauch im Modus „Hohe Genauigkeit“"
   ],
   "checkout": {
+    "hint": "Melde dich nach der Zahlung mit dieser E-Mail-Adresse in der Chrome-Erweiterung an, um dein Abo zu nutzen.",
+    "continue": "Weiter zur Zahlung",
     "retry": "Die Zahlungsseite konnte nicht geöffnet werden. Versuche es erneut.",
     "unavailable": "Dieses Abo ist in deiner Region nicht verfügbar.",
     "trial": "Dein Testzeitraum läuft noch. Du kannst danach ein Abo abschließen.",

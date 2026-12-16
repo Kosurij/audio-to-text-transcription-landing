@@ -44,14 +44,16 @@ export function usePlanCheckout(locale: Locale = 'en') {
     feedback.value = message;
   }
 
-  async function getPaywall() {
-    if (ui) return ui;
+  async function createPaywall() {
+    // A previous attempt may belong to a different email. Discard its SDK
+    // user cache and payment watcher before starting another checkout.
+    ui?.destroy();
     const { PaywallUI } = await import('@monetize.software/sdk');
     lifetime.signal.throwIfAborted();
     const host = document.createElement('div');
     host.className = 'ym-hide-content';
     ui = new PaywallUI({
-      paywallId, apiOrigin, host, auth: true, autoDetectReturn: false,
+      paywallId, apiOrigin, host, autoDetectReturn: false,
       shadowMode: import.meta.env.DEV ? 'open' : 'closed',
     });
     ui.on('close', () => { pending.value = ''; });
@@ -65,15 +67,14 @@ export function usePlanCheckout(locale: Locale = 'en') {
     return ui;
   }
 
-  async function buy(plan: Plan, interval: Interval) {
+  async function buy(plan: Plan, interval: Interval, email: string) {
     if (!plan.monthlyPrice || pending.value || ui?.getState().open || ui?.getState().processing) return;
     selected.value = pending.value = plan.name;
     feedback.value = '';
     try {
       const signal = AbortSignal.any([lifetime.signal, AbortSignal.timeout(15000)]);
-      const [price, paywall] = await Promise.all([findPrice(plan, interval, signal), getPaywall()]);
+      const [price, paywall] = await Promise.all([findPrice(plan, interval, signal), createPaywall()]);
       if (!price) return finish(checkout.offer);
-      await paywall.auth?.ready();
       const { prices } = await paywall.billing.bootstrap({ force: true, signal });
       signal.throwIfAborted();
       const offer = prices.find(p => p.id === price.id);
@@ -81,9 +82,9 @@ export function usePlanCheckout(locale: Locale = 'en') {
           offer.amount !== price.amount || offer.currency.toUpperCase() !== 'USD') {
         return finish(checkout.changed);
       }
-      // Managed sign-in resumes this specific price. Keep the SDK's targeting,
-      // existing-subscription check and popup-blocked recovery intact.
-      paywall.checkout(price.id);
+      // Email identifies the purchase. Leave managed auth off even when
+      // the extension uses preauth, and let Monetize block repeat purchases.
+      paywall.checkout(price.id, { identity: { email } });
     } catch {
       if (!lifetime.signal.aborted) finish(checkout.retry);
     }
