@@ -105,7 +105,7 @@ for (const [label,name] of offers) {
   }
 }
 
-test('pricing buttons and dividers line up in each row, with only Free outlined', async ({page}) => {
+test('pricing cards have equal borders and shadows, with aligned buttons and only Free outlined', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});
   const {section} = await fixture(page);
   await page.evaluate(() => document.fonts.ready);
@@ -115,8 +115,10 @@ test('pricing buttons and dividers line up in each row, with only Free outlined'
       await section.getByRole('button', {name}).click();
       const cards = await section.locator('.pricing-card').evaluateAll(items => items.map(card => {
         const button = card.querySelector('.plan-button');
+        const style = getComputedStyle(card);
         const {top, height} = button.getBoundingClientRect();
         return {
+          border: style.borderTop, shadow: style.boxShadow,
           row: card.getBoundingClientRect().top, top, height,
           divider: card.querySelector('.plan-divider').getBoundingClientRect().top,
           background: getComputedStyle(button).backgroundImage,
@@ -124,6 +126,8 @@ test('pricing buttons and dividers line up in each row, with only Free outlined'
       }));
       expect(cards).toHaveLength(4);
       for (const card of cards) {
+        expect(card.border).toBe(cards[0].border);
+        expect(card.shadow).toBe(cards[0].shadow);
         const first = cards.find(other => other.row === card.row);
         expect([card.top, card.height, card.divider]).toEqual([first.top, first.height, first.divider]);
       }

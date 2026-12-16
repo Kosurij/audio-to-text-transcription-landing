@@ -3,7 +3,6 @@ export interface Plan {
   monthlyPrice: number;
   annualPrice?: number;
   minutes: string;
-  popular?: boolean;
   guarantee?: boolean;
 }
 
@@ -25,7 +24,6 @@ export const plans: Plan[] = [
     monthlyPrice: 12.99,
     annualPrice: 119.99,
     minutes: '7,200',
-    popular: true,
     guarantee: true,
   },
   {
