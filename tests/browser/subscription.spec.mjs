@@ -17,6 +17,8 @@ test('default Monetize success path leads to extension instructions without trus
   await page.goto('/paywall/912/checkout/success#paywall_status=paid&paywall_price_id=1');
   await expect(page.getByRole('link', {name:'Add to Chrome'})).toBeVisible();
   await expect(page.locator('body')).toContainText('sign in to the Chrome extension');
+  await expect(page.locator('body')).toContainText('Google with that same address');
+  await expect(page.locator('body')).toContainText('check your inbox for a link');
   await expect(page.locator('body')).toContainText('Forgot password?');
   await expect(page.locator('body')).not.toContainText('Payment received');
   await expect(page).not.toHaveURL(/paywall_status/);
@@ -102,6 +104,35 @@ for (const [label,name] of offers) {
     });
   }
 }
+
+test('pricing buttons and dividers line up in each row, with only Free outlined', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  const {section} = await fixture(page);
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [1512, 1101, 768, 390]) {
+    await page.setViewportSize({width, height:900});
+    for (const name of ['Monthly', 'Yearly']) {
+      await section.getByRole('button', {name}).click();
+      const cards = await section.locator('.pricing-card').evaluateAll(items => items.map(card => {
+        const button = card.querySelector('.plan-button');
+        const {top, height} = button.getBoundingClientRect();
+        return {
+          row: card.getBoundingClientRect().top, top, height,
+          divider: card.querySelector('.plan-divider').getBoundingClientRect().top,
+          background: getComputedStyle(button).backgroundImage,
+        };
+      }));
+      expect(cards).toHaveLength(4);
+      for (const card of cards) {
+        const first = cards.find(other => other.row === card.row);
+        expect([card.top, card.height, card.divider]).toEqual([first.top, first.height, first.divider]);
+      }
+      expect(cards[0].background).toBe('none');
+      expect(cards[2].background).toContain('linear-gradient');
+      expect(cards.slice(1).every(card => card.background === cards[2].background)).toBe(true);
+    }
+  }
+});
 
 test('Free keeps installation attribution and a stale login cannot replace the entered email', async ({page}) => {
   const {section,pick,submits,calls} = await fixture(page,{signed:true});

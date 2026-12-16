@@ -68,7 +68,7 @@
   "checkoutTitle": "Paiement",
   "returnTitle": "Accéder à votre abonnement",
   "extension": "Ouvrir Audio To Text Transcription",
-  "signIn": "Connectez-vous à l’extension Chrome avec l’adresse e-mail utilisée lors du paiement. Si vous n’avez pas encore de mot de passe, choisissez « Mot de passe oublié ? » pour en créer un.",
+  "signIn": "Connectez-vous à l’extension Chrome avec l’adresse e-mail utilisée lors du paiement. Vous pouvez aussi utiliser Google avec cette même adresse. Pour créer votre premier mot de passe, suivez le lien reçu par e-mail. Si vous n’avez rien reçu, choisissez « Mot de passe oublié ? » dans l’extension.",
   "installed": "L’extension est déjà installée ? Ouvrez-la pour vérifier votre solde. Sa mise à jour peut prendre un moment.",
   "nav": [
     "Démo",
@@ -99,7 +99,7 @@
     "trial": "Votre période d’essai est en cours. Vous pourrez vous abonner à son terme.",
     "failed": "Le paiement n’a pas abouti. Vous pouvez réessayer.",
     "existing": "Vous avez déjà un abonnement. Connectez-vous à l’extension Chrome pour le gérer.",
-    "completed": "Ouvrez l’extension Chrome et connectez-vous avec le même compte pour vérifier vos minutes.",
+    "completed": "Connectez-vous à l’extension Chrome avec l’adresse e-mail utilisée lors du paiement. Utilisez Google avec la même adresse ou créez votre premier mot de passe via le lien reçu par e-mail.",
     "offer": "Cette offre n’est pas disponible. Actualisez la page pour consulter les tarifs en vigueur.",
     "changed": "Cette offre a changé. Actualisez la page pour consulter les tarifs en vigueur."
   },

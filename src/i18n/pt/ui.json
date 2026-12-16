@@ -68,7 +68,7 @@
   "checkoutTitle": "Pagamento",
   "returnTitle": "Aceda à sua subscrição",
   "extension": "Abra o Audio To Text Transcription",
-  "signIn": "Inicie sessão na extensão do Chrome com o endereço de email que utilizou no pagamento. Se ainda não tem uma palavra-passe, selecione «Esqueceu-se da palavra-passe?» para criar uma.",
+  "signIn": "Inicie sessão na extensão do Chrome com o endereço de email que utilizou no pagamento. Também pode usar o Google com o mesmo endereço. Para criar a sua primeira palavra-passe, abra a ligação que recebeu por email. Se não recebeu o email, selecione «Esqueceu-se da palavra-passe?» na extensão.",
   "installed": "Já instalou a extensão? Volte a abri-la para consultar o saldo. A atualização pode demorar alguns instantes.",
   "nav": [
     "Demo",
@@ -99,7 +99,7 @@
     "trial": "O período de avaliação ainda está ativo. Pode subscrever quando terminar.",
     "failed": "O pagamento não foi concluído. Pode tentar novamente.",
     "existing": "Já tem uma subscrição. Inicie sessão na extensão para Chrome para a gerir.",
-    "completed": "Abra a extensão para Chrome e inicie sessão com a mesma conta para consultar os minutos disponíveis.",
+    "completed": "Inicie sessão na extensão do Chrome com o email que utilizou no pagamento. Use o Google com o mesmo endereço ou crie a sua primeira palavra-passe através da ligação recebida por email.",
     "offer": "Esta oferta não está disponível. Atualize a página para consultar os preços atuais.",
     "changed": "Esta oferta foi alterada. Atualize a página para consultar os preços atuais."
   },

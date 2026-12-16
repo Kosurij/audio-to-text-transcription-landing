@@ -68,7 +68,7 @@
   "checkoutTitle": "Zahlung",
   "returnTitle": "Auf dein Abo zugreifen",
   "extension": "Audio To Text Transcription öffnen",
-  "signIn": "Melde dich in der Chrome-Erweiterung mit der E-Mail-Adresse an, die du beim Kauf angegeben hast. Wenn du noch kein Passwort hast, wähle „Passwort vergessen?“, um eines zu erstellen.",
+  "signIn": "Melde dich in der Chrome-Erweiterung mit der E-Mail-Adresse an, die du beim Kauf angegeben hast. Du kannst dafür auch Google mit derselben Adresse nutzen. Dein erstes Passwort erstellst du über den Link in der E-Mail. Keine E-Mail erhalten? Wähle in der Erweiterung „Passwort vergessen?“.",
   "installed": "Schon installiert? Prüfe dein Guthaben in der Erweiterung. Die Aktualisierung kann einen Moment dauern.",
   "nav": [
     "Demo",
@@ -99,7 +99,7 @@
     "trial": "Dein Testzeitraum läuft noch. Du kannst danach ein Abo abschließen.",
     "failed": "Die Zahlung wurde nicht abgeschlossen. Du kannst es erneut versuchen.",
     "existing": "Du hast schon ein Abo. Melde dich in der Chrome-Erweiterung an, um es zu verwalten.",
-    "completed": "Öffne die Chrome-Erweiterung und melde dich mit demselben Konto an, um deine Minuten zu prüfen.",
+    "completed": "Melde dich in der Chrome-Erweiterung mit der E-Mail-Adresse vom Kauf an. Nutze Google mit derselben Adresse oder erstelle dein erstes Passwort über den Link in der E-Mail.",
     "offer": "Dieses Angebot ist nicht verfügbar. Lade die Seite neu, um die aktuellen Preise zu sehen.",
     "changed": "Dieses Angebot hat sich geändert. Lade die Seite neu, um die aktuellen Preise zu sehen."
   },

@@ -36,7 +36,7 @@
             v-if="webCheckoutEnabled && plan.monthlyPrice"
             type="button"
             class="plan-button checkout-button"
-            :variant="plan.popular ? 'primary' : 'secondary'"
+            variant="primary"
             :disabled="!!pending"
             :aria-busy="pending === plan.name"
             @click="openCheckout(plan)"
@@ -44,24 +44,26 @@
           <InstallButton
             v-else
             :placement="`pricing_${plan.name.toLowerCase()}`"
-            :variant="plan.popular ? 'primary' : 'outline'"
+            :variant="plan.monthlyPrice ? 'primary' : 'outline'"
             :show-icon="false"
             class="plan-button"
           >
             {{ webCheckoutEnabled && !plan.monthlyPrice ? shared.install : ui.cta }}
           </InstallButton>
-          <p v-if="selected === plan.name && feedback" class="checkout-feedback" role="status">{{ feedback }}</p>
-          <div class="plan-divider" />
-          <p class="benefit-heading">{{ plan.benefitHeading }}</p>
-          <ul class="benefit-list">
-            <li v-for="benefit in plan.benefits" :key="benefit">
-              <span aria-hidden="true">✓</span>
-              <span>{{ benefit }}</span>
-            </li>
-          </ul>
-          <p v-if="plan.guarantee" class="guarantee">
-            {{ ui.guarantee }}
-          </p>
+          <div class="plan-details">
+            <p v-if="selected === plan.name && feedback" class="checkout-feedback" role="status">{{ feedback }}</p>
+            <div class="plan-divider" />
+            <p class="benefit-heading">{{ plan.benefitHeading }}</p>
+            <ul class="benefit-list">
+              <li v-for="benefit in plan.benefits" :key="benefit">
+                <span aria-hidden="true">✓</span>
+                <span>{{ benefit }}</span>
+              </li>
+            </ul>
+            <p v-if="plan.guarantee" class="guarantee">
+              {{ ui.guarantee }}
+            </p>
+          </div>
         </article>
       </div>
     </div>
@@ -191,7 +193,6 @@ const displayedPlans = computed(() => plans.map(plan => ({
   background: transparent;
 }
 .checkout-dialog :focus-visible { outline: 2px solid var(--accent-primary); outline-offset: 3px; }
-.plan-button.checkout-button { margin-top: 0; }
 .checkout-feedback { font-size: 0.9rem; line-height: 1.5; margin: 12px 0 0; color: var(--color-text); }
 .pricing {
   padding: var(--section-padding) 0;
@@ -298,8 +299,26 @@ const displayedPlans = computed(() => plans.map(plan => ({
 }
 
 .pricing-card.popular {
-  border: 2px solid var(--accent-primary);
-  box-shadow: var(--shadow-lg);
+  border-color: var(--accent-primary);
+  box-shadow: inset 0 0 0 1px var(--accent-primary), var(--shadow-lg);
+}
+
+.plan-details {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+/* Share the six rows above the details even when translated labels wrap. */
+@supports (grid-template-rows: subgrid) {
+  @media (min-width: 641px) {
+    .pricing-card {
+      display: grid;
+      grid-row: span 7;
+      grid-template-rows: subgrid;
+      row-gap: 0;
+    }
+  }
 }
 
 .popular-badge {
@@ -408,10 +427,14 @@ const displayedPlans = computed(() => plans.map(plan => ({
   line-height: 1.5;
 }
 
-.plan-button {
+.pricing-card .plan-button {
+  align-self: stretch;
   width: 100%;
   height: auto;
   min-height: 48px;
+  padding: 10px 14px;
+  font-size: 1rem;
+  line-height: 1.25;
   border-radius: 10px;
 }
 

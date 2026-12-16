@@ -68,7 +68,7 @@
   "checkoutTitle": "Checkout",
   "returnTitle": "Access your subscription",
   "extension": "Open Audio To Text Transcription",
-  "signIn": "After payment, sign in to the Chrome extension with the email you used at checkout. If you haven’t set a password, choose “Forgot password?” to create one.",
+  "signIn": "After payment, sign in to the Chrome extension with the email you used at checkout. You can use Google with that same address. To create your first password, check your inbox for a link. If it hasn’t arrived, choose “Forgot password?” in the extension.",
   "installed": "Already installed? Return to the extension to check your balance. It may take a moment to update.",
   "nav": [
     "Demo",
@@ -99,7 +99,7 @@
     "trial": "Your trial is still active. You can subscribe when it ends.",
     "failed": "Payment was not completed. You can try again.",
     "existing": "You already have a subscription. Sign in to the Chrome extension to manage it.",
-    "completed": "Open the Chrome extension and sign in with the same account to check your minutes.",
+    "completed": "Sign in to the Chrome extension with the email you used at checkout. Use Google with the same address or check your inbox for a link to create your first password.",
     "offer": "This offer is unavailable. Refresh the page to check current prices.",
     "changed": "This offer has changed. Refresh the page to check current prices."
   },
