@@ -68,7 +68,7 @@
   "checkoutTitle": "Pago",
   "returnTitle": "Accede a tu suscripción",
   "extension": "Abre Audio To Text Transcription",
-  "signIn": "Después de pagar, inicia sesión en la extensión para Chrome en el ordenador con la misma cuenta que usaste al pagar.",
+  "signIn": "Inicia sesión en la extensión de Chrome con el correo que usaste al pagar. Si aún no tienes contraseña, selecciona «¿Olvidaste tu contraseña?» para crear una.",
   "installed": "¿Ya tienes la extensión? Vuelve a ella para consultar tu saldo. Es posible que tarde un momento en actualizarse.",
   "nav": [
     "Demo",

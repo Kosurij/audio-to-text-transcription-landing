@@ -1,0 +1,21 @@
+---
+// Monetize returns here when the paywall has no custom success URL.
+export function getStaticPaths() {
+  const paywallId = import.meta.env.PUBLIC_MONETIZE_PAYWALL_ID || '860';
+  return [{ params: { paywallId } }];
+}
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Access your subscription</title>
+    <!-- Discard provider parameters. Only the extension can confirm access. -->
+    <script is:inline>location.replace('/payment-success.html')</script>
+  </head>
+  <body>
+    <a href="/payment-success.html">Open subscription instructions</a>
+  </body>
+</html>

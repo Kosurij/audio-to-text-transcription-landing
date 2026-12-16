@@ -13,6 +13,15 @@ const catalog = offers.flatMap(([, name, minutes, month, year], i) =>
 );
 const buyer = {id:'buyer', email:'buyer@example.com', is_anonymous:false};
 
+test('default Monetize success path leads to extension instructions without trusting the return fragment', async ({page}) => {
+  await page.goto('/paywall/912/checkout/success#paywall_status=paid&paywall_price_id=1');
+  await expect(page.getByRole('link', {name:'Add to Chrome'})).toBeVisible();
+  await expect(page.locator('body')).toContainText('sign in to the Chrome extension');
+  await expect(page.locator('body')).toContainText('Forgot password?');
+  await expect(page.locator('body')).not.toContainText('Payment received');
+  await expect(page).not.toHaveURL(/paywall_status/);
+});
+
 // Use the real PaywallUI with an isolated provider and fresh browser context.
 async function fixture(page, {signed=false, active=false, visible=true, failOnce=false, plans=catalog, prices=catalog} = {}) {
   const calls = [];

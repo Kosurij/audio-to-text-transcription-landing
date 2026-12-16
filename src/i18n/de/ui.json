@@ -68,7 +68,7 @@
   "checkoutTitle": "Zahlung",
   "returnTitle": "Auf dein Abo zugreifen",
   "extension": "Audio To Text Transcription öffnen",
-  "signIn": "Melde dich nach der Zahlung auf deinem Computer in der Chrome-Erweiterung mit demselben Konto an, das du beim Kauf verwendet hast.",
+  "signIn": "Melde dich in der Chrome-Erweiterung mit der E-Mail-Adresse an, die du beim Kauf angegeben hast. Wenn du noch kein Passwort hast, wähle „Passwort vergessen?“, um eines zu erstellen.",
   "installed": "Schon installiert? Prüfe dein Guthaben in der Erweiterung. Die Aktualisierung kann einen Moment dauern.",
   "nav": [
     "Demo",

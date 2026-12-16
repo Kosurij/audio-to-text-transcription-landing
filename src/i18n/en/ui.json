@@ -68,7 +68,7 @@
   "checkoutTitle": "Checkout",
   "returnTitle": "Access your subscription",
   "extension": "Open Audio To Text Transcription",
-  "signIn": "After payment, sign in to the Chrome extension on your computer with the same account you used at checkout.",
+  "signIn": "After payment, sign in to the Chrome extension with the email you used at checkout. If you haven’t set a password, choose “Forgot password?” to create one.",
   "installed": "Already installed? Return to the extension to check your balance. It may take a moment to update.",
   "nav": [
     "Demo",

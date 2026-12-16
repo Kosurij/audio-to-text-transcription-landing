@@ -68,7 +68,7 @@
   "checkoutTitle": "Paiement",
   "returnTitle": "Accéder à votre abonnement",
   "extension": "Ouvrir Audio To Text Transcription",
-  "signIn": "Après le paiement, connectez-vous à l’extension Chrome sur votre ordinateur avec le compte utilisé lors de l’achat.",
+  "signIn": "Connectez-vous à l’extension Chrome avec l’adresse e-mail utilisée lors du paiement. Si vous n’avez pas encore de mot de passe, choisissez « Mot de passe oublié ? » pour en créer un.",
   "installed": "L’extension est déjà installée ? Ouvrez-la pour vérifier votre solde. Sa mise à jour peut prendre un moment.",
   "nav": [
     "Démo",

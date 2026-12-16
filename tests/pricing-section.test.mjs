@@ -68,7 +68,8 @@ test('Product in the footer links to every landing page menu item and reviews', 
 test('the public payment return explains sign-in without claiming payment confirmation', async () => {
   const source = await readFile(new URL('../dist/payment-success.html', import.meta.url), 'utf8');
   assert.match(source, /noindex, nofollow/);
-  assert.match(source, /same account you used at checkout/);
+  assert.match(source, /email you used at checkout/);
+  assert.match(source, /Forgot password\?/);
   assert.match(source, /chromewebstore\.google\.com/);
   assert.doesNotMatch(source, /Payment received|mc\.yandex|webvisor/);
 });
