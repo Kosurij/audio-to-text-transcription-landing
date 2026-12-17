@@ -20,7 +20,11 @@
             <path :d="menuOpen ? 'M5 5l14 14M19 5 5 19' : 'M3 5h18M3 12h18M3 19h18'" />
           </svg>
         </button>
-        <div class="menu-popover" :class="{ open: menuOpen }" :style="{ '--menu-rows': links.length + 2 }">
+        <div
+          class="menu-popover"
+          :class="{ open: menuOpen }"
+          :style="{ '--main-rows': links.length + 2, '--language-rows': locales.length + 1 }"
+        >
           <button type="button" class="menu-back" @click="dismiss">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20 12H4m7-7-7 7 7 7" />
@@ -414,6 +418,8 @@ button[aria-expanded='true'],
   .menu-popover.open {
     --rail-width: 64px;
     --row-height: 48px;
+    --menu-rows: var(--main-rows);
+    /* Two 8px insets and the 1px border on each side. */
     --menu-height: calc(var(--menu-rows) * var(--row-height) + 18px);
     --slide: 300ms cubic-bezier(.22, .7, .3, 1);
     display: block;
@@ -478,8 +484,15 @@ button[aria-expanded='true'],
     color: var(--color-text-secondary);
   }
 
-  .menu-popover:has(.tools-button[aria-expanded='true'], .language[open]) {
+  .menu-popover:has(.tools-button[aria-expanded='true']) {
     --menu-height: 36rem;
+  }
+
+  .menu-popover:has(.language[open]) {
+    --menu-rows: var(--language-rows);
+  }
+
+  .menu-popover:has(.tools-button[aria-expanded='true'], .language[open]) {
     background: color-mix(in srgb, var(--accent-primary) 5%, var(--color-surface-elevated));
 
     .tools-button,
@@ -526,10 +539,6 @@ button[aria-expanded='true'],
     background: var(--color-surface-elevated);
     border-bottom: 1px solid var(--color-border);
     outline-offset: -3px;
-  }
-
-  .menu-popover:has(.language[open]) {
-    --menu-height: 28rem;
   }
 
   .tools-panel,

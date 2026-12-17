@@ -98,6 +98,22 @@ test.describe('compact navigation', () => {
     }
   });
 
+  test('languages only scroll when the viewport limits the menu height', async ({ page }) => {
+    const { nav, menu } = await openPage(page);
+    await page.setViewportSize({ width: 425, height: 775 });
+    await menu.tap();
+    await nav.locator('.language summary').tap();
+    const list = nav.locator('.language-list');
+    const overflow = () => list.evaluate(el => el.scrollHeight - el.clientHeight);
+    await expect.poll(overflow).toBe(0);
+
+    await page.setViewportSize({ width: 320, height: 480 });
+    await expect.poll(overflow).toBeGreaterThan(0);
+    const last = list.getByRole('link').last();
+    await last.scrollIntoViewIfNeeded();
+    await expect(last).toBeInViewport({ ratio: 1 });
+  });
+
   test('Tools and languages open beside the same column of navigation icons', async ({ page }) => {
     const { nav, menu, tools, pricing, allTools } = await openPage(page);
     const language = nav.locator('.language summary');
