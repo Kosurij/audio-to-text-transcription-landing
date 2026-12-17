@@ -20,7 +20,7 @@
             <path :d="menuOpen ? 'M5 5l14 14M19 5 5 19' : 'M3 5h18M3 12h18M3 19h18'" />
           </svg>
         </button>
-        <div class="menu-popover" :class="{ open: menuOpen }">
+        <div class="menu-popover" :class="{ open: menuOpen }" :style="{ '--menu-rows': links.length + 2 }">
           <button type="button" class="menu-back" @click="dismiss">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <path d="M20 12H4m7-7-7 7 7 7" />
@@ -413,17 +413,20 @@ button[aria-expanded='true'],
 
   .menu-popover.open {
     --rail-width: 64px;
-    --back-height: 48px;
+    --row-height: 48px;
+    --menu-height: calc(var(--menu-rows) * var(--row-height) + 18px);
+    --slide: 300ms cubic-bezier(.22, .7, .3, 1);
     display: block;
     right: 8px;
     width: min(24rem, 100% - 16px);
-    overflow: hidden;
+    height: min(var(--menu-height), 100dvh - var(--bar-height) - 16px);
+    overflow: clip;
   }
 
   .section-links {
     display: block;
     width: 100%;
-    max-height: inherit;
+    height: 100%;
     padding: 8px;
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -433,10 +436,6 @@ button[aria-expanded='true'],
     position: static;
   }
 
-  .tools-button {
-    width: 100%;
-  }
-
   .tools-button,
   .language summary,
   .menu-back {
@@ -444,16 +443,16 @@ button[aria-expanded='true'],
   }
 
   .section-links .nav-link {
-    min-height: 48px;
+    min-height: var(--row-height);
     padding-inline: 14px;
     font-size: 1rem;
-    gap: 14px;
+    gap: 5px;
   }
 
   .tools-button,
   .page-links a,
   .language summary {
-    overflow: clip;
+    width: 100%;
   }
 
   .nav-link svg {
@@ -462,24 +461,31 @@ button[aria-expanded='true'],
 
   .tools-icon,
   .page-links svg,
-  .language summary svg {
+  .language summary svg:first-child {
     display: block;
+    margin-right: 9px;
     color: var(--nav-accent);
+  }
+
+  .nav-link span,
+  .nav-link .chevron {
+    pointer-events: none;
   }
 
   .nav-link .chevron {
     display: block;
-    margin-left: auto;
     transform: rotate(-90deg);
     color: var(--color-text-secondary);
   }
 
   .menu-popover:has(.tools-button[aria-expanded='true'], .language[open]) {
-    height: 36rem;
+    --menu-height: 36rem;
     background: color-mix(in srgb, var(--accent-primary) 5%, var(--color-surface-elevated));
 
-    .section-links {
-      width: var(--rail-width);
+    .tools-button,
+    .page-links a,
+    .language summary {
+      width: var(--row-height);
     }
 
     .nav-link span,
@@ -504,29 +510,32 @@ button[aria-expanded='true'],
 
     .menu-back {
       display: flex;
-      align-items: center;
-      gap: 8px;
-      position: absolute;
-      inset: 0 0 auto var(--rail-width);
-      height: var(--back-height);
-      padding-inline: 16px;
-      font-size: .9375rem;
-      font-weight: 600;
-      color: var(--nav-accent);
-      background: var(--color-surface-elevated);
-      border-bottom: 1px solid var(--color-border);
-      outline-offset: -3px;
     }
   }
 
+  .menu-back {
+    align-items: center;
+    gap: 8px;
+    position: absolute;
+    inset: 0 0 auto var(--rail-width);
+    height: var(--row-height);
+    padding-inline: 16px;
+    font-size: .9375rem;
+    font-weight: 600;
+    color: var(--nav-accent);
+    background: var(--color-surface-elevated);
+    border-bottom: 1px solid var(--color-border);
+    outline-offset: -3px;
+  }
+
   .menu-popover:has(.language[open]) {
-    height: 28rem;
+    --menu-height: 28rem;
   }
 
   .tools-panel,
   .language-list {
     position: absolute;
-    inset: var(--back-height) 0 0 var(--rail-width);
+    inset: var(--row-height) 0 0 var(--rail-width);
     min-width: 0;
     max-height: none;
     overflow-y: auto;
@@ -549,14 +558,34 @@ button[aria-expanded='true'],
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .tools-panel,
-    .language[open] .language-list {
-      animation: reveal-list 240ms cubic-bezier(.22, .7, .3, 1);
+    .menu-popover.open {
+      transition: height var(--slide), background-color var(--slide);
     }
-  }
 
-  @keyframes reveal-list {
-    from { transform: translateX(36px); opacity: 0; }
+    .nav-link span,
+    .nav-link .chevron {
+      transition: opacity 140ms ease;
+    }
+
+    .menu-back,
+    .tools-panel,
+    .language-list {
+      transition: transform var(--slide), display var(--slide) allow-discrete;
+      @starting-style {
+        transform: translateX(100%);
+      }
+    }
+
+    .language::details-content {
+      transition: content-visibility var(--slide) allow-discrete;
+    }
+
+    .menu-popover:not(:has(.tools-button[aria-expanded='true'], .language[open])) .menu-back,
+    .tools-button[aria-expanded='false'] + .tools-panel,
+    .language:not([open]) .language-list {
+      transform: translateX(100%);
+      pointer-events: none;
+    }
   }
 
   .navbar-cta.install-button {
