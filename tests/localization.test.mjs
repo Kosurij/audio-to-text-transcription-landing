@@ -50,6 +50,17 @@ test('all sitemap pages have self-canonicals and reciprocal language links', asy
   }
 });
 
+test('only homepages show the NxGn Tools footer badge in every language', async () => {
+  const homes = new Set(Object.keys(tags).map(lang => localPath(lang, '/')));
+  for (const path of paths) {
+    const footer = (await page(path)).match(/<footer\b[\s\S]*?<\/footer>/)?.[0];
+    assert.ok(footer, path);
+    assert.ok(footer.includes('www.producthunt.com/products/'), path);
+    assert.equal(footer.includes('www.nxgntools.com/tools/'), homes.has(path), path);
+    assert.equal(footer.includes('www.nxgntools.com/api/embed/'), homes.has(path), path);
+  }
+});
+
 for (const lang of localized) {
   const localPages = english.map(path => localPath(lang, path));
   const root = '/' + lang + '/';

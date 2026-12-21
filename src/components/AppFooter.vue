@@ -37,6 +37,7 @@
               />
             </a>
             <a
+              v-if="props.showNxGnBadge"
               class="footer-badge"
               href="https://www.nxgntools.com/tools/audio-to-text-transcription?utm_source=audio-to-text-transcription"
               target="_blank"
@@ -100,7 +101,7 @@ import Logo from './Logo.vue';
 import { localPath } from '../i18n/locale';
 import { getSections } from '../data/siteSections';
 
-const props = defineProps<{ locale: Locale }>();
+const props = defineProps<{ locale: Locale; showNxGnBadge?: boolean }>();
 const locale = useLocale(props.locale);
 const { ui } = messages[locale];
 const t = messages[locale].shared;
