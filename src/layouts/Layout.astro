@@ -386,6 +386,9 @@ const jsonLd = {
     )}
     <script>
       import { trackStoreInstall } from '../lib/storeInstall';
+      import { checkToolResultInstall } from '../lib/toolResultAnalytics';
+
+      checkToolResultInstall();
 
       document.addEventListener('click', trackStoreInstall, { capture: true });
       document.addEventListener('auxclick', trackStoreInstall, { capture: true });

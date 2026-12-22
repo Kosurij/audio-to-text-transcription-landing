@@ -1,4 +1,5 @@
 import { languages, localeFromPath, type Locale } from '../i18n/locale';
+import { rememberStoreClick } from './toolResultAnalytics';
 
 const listing = 'https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd?hl=en';
 
@@ -22,14 +23,18 @@ export function trackStoreInstall(event: MouseEvent) {
   const link = event.target.closest<HTMLAnchorElement>('a[data-cws-page][data-cws-placement]');
   if (!link) return;
 
+  const locale = localeFromPath(window.location.pathname);
+  const page = link.dataset.cwsPage!;
+  const placement = link.dataset.cwsPlacement!;
+  const source = link.dataset.cwsSource;
+  rememberStoreClick(page, locale, placement, source);
+
   const metrika = (window as Window & {
     ym?: (counter: number, method: string, goal: string, params: Record<string, string>) => void;
   }).ym;
   try {
     metrika?.(105283733, 'reachGoal', 'cws_install_click', {
-      locale: localeFromPath(window.location.pathname),
-      page: link.dataset.cwsPage!,
-      placement: link.dataset.cwsPlacement!,
+      locale, page, placement, ...(source ? { source } : {}),
     });
   } catch {
     // Analytics cannot interrupt navigation to the store.

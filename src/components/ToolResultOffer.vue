@@ -1,9 +1,9 @@
 <template>
-  <aside class="result-offer" :aria-label="tool.extension" :data-source="source">
+  <aside ref="offer" class="result-offer" :aria-label="tool.extension" :data-source="source">
     <div class="offer-copy">
       <p class="offer-title">{{ copy.title }}</p>
       <p class="offer-details">{{ copy.details }}</p>
-      <InstallButton :page="page" placement="tool_result" medium="referral"
+      <InstallButton :page="page" placement="tool_result" :data-cws-source="source" medium="referral"
         @click="emit('install')" @auxclick.middle="emit('install')">
         {{ tool.install }}
       </InstallButton>
@@ -54,6 +54,7 @@
 import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { messages } from '../i18n/messages'
 import { useLocale } from '../i18n/useLocale'
+import { observeToolResult } from '../lib/toolResultAnalytics'
 import InstallButton from './InstallButton.vue'
 
 const props = defineProps<{
@@ -62,8 +63,16 @@ const props = defineProps<{
   label?: string
 }>()
 const emit = defineEmits<{ install: [] }>()
-const { tool, upload, sample, record } = messages[useLocale()]
+const locale = useLocale()
+const { tool, upload, sample, record } = messages[locale]
 const copy = computed(() => tool.offer[props.source])
+
+const offer = ref<HTMLElement>()
+let stopTracking: (() => void) | undefined
+onMounted(() => {
+  if (offer.value) stopTracking = observeToolResult(offer.value, { page: props.page, locale, source: props.source })
+})
+onBeforeUnmount(() => stopTracking?.())
 
 // Long transcripts can put the demo below the fold. Play once when it comes into view.
 const scene = ref<HTMLElement>()

@@ -187,13 +187,33 @@ test('tool result offers Chrome once, preserves the transcript and attributes th
     utm_campaign:'install_youtube_video_transcript', utm_content:'tool_result',
   });
   await offer.evaluate(a => a.addEventListener('click', e => e.preventDefault(), { once:true }));
+  const context = {page:'youtube_video_transcript', locale:'fr', source:'tab'};
+  await expect.poll(() => goals(page)).toContainEqual(['tool_result_view', context]);
   await offer.press('Enter');
   const props = {page:'youtube_video_transcript', locale:'fr', source:'youtube'};
   expect(await goals(page)).toEqual([
     ['preview_started', props], ['preview_succeeded', {...props, kind:'captions'}],
-    ['cws_install_click', {page:props.page, locale:props.locale, placement:'tool_result'}],
+    ['tool_result_view', context],
+    ['cws_install_click', {...context, placement:'tool_result'}],
     ['preview_extension_click', props],
   ]);
+  const marker = await page.evaluate(() => JSON.parse(localStorage.getItem('att:tool-result-click')));
+  expect(marker).toEqual({...context, at:expect.any(Number)});
+  const welcome = await page.context().newPage();
+  await welcome.route('**/*', route => new URL(route.request().url()).origin === new URL(page.url()).origin
+    ? route.continue() : route.abort());
+  await welcome.addInitScript(() => {
+    window.goals = [];
+    window.ym = (id, method, goal, params) => {
+      if (id === 105283733 && method === 'reachGoal') window.goals.push([goal, params]);
+    };
+  });
+  await welcome.goto('/welcome/');
+  expect(await goals(welcome)).toEqual([['tool_result_install', context]]);
+  await welcome.reload();
+  expect(await goals(welcome)).toEqual([]);
+  await welcome.close();
+  expect(await page.evaluate(() => localStorage.getItem('att:tool-result-click'))).toBeNull();
   await expect(page.locator('.finder .transcript')).toContainText('Private words');
   await page.locator('#clip-url').clear();
   await expect(offer).toHaveCount(0);
@@ -218,7 +238,7 @@ test('file results on Tools replace the old offer and fit narrow screens', async
   await offer.evaluate(a => a.addEventListener('auxclick', e => e.preventDefault(), { once:true }));
   await offer.click({button:'middle'});
   expect((await goals(page)).slice(-2)).toEqual([
-    ['cws_install_click', {page:'voice_memos_to_text', locale:'ru', placement:'tool_result'}],
+    ['cws_install_click', {page:'voice_memos_to_text', locale:'ru', placement:'tool_result', source:'file'}],
     ['preview_extension_click', {page:'voice_memos_to_text', locale:'ru', source:'file'}],
   ]);
   await page.locator('.remove-file').click();
@@ -277,6 +297,54 @@ test('dictation offers a summary in the current locale without reading the real 
   await expect(offer.locator('.bar')).toHaveText('Mikrofon');
   await expect(offer.locator('.action')).toHaveText('Zusammenfassung');
   await expect(offer.locator('.install-button')).toHaveText('Zu Chrome hinzufügen');
+});
+
+test('the full offer needs one continuous visible second even without motion', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.setViewportSize({width:390,height:650});
+  await page.route('**/web/transcribe-preview', route => route.fulfill({json:transcript}));
+  await open(page, '/tools/voice-memos-to-text/');
+  await page.locator('#try-transcription input[type=file]').setInputFiles(file);
+  await page.locator('.transcribe-button').click();
+  const offer = page.locator('.result-offer');
+  await offer.waitFor();
+  const views = async () => (await goals(page)).filter(([goal]) => goal === 'tool_result_view');
+  const position = fraction => offer.evaluate((el, fraction) => {
+    const rect = el.getBoundingClientRect();
+    window.scrollBy({top:rect.top - innerHeight + rect.height * fraction, behavior:'instant'});
+  }, fraction);
+  await position(.65);
+  await page.waitForTimeout(550);
+  await position(.35);
+  await page.waitForTimeout(650);
+  expect(await views()).toEqual([]);
+  await position(.75);
+  await expect.poll(views).toHaveLength(1);
+  await position(.1);
+  await position(1);
+  await page.waitForTimeout(1100);
+  expect(await views()).toHaveLength(1);
+});
+
+test('welcome ignores absent, expired, malformed and superseded result clicks', async ({page}) => {
+  const marker = {page:'speech_to_text',source:'microphone',locale:'de',at:Date.now()};
+  const key = 'att:tool-result-click';
+  await page.goto('/welcome/');
+  expect(await goals(page)).toEqual([]);
+  for (const raw of ['bad JSON', JSON.stringify({...marker, at:Date.now()-86400001})]) {
+    await page.evaluate(([k,v]) => localStorage.setItem(k,v), [key, raw]);
+    await page.goto('/welcome/');
+    expect(await goals(page)).toEqual([]);
+    expect(await page.evaluate(k => localStorage.getItem(k),key)).toBeNull();
+  }
+  await open(page, '/tools/speech-to-text/');
+  await page.evaluate(([k,v]) => localStorage.setItem(k,v), [key, JSON.stringify(marker)]);
+  const other = page.locator('[data-cws-placement=tool_badge]');
+  await other.evaluate(a => a.addEventListener('click', e => e.preventDefault(), { once:true }));
+  await other.click();
+  expect(await page.evaluate(k => localStorage.getItem(k),key)).toBeNull();
+  await page.goto('/welcome/');
+  expect(await goals(page)).toEqual([]);
 });
 
 test('mobile hero centers the install button above the file picker and its hint', async ({page}) => {
