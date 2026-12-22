@@ -102,6 +102,29 @@
     "video": "Archivo de vídeo",
     "extension": "Extensión para Chrome",
     "mpeg": "Usa la extensión para Chrome con este MPEG",
+    "offer": {
+      "tab": {
+        "title": "Graba el audio de una pestaña",
+        "details": "Reproduce el vídeo e inicia la grabación en la extensión. Cuando tengas la transcripción, podrás pedir un resumen con IA.",
+        "label": "Pestaña"
+      },
+      "podcast": {
+        "title": "Obtén un resumen del pódcast",
+        "details": "Graba un episodio mientras lo escuchas en Chrome. La extensión puede extraer los puntos clave de la transcripción.",
+        "label": "Pódcast"
+      },
+      "file": {
+        "title": "Transcribe archivos de hasta 500 MB",
+        "details": "Sube archivos de audio y vídeo a la extensión. Las nuevas transcripciones se guardan en el historial de este dispositivo.",
+        "label": "Archivo de audio"
+      },
+      "microphone": {
+        "title": "Resume tus notas de voz",
+        "details": "Graba tus ideas con el micrófono en Chrome. La extensión las transcribe y puede destacar los puntos clave.",
+        "label": "Micrófono"
+      },
+      "history": "En el historial"
+    },
     "banner": "Transcribe audio y vídeo en cualquier web",
     "large": "Sube archivos MPEG de hasta 500 MB en la extensión.",
     "both": "Graba el audio de una pestaña de Chrome y del micrófono a la vez.",

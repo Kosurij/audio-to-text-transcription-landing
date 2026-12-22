@@ -26,7 +26,10 @@
     </div>
     <div v-if="episode" class="episode">
       <h3>{{ episode.title }}</h3>
-      <CaptionFinder v-if="lines.length" @copied="analytics.track('preview_copy', $event)" :lines="lines" />
+      <template v-if="lines.length">
+        <CaptionFinder @copied="analytics.track('preview_copy', $event)" :lines="lines" />
+        <ToolResultOffer :page="page" source="podcast" @install="analytics.track('preview_extension_click')" />
+      </template>
       <p v-else-if="!busy" role="status">
         <template v-if="episode.original">
           {{ t.display }}
@@ -46,6 +49,7 @@ import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import TranscribeButton from './TranscribeButton.vue'
 import { ref, shallowRef, computed, watch, onBeforeUnmount, defineAsyncComponent } from 'vue'
+import ToolResultOffer from './ToolResultOffer.vue'
 import { previewAnalytics } from '../lib/previewAnalytics'
 import { requestTranscript } from '../lib/linkTranscript.mjs'
 import { buzzsproutId, podcastSource, readPublicText, episodesFromRSS, podcastLines } from '../lib/podcastTranscript.mjs'

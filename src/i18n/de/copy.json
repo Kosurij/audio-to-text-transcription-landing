@@ -102,6 +102,29 @@
     "video": "Videodatei",
     "extension": "Chrome-Erweiterung",
     "mpeg": "Nutze die Chrome-Erweiterung für diese MPEG-Datei",
+    "offer": {
+      "tab": {
+        "title": "Audio aus einem Chrome-Tab aufnehmen",
+        "details": "Starte das Video und nimm den Ton mit der Erweiterung auf. Anschließend kannst du das Transkript mit KI zusammenfassen.",
+        "label": "Tab"
+      },
+      "podcast": {
+        "title": "Podcast-Folgen zusammenfassen",
+        "details": "Nimm eine Folge beim Hören in Chrome auf. Die Erweiterung kann die wichtigsten Punkte aus dem Transkript herausarbeiten.",
+        "label": "Podcast"
+      },
+      "file": {
+        "title": "Dateien bis 500 MB transkribieren",
+        "details": "Lade Audio- und Videodateien in der Erweiterung hoch. Neue Transkripte bleiben auf diesem Gerät im Verlauf gespeichert.",
+        "label": "Audiodatei"
+      },
+      "microphone": {
+        "title": "Sprachnotizen zusammenfassen",
+        "details": "Sprich deine Ideen in Chrome ins Mikrofon. Die Erweiterung transkribiert sie und kann die wichtigsten Punkte zusammenfassen.",
+        "label": "Mikrofon"
+      },
+      "history": "Im Verlauf gespeichert"
+    },
     "banner": "Audio und Video auf jeder Website transkribieren",
     "large": "Lade in der Erweiterung MPEG-Dateien bis 500 MB hoch.",
     "both": "Nimm den Ton eines Chrome-Tabs und deines Mikrofons gleichzeitig auf.",

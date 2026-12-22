@@ -102,6 +102,29 @@
     "video": "Fichier vidéo",
     "extension": "Extension Chrome",
     "mpeg": "Utilisez l’extension Chrome pour ce fichier MPEG",
+    "offer": {
+      "tab": {
+        "title": "Enregistrez le son d’un onglet",
+        "details": "Lancez la vidéo et démarrez l’enregistrement dans l’extension. Une fois la transcription prête, demandez un résumé à l’IA.",
+        "label": "Onglet"
+      },
+      "podcast": {
+        "title": "Obtenez un résumé du podcast",
+        "details": "Enregistrez un épisode pendant que vous l’écoutez dans Chrome. L’extension peut extraire les points clés de la transcription.",
+        "label": "Podcast"
+      },
+      "file": {
+        "title": "Transcrivez des fichiers jusqu’à 500 Mo",
+        "details": "Importez vos fichiers audio et vidéo dans l’extension. Les nouvelles transcriptions restent dans votre historique sur cet appareil.",
+        "label": "Fichier audio"
+      },
+      "microphone": {
+        "title": "Résumez vos notes vocales",
+        "details": "Dictez vos idées au micro dans Chrome. L’extension les transcrit et peut en dégager les points clés.",
+        "label": "Micro"
+      },
+      "history": "Dans l’historique"
+    },
     "banner": "Transcrivez le son et les vidéos de n’importe quel site",
     "large": "L’extension accepte les fichiers MPEG jusqu’à 500 Mo.",
     "both": "Enregistrez à la fois le son d’un onglet Chrome et celui du micro.",

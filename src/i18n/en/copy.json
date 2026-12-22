@@ -144,6 +144,29 @@
     "video": "Video file",
     "extension": "Chrome extension",
     "mpeg": "Use the Chrome extension for this MPEG",
+    "offer": {
+      "tab": {
+        "title": "Record audio from a Chrome tab",
+        "details": "Play a video and start recording in the extension. Once you have the transcript, you can get an AI summary.",
+        "label": "Tab"
+      },
+      "podcast": {
+        "title": "Get a summary of your podcast",
+        "details": "Record an episode as you listen in Chrome. The extension can turn the transcript into key takeaways.",
+        "label": "Podcast"
+      },
+      "file": {
+        "title": "Transcribe files up to 500 MB",
+        "details": "Upload audio and video in the extension. New transcripts stay in your history on this device.",
+        "label": "Audio file"
+      },
+      "microphone": {
+        "title": "Turn voice notes into summaries",
+        "details": "Record your thoughts with your microphone in Chrome. The extension can transcribe them and highlight the key points.",
+        "label": "Microphone"
+      },
+      "history": "Saved to history"
+    },
     "banner": "Transcribe audio and video on any site",
     "large": "Upload MPEG files up to 500 MB in the extension.",
     "both": "Record a Chrome tab and your microphone together.",

@@ -19,6 +19,7 @@
       <p class="result-label" role="status"><a :href="url" target="_blank" rel="noopener noreferrer">{{ result.title || ui.openVideo.replace('{platform}', platform) }}</a></p>
       <CaptionFinder @copied="analytics.track('preview_copy', $event)" :lines="result.cues" :original="result.text"
                      :youtube="youtube ? url : undefined" :start-at="result.start" prose />
+      <ToolResultOffer :page="page" source="tab" :label="platform" @install="analytics.track('preview_extension_click')" />
     </div>
     <template v-if="message">
       <p role="alert">{{ message }}</p>
@@ -37,6 +38,7 @@
 <script setup>
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
+import ToolResultOffer from './ToolResultOffer.vue'
 import { previewAnalytics } from '../lib/previewAnalytics'
 import { getYoutubeTranscript } from '../lib/youtubeTranscript.mjs'
 import { requestTranscript } from '../lib/linkTranscript.mjs'

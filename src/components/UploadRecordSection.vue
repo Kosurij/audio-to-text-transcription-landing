@@ -81,7 +81,10 @@
           </slot>
           <Teleport to="body"><div class="copy-notification" :class="{'is-visible': actionStatus}" role="status" aria-live="polite" aria-atomic="true"><span v-if="actionStatus"><span aria-hidden="true">✓</span> {{ actionStatus }}</span></div></Teleport>
           <p v-if="copyError" class="small-note" role="alert">{{ t.manual }}</p>
-          <div class="complete-note">
+          <ToolResultOffer v-if="page !== 'home'" :page="page" :source="source"
+            :label="mode === 'video' ? messages[locale].tool.video : undefined"
+            @install="track('preview_extension_click')" />
+          <div v-else class="complete-note">
             <div class="extension-copy">
               <p class="extension-title">{{ t.more }}</p>
               <ul class="extension-benefits">
@@ -109,6 +112,7 @@ import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import TranscribeButton from './TranscribeButton.vue'
 import {computed,onMounted,onBeforeUnmount,reactive,ref,watch,nextTick} from 'vue'
+import ToolResultOffer from './ToolResultOffer.vue'
 import { previewAnalytics } from '../lib/previewAnalytics'
 import {needsNewFile,createPreviewController,getMpegPreviewFileLimit,getPreviewExtensions,initialPreviewState,previewFileDefaults,videoPreviewMaxBytes} from '../lib/transcriptionPreview.mjs'
 import {storeInstallLink} from '../lib/storeInstall'
@@ -123,10 +127,8 @@ const locale = useLocale(props.locale)
 const { ui } = messages[locale];
 const t = messages[locale].upload;
 const state=reactive(initialPreviewState())
-const analytics = computed(() => {
-  const source = props.mode !== 'microphone' ? 'file' : props.page === 'speech_to_text' ? 'microphone' : 'tab'
-  return previewAnalytics(props.page, locale, source)
-})
+const source = computed(() => props.mode !== 'microphone' ? 'file' : props.page === 'speech_to_text' ? 'microphone' : 'tab')
+const analytics = computed(() => previewAnalytics(props.page, locale, source.value))
 const controller = createPreviewController({
   state,
   get mode() { return props.mode },

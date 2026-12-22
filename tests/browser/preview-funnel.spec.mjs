@@ -85,6 +85,7 @@ test('manual copy after a failed link never sends private input or counts pasted
   await page.locator('.link-box textarea').fill('0:00\nPrivate words');
   await page.evaluate(() => { navigator.clipboard.writeText = async () => {}; });
   await page.getByText('Copy all text').click();
+  await expect(page.locator('[data-cws-placement=tool_result]')).toHaveCount(0);
   const context = {page:'video_to_text', locale:'en', source:'youtube'};
   expect(await goals(page)).toEqual([
     ['preview_started', context],
@@ -126,9 +127,14 @@ test('RSS choice and fallback requests count once per episode', async ({page}) =
   expect(await goals(page)).toEqual([]);
   await page.locator('#episode').selectOption({label:'A'});
   await expect(page.locator('.finder')).toBeVisible();
+  await expect(page.locator('[data-cws-placement=tool_result]')).toBeVisible();
+  await expect(page.locator('.result-offer[data-source=podcast] .offer-title')).toContainText('podcast');
+  await page.locator('#episode').selectOption({label:'B'});
+  await expect(page.locator('[data-cws-placement=tool_result]')).toHaveCount(0);
   const context = {page:'podcast_transcript', locale:'en', source:'podcast'};
   expect(await goals(page)).toEqual([
     ['preview_started', context], ['preview_succeeded', {...context, kind:'published'}],
+    ['preview_started', context], ['preview_failed', {...context, stage:'episode', reason:'no_captions'}],
   ]);
 });
 
@@ -152,6 +158,119 @@ test('link captions, successful quote copy and guide install have separate attri
     ['preview_copy', {...context, kind:'quote'}],
     ['cws_install_click', {page:'video_to_text', placement:'guide', locale:'en'}],
   ]);
+});
+
+test('tool result offers Chrome once, preserves the transcript and attributes the install click', async ({page}) => {
+  await page.route('**/web/youtube-transcript', route => route.fulfill({ json:{
+    id:'P26AE7NLx4Q', cues:[{seconds:0, text:'Private words'}],
+  }}));
+  await open(page, '/fr/tools/youtube-video-transcript/');
+  const offer = page.locator('[data-cws-placement=tool_result]');
+  await expect(offer).toHaveCount(0);
+  await page.locator('#clip-url').fill('https://youtu.be/P26AE7NLx4Q');
+  await page.locator('.link-box .transcribe').click();
+  await expect(offer).toHaveText('Ajouter à Chrome');
+  await expect(page.locator('.result-offer .bar')).toHaveText('YouTube');
+  await expect(page.locator('.result-offer .offer-title')).toContainText('onglet');
+  const scene = page.locator('.result-offer .scene');
+  await scene.scrollIntoViewIfNeeded();
+  await expect(scene).toHaveClass(/play/);
+  await expect(scene.locator('.action')).toHaveText('Résumé');
+  const animation = await scene.evaluate(el => el.getAnimations({subtree:true}).map(a => a.effect.getTiming().iterations));
+  expect(animation.length).toBeGreaterThan(0);
+  expect(animation.every(n => n === 1)).toBe(true);
+  await expect(offer).toHaveAttribute('target', '_blank');
+  const url = new URL(await offer.getAttribute('href'));
+  expect(url.hostname).toBe('chromewebstore.google.com');
+  expect(Object.fromEntries(url.searchParams)).toEqual({
+    hl:'fr', utm_source:'site', utm_medium:'referral',
+    utm_campaign:'install_youtube_video_transcript', utm_content:'tool_result',
+  });
+  await offer.evaluate(a => a.addEventListener('click', e => e.preventDefault(), { once:true }));
+  await offer.press('Enter');
+  const props = {page:'youtube_video_transcript', locale:'fr', source:'youtube'};
+  expect(await goals(page)).toEqual([
+    ['preview_started', props], ['preview_succeeded', {...props, kind:'captions'}],
+    ['cws_install_click', {page:props.page, locale:props.locale, placement:'tool_result'}],
+    ['preview_extension_click', props],
+  ]);
+  await expect(page.locator('.finder .transcript')).toContainText('Private words');
+  await page.locator('#clip-url').clear();
+  await expect(offer).toHaveCount(0);
+});
+
+test('file results on Tools replace the old offer and fit narrow screens', async ({page}) => {
+  await page.route('**/web/transcribe-preview', route => route.fulfill({json:transcript}));
+  await open(page, '/ru/tools/voice-memos-to-text/');
+  await page.locator('#try-transcription input[type=file]').setInputFiles(file);
+  await page.locator('.transcribe-button').click();
+  const offer = page.locator('.result a[data-cws-placement]');
+  await expect(offer).toHaveAttribute('data-cws-placement','tool_result');
+  await expect(page.locator('.result')).toContainText('500 МБ');
+  await expect(page.locator('.result-offer .action')).toHaveText('В истории');
+  await expect(page.locator('.result-offer .bar')).toHaveText('Аудиофайл');
+  for (const width of [320, 768, 1366]) {
+    await page.setViewportSize({width, height:800});
+    const box = await offer.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+  }
+  await offer.evaluate(a => a.addEventListener('auxclick', e => e.preventDefault(), { once:true }));
+  await offer.click({button:'middle'});
+  expect((await goals(page)).slice(-2)).toEqual([
+    ['cws_install_click', {page:'voice_memos_to_text', locale:'ru', placement:'tool_result'}],
+    ['preview_extension_click', {page:'voice_memos_to_text', locale:'ru', source:'file'}],
+  ]);
+  await page.locator('.remove-file').click();
+  await expect(offer).toHaveCount(0);
+});
+
+test('switching from a link to a file changes the demo and respects reduced motion', async ({page}) => {
+  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.route('**/web/youtube-transcript', route => route.fulfill({json:{
+    id:'P26AE7NLx4Q', cues:[{seconds:0, text:'Private words'}],
+  }}));
+  await page.route('**/web/transcribe-preview', route => route.fulfill({json:transcript}));
+  await open(page, '/tools/youtube-video-transcript/');
+  await page.locator('#clip-url').fill('https://youtu.be/P26AE7NLx4Q');
+  await page.locator('.link-box .transcribe').click();
+  const offer = page.locator('.result-offer');
+  await expect(offer).toHaveAttribute('data-source','tab');
+  await page.locator('.source button').last().click();
+  await expect(offer).toHaveCount(0);
+  await page.locator('#try-transcription input[type=file]').setInputFiles({...file,name:'test.mp4',mimeType:'video/mp4'});
+  await page.locator('.transcribe-button').click();
+  await expect(offer).toHaveAttribute('data-source','file');
+  await expect(offer.locator('.bar')).toHaveText('Video file');
+  await offer.scrollIntoViewIfNeeded();
+  await expect(offer.locator('.panel')).toHaveCSS('opacity','1');
+  expect(await offer.evaluate(el => el.getAnimations({subtree:true}).length)).toBe(0);
+});
+
+test('dictation offers a summary in the current locale without reading the real microphone', async ({page}) => {
+  await page.route('**/web/preview-config', route => route.fulfill({json:{...config,supportedExtensions:['webm']}}));
+  await page.route('**/web/transcribe-preview', route => route.fulfill({json:transcript}));
+  await page.addInitScript(() => {
+    navigator.mediaDevices.getUserMedia = async () => new MediaStream();
+    window.MediaRecorder = class {
+      static isTypeSupported() { return true; }
+      mimeType = 'audio/webm';
+      start() { this.state = 'recording'; }
+      stop() {
+        this.state = 'inactive';
+        this.ondataavailable({data:new Blob(['mock'])});
+        this.onstop();
+      }
+    };
+  });
+  await open(page, '/de/tools/speech-to-text/');
+  await page.locator('.recorder .primary').click();
+  await page.locator('.recorder .stop').click();
+  await page.locator('.recorder .transcribe-action').click();
+  const offer = page.locator('.result-offer[data-source=microphone]');
+  await expect(offer.locator('.bar')).toHaveText('Mikrofon');
+  await expect(offer.locator('.action')).toHaveText('Zusammenfassung');
+  await expect(offer.locator('.install-button')).toHaveText('Zu Chrome hinzufügen');
 });
 
 test('mobile hero centers the install button above the file picker and its hint', async ({page}) => {
@@ -195,6 +314,7 @@ test('the first screen opens the same picker, respects live limits and never aut
   expect(calls).toEqual([]);
   await page.locator('.transcribe-button').click();
   await expect(page.locator('.transcript-text')).toHaveText(transcript.text);
+  await expect(page.locator('.result a[data-cws-placement]')).toHaveAttribute('data-cws-placement','preview_result');
   await expect(primary).toHaveAttribute('href','#try-transcription');
   await primary.click();
   await expect(page.locator('.transcript-text')).toHaveText(transcript.text);

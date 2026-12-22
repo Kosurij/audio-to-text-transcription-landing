@@ -102,6 +102,29 @@
     "video": "Ficheiro de vídeo",
     "extension": "Extensão para Chrome",
     "mpeg": "Use a extensão para Chrome para este MPEG",
+    "offer": {
+      "tab": {
+        "title": "Grave o áudio de um separador",
+        "details": "Reproduza o vídeo e inicie a gravação na extensão. Quando a transcrição estiver pronta, pode pedir um resumo com IA.",
+        "label": "Separador"
+      },
+      "podcast": {
+        "title": "Obtenha um resumo do podcast",
+        "details": "Grave um episódio enquanto o ouve no Chrome. A extensão pode destacar os pontos principais da transcrição.",
+        "label": "Podcast"
+      },
+      "file": {
+        "title": "Transcreva ficheiros até 500 MB",
+        "details": "Carregue ficheiros de áudio e vídeo na extensão. As novas transcrições ficam guardadas no histórico deste dispositivo.",
+        "label": "Ficheiro de áudio"
+      },
+      "microphone": {
+        "title": "Resuma as suas notas de voz",
+        "details": "Grave as suas ideias com o microfone no Chrome. A extensão transcreve o que disser e pode resumir os pontos principais.",
+        "label": "Microfone"
+      },
+      "history": "No histórico"
+    },
     "banner": "Transcreva áudio e vídeo em qualquer site",
     "large": "Carregue ficheiros MPEG até 500 MB na extensão.",
     "both": "Grave o som de um separador do Chrome e do microfone ao mesmo tempo.",
