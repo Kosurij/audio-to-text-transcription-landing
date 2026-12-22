@@ -2,6 +2,7 @@
   "extends": "./tsconfig.json",
   "include": [
     "src/lib/subscriptionBilling.ts",
+    "src/lib/homeSale.server.ts",
     "src/components/PricingSection.vue",
     ".astro/types.d.ts"
   ],

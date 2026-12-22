@@ -1,10 +1,11 @@
+import { built } from './built.mjs';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import test from 'node:test';
 
 const origin = 'https://audio-to-text-transcription.com';
 const readPage = async (path = '') => {
-  const html = await readFile(new URL(`../dist/${path ? path + '/' : ''}index.html`, import.meta.url), 'utf8');
+  const html = await built(`${path ? path + '/' : ''}index.html`);
   const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(match);
   assert.ok(html.indexOf(match[0]) < html.indexOf('</head>'));

@@ -16,6 +16,7 @@
     "typecheck:billing": "vue-tsc --noEmit -p tsconfig.billing.json"
   },
   "dependencies": {
+    "@astrojs/netlify": "^8.3.0",
     "@astrojs/vue": "^7.0.2",
     "@fontsource-variable/google-sans": "5.3.5",
     "@monetize.software/sdk": "3.4.0",

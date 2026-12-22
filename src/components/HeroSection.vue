@@ -1,5 +1,5 @@
 <template>
-  <SaleBanner hero />
+  <SaleBanner hero :sale="sale" />
   <section class="hero">
     <div class="hero-container">
 
@@ -88,13 +88,14 @@ import { previewFileDefaults } from '../lib/transcriptionPreview.mjs';
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
+import type { HomeSale } from '../lib/seasonalSale';
 import SaleBanner from './SaleBanner.vue';
 import InstallButton from './InstallButton.vue';
 import TranscriptIllustration from './TranscriptIllustration.vue';
 import { previewAnalytics } from '../lib/previewAnalytics';
 import { storeRating } from '../data/landingContent';
 
-const props = defineProps<{ locale: Locale }>();
+const props = defineProps<{ locale: Locale; sale?: HomeSale }>();
 const locale = useLocale(props.locale);
 const { ui, upload } = messages[locale];
 const t = messages[locale].home;

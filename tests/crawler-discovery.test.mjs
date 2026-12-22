@@ -1,10 +1,10 @@
+import { built } from './built.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 const origin = 'https://audio-to-text-transcription.com';
 const locales = ['ru', 'de', 'fr', 'es', 'pt', 'ja', 'ko'];
-const built = path => readFile(new URL('../dist/' + path, import.meta.url), 'utf8');
 const sitemap = await built('sitemap.xml');
 const urls = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => url);
 const llms = await built('llms.txt');

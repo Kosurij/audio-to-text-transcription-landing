@@ -1,4 +1,6 @@
 ---
+export const prerender = false;
+import { getHomeSale } from '../lib/homeSale.server';
 import { getMeta } from '../i18n/pages';
 import { localeFromPath } from '../i18n/locale';
 import Layout from '../layouts/Layout.astro';
@@ -15,22 +17,26 @@ import FAQSection from '../components/FAQSection.vue';
 import CTASection from '../components/CTASection.vue';
 import AppFooter from '../components/AppFooter.vue';
 
-const locale = localeFromPath(Astro.url.pathname);
+// Keep the same response headers as the static pages in public/_headers.
+Astro.response.headers.set('X-Content-Type-Options', 'nosniff');
+Astro.response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
 
+const locale = localeFromPath(Astro.url.pathname);
+const sale = await getHomeSale();
 const { title, description } = getMeta(locale).home;
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} promotion={sale?.promotion}>
   <NavigationBar {locale} path={Astro.url.pathname} page="home" client:load />
   <main class="landing-page">
-    <HeroSection {locale} client:load />
+    <HeroSection {locale} {sale} client:load />
     <DemoGuideSection />
     <TranscriptionUsesSection />
     <BenefitsSection {locale} client:visible />
     <HowItWorksSection {locale} />
     <DemoSection {locale} client:visible />
     <TestimonialsSection {locale} client:visible />
-    <PricingSection {locale} client:visible />
+    <PricingSection {locale} {sale} client:visible />
     <FAQSection {locale} client:visible />
     <CTASection {locale} client:visible />
     <AppFooter {locale} showNxGnBadge client:visible />

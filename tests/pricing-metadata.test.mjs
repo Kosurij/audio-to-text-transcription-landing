@@ -1,8 +1,8 @@
+import { built } from './built.mjs';
 import assert from 'node:assert/strict';
-import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+const html = await built('index.html');
 
 test('visible FAQ explains billing periods, quota refills, upgrades and cancellation', () => {
   assert.match(html, /Is Audio To Text Transcription free to use\?/);

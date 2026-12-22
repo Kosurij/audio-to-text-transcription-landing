@@ -1,0 +1,11 @@
+---
+export const prerender = false;
+import Home from '../index.astro';
+import { localeFromPath } from '../../i18n/locale';
+
+const { pathname, search } = Astro.url;
+if (localeFromPath(pathname) === 'en') return new Response('Not found', { status: 404 });
+if (!pathname.endsWith('/')) return Astro.redirect(pathname + '/' + search, 301);
+---
+
+<Home />

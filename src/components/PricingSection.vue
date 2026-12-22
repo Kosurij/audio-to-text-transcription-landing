@@ -6,7 +6,7 @@
         <p class="section-subtitle">{{ ui.billingIntro }}</p>
       </header>
 
-      <SaleBanner />
+      <SaleBanner :sale="sale" />
       <p v-if="active" class="sale-terms">{{ ui.saleTerms }}</p>
       <div class="billing-control" :data-interval="billingInterval" role="group" :aria-label="ui.period">
         <button type="button" :disabled="!!pending" :aria-pressed="billingInterval === 'month'" @click="billingInterval = 'month'">{{ ui.month }}</button>
@@ -96,7 +96,7 @@
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
 import SaleBanner from './SaleBanner.vue';
-import { salePrice, useSeasonalSale, type Promotion } from '../lib/seasonalSale';
+import { salePrice, useSeasonalSale, type HomeSale, type Promotion } from '../lib/seasonalSale';
 import AppButton from './AppButton.vue';
 import { computed, nextTick, ref, watch } from 'vue';
 import InstallButton from './InstallButton.vue';
@@ -105,7 +105,7 @@ import { usePlanCheckout } from '../lib/subscriptionBilling';
 import { messages } from '../i18n/messages';
 import { languages } from '../i18n/locale';
 
-const props = defineProps<{ locale: Locale }>();
+const props = defineProps<{ locale: Locale; sale?: HomeSale }>();
 const locale = useLocale(props.locale);
 
 const { ui, shared, contact, record } = messages[locale];
@@ -124,7 +124,7 @@ const billingInterval = ref<'month' | 'year'>('year');
 const checkoutDialog = ref<HTMLDialogElement>();
 const emailField = ref<HTMLInputElement>();
 const order = ref<Plan>();
-const { active } = useSeasonalSale();
+const { active } = useSeasonalSale(props.sale);
 const quotedSale = ref<Promotion>();
 const total = (plan: Plan) => billingInterval.value === 'year' ? plan.annualPrice ?? 0 : plan.monthlyPrice;
 const charge = (price: number) => salePrice(price, active.value);

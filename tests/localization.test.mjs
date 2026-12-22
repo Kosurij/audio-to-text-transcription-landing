@@ -1,3 +1,4 @@
+import { built } from './built.mjs';
 import assert from 'node:assert/strict';
 import { access, readFile } from 'node:fs/promises';
 import test from 'node:test';
@@ -11,7 +12,7 @@ const localized = Object.keys(tags).filter(key => key !== 'en');
 const english = paths.filter(path => /^\/(?:$|demo\/|tools\/|company\/|legal\/)/.test(path));
 const localPath = (lang, path) => lang === 'en' ? path : '/' + lang + path;
 const settings = async (lang, name) => JSON.parse(await readFile(new URL(`../src/i18n/${lang}/${name}.json`, import.meta.url), 'utf8'));
-const page = path => readFile(new URL(path.slice(1) + 'index.html', dist), 'utf8');
+const page = path => built(path.slice(1) + 'index.html');
 
 test('all translations preserve fields, list lengths and interpolation tokens', async () => {
   function verify(source, translation, path) {

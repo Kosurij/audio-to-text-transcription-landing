@@ -1,8 +1,9 @@
+import { built } from './built.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const home = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+const home = await built('index.html');
 const footerStart = home.indexOf('<footer');
 const footerEnd = home.indexOf('</footer>') + '</footer>'.length;
 const footer = home.slice(footerStart, footerEnd);

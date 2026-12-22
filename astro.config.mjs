@@ -1,4 +1,5 @@
 import { defineConfig } from 'astro/config';
+import netlify from '@astrojs/netlify';
 import vue from '@astrojs/vue';
 import { readFileSync } from 'node:fs';
 
@@ -12,9 +13,10 @@ const redirects = Object.fromEntries(
 export default defineConfig({
   integrations: [vue()],
   output: 'static',
+  adapter: netlify({ devFeatures: false, imageCDN: false }),
   site: 'https://audio-to-text-transcription.com',
-  redirects,
-  // Netlify serves HTTP redirects from _redirects in the build output.
+  // Netlify already publishes public/_redirects. Only emulate them in dev.
+  redirects: process.env.NODE_ENV === 'development' ? redirects : {},
   build: { redirects: false, inlineStylesheets: 'always' },
   vite: {
     optimizeDeps: { include: ['mediabunny'] },

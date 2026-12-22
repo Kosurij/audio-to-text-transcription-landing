@@ -1,8 +1,9 @@
+import { built } from './built.mjs';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
-const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf8');
+const html = await built('index.html');
 const pricingStart = html.indexOf('<section id="pricing"');
 const pricingEnd = html.indexOf('<section class="faq"', pricingStart);
 const pricing = pricingStart >= 0 && pricingEnd > pricingStart
