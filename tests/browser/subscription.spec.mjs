@@ -293,6 +293,28 @@ test('the sale ends at midnight in Moscow even with a payment dialog open', asyn
   expect(submits()).toHaveLength(0);
 });
 
+for (const width of [1366, 390]) {
+  test('scrolling to pricing keeps the billing controls and cards in place at ' + width, async ({page}) => {
+    await page.setViewportSize({width, height:844});
+    await page.route('https://**/*', route => route.request().url().endsWith('/transcribe/promotion')
+      ? route.fulfill({ json:{promotion:winter} }) : route.abort());
+    await page.goto('/');
+    await expect(page.locator('.hero-offer [role=timer]')).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    const pricing = page.locator('#pricing');
+    await expect(pricing).not.toBeInViewport();
+    const offsets = () => pricing.evaluate(section => {
+      const top = section.getBoundingClientRect().top;
+      return ['.billing-control', '.pricing-grid'].map(selector =>
+        Math.round(section.querySelector(selector).getBoundingClientRect().top - top));
+    });
+    const before = await offsets();
+    await pricing.evaluate(section => section.scrollIntoView({behavior:'instant'}));
+    await expect(pricing.getByRole('timer')).toBeInViewport();
+    expect(await offsets()).toEqual(before);
+  });
+}
+
 test('first screen links to sale pricing on mobile and dismisses independently', async ({page}) => {
   await page.setViewportSize({width:320,height:740});
   const {section} = await fixture(page,{sale:true});

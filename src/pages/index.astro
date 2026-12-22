@@ -34,7 +34,7 @@ const { title, description } = getMeta(locale).home;
     <HowItWorksSection {locale} />
     <DemoSection {locale} client:visible />
     <TestimonialsSection {locale} client:visible />
-    <PricingSection {locale} client:visible />
+    <PricingSection {locale} client:load />
     <FAQSection {locale} faqs={facts.faqs} />
     <CTASection {locale} client:visible />
     <AppFooter {locale} showNxGnBadge />
