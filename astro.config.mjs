@@ -21,6 +21,8 @@ const redirects = Object.fromEntries(
 export default defineConfig({
   integrations: [vue()],
   output: 'static',
+  // The public home page needs no per-visitor server storage.
+  session: false,
   adapter: netlify({ devFeatures: false, imageCDN: false }),
   site: 'https://audio-to-text-transcription.com',
   // Netlify already publishes public/_redirects. Only emulate them in dev.
