@@ -3,6 +3,7 @@
 
 interface Window {
   __landingRequests?: {
+    entryHash: string;
     promotion?: Promise<{ promotion?: unknown } | null>;
     preview: Promise<unknown>;
   };

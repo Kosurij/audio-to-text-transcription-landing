@@ -219,6 +219,7 @@ const jsonLd = {
         }
       }
       window.__landingRequests = {
+        entryHash: location.hash,
         promotion: promotionURL ? load(promotionURL, 8000) : undefined,
         preview: load(previewURL, 10000),
       };

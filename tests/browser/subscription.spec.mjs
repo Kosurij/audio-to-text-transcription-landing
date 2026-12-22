@@ -293,6 +293,43 @@ test('the sale ends at midnight in Moscow even with a payment dialog open', asyn
   expect(submits()).toHaveLength(0);
 });
 
+for (const [url, reducedMotion, target] of [
+  ['/', 'no-preference', 'hero'],
+  ['/#pricing', 'no-preference', 'pricing'],
+  ['/#faq', 'no-preference', null],
+  ['/', 'reduce', null],
+]) {
+  test(`sale flash on ${url} with motion ${reducedMotion} runs only at the entry banner`, async ({page}) => {
+    await page.emulateMedia({reducedMotion});
+    await page.route('https://**/*', route => route.request().url().endsWith('/transcribe/promotion')
+      ? route.fulfill({ json:{promotion:winter} }) : route.abort());
+    await page.addInitScript(() => {
+      window.flashes = [];
+      new MutationObserver(records => {
+        for (const {addedNodes} of records) for (const node of addedNodes) {
+          if (!node.matches?.('.sale canvas')) continue;
+          const banner = node.closest('.sale');
+          const rect = banner.getBoundingClientRect();
+          window.flashes.push(rect.bottom <= innerHeight && rect.top >= 0
+            ? (banner.closest('#pricing') ? 'pricing' : 'hero') : 'offscreen');
+        }
+      }).observe(document, {childList:true, subtree:true});
+    });
+    await page.goto(url);
+    await expect(page.locator('.sale time')).toHaveCount(2);
+    const flashes = () => page.evaluate(() => window.flashes);
+    if (target) await expect.poll(flashes).toEqual([target]);
+    await expect(page.locator('.sale canvas')).toHaveCount(0);
+    if (url === '/') await page.locator('.hero-offer a').click();
+    for (const selector of ['#pricing', '.hero-offer', '#pricing']) {
+      await page.locator(selector).evaluate(el => el.scrollIntoView({behavior:'instant', block:'center'}));
+      await expect(page.locator(selector + ' .sale strong')).toHaveCSS('opacity', '1');
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+    }
+    expect(await flashes()).toEqual(target ? [target] : []);
+  });
+}
+
 for (const width of [1366, 390]) {
   test('scrolling to pricing keeps the billing controls and cards in place at ' + width, async ({page}) => {
     await page.setViewportSize({width, height:844});
