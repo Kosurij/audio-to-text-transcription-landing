@@ -78,7 +78,7 @@
         <h3 id="checkout-title">{{ order.name }} · {{ billingInterval === 'year' ? ui.year : ui.month }}</h3>
         <p class="checkout-total">
           <s v-if="quotedSale" class="previous">{{ amount(total(order)) }}</s>
-          {{ amount(quotedSale ? salePrice(total(order)) : total(order)) }} USD
+          {{ amount(salePrice(total(order), quotedSale)) }} USD
         </p>
         <p v-if="quotedSale">{{ ui.saleTerms }}</p>
         <p id="checkout-hint">{{ ui.checkout.hint }}</p>
@@ -96,7 +96,7 @@
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
 import SaleBanner from './SaleBanner.vue';
-import { salePrice, useSeasonalSale } from '../lib/seasonalSale';
+import { salePrice, useSeasonalSale, type Promotion } from '../lib/seasonalSale';
 import AppButton from './AppButton.vue';
 import { computed, nextTick, ref, watch } from 'vue';
 import InstallButton from './InstallButton.vue';
@@ -125,9 +125,9 @@ const checkoutDialog = ref<HTMLDialogElement>();
 const emailField = ref<HTMLInputElement>();
 const order = ref<Plan>();
 const { active } = useSeasonalSale();
-const quotedSale = ref(false);
+const quotedSale = ref<Promotion>();
 const total = (plan: Plan) => billingInterval.value === 'year' ? plan.annualPrice ?? 0 : plan.monthlyPrice;
-const charge = (price: number) => active.value ? salePrice(price) : price;
+const charge = (price: number) => salePrice(price, active.value);
 const monthly = (price: number) => amount(billingInterval.value === 'year' ? price / 12 : price);
 
 watch(active, () => {

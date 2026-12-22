@@ -43,6 +43,7 @@
   "mpeg": "MPEG 파일은 최대 {size} MB까지 가능합니다. MP4로 저장하고 다시 시도하세요.",
   "size": "파일이 너무 큽니다. 최대 크기는 {size} MB입니다.",
   "browser": "다른 브라우저나 용량이 더 작은 녹음을 사용해 보세요.",
+  "specialOffer": "특별 할인",
   "saleTitle": "새해 할인",
   "saleEnds": "남은 시간",
   "saleClose": "혜택 닫기",

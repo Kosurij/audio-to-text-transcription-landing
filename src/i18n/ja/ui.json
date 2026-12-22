@@ -43,6 +43,7 @@
   "mpeg": "MPEGの上限は{size} MBです。MP4で保存してもう一度お試しください。",
   "size": "ファイルが大きすぎます。上限は{size} MBです。",
   "browser": "別のブラウザか、サイズの小さい録音をお試しください。",
+  "specialOffer": "特別セール",
   "saleTitle": "新春セール",
   "saleEnds": "残り",
   "saleClose": "特典を閉じる",
