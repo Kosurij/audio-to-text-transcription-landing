@@ -193,6 +193,7 @@ const jsonLd = {
 <html lang={tag}>
   <head>
     <meta charset="UTF-8" />
+    {Astro.url.pathname === '/' && <meta name="msvalidate.01" content="097D15091E5F84BE59B56F74AC6DEB70" />}
     <script is:inline>
       const root = document.documentElement;
       const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');

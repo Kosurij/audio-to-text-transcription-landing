@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import vue from '@astrojs/vue';
 import { readFileSync } from 'node:fs';
+import { buildIndexNow } from './scripts/indexnow-build.mjs';
 
 const netlifyRules = readFileSync(new URL('./public/_redirects', import.meta.url), 'utf8');
 const redirects = Object.fromEntries(
@@ -10,7 +11,10 @@ const redirects = Object.fromEntries(
 
 // https://astro.build/config
 export default defineConfig({
-  integrations: [vue()],
+  integrations: [vue(), {
+    name: 'indexnow',
+    hooks: { 'astro:build:done': buildIndexNow },
+  }],
   output: 'static',
   site: 'https://audio-to-text-transcription.com',
   redirects,
