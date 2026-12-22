@@ -25,7 +25,8 @@ test('default Monetize success path leads to extension instructions without trus
 });
 
 // Use the real PaywallUI with an isolated provider and fresh browser context.
-async function fixture(page, {signed=false, active=false, visible=true, failOnce=false, plans=catalog, prices=catalog} = {}) {
+async function fixture(page, {signed=false, active=false, visible=true, failOnce=false, plans=catalog, prices=catalog, sale=false, revoked=false} = {}) {
+  await page.clock.setFixedTime(new Date(sale ? '2026-12-23T12:00:00Z' : '2027-01-02T00:00:00Z'));
   const calls = [];
   const session = {access_token:'test',refresh_token:'mock',expires_at:Date.now()+3600000,user:buyer};
   if (signed) await page.addInitScript(value => {
@@ -54,7 +55,8 @@ async function fixture(page, {signed=false, active=false, visible=true, failOnce
     const user = { ...buyer,has_active_subscription:active };
     if (pathname.endsWith('/bootstrap')) return reply({
       settings: {checkout_mode:'preauth', custom_domain:'platform.test',visibility:{visible}},
-      prices, layout:null, user:null, offers:[],
+      prices, layout:null, user:null, offers:sale && (!revoked || calls.filter(c => c.path.endsWith('/bootstrap')).length === 1)
+        ? [{id:'358',price_id:null,discount_percent:10,expires_at:'2026-12-31T21:00:00Z'}] : [],
     });
     if (pathname.endsWith('/user-state')) return reply({...user,has_active_subscription:active && req.headers()['x-user-email']===buyer.email});
     if (pathname.endsWith('/start-checkout') && active && req.postDataJSON().email === buyer.email) {
@@ -67,7 +69,7 @@ async function fixture(page, {signed=false, active=false, visible=true, failOnce
   });
   await page.goto('/#pricing');
   const section = page.locator('#pricing');
-  await section.scrollIntoViewIfNeeded();
+  await expect(section).toBeVisible();
   await page.locator('astro-island:has(#pricing):not([ssr])').waitFor({state:'attached'});
   return {
     calls,section,
@@ -209,3 +211,58 @@ for (const [scenario,options,notice] of [
     await expect(section.getByRole('button',{name:'Get Pro'})).toBeEnabled();
   });
 }
+
+test('sale shows a timer, actual annual charge, monthly comparison and offer in checkout', async ({page}) => {
+  const {section, submits} = await fixture(page, {sale:true});
+  const banner = page.locator('a[href="#pricing"]').filter({hasText:'New Year Sale'});
+  await expect(banner).toContainText('−10%');
+  await expect(banner.getByRole('timer')).toContainText('09:00:00');
+  await expect(section.locator('s.previous')).toHaveText(['$6.25','$10.00','$15.83']);
+  await expect(section.locator('.plan-charge')).toContainText(['No payment', '$67.49', '$107.99', '$170.99']);
+  await expect(section.locator('.plan-price')).toContainText(['$0','$5.62','$9.00','$14.25']);
+  await section.getByRole('button',{name:'Monthly'}).click();
+  await expect(section.locator('s.previous')).toHaveText(['$6.99','$12.99','$19.99']);
+  await expect(section.locator('.plan-price')).toContainText(['$0','$6.29','$11.69','$17.99']);
+  await section.getByRole('button',{name:'Get Pro'}).click();
+  const dialog = page.getByRole('dialog');
+  await expect(dialog).toContainText('$11.69');
+  await expect(dialog).toContainText('renewal');
+  await dialog.getByLabel('Email',{exact:true}).fill(buyer.email);
+  await dialog.getByRole('button',{name:'Continue to payment'}).click();
+  await expect.poll(()=>submits()[0]?.body.offerId).toBe('358');
+});
+
+test('removed promotion stops checkout and reverts prices', async ({page}) => {
+  const {section,pick,submits} = await fixture(page,{sale:true,revoked:true});
+  await expect(section.locator('s.previous')).toHaveCount(3);
+  await pick('Pro');
+  await expect(section.getByRole('status')).toContainText('offer has changed');
+  await expect(section.locator('s.previous')).toHaveCount(0);
+  expect(submits()).toHaveLength(0);
+});
+
+test('the sale ends at midnight in Moscow even with a payment dialog open', async ({page}) => {
+  const {section,submits} = await fixture(page,{sale:true});
+  await expect(section.locator('s.previous')).toHaveCount(3);
+  await section.getByRole('button',{name:'Get Pro'}).click();
+  await expect(page.getByRole('dialog')).toContainText('$107.99');
+  await page.clock.setFixedTime(new Date('2026-12-31T21:00:00Z'));
+  await expect(page.getByRole('dialog')).toBeHidden();
+  await expect(page.getByRole('timer')).toHaveCount(0);
+  await expect(section.locator('s.previous')).toHaveCount(0);
+  await expect(section.locator('.plan-charge').nth(2)).toContainText('$119.99');
+  expect(submits()).toHaveLength(0);
+});
+
+test('first screen links to sale pricing on mobile and dismisses independently', async ({page}) => {
+  await page.setViewportSize({width:320,height:740});
+  const {section} = await fixture(page,{sale:true});
+  const banner = page.locator('a[href="#pricing"]').filter({hasText:'New Year Sale'});
+  await expect(banner).toBeVisible();
+  await banner.click();
+  await expect(section).toBeInViewport();
+  await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
+  await page.getByRole('button',{name:'Close offer'}).click();
+  await expect(banner).toBeHidden();
+  await expect(section.getByRole('timer')).toBeVisible();
+});

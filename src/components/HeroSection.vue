@@ -1,4 +1,5 @@
 <template>
+  <SaleBanner hero />
   <section class="hero">
     <div class="hero-container">
 
@@ -87,6 +88,7 @@ import { previewFileDefaults } from '../lib/transcriptionPreview.mjs';
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
+import SaleBanner from './SaleBanner.vue';
 import InstallButton from './InstallButton.vue';
 import TranscriptIllustration from './TranscriptIllustration.vue';
 import { previewAnalytics } from '../lib/previewAnalytics';

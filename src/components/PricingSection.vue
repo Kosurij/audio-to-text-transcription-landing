@@ -6,6 +6,8 @@
         <p class="section-subtitle">{{ ui.billingIntro }}</p>
       </header>
 
+      <SaleBanner />
+      <p v-if="active" class="sale-terms">{{ ui.saleTerms }}</p>
       <div class="billing-control" :data-interval="billingInterval" role="group" :aria-label="ui.period">
         <button type="button" :disabled="!!pending" :aria-pressed="billingInterval === 'month'" @click="billingInterval = 'month'">{{ ui.month }}</button>
         <button type="button" :disabled="!!pending" :aria-pressed="billingInterval === 'year'" @click="billingInterval = 'year'">{{ ui.year }}</button>
@@ -23,6 +25,7 @@
           <h3 class="plan-name">{{ plan.name }}</h3>
           <p class="plan-description">{{ plan.description }}</p>
           <div class="plan-price-slot">
+            <s v-if="plan.previous" class="previous">{{ plan.previous }}</s>
             <Transition name="price-swap">
               <p :key="plan.price" class="plan-price">
                 {{ plan.price }}<span v-if="plan.monthlyPrice"> / {{ ui.perMonth }}</span>
@@ -30,7 +33,10 @@
             </Transition>
           </div>
           <p class="plan-limit">{{ ui.minutes.replace('{count}', plan.displayMinutes) }} / {{ plan.minutesPeriod }}</p>
-          <p class="plan-charge">{{ plan.charge || ui.noPayment }}</p>
+          <p class="plan-charge">
+            <s v-if="plan.previous && billingInterval === 'year'">{{ amount(plan.annualPrice!) }}</s>
+            {{ plan.charge || ui.noPayment }}
+          </p>
           <AppButton
             v-if="webCheckoutEnabled && plan.monthlyPrice"
             type="button"
@@ -70,7 +76,11 @@
       aria-labelledby="checkout-title" aria-describedby="checkout-hint" @close="resetCheckout">
       <form v-if="order" @submit.prevent="submitCheckout">
         <h3 id="checkout-title">{{ order.name }} · {{ billingInterval === 'year' ? ui.year : ui.month }}</h3>
-        <p class="checkout-total">{{ amount(billingInterval === 'year' ? order.annualPrice! : order.monthlyPrice) }} USD</p>
+        <p class="checkout-total">
+          <s v-if="quotedSale" class="previous">{{ amount(total(order)) }}</s>
+          {{ amount(quotedSale ? salePrice(total(order)) : total(order)) }} USD
+        </p>
+        <p v-if="quotedSale">{{ ui.saleTerms }}</p>
         <p id="checkout-hint">{{ ui.checkout.hint }}</p>
         <label for="checkout-email">{{ contact.email }}</label>
         <input id="checkout-email" ref="emailField" class="ym-disable-keys" type="email" autocomplete="email"
@@ -85,6 +95,8 @@
 <script setup lang="ts">
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
+import SaleBanner from './SaleBanner.vue';
+import { salePrice, useSeasonalSale } from '../lib/seasonalSale';
 import AppButton from './AppButton.vue';
 import { computed, nextTick, ref, watch } from 'vue';
 import InstallButton from './InstallButton.vue';
@@ -112,10 +124,23 @@ const billingInterval = ref<'month' | 'year'>('year');
 const checkoutDialog = ref<HTMLDialogElement>();
 const emailField = ref<HTMLInputElement>();
 const order = ref<Plan>();
+const { active } = useSeasonalSale();
+const quotedSale = ref(false);
+const total = (plan: Plan) => billingInterval.value === 'year' ? plan.annualPrice ?? 0 : plan.monthlyPrice;
+const charge = (price: number) => active.value ? salePrice(price) : price;
+const monthly = (price: number) => amount(billingInterval.value === 'year' ? price / 12 : price);
+
+watch(active, () => {
+  if (!checkoutDialog.value?.open) return;
+  checkoutDialog.value.close();
+  selected.value = order.value?.name ?? '';
+  feedback.value = ui.checkout.changed;
+});
 
 async function openCheckout(plan: Plan) {
   if (pending.value || checkoutDialog.value?.open) return;
   feedback.value = '';
+  quotedSale.value = active.value;
   order.value = plan;
   await nextTick();
   checkoutDialog.value?.showModal();
@@ -129,7 +154,7 @@ function submitCheckout() {
   const email = emailField.value?.value.trim();
   if (!order.value || !email || pending.value) return;
   checkoutDialog.value?.close();
-  void buy(order.value, billingInterval.value, email);
+  void buy(order.value, billingInterval.value, email, quotedSale.value);
 }
 
 watch(billingInterval, () => { feedback.value = ''; });
@@ -141,17 +166,36 @@ const displayedPlans = computed(() => plans.map(plan => ({
   benefitHeading: plan.monthlyPrice ? ui.paidHeading : ui.freeHeading,
   benefits: !plan.monthlyPrice ? ui.freeBenefits
     : plan.name === 'Basic' ? ui.paidBenefits.slice(0, 3) : ui.paidBenefits,
-  price: plan.monthlyPrice === 0 ? amount(0) : amount(billingInterval.value === 'year'
-    ? plan.annualPrice! / 12 : plan.monthlyPrice),
+  previous: active.value && plan.monthlyPrice ? monthly(total(plan)) : null,
+  price: monthly(charge(total(plan))),
   charge: plan.annualPrice === undefined ? '' : billingInterval.value === 'year'
-    ? ui.annual.replace('{price}', amount(plan.annualPrice))
+    ? ui.annual.replace('{price}', amount(charge(plan.annualPrice)))
     : ui.monthly,
+  // Compare the two options available today, including the sale on both.
   savings: billingInterval.value === 'year' && plan.annualPrice !== undefined
-    ? Math.round((1 - plan.annualPrice / (plan.monthlyPrice * 12)) * 100) : null,
+    ? Math.round((1 - charge(plan.annualPrice) / (charge(plan.monthlyPrice) * 12)) * 100) : null,
 })));
 </script>
 
 <style scoped>
+.sale-terms {
+  margin: 0 auto 20px;
+  max-width: 52ch;
+  text-align: center;
+  font-size: .95rem;
+  color: var(--color-text-secondary);
+}
+.previous {
+  display: block;
+  font-size: 1.05rem;
+  line-height: 1.2;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+s { text-decoration-thickness: 1.5px; }
+.plan-charge s { margin-inline-end: 4px; }
+.previous + .plan-price { color: var(--accent-primary); }
+
 .checkout-dialog {
   box-sizing: border-box;
   width: min(420px, calc(100% - 32px));
@@ -352,6 +396,7 @@ const displayedPlans = computed(() => plans.map(plan => ({
 }
 
 .plan-price-slot {
+  align-self: end;
   position: relative;
 }
 
@@ -362,7 +407,7 @@ const displayedPlans = computed(() => plans.map(plan => ({
 
 .price-swap-leave-active {
   position: absolute;
-  top: 0;
+  bottom: 0;
   left: 0;
 }
 

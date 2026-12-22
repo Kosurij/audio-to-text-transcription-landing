@@ -1,3 +1,4 @@
+import { acceptsSale, campaign, hideSale, provider } from './seasonalSale';
 import { messages } from '../i18n/messages';
 import { onUnmounted, ref } from 'vue';
 import type { PaywallUI, PaywallPrice } from '@monetize.software/sdk';
@@ -11,8 +12,7 @@ type CatalogPrice = Pick<PaywallPrice, 'id' | 'amount' | 'currency' | 'interval'
 };
 
 const api = (import.meta.env.PUBLIC_BILLING_API_URL || 'https://api.audio-to-text-transcription.com').replace(/\/$/, '');
-const paywallId = import.meta.env.PUBLIC_MONETIZE_PAYWALL_ID || '860';
-const apiOrigin = import.meta.env.PUBLIC_MONETIZE_API_ORIGIN || 'https://platform.audio-to-text-transcription.com';
+const { paywallId, apiOrigin } = provider;
 
 // Prices may be recreated in Monetize. Never select by position or amount alone.
 async function findPrice(plan: Plan, interval: Interval, signal: AbortSignal) {
@@ -67,7 +67,7 @@ export function usePlanCheckout(locale: Locale = 'en') {
     return ui;
   }
 
-  async function buy(plan: Plan, interval: Interval, email: string) {
+  async function buy(plan: Plan, interval: Interval, email: string, sale = false) {
     if (!plan.monthlyPrice || pending.value || ui?.getState().open || ui?.getState().processing) return;
     selected.value = pending.value = plan.name;
     feedback.value = '';
@@ -75,9 +75,13 @@ export function usePlanCheckout(locale: Locale = 'en') {
       const signal = AbortSignal.any([lifetime.signal, AbortSignal.timeout(15000)]);
       const [price, paywall] = await Promise.all([findPrice(plan, interval, signal), createPaywall()]);
       if (!price) return finish(checkout.offer);
-      const { prices } = await paywall.billing.bootstrap({ force: true, signal });
+      const data = await paywall.billing.bootstrap({ force: true, signal });
       signal.throwIfAborted();
-      const offer = prices.find(p => p.id === price.id);
+      if (sale && (!acceptsSale(data) || paywall.getOfferForPrice(price.id)?.offer.id !== campaign.id)) {
+        hideSale();
+        return finish(checkout.changed);
+      }
+      const offer = data.prices.find(p => p.id === price.id);
       if (!offer || offer.interval !== interval || (offer.interval_count ?? 1) !== 1 ||
           offer.amount !== price.amount || offer.currency.toUpperCase() !== 'USD') {
         return finish(checkout.changed);
