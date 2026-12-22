@@ -226,7 +226,7 @@ test('file results on Tools replace the old offer and fit narrow screens', async
 });
 
 test('switching from a link to a file changes the demo and respects reduced motion', async ({page}) => {
-  await page.emulateMedia({reducedMotion:'reduce'});
+  await page.emulateMedia({reducedMotion:'reduce', colorScheme:'light'});
   await page.route('**/web/youtube-transcript', route => route.fulfill({json:{
     id:'P26AE7NLx4Q', cues:[{seconds:0, text:'Private words'}],
   }}));
@@ -243,7 +243,13 @@ test('switching from a link to a file changes the demo and respects reduced moti
   await expect(offer).toHaveAttribute('data-source','file');
   await expect(offer.locator('.bar')).toHaveText('Video file');
   await offer.scrollIntoViewIfNeeded();
-  await expect(offer.locator('.panel')).toHaveCSS('opacity','1');
+  const panel = offer.locator('.panel');
+  await expect(panel).toHaveCSS('opacity','1');
+  await expect(panel).toHaveCSS('background-color', 'rgb(255, 255, 255)');
+  await page.emulateMedia({reducedMotion:'reduce', colorScheme:'dark'});
+  await expect(panel).toHaveCSS('background-color', 'rgb(15, 23, 42)');
+  await expect(panel).toHaveCSS('color', 'rgb(241, 245, 249)');
+  await expect(offer.locator('.install-button')).toHaveCSS('background-color','rgb(255, 255, 255)');
   expect(await offer.evaluate(el => el.getAnimations({subtree:true}).length)).toBe(0);
 });
 

@@ -95,6 +95,10 @@ onBeforeUnmount(() => observer?.disconnect())
   text-align: left;
   overflow-wrap: anywhere;
 }
+html[data-theme='dark'] .result-offer {
+  background: linear-gradient(112deg, #163782, #2044a6 60%, #302c86);
+  box-shadow: inset 0 0 0 1px #93b4ff47;
+}
 .offer-copy { flex: 1; min-width: 0 }
 .offer-title {
   margin: 0;
@@ -144,7 +148,7 @@ onBeforeUnmount(() => observer?.disconnect())
 .browser, .panel {
   position: absolute;
   border-radius: 12px;
-  background: white;
+  background: var(--color-background);
   box-shadow: 0 10px 24px #08166042;
 }
 .browser { inset: 5px 0 7px; overflow: hidden }
@@ -156,8 +160,8 @@ onBeforeUnmount(() => observer?.disconnect())
   min-width: 82px;
   padding: 3px 9px;
   border-radius: 6px 6px 0 0;
-  background: white;
-  color: #2d4166;
+  background: var(--color-background);
+  color: var(--color-text);
   font-size: 10px;
 }
 .player {
@@ -193,12 +197,17 @@ onBeforeUnmount(() => observer?.disconnect())
   right: -5px;
   bottom: -4px;
   padding: 12px;
-  color: #223153;
+  color: var(--color-text);
   border: 1px solid #cfddfb;
 }
 .ready, .action { display: flex; align-items: center; gap: 6px }
 .ready svg, .action svg { flex: none; color: #255dd8 }
 .action { margin-top: 10px; padding: 6px; border-radius: 6px; background: #edf2ff; font-size: 11px; color: #1742aa }
+
+html[data-theme='dark'] .bar { background: var(--color-surface) }
+html[data-theme='dark'] .panel { border-color: var(--color-border-strong) }
+html[data-theme='dark'] .action { background: #203667; color: #e0edff }
+html[data-theme='dark'] .panel svg { color: #93c5fd }
 
 @media (prefers-reduced-motion: no-preference) {
   .waiting .panel { opacity: 0 }
