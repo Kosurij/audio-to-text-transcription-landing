@@ -443,7 +443,7 @@
     },
     {
       "question": "Kann ich jährlich zahlen?",
-      "answer": "Ja. Basic kostet 74,99 $ pro Jahr, Pro 119,99 $ und Max 189,99 $. Du zahlst das gesamte Jahr im Voraus und das Abo verlängert sich jährlich. Die Monatsbeträge in der Tarifübersicht entsprechen einem Zwölftel des Jahrespreises. Bei monatlicher Zahlung kosten die Tarife jeweils 6,99 $, 12,99 $ und 19,99 $."
+      "answer": "Ja. Basic kostet {BasicYear} $ pro Jahr, Pro {ProYear} $ und Max {MaxYear} $. Du zahlst das gesamte Jahr im Voraus und das Abo verlängert sich jährlich. Die Monatsbeträge in der Tarifübersicht entsprechen einem Zwölftel des Jahrespreises. Bei monatlicher Zahlung kosten die Tarife jeweils {BasicMonth} $, {ProMonth} $ und {MaxMonth} $."
     },
     {
       "question": "Was passiert bei einem Upgrade?",
@@ -455,7 +455,7 @@
     },
     {
       "question": "Wie kaufe ich zusätzliche Minuten?",
-      "answer": "Bei aktivem Abo kannst du in deinem Konto in der Erweiterung einmalig 500 Zusatzminuten für 4,99 $ oder 1.500 für 9,99 $ kaufen. Diese Minuten werden getrennt von deinem Abokontingent geführt."
+      "answer": "Bei aktivem Abo kannst du in deinem Konto in der Erweiterung einmalig 500 Zusatzminuten für {pack500} $ oder 1.500 für {pack1500} $ kaufen. Diese Minuten werden getrennt von deinem Abokontingent geführt."
     },
     {
       "question": "Kann ich mein Abo kündigen?",
@@ -463,7 +463,7 @@
     },
     {
       "question": "Was kann ich auf dieser Seite transkribieren?",
-      "answer": "Probiere die Demo mit einer Audio- oder Videodatei bis 100 MB aus und kopiere den Text. Du brauchst weder ein Konto noch eine Installation. Mit der Chrome-Erweiterung kannst du Transkripte bearbeiten, herunterladen und im Verlauf speichern."
+      "answer": "Probiere die Demo mit einer Audio- oder Videodatei bis {demoMB} MB aus und kopiere den Text. Du brauchst weder ein Konto noch eine Installation. Mit der Chrome-Erweiterung kannst du Transkripte bearbeiten, herunterladen und im Verlauf speichern. Unterstützte Demoformate: {demoFormats}."
     },
     {
       "question": "Was passiert, wenn ich das Demolimit erreiche?",

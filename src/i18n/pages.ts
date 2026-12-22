@@ -19,8 +19,12 @@ export function getArticles(locale: Locale) {
   return articles[`./${locale}/articles.json`];
 }
 
-export function getArticle(name: ToolSlug | 'about-us', locale: Locale) {
+export function articlePath(name: string, locale: Locale) {
   const file = name === 'video-to-text' ? 'how-to-transcribe-video-to-text'
     : name === 'voice-memos-to-text' ? 'how-to-transcribe-voice-memos' : name;
-  return guides[`../../docs/content/${file}${locale === 'en' ? '' : '.' + locale}.md`]();
+  return `docs/content/${file}${locale === 'en' ? '' : '.' + locale}.md`;
+}
+
+export function getArticle(name: ToolSlug | 'about-us', locale: Locale) {
+  return guides['../../' + articlePath(name, locale)]();
 }

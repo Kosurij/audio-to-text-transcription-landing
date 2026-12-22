@@ -10,17 +10,11 @@
         </p>
       </div>
       <div class="faq-list">
-        <div 
-          class="faq-item" 
-          v-for="(item, index) in faqs" 
-          :key="index"
-          :class="{ active: activeIndex === index }"
-        >
-          <button class="faq-question" @click="toggle(index)">
+        <details v-for="item in faqs" :key="item.question" class="faq-item" name="home-faq">
+          <summary class="faq-question">
             <span>{{ item.question }}</span>
             <svg 
               class="faq-icon" 
-              :class="{ rotated: activeIndex === index }"
               width="24" 
               height="24" 
               viewBox="0 0 24 24" 
@@ -28,11 +22,11 @@
             >
               <path d="M7 10L12 15L17 10H7Z" fill="currentColor"/>
             </svg>
-          </button>
-          <div class="faq-answer" v-show="activeIndex === index">
+          </summary>
+          <div class="faq-answer">
             <p>{{ item.answer }}</p>
           </div>
-        </div>
+        </details>
       </div>
 
       <div class="faq-cta">
@@ -54,20 +48,10 @@
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import { localPath, type Locale } from '../i18n/locale';
-import { ref } from 'vue';
 
-const props = defineProps<{ locale: Locale }>();
+const props = defineProps<{ locale: Locale; faqs: { question: string; answer: string }[] }>();
 const locale = useLocale(props.locale);
 const t = messages[locale].home;
-const faqs = messages[locale].faqs;
-
-const activeIndex = ref<number | null>(null);
-
-const toggle = (index: number) => {
-  activeIndex.value = activeIndex.value === index ? null : index;
-};
-
-
 </script>
 
 <style scoped>
@@ -175,7 +159,7 @@ const toggle = (index: number) => {
   box-shadow: var(--shadow-md);
 }
 
-.faq-item.active {
+.faq-item[open] {
   border-color: var(--accent-primary);
   box-shadow: var(--shadow-lg);
 }
@@ -196,6 +180,8 @@ const toggle = (index: number) => {
   transition: color 0.2s ease;
 }
 
+.faq-question::-webkit-details-marker { display: none; }
+
 .faq-question:hover {
   color: var(--accent-primary);
 }
@@ -207,7 +193,7 @@ const toggle = (index: number) => {
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-.faq-icon.rotated {
+.faq-item[open] .faq-icon {
   transform: rotate(180deg);
 }
 

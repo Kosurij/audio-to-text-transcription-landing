@@ -11,7 +11,7 @@
     "title": "So nutzt du die Online-Demo",
     "intro": "In drei Schritten von deiner Aufnahme zum kopierten Text.",
     "file": "Datei auswählen",
-    "choose": "Ziehe eine Audio- oder Videodatei in die Demo oben oder klicke in das Upload-Feld, um sie auszuwählen. Die Datei darf bis zu 100 MB groß sein.",
+    "choose": "Ziehe eine Audio- oder Videodatei in die Demo oben oder klicke in das Upload-Feld, um sie auszuwählen. Die Datei darf bis zu {demoMB} MB groß sein. Unterstützte Demoformate: {demoFormats}.",
     "fileAlt": "Das markierte Upload-Feld zur Auswahl einer Audio- oder Videodatei.",
     "transcribe": "Auf „Transkribieren“ klicken",
     "wait": "Prüfe den Dateinamen und klicke auf <strong>Transkribieren</strong>. Lass die Seite geöffnet, während deine Aufnahme verarbeitet wird.",

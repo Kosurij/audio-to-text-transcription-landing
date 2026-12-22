@@ -1,7 +1,7 @@
 ---
 export const prerender = false;
-import { getPreviewConfig } from '../lib/transcriptionPreview.mjs';
-import { getHomeSale } from '../lib/homeSale.server';
+import { getHomeData, hint } from '../lib/homeData.server';
+import { homeFacts } from '../lib/homeFacts';
 import { getMeta } from '../i18n/pages';
 import { localeFromPath } from '../i18n/locale';
 import Layout from '../layouts/Layout.astro';
@@ -18,40 +18,33 @@ import FAQSection from '../components/FAQSection.vue';
 import CTASection from '../components/CTASection.vue';
 import AppFooter from '../components/AppFooter.vue';
 
-// Keep the same response headers as the static pages in public/_headers.
-Astro.response.headers.set('X-Content-Type-Options', 'nosniff');
-Astro.response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
+interface Props { homeData?: Awaited<ReturnType<typeof getHomeData>> }
 
-const hint = 'Sec-CH-Prefers-Color-Scheme';
-Astro.response.headers.set('Accept-CH', hint);
-Astro.response.headers.append('Vary', hint);
 const scheme = Astro.request.headers.get(hint);
 const theme = scheme === 'dark' || scheme === '"dark"' ? 'dark'
   : scheme === 'light' || scheme === '"light"' ? 'light' : undefined;
 
 const locale = localeFromPath(Astro.url.pathname);
-// The public demo API expects the configured site origin. Never forward visitor headers.
-const [sale, previewConfig] = await Promise.all([
-  getHomeSale(),
-  getPreviewConfig(AbortSignal.timeout(1200), Astro.site!.origin).catch(() => undefined),
-]);
+const { sale, previewConfig, storeRating } = Astro.props.homeData
+  ?? await getHomeData(Astro.response.headers, Astro.site!.origin);
+const facts = homeFacts(locale, previewConfig, sale?.promotion);
 const { title, description } = getMeta(locale).home;
 ---
 
-<Layout {theme} title={title} description={description} promotion={sale?.promotion}>
+<Layout {theme} title={title} description={description} {facts}>
   <NavigationBar {locale} path={Astro.url.pathname} page="home" client:load />
   <main class="landing-page">
-    <HeroSection {locale} {sale} {previewConfig} client:load />
-    <DemoGuideSection {theme} />
+    <HeroSection {locale} {storeRating} {sale} {previewConfig} client:load />
+    <DemoGuideSection {theme} {previewConfig} />
     <TranscriptionUsesSection {theme} />
     <BenefitsSection {locale} client:visible />
     <HowItWorksSection {locale} />
     <DemoSection {locale} client:visible />
     <TestimonialsSection {locale} client:visible />
     <PricingSection {locale} {sale} client:visible />
-    <FAQSection {locale} client:visible />
+    <FAQSection {locale} faqs={facts.faqs} />
     <CTASection {locale} client:visible />
-    <AppFooter {locale} showNxGnBadge client:visible />
+    <AppFooter {locale} showNxGnBadge />
   </main>
 </Layout>
 

@@ -11,8 +11,8 @@ async function fetchPromotion() {
   return (await response.json()).promotion;
 }
 
-export async function getHomeSale(): Promise<HomeSale | undefined> {
-  if (import.meta.env.PUBLIC_WEB_BILLING_ENABLED === 'false') return;
+export async function getHomeSale(): Promise<{ sale?: HomeSale; freshUntil: number }> {
+  if (import.meta.env.PUBLIC_WEB_BILLING_ENABLED === 'false') return { freshUntil: Date.now() + 60_000 };
   if (!cached || cached.expires <= Date.now()) {
     cached = {
       expires: Date.now() + (import.meta.env.DEV ? 0 : 60_000),
@@ -22,8 +22,17 @@ export async function getHomeSale(): Promise<HomeSale | undefined> {
       }),
     };
   }
-  const value = await cached.value;
+  const entry = cached;
+  const value = await entry.value;
   const now = Date.now();
   const promotion = currentPromotion(value, now);
-  if (promotion) return { promotion, remainingMs: Date.parse(promotion.endsAt) - now };
+  if (promotion) {
+    const end = Date.parse(promotion.endsAt);
+    return {
+      sale: { promotion, remainingMs: end - now },
+      freshUntil: Math.min(entry.expires, end),
+    };
+  }
+  // Only an explicit "no promotion" is safe to cache as regular pricing.
+  return { freshUntil: value === null ? entry.expires : 0 };
 }

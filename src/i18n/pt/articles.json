@@ -11,7 +11,7 @@
     "title": "Como usar a demonstração online",
     "intro": "Experimente com uma gravação sua e copie a transcrição em três passos.",
     "file": "Escolha um ficheiro",
-    "choose": "Arraste um ficheiro de áudio ou vídeo para a demonstração acima ou clique na área de carregamento para o selecionar. Pode carregar ficheiros até 100 MB.",
+    "choose": "Arraste um ficheiro de áudio ou vídeo para a demonstração acima ou clique na área de carregamento para o selecionar. Pode carregar ficheiros até {demoMB} MB. Formatos da demonstração: {demoFormats}.",
     "fileAlt": "Área de carregamento realçada para escolher um ficheiro de áudio ou vídeo.",
     "transcribe": "Clique em Transcrever",
     "wait": "Confirme o nome do ficheiro selecionado e clique em <strong>Transcrever</strong>. Mantenha a página aberta enquanto a gravação é processada.",

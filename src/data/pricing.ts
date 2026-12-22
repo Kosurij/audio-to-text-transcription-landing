@@ -36,10 +36,24 @@ export const plans: Plan[] = [
 ];
 
 // Card amounts and structured offers share one catalog so billing information stays aligned.
-export const planOffers = plans.flatMap(plan => plan.annualPrice === undefined ? [{
+interface PlanOffer {
+  '@type': 'Offer';
+  name: string;
+  price: string;
+  priceCurrency: 'USD';
+  availability: string;
+  priceSpecification?: {
+    '@type': 'UnitPriceSpecification';
+    price: string;
+    priceCurrency: 'USD';
+    billingDuration: 'P1Y' | 'P1M';
+  };
+}
+
+export const planOffers = plans.flatMap<PlanOffer>(plan => plan.annualPrice === undefined ? [{
   '@type': 'Offer', name: String(plan.name), price: '0', priceCurrency: 'USD',
   availability: 'https://schema.org/InStock',
-}] : (['month', 'year'] as const).map(interval => {
+}] : (['month', 'year'] as const).map<PlanOffer>(interval => {
   const price = (interval === 'year' ? plan.annualPrice! : plan.monthlyPrice).toFixed(2);
   return {
     '@type': 'Offer', name: `${plan.name} — ${interval === 'year' ? 'yearly' : 'monthly'}`,

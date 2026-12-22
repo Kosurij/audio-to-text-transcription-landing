@@ -330,7 +330,7 @@
     },
     {
       "question": "¿Puedo pagar por año?",
-      "answer": "Sí. Basic cuesta 74,99 $ al año, Pro 119,99 $ y Max 189,99 $. Pagas el año completo por adelantado y la suscripción se renueva cada año. El precio mensual equivalente de las tarjetas de precios es el importe anual dividido entre 12. También puedes optar por el pago mensual de 6,99 $, 12,99 $ y 19,99 $, respectivamente."
+      "answer": "Sí. Basic cuesta {BasicYear} $ al año, Pro {ProYear} $ y Max {MaxYear} $. Pagas el año completo por adelantado y la suscripción se renueva cada año. El precio mensual equivalente de las tarjetas de precios es el importe anual dividido entre 12. También puedes optar por el pago mensual de {BasicMonth} $, {ProMonth} $ y {MaxMonth} $, respectivamente."
     },
     {
       "question": "¿Qué pasa si contrato un plan de pago?",
@@ -342,7 +342,7 @@
     },
     {
       "question": "¿Cómo compro minutos adicionales?",
-      "answer": "Si tienes una suscripción activa, abre tu cuenta en la extensión para comprar 500 minutos adicionales por 4,99 $ o 1500 por 9,99 $ en un pago único. Estos minutos se contabilizan por separado de los de la suscripción."
+      "answer": "Si tienes una suscripción activa, abre tu cuenta en la extensión para comprar 500 minutos adicionales por {pack500} $ o 1500 por {pack1500} $ en un pago único. Estos minutos se contabilizan por separado de los de la suscripción."
     },
     {
       "question": "¿Puedo cancelar mi suscripción?",
@@ -350,7 +350,7 @@
     },
     {
       "question": "¿Qué puedo transcribir en esta página?",
-      "answer": "Prueba la demo con un archivo de audio o vídeo de hasta 100 MB y copia el texto resultante. No necesitas una cuenta ni instalar nada. Usa la extensión para Chrome para editar y descargar las transcripciones y guardarlas en el historial."
+      "answer": "Prueba la demo con un archivo de audio o vídeo de hasta {demoMB} MB y copia el texto resultante. No necesitas una cuenta ni instalar nada. Usa la extensión para Chrome para editar y descargar las transcripciones y guardarlas en el historial. Formatos de la demo: {demoFormats}."
     },
     {
       "question": "¿Qué pasa cuando alcanzo el límite de la demo?",

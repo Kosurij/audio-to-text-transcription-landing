@@ -271,6 +271,8 @@ test('removed promotion stops checkout and reverts prices', async ({page}) => {
   await pick('Pro');
   await expect(section.getByRole('status')).toContainText('offer has changed');
   await expect(section.locator('s.previous')).toHaveCount(0);
+  await expect(page.locator('#faq')).toContainText('$119.99', { useInnerText:false });
+  await expect(page.locator('script[type="application/ld+json"]')).not.toContainText('validThrough');
   expect(submits()).toHaveLength(0);
 });
 
@@ -279,11 +281,17 @@ test('the sale ends at midnight in Moscow even with a payment dialog open', asyn
   await expect(section.locator('s.previous')).toHaveCount(3);
   await section.getByRole('button',{name:'Get Pro'}).click();
   await expect(page.getByRole('dialog')).toContainText('$107.99');
+  const faq = page.locator('#faq details').filter({ hasText:'Basic costs' });
+  await expect(faq).toContainText('$107.99');
   await page.clock.setFixedTime(new Date(winter.endsAt));
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(page.getByRole('timer')).toHaveCount(0);
   await expect(section.locator('s.previous')).toHaveCount(0);
   await expect(section.locator('.plan-charge').nth(2)).toContainText('$119.99');
+  await faq.locator('summary').click();
+  await expect(faq.locator('p')).toBeVisible();
+  await expect(faq).toContainText('$119.99');
+  await expect(page.locator('script[type="application/ld+json"]')).not.toContainText('validThrough');
   expect(submits()).toHaveLength(0);
 });
 

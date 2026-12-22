@@ -66,7 +66,8 @@ export function validatePreviewFile(file, config = previewFileDefaults, mode = '
   }
   return '';
 }
-export async function getPreviewConfig(signal, origin = undefined) {
+/** @param {AbortSignal} signal @param {string} [origin] */
+export async function getPreviewConfig(signal, origin) {
   const response = await fetch(`${apiBase}/web/preview-config`, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
     headers: origin ? { Origin: origin } : undefined,

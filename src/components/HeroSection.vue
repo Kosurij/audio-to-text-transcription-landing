@@ -82,23 +82,24 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref } from 'vue';
+import { computed, ref, watch } from 'vue';
 import UploadRecordSection from './UploadRecordSection.vue';
 import { previewFileDefaults, type getPreviewConfig } from '../lib/transcriptionPreview.mjs';
 import { localizedError } from '../i18n/errors';
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
-import type { HomeSale } from '../lib/seasonalSale';
+import { useSeasonalSale, type HomeSale } from '../lib/seasonalSale';
 import SaleBanner from './SaleBanner.vue';
 import InstallButton from './InstallButton.vue';
 import TranscriptIllustration from './TranscriptIllustration.vue';
 import { previewAnalytics } from '../lib/previewAnalytics';
-import { storeRating } from '../data/landingContent';
+import type { storeRating } from '../data/landingContent';
 
 const props = defineProps<{
   locale: Locale;
   sale?: HomeSale;
+  storeRating: typeof storeRating;
   previewConfig?: Awaited<ReturnType<typeof getPreviewConfig>>;
 }>();
 const locale = useLocale(props.locale);
@@ -112,6 +113,13 @@ const analytics = previewAnalytics('home', locale, 'file');
 const uploader = ref<InstanceType<typeof UploadRecordSection> | null>(null);
 const defaultSize = Math.round((props.previewConfig ?? previewFileDefaults).maxFileBytes / 1024 / 1024);
 const canPick = computed(() => !!uploader.value && !uploader.value.hasFile);
+
+const { active } = useSeasonalSale(props.sale);
+const config = computed(() => props.previewConfig ?? uploader.value?.config ?? undefined);
+watch([active, config], async () => {
+  const { updateHomeFacts } = await import('../lib/updateHomeFacts');
+  updateHomeFacts(locale, config.value, active.value);
+});
 
 function trackPreview() {
   analytics.track('preview_hero_click');

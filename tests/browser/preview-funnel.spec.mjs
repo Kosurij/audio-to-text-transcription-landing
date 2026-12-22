@@ -31,6 +31,8 @@ test('invalid file, transient failure, retry and clipboard permission produce di
   ];
   await page.route('**/web/transcribe-preview', route => route.fulfill(replies.shift()));
   await open(page, '/ru/');
+  await expect(page.locator('#faq')).toContainText('MP3, WAV, MP4');
+  await expect(page.locator('.guide-steps').first()).toContainText('MP3, WAV, MP4');
   const picker = page.locator('#try-transcription input[type=file]');
   await picker.setInputFiles({...file, name:'bad.txt'});
   await expect(page.locator('.validation-error')).toBeVisible();

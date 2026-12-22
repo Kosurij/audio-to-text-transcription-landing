@@ -8,8 +8,7 @@ import cyrillicFont from '@fontsource-variable/google-sans/files/google-sans-cyr
 import { messages } from '../i18n/messages';
 import { previewSample } from '../data/previewSample';
 import { getArticles } from '../i18n/pages';
-import { salePrice, type Promotion } from '../lib/seasonalSale';
-import { planOffers } from '../data/pricing';
+import type { homeFacts } from '../lib/homeFacts';
 import { getBreadcrumbs } from '../data/siteSections';
 
 const locale = localeFromPath(Astro.url.pathname);
@@ -32,12 +31,12 @@ interface Props {
   description: string;
   image?: { src: string; type: string; width: number; height: number; alt: string };
   noindex?: boolean;
-  promotion?: Promotion;
+  facts?: ReturnType<typeof homeFacts>;
   theme?: 'dark' | 'light';
   mainEntity?: { '@id': string; '@type': string; [property: string]: unknown };
 }
 
-const { faqs, steps, home, ui } = messages[locale];
+const { steps, home } = messages[locale];
 const tag = languages[locale].tag;
 const defaultImage = {
   src: locale === 'en' ? '/og-image-neutral.jpg' : `/social/${locale}/og-image-neutral.jpg`,
@@ -46,7 +45,7 @@ const defaultImage = {
   height: locale === 'en' ? 909 : 630,
   alt: locale === 'en' ? 'Audio to Text Transcription — Chrome extension. A transcript with timestamps beside an illustrated video call.' : home.screenshot
 };
-const { title, description, image = defaultImage, noindex = false, mainEntity, promotion } = Astro.props;
+const { title, description, image = defaultImage, noindex = false, mainEntity, facts } = Astro.props;
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 const imageURL = new URL(image.src, Astro.site);
 const siteUrl = new URL(Astro.site!).origin;
@@ -134,12 +133,7 @@ const jsonLd = {
         "https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd",
         "https://www.nxgntools.com/tools/audio-to-text-transcription"
       ],
-      "offers": planOffers.map(offer => {
-        const name = locale === 'en' ? offer.name : offer.name.replace('monthly', ui.month).replace('yearly', ui.year);
-        if (!promotion || !offer.priceSpecification) return { ...offer, name };
-        const price = salePrice(Number(offer.price), promotion).toFixed(2);
-        return { ...offer, name, price, priceSpecification: { ...offer.priceSpecification, price } };
-      }),
+      "offers": facts?.offers,
       "featureList": locale !== 'en' ? [
         home.background, home.upload, home.time, home.summary, home.history
       ] : [
@@ -171,7 +165,7 @@ const jsonLd = {
       "@id": `${pageUrl}#faq`,
       "inLanguage": tag,
       "isPartOf": { "@id": `${pageUrl}#webpage` },
-      "mainEntity": faqs.map(({ question, answer }) => ({
+      "mainEntity": facts?.faqs.map(({ question, answer }) => ({
         "@type": "Question",
         "name": question,
         "acceptedAnswer": { "@type": "Answer", "text": answer }

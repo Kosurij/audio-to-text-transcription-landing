@@ -220,6 +220,7 @@ function pickFromHero() {
 }
 defineExpose({
   pickFromHero, maxSize, hasFile: computed(() => !!state.file),
+  config: computed(() => state.config),
   formatCount: computed(() => extensions.value.length),
   available: computed(() => state.config?.enabled),
 })

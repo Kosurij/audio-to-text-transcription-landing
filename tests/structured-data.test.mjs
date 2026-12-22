@@ -134,7 +134,7 @@ test('Video to Text connects its canonical page, web app, and social preview', a
 test('FAQ structured data exactly matches the rendered questions and answers', async () => {
   const { html, graph } = await readPage();
   const faq = graph.find(x => x['@type'] === 'FAQPage');
-  const questions = [...html.matchAll(/<button[^>]*class="faq-question"[^>]*>[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/g)].map(m => text(m[1]));
+  const questions = [...html.matchAll(/<summary[^>]*class="faq-question"[^>]*>[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/g)].map(m => text(m[1]));
   const answers = [...html.matchAll(/<div[^>]*class="faq-answer"[^>]*>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].map(m => text(m[1]));
   assert.ok(questions.length > 0);
   assert.deepEqual(faq.mainEntity.map(x => x.name), questions);

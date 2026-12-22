@@ -330,7 +330,7 @@
     },
     {
       "question": "Posso pagar anualmente?",
-      "answer": "Sim. O Basic custa 74,99 $ por ano, o Pro 119,99 $ e o Max 189,99 $. Paga o ano completo antecipadamente e a subscrição renova-se todos os anos. O valor mensal equivalente indicado nos cartões de preços corresponde ao preço anual dividido por 12. Também pode optar pelo pagamento mensal de 6,99 $, 12,99 $ e 19,99 $, respetivamente."
+      "answer": "Sim. O Basic custa {BasicYear} $ por ano, o Pro {ProYear} $ e o Max {MaxYear} $. Paga o ano completo antecipadamente e a subscrição renova-se todos os anos. O valor mensal equivalente indicado nos cartões de preços corresponde ao preço anual dividido por 12. Também pode optar pelo pagamento mensal de {BasicMonth} $, {ProMonth} $ e {MaxMonth} $, respetivamente."
     },
     {
       "question": "O que acontece se passar para um plano pago?",
@@ -342,7 +342,7 @@
     },
     {
       "question": "Como compro minutos extra?",
-      "answer": "Com uma subscrição ativa, abra a sua conta na extensão para comprar 500 minutos extra por 4,99 $ ou 1500 por 9,99 $ num pagamento único. Estes minutos são contabilizados separadamente dos minutos da subscrição."
+      "answer": "Com uma subscrição ativa, abra a sua conta na extensão para comprar 500 minutos extra por {pack500} $ ou 1500 por {pack1500} $ num pagamento único. Estes minutos são contabilizados separadamente dos minutos da subscrição."
     },
     {
       "question": "Posso cancelar a subscrição?",
@@ -350,7 +350,7 @@
     },
     {
       "question": "O que posso transcrever nesta página?",
-      "answer": "Experimente a demonstração com um ficheiro de áudio ou vídeo até 100 MB e copie o texto obtido. Não precisa de uma conta nem de instalar nada. Use a extensão para Chrome para editar e transferir as transcrições e guardá-las no histórico."
+      "answer": "Experimente a demonstração com um ficheiro de áudio ou vídeo até {demoMB} MB e copie o texto obtido. Não precisa de uma conta nem de instalar nada. Use a extensão para Chrome para editar e transferir as transcrições e guardá-las no histórico. Formatos da demonstração: {demoFormats}."
     },
     {
       "question": "O que acontece quando atinjo o limite da demonstração?",
