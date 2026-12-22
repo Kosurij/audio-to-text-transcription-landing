@@ -3,7 +3,6 @@
     <component :is="hero ? 'a' : 'div'" :href="hero ? '#pricing' : undefined" class="content">
       <strong><span aria-hidden="true">✦</span> {{ active.theme === 'new-year' ? ui.saleTitle : ui.specialOffer }} <b>−{{ active.percent }}%</b></strong>
       <span class="time">{{ ui.saleEnds }} <time role="timer" dir="ltr">{{ dayLabel.format(clock.days) }} {{ clock.time }}</time></span>
-      <span v-if="hero" class="jump">{{ shared.pricing }} ↓</span>
     </component>
     <button v-if="hero" type="button" :aria-label="ui.saleClose" @click="hidden = true">×</button>
   </div>
@@ -18,7 +17,7 @@ import {useSeasonalSale, type HomeSale} from '../lib/seasonalSale';
 
 const props = defineProps<{hero?: boolean; sale?: HomeSale}>();
 const locale = useLocale();
-const {ui, shared} = messages[locale];
+const {ui} = messages[locale];
 const {active, clock} = useSeasonalSale(props.sale);
 const hidden = ref(false);
 const dayLabel = new Intl.NumberFormat(languages[locale].tag, {style:'unit', unit:'day', unitDisplay:'short'});
@@ -55,7 +54,6 @@ time {
   font-weight: 700;
   white-space: nowrap;
 }
-.jump { text-decoration: underline; text-underline-offset: 3px; font-size: .9rem; font-weight: 600; }
 button {
   position: absolute;
   inset: 0 0 auto auto;
@@ -73,6 +71,6 @@ button {
 @media (max-width: 640px) {
   .content { padding: 9px 36px 9px 12px; gap: 4px 12px; }
   strong { width: 100%; font-size: 1rem; }
-  .time, .jump { font-size: .8rem; }
+  .time { font-size: .8rem; }
 }
 </style>

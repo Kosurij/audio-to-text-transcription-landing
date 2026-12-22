@@ -292,6 +292,7 @@ test('first screen links to sale pricing on mobile and dismisses independently',
   const {section} = await fixture(page,{sale:true});
   const banner = page.locator('a[href="#pricing"]').filter({hasText:'New Year Sale'});
   await expect(banner).toBeVisible();
+  await expect(banner).not.toContainText(/Pricing|↓/);
   await banner.click();
   await expect(section).toBeInViewport();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);

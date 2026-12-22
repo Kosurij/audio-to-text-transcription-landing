@@ -33,6 +33,7 @@ interface Props {
   image?: { src: string; type: string; width: number; height: number; alt: string };
   noindex?: boolean;
   promotion?: Promotion;
+  theme?: 'dark' | 'light';
   mainEntity?: { '@id': string; '@type': string; [property: string]: unknown };
 }
 
@@ -194,9 +195,20 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={tag}>
+<html lang={tag} data-theme={Astro.props.theme}>
   <head>
     <meta charset="UTF-8" />
+    <script is:inline>
+      // The first visit and browsers without client hints need a pre-paint fallback.
+      const root = document.documentElement;
+      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      const syncTheme = () => {
+        const theme = mediaQuery.matches ? 'dark' : 'light';
+        if (root.dataset.theme !== theme) root.dataset.theme = theme;
+      };
+      syncTheme();
+      mediaQuery.addEventListener('change', syncTheme);
+    </script>
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2563EB" />
@@ -303,17 +315,6 @@ const jsonLd = {
       <link rel="preload" as="image" href="/hero_light.webp" media="(min-width: 769px) and (prefers-color-scheme: light)" fetchpriority="high" />
       <link rel="preload" as="image" href="/hero_dark.webp" media="(min-width: 769px) and (prefers-color-scheme: dark)" fetchpriority="high" />
     </>}
-
-    <script is:inline>
-      const root = document.documentElement;
-      const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-
-      root.setAttribute('data-theme', mediaQuery.matches ? 'dark' : 'light');
-
-      mediaQuery.addEventListener('change', (event) => {
-        root.setAttribute('data-theme', event.matches ? 'dark' : 'light');
-      });
-    </script>
 
     <!-- Yandex.Metrika counter -->
     <script type="text/javascript" is:inline>

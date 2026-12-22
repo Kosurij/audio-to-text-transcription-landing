@@ -21,17 +21,24 @@ import AppFooter from '../components/AppFooter.vue';
 Astro.response.headers.set('X-Content-Type-Options', 'nosniff');
 Astro.response.headers.set('Referrer-Policy', 'strict-origin-when-cross-origin');
 
+const hint = 'Sec-CH-Prefers-Color-Scheme';
+Astro.response.headers.set('Accept-CH', hint);
+Astro.response.headers.append('Vary', hint);
+const scheme = Astro.request.headers.get(hint);
+const theme = scheme === 'dark' || scheme === '"dark"' ? 'dark'
+  : scheme === 'light' || scheme === '"light"' ? 'light' : undefined;
+
 const locale = localeFromPath(Astro.url.pathname);
 const sale = await getHomeSale();
 const { title, description } = getMeta(locale).home;
 ---
 
-<Layout title={title} description={description} promotion={sale?.promotion}>
+<Layout {theme} title={title} description={description} promotion={sale?.promotion}>
   <NavigationBar {locale} path={Astro.url.pathname} page="home" client:load />
   <main class="landing-page">
     <HeroSection {locale} {sale} client:load />
-    <DemoGuideSection />
-    <TranscriptionUsesSection />
+    <DemoGuideSection {theme} />
+    <TranscriptionUsesSection {theme} />
     <BenefitsSection {locale} client:visible />
     <HowItWorksSection {locale} />
     <DemoSection {locale} client:visible />

@@ -2,7 +2,7 @@ import { readFile } from 'node:fs/promises';
 import { mock } from 'node:test';
 import handler from '../.netlify/v1/functions/ssr/ssr.mjs';
 
-export const render = path => handler(new Request('https://audio-to-text-transcription.com' + path), { ip: '127.0.0.1' });
+export const render = (path, headers) => handler(new Request('https://audio-to-text-transcription.com' + path, { headers }), { ip: '127.0.0.1' });
 
 // The public build contains static inner pages and a Netlify handler for home pages.
 export async function built(path) {
