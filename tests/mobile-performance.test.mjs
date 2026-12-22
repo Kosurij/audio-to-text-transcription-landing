@@ -1,9 +1,8 @@
-import { built } from './built.mjs';
 import assert from 'node:assert/strict';
-import { stat } from 'node:fs/promises';
+import { readFile, stat } from 'node:fs/promises';
 import test from 'node:test';
 
-const page = path => built(path + 'index.html');
+const page = path => readFile(new URL('../dist/' + path + 'index.html', import.meta.url), 'utf8');
 
 test('offscreen media does not compete with the first mobile screen', async () => {
   for (const path of ['', 'ru/']) {

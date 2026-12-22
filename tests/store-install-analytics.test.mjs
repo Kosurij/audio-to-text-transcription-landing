@@ -1,9 +1,9 @@
-import { built } from './built.mjs';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
 import test from 'node:test';
 
 async function storeLinks(path) {
-  const html = await built(`${path}index.html`);
+  const html = await readFile(new URL(`../dist/${path}index.html`, import.meta.url), 'utf8');
   return [...html.matchAll(/<a\s[^>]*>/g)].filter(([anchor]) =>
     /href="https:\/\/chromewebstore\.google\.com\/detail\/[^"]*pkfoaaglghblmjjjpbniicjcpehfbmgd(?:\?|")/.test(anchor));
 }

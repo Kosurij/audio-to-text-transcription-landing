@@ -1,5 +1,3 @@
-import { createServer } from 'node:http';
-import { once } from 'node:events';
 import { test, expect } from '@playwright/test';
 
 const file = { name:'private.wav', mimeType:'audio/wav', buffer:Buffer.from('test') };
@@ -416,24 +414,32 @@ test('the sample plays locally and copying it is separate from preview conversio
   expect(await goals(page)).toEqual([]);
 });
 
-test('home hydrates the server demo limits without fetching them again', async ({page}) => {
-  const calls = [];
-  page.on('request', request => {
-    if (request.url().endsWith('/web/preview-config')) calls.push(request.url());
+test('home starts both public requests in the head and reuses them after mount', async ({page}) => {
+  await page.addInitScript(() => {
+    const original = window.fetch;
+    window.earlyRequests = [];
+    window.fetch = (url, options) => {
+      if (typeof url === 'string' && /\/(?:preview-config|promotion)$/.test(url)) {
+        window.earlyRequests.push([new URL(url).pathname, !!document.body, options.credentials]);
+      }
+      return original(url, options);
+    };
   });
-  const server = createServer((req, res) => {
-    res.writeHead(200, {'Content-Type':'application/json'});
-    res.end(JSON.stringify({...config, maxFileBytes: 33554432, supportedExtensions: ['mp3', 'wav']}));
-  });
-  server.listen(4325, '127.0.0.1');
-  await once(server, 'listening');
-  try {
-    await open(page, '/');
-    await expect(page.locator('#hero-file-info')).toContainText('32 MB');
-    await expect(page.locator('#preview-file-limits')).toContainText('32 MB');
-    await expect(page.locator('#try-transcription input[type=file]')).toHaveAttribute('accept', '.mp3,.wav');
-    expect(calls).toEqual([]);
-  } finally {
-    server.close();
-  }
+  await page.route('**/web/preview-config', route => route.fulfill({
+    json: {...config, maxFileBytes:33554432, supportedExtensions:['mp3','wav']},
+  }));
+  await page.route('**/transcribe/promotion', route => route.fulfill({json:{promotion:null}}));
+  await open(page, '/');
+  await expect(page.locator('#hero-file-info')).toContainText('32 MB');
+  await expect(page.locator('#preview-file-limits')).toContainText('32 MB');
+  await expect(page.locator('#try-transcription input[type=file]')).toHaveAttribute('accept', '.mp3,.wav');
+  await expect(page.locator('#faq')).toContainText('32 MB');
+  const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
+  const faq = graph.find(node => node['@type'] === 'FAQPage');
+  expect(faq.mainEntity.some(q => q.acceptedAnswer.text.includes('MP3, WAV') && q.acceptedAnswer.text.includes('32 MB'))).toBe(true);
+  await page.locator('#pricing').scrollIntoViewIfNeeded();
+  await page.locator('astro-island:has(#pricing):not([ssr])').waitFor({state:'attached'});
+  expect(await page.evaluate(() => window.earlyRequests)).toEqual([
+    ['/transcribe/promotion', false, 'omit'], ['/web/preview-config', false, 'omit'],
+  ]);
 });

@@ -13,12 +13,12 @@ import {ref} from 'vue';
 import {useLocale} from '../i18n/useLocale';
 import {messages} from '../i18n/messages';
 import {languages} from '../i18n/locale';
-import {useSeasonalSale, type HomeSale} from '../lib/seasonalSale';
+import {useSeasonalSale} from '../lib/seasonalSale';
 
-const props = defineProps<{hero?: boolean; sale?: HomeSale}>();
+defineProps<{hero?: boolean}>();
 const locale = useLocale();
 const {ui} = messages[locale];
-const {active, clock} = useSeasonalSale(props.sale);
+const {active, clock} = useSeasonalSale();
 const hidden = ref(false);
 const dayLabel = new Intl.NumberFormat(languages[locale].tag, {style:'unit', unit:'day', unitDisplay:'short'});
 </script>

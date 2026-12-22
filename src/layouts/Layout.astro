@@ -8,6 +8,8 @@ import cyrillicFont from '@fontsource-variable/google-sans/files/google-sans-cyr
 import { messages } from '../i18n/messages';
 import { previewSample } from '../data/previewSample';
 import { getArticles } from '../i18n/pages';
+import { billingApi } from '../lib/seasonalSale';
+import { apiBase } from '../lib/transcriptionPreview.mjs';
 import type { homeFacts } from '../lib/homeFacts';
 import { getBreadcrumbs } from '../data/siteSections';
 
@@ -32,7 +34,6 @@ interface Props {
   image?: { src: string; type: string; width: number; height: number; alt: string };
   noindex?: boolean;
   facts?: ReturnType<typeof homeFacts>;
-  theme?: 'dark' | 'light';
   mainEntity?: { '@id': string; '@type': string; [property: string]: unknown };
 }
 
@@ -189,11 +190,10 @@ const jsonLd = {
 ---
 
 <!doctype html>
-<html lang={tag} data-theme={Astro.props.theme}>
+<html lang={tag}>
   <head>
     <meta charset="UTF-8" />
     <script is:inline>
-      // The first visit and browsers without client hints need a pre-paint fallback.
       const root = document.documentElement;
       const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
       const syncTheme = () => {
@@ -203,6 +203,26 @@ const jsonLd = {
       syncTheme();
       mediaQuery.addEventListener('change', syncTheme);
     </script>
+    {isHome && <script is:inline define:vars={{
+      promotionURL: import.meta.env.PUBLIC_WEB_BILLING_ENABLED === 'false' ? null : billingApi + '/transcribe/promotion',
+      previewURL: apiBase + '/web/preview-config',
+    }}>
+      // Start both requests during HTML parsing. Vue consumes these promises on mount.
+      async function load(url, timeout) {
+        try {
+          const response = await fetch(url, {
+            signal: AbortSignal.timeout(timeout), credentials: 'omit', cache: 'no-store',
+          });
+          return response.ok ? await response.json() : null;
+        } catch {
+          return null;
+        }
+      }
+      window.__landingRequests = {
+        promotion: promotionURL ? load(promotionURL, 8000) : undefined,
+        preview: load(previewURL, 10000),
+      };
+    </script>}
     <meta name="description" content={description} />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#2563EB" />

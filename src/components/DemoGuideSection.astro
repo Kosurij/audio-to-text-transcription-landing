@@ -1,5 +1,6 @@
 ---
 import { demoText } from '../lib/homeFacts';
+import sharp from 'sharp';
 import { previewSample } from '../data/previewSample';
 import { messages } from '../i18n/messages';
 import { getArticles } from '../i18n/pages';
@@ -8,15 +9,12 @@ const locale = localeFromPath(Astro.url.pathname);
 const { DemoGuideSection: t, AudioSample: sample } = getArticles(locale);
 const { upload } = messages[locale];
 const folder = locale === 'en' ? '/demo-guide' : `/demo-guide/${locale}`;
-interface Props { theme?: 'dark' | 'light'; previewConfig?: Parameters<typeof demoText>[1] }
-function screenshot(name: string) {
-  const light = `${folder}/${name}.webp`;
-  const dark = `${folder}/${name}.dark.webp`;
-  const src = Astro.props.theme === 'dark' ? dark : light;
-  const { width, height } = __DEMO_GUIDE_SIZES__[src];
+async function screenshot(name: string) {
+  const src = `${folder}/${name}.webp`;
+  const { width, height } = await sharp('public' + src).metadata();
   return {
     src, width, height,
-    'data-light-src': light, 'data-dark-src': dark,
+    'data-light-src': src, 'data-dark-src': `${folder}/${name}.dark.webp`,
     'data-widths': '720 1080', sizes: 'auto, (max-width: 768px) calc(100vw - 32px), 620px',
   };
 }
@@ -35,12 +33,12 @@ function screenshot(name: string) {
           <span class="step-number" aria-hidden="true">1</span>
           <div>
             <h3>{t.file}</h3>
-            <p data-demo-template={Astro.props.previewConfig ? undefined : t.choose}>{demoText(t.choose, Astro.props.previewConfig)}</p>
+            <p data-demo-template={t.choose}>{demoText(t.choose)}</p>
           </div>
         </li>
       </ol>
       <figure>
-        <img {...screenshot('choose-file')} alt={t.fileAlt} loading="lazy" decoding="async" />
+        <img {...await screenshot('choose-file')} alt={t.fileAlt} loading="lazy" decoding="async" />
       </figure>
     </div>
 
@@ -55,7 +53,7 @@ function screenshot(name: string) {
         </li>
       </ol>
       <figure>
-        <img {...screenshot('click-transcribe')} alt={t.transcribeAlt} loading="lazy" decoding="async" />
+        <img {...await screenshot('click-transcribe')} alt={t.transcribeAlt} loading="lazy" decoding="async" />
       </figure>
     </div>
 
@@ -70,7 +68,7 @@ function screenshot(name: string) {
         </li>
       </ol>
       <figure>
-        <img {...screenshot('copy-transcript')} alt={t.resultAlt} loading="lazy" decoding="async" />
+        <img {...await screenshot('copy-transcript')} alt={t.resultAlt} loading="lazy" decoding="async" />
       </figure>
     </div>
 

@@ -1,6 +1,6 @@
 ---
-export const prerender = false;
-import { getHomeData, hint } from '../lib/homeData.server';
+import { getBuildRating } from '../lib/storeRating.mjs';
+import { storeRating as fallbackRating } from '../data/landingContent';
 import { homeFacts } from '../lib/homeFacts';
 import { getMeta } from '../i18n/pages';
 import { localeFromPath } from '../i18n/locale';
@@ -18,30 +18,23 @@ import FAQSection from '../components/FAQSection.vue';
 import CTASection from '../components/CTASection.vue';
 import AppFooter from '../components/AppFooter.vue';
 
-interface Props { homeData?: Awaited<ReturnType<typeof getHomeData>> }
-
-const scheme = Astro.request.headers.get(hint);
-const theme = scheme === 'dark' || scheme === '"dark"' ? 'dark'
-  : scheme === 'light' || scheme === '"light"' ? 'light' : undefined;
-
 const locale = localeFromPath(Astro.url.pathname);
-const { sale, previewConfig, storeRating } = Astro.props.homeData
-  ?? await getHomeData(Astro.response.headers, Astro.site!.origin);
-const facts = homeFacts(locale, previewConfig, sale?.promotion);
+const storeRating = await getBuildRating(fallbackRating);
+const facts = homeFacts(locale);
 const { title, description } = getMeta(locale).home;
 ---
 
-<Layout {theme} title={title} description={description} {facts}>
+<Layout title={title} description={description} {facts}>
   <NavigationBar {locale} path={Astro.url.pathname} page="home" client:load />
   <main class="landing-page">
-    <HeroSection {locale} {storeRating} {sale} {previewConfig} client:load />
-    <DemoGuideSection {theme} {previewConfig} />
-    <TranscriptionUsesSection {theme} />
+    <HeroSection {locale} {storeRating} client:load />
+    <DemoGuideSection />
+    <TranscriptionUsesSection />
     <BenefitsSection {locale} client:visible />
     <HowItWorksSection {locale} />
     <DemoSection {locale} client:visible />
     <TestimonialsSection {locale} client:visible />
-    <PricingSection {locale} {sale} client:visible />
+    <PricingSection {locale} client:visible />
     <FAQSection {locale} faqs={facts.faqs} />
     <CTASection {locale} client:visible />
     <AppFooter {locale} showNxGnBadge />

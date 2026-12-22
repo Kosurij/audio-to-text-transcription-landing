@@ -1,6 +1,10 @@
-import { createServer } from 'node:http';
-import { once } from 'node:events';
 import { test, expect } from '@playwright/test';
+
+async function annualProOffer(page) {
+  const script = await page.locator('script[type="application/ld+json"]').textContent();
+  const app = JSON.parse(script)['@graph'].find(node => node['@type'] === 'SoftwareApplication');
+  return app.offers.find(offer => offer.name === 'Pro — yearly');
+}
 
 const offers = [
   ['Basic', 'starter', 2400, 6.99, 74.99],
@@ -13,9 +17,6 @@ const catalog = offers.flatMap(([, name, minutes, month, year], i) =>
     amount: j ? year : month, currency: 'USD',
   })),
 );
-// The Astro process fetches the campaign before a browser can intercept it.
-// Run these cases in order so each navigation has an isolated local API response.
-test.describe.configure({ mode: 'default' });
 const day = 86_400_000;
 const today = Math.floor(Date.now() / day) * day;
 const date = days => new Date(today + days * day).toISOString();
@@ -42,21 +43,26 @@ async function fixture(page, {signed=false, active=false, visible=true, failOnce
   metadataError=false, now=date(0.5)} = {}) {
   await page.clock.setFixedTime(new Date(now));
   const calls = [];
+  const requests = [];
   const session = {access_token:'test',refresh_token:'mock',expires_at:Date.now()+3600000,user:buyer};
   if (signed) await page.addInitScript(value => {
     localStorage.setItem('pw-912-auth-v1', JSON.stringify(value));
   }, session);
-  await page.context().route(/^(https:\/\/|http:\/\/127\.0\.0\.1:4324\/)/, async route => {
+  await page.context().route('https://**/*', async route => {
     const req = route.request();
     const {hostname, pathname} = new URL(req.url());
     if (hostname === 'checkout.test') return route.fulfill({ contentType:'text/html', body:'Test payment' });
-    if (!['platform.test','127.0.0.1'].includes(hostname)) return route.abort();
+    if (!['platform.test','billing.test'].includes(hostname)) return route.abort();
     const headers = {
       'Access-Control-Allow-Origin': 'http://127.0.0.1:4323',
       'Access-Control-Allow-Headers': req.headers()['access-control-request-headers'] || '*',
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     };
     if (req.method() === 'OPTIONS') return route.fulfill({status:204, headers});
+    if (pathname === '/transcribe/promotion') {
+      requests.push(pathname);
+      return route.fulfill({ status: metadataError ? 404 : 200, headers, json:{promotion:campaign} });
+    }
     calls.push({path:pathname,body:req.postDataJSON(),headers:req.headers()});
     const reply = json => route.fulfill({json,headers});
     if (pathname === '/transcribe/plan-prices') {
@@ -81,23 +87,11 @@ async function fixture(page, {signed=false, active=false, visible=true, failOnce
     });
     return reply({});
   });
-  const requests = [];
-  const server = createServer((req, res) => {
-    requests.push(req.url);
-    res.writeHead(metadataError ? 404 : 200, {'Content-Type':'application/json'});
-    res.end(JSON.stringify({promotion:campaign}));
-  });
-  server.listen(4324, '127.0.0.1');
-  await once(server, 'listening');
-  try {
-    await page.goto('/#pricing');
-  } finally {
-    server.close();
-  }
-  expect(requests).toContain('/transcribe/promotion');
+  await page.goto('/#pricing');
   const section = page.locator('#pricing');
   await expect(section).toBeVisible();
   await page.locator('astro-island:has(#pricing):not([ssr])').waitFor({state:'attached'});
+  expect(requests).toEqual(['/transcribe/promotion']);
   expect(calls).toEqual([]);
   return {
     calls,section,
@@ -248,6 +242,8 @@ test('sale shows a timer, actual annual charge, monthly comparison and offer in 
   const {section, submits} = await fixture(page, {sale:true});
   const banner = page.locator('a[href="#pricing"]').filter({hasText:'New Year Sale'});
   await expect(banner).toContainText('−10%');
+  await expect(page.locator('#faq')).toContainText('$107.99');
+  await expect.poll(() => annualProOffer(page)).toMatchObject({ price:'107.99', validThrough:winter.endsAt });
   await expect(banner.getByRole('timer')).toContainText('09:00:00');
   expect(mismatches).toEqual([]);
   await expect(section.locator('s.previous')).toHaveText(['$6.25','$10.00','$15.83']);
@@ -272,7 +268,8 @@ test('removed promotion stops checkout and reverts prices', async ({page}) => {
   await expect(section.getByRole('status')).toContainText('offer has changed');
   await expect(section.locator('s.previous')).toHaveCount(0);
   await expect(page.locator('#faq')).toContainText('$119.99', { useInnerText:false });
-  await expect(page.locator('script[type="application/ld+json"]')).not.toContainText('validThrough');
+  await expect.poll(() => annualProOffer(page)).toMatchObject({ price:'119.99' });
+  expect(await annualProOffer(page)).not.toHaveProperty('validThrough');
   expect(submits()).toHaveLength(0);
 });
 
@@ -291,7 +288,8 @@ test('the sale ends at midnight in Moscow even with a payment dialog open', asyn
   await faq.locator('summary').click();
   await expect(faq.locator('p')).toBeVisible();
   await expect(faq).toContainText('$119.99');
-  await expect(page.locator('script[type="application/ld+json"]')).not.toContainText('validThrough');
+  await expect.poll(() => annualProOffer(page)).toMatchObject({ price:'119.99' });
+  expect(await annualProOffer(page)).not.toHaveProperty('validThrough');
   expect(submits()).toHaveLength(0);
 });
 

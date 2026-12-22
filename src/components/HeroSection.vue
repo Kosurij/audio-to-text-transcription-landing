@@ -1,5 +1,5 @@
 <template>
-  <SaleBanner hero :sale="sale" />
+  <div class="hero-offer"><SaleBanner hero /></div>
   <section class="hero">
     <div class="hero-container">
 
@@ -36,7 +36,7 @@
             {{ uploader?.hasFile ? t.demo : upload.pick }}
           </component>
           <p id="hero-file-info">
-            {{ (uploader?.available ?? previewConfig?.enabled) === false ? unavailable : t.online }}
+            {{ uploader?.available === false ? unavailable : t.online }}
             <span>{{ upload.max }} {{ uploader?.maxSize ?? defaultSize }} {{ upload.unit }}</span>
           </p>
         </div>
@@ -58,7 +58,7 @@
           </div>
           <div class="stat-divider"></div>
           <div class="stat">
-            <span class="stat-value">{{ uploader?.formatCount ?? (previewConfig ?? previewFileDefaults).supportedExtensions.length }}</span>
+            <span class="stat-value">{{ uploader?.formatCount ?? previewFileDefaults.supportedExtensions.length }}</span>
             <span class="stat-label">{{ t.formats }}</span>
           </div>
         </div>
@@ -78,18 +78,18 @@
 
     </div>
   </section>
-  <UploadRecordSection ref="uploader" :locale="locale" :preview-config="previewConfig" />
+  <UploadRecordSection ref="uploader" :locale="locale" />
 </template>
 
 <script setup lang="ts">
 import { computed, ref, watch } from 'vue';
 import UploadRecordSection from './UploadRecordSection.vue';
-import { previewFileDefaults, type getPreviewConfig } from '../lib/transcriptionPreview.mjs';
+import { previewFileDefaults } from '../lib/transcriptionPreview.mjs';
 import { localizedError } from '../i18n/errors';
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
-import { useSeasonalSale, type HomeSale } from '../lib/seasonalSale';
+import { useSeasonalSale } from '../lib/seasonalSale';
 import SaleBanner from './SaleBanner.vue';
 import InstallButton from './InstallButton.vue';
 import TranscriptIllustration from './TranscriptIllustration.vue';
@@ -98,9 +98,7 @@ import type { storeRating } from '../data/landingContent';
 
 const props = defineProps<{
   locale: Locale;
-  sale?: HomeSale;
   storeRating: typeof storeRating;
-  previewConfig?: Awaited<ReturnType<typeof getPreviewConfig>>;
 }>();
 const locale = useLocale(props.locale);
 const { ui, upload } = messages[locale];
@@ -111,11 +109,11 @@ const unavailable = localizedError(locale, 'The online preview is temporarily un
 const heroSizes = '(max-width: 768px) min(600px, 100vw - 48px), 1536px';
 const analytics = previewAnalytics('home', locale, 'file');
 const uploader = ref<InstanceType<typeof UploadRecordSection> | null>(null);
-const defaultSize = Math.round((props.previewConfig ?? previewFileDefaults).maxFileBytes / 1024 / 1024);
+const defaultSize = Math.round(previewFileDefaults.maxFileBytes / 1024 / 1024);
 const canPick = computed(() => !!uploader.value && !uploader.value.hasFile);
 
-const { active } = useSeasonalSale(props.sale);
-const config = computed(() => props.previewConfig ?? uploader.value?.config ?? undefined);
+const { active } = useSeasonalSale();
+const config = computed(() => uploader.value?.config ?? undefined);
 watch([active, config], async () => {
   const { updateHomeFacts } = await import('../lib/updateHomeFacts');
   updateHomeFacts(locale, config.value, active.value);
@@ -128,8 +126,13 @@ function trackPreview() {
 </script>
 
 <style scoped>
+/* Use the space above the headline so an arriving offer does not shift it. */
+.hero-offer {
+  min-height: 52px;
+  background: var(--color-background);
+}
+
 .hero {
-  padding-top: 32px;
   background: var(--color-background);
   overflow: hidden;
 }
@@ -149,7 +152,7 @@ function trackPreview() {
   display: flex;
   flex-direction: column;
   gap: 24px;
-  padding: 80px 0 60px;
+  padding: 60px 0;
 }
 
 .hero-badge {
@@ -307,13 +310,15 @@ html[data-theme='dark'] .hero-screenshot {
 
 /* Mobile */
 @media (max-width: 768px) {
+  .hero-offer { min-height: 76px; }
+
   .hero-container {
     flex-direction: column;
     gap: 40px;
   }
 
   .hero-left {
-    padding: 60px 0 0;
+    padding: 16px 0 0;
     gap: 20px;
   }
 

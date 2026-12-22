@@ -3,7 +3,7 @@ import { locales } from '../../i18n/locale';
 
 export function getStaticPaths() {
   const pages = import.meta.glob<{ default: typeof import('../index.astro').default }>(
-    ['../*.astro', '!../index.astro', '../tools/*.astro', '../company/*.astro', '../legal/*.astro'],
+    ['../*.astro', '../tools/*.astro', '../company/*.astro', '../legal/*.astro'],
   );
   return locales.filter(locale => locale !== 'en').flatMap(locale =>
     Object.entries(pages).map(([file, load]) => ({

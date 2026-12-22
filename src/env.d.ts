@@ -1,4 +1,9 @@
 /// <reference path="../.astro/types.d.ts" />
 /// <reference types="astro/client" />
 
-declare const __DEMO_GUIDE_SIZES__: Record<string, { width: number; height: number }>;
+interface Window {
+  __landingRequests?: {
+    promotion?: Promise<{ promotion?: unknown } | null>;
+    preview: Promise<unknown>;
+  };
+}

@@ -1,11 +1,10 @@
-import { built } from './built.mjs';
 import assert from 'node:assert/strict';
 import { readFile, access } from 'node:fs/promises';
 import test from 'node:test';
 
 const origin = 'https://audio-to-text-transcription.com';
 const readPage = async (path = '') => {
-  const html = await built(`${path ? path + '/' : ''}index.html`);
+  const html = await readFile(new URL(`../dist/${path ? path + '/' : ''}index.html`, import.meta.url), 'utf8');
   const match = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
   assert.ok(match);
   assert.ok(html.indexOf(match[0]) < html.indexOf('</head>'));
@@ -167,7 +166,7 @@ test('store testimonials remain visible without imported review rich-result mark
   assert.equal(app.aggregateRating, undefined);
   assert.equal(app.review, undefined);
   const body = html.slice(html.indexOf('<body'));
-  assert.match(text(body), /★\s*4\.9\s*Chrome Store · 83 ratings/);
+  assert.match(text(body), /★\s*[1-5](?:\.\d+)?\s*Chrome Store · [1-9]\d* ratings/);
   assert.match(text(body), /Robert Edge/);
 });
 

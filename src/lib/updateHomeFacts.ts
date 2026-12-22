@@ -1,7 +1,6 @@
 import { demoText, homeFacts } from './homeFacts';
 
-// Native FAQ and guide markup need no hydration. Only update them when the
-// offer ends, checkout rejects it, or a failed SSR config request recovers.
+// Keep static markup and JSON-LD in sync as public settings arrive or change.
 export function updateHomeFacts(...args: Parameters<typeof homeFacts>) {
   const { faqs, offers } = homeFacts(...args);
   const guide = document.querySelector<HTMLElement>('[data-demo-template]');

@@ -66,15 +66,14 @@ export function validatePreviewFile(file, config = previewFileDefaults, mode = '
   }
   return '';
 }
-/** @param {AbortSignal} signal @param {string} [origin] */
-export async function getPreviewConfig(signal, origin) {
-  const response = await fetch(`${apiBase}/web/preview-config`, {
+async function getPreviewConfig(signal) {
+  const pending = globalThis.window?.__landingRequests?.preview;
+  const data = await (pending ?? fetch(`${apiBase}/web/preview-config`, {
     signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
-    headers: origin ? { Origin: origin } : undefined,
     credentials: 'omit',
-  });
-  if (!response.ok) throw new Error('The online preview is temporarily unavailable. Please try again later.');
-  const { enabled, maxFileBytes, dailySeconds, supportedExtensions } = await response.json();
+  }).then(response => response.ok ? response.json() : null));
+  signal.throwIfAborted();
+  const { enabled, maxFileBytes, dailySeconds, supportedExtensions } = data ?? {};
   if (typeof enabled !== 'boolean' || !Number.isSafeInteger(maxFileBytes) || maxFileBytes <= 0 ||
       !Number.isSafeInteger(dailySeconds) || dailySeconds <= 0 ||
       !Array.isArray(supportedExtensions) || !supportedExtensions.length ||
@@ -128,8 +127,8 @@ export function needsNewFile(code) {
     'NO_AUDIO_TRACK', 'NO_SPEECH_DETECTED', 'INVALID_FILE'].includes(code);
 }
 
-export function initialPreviewState(config = null) {
-  return {config, file:null, status:config ? (config.enabled ? 'idle' : 'disabled') : 'loading', error:'', errorCode:'', progress:0, result:null};
+export function initialPreviewState() {
+  return {config:null, file:null, status:'loading', error:'', errorCode:'', progress:0, result:null};
 }
 export function createPreviewController(options = {}) {
   const state = options.state || initialPreviewState();

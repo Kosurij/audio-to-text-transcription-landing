@@ -2,7 +2,7 @@
   "extends": "./tsconfig.json",
   "include": [
     "src/lib/subscriptionBilling.ts",
-    "src/lib/homeData.server.ts",
+    "src/env.d.ts",
     "src/lib/updateHomeFacts.ts",
     "src/components/PricingSection.vue",
     ".astro/types.d.ts"

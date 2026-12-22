@@ -119,7 +119,6 @@ import {storeInstallLink} from '../lib/storeInstall'
 
 const props = defineProps({
   locale: String,
-  previewConfig: Object,
   mode: { type: String, default: 'all' },
   titleId: { type: String, default: 'preview-title' },
   page: { type: String, default: 'home' },
@@ -127,7 +126,7 @@ const props = defineProps({
 const locale = useLocale(props.locale)
 const { ui } = messages[locale];
 const t = messages[locale].upload;
-const state=reactive(initialPreviewState(props.previewConfig))
+const state=reactive(initialPreviewState())
 const source = computed(() => props.mode !== 'microphone' ? 'file' : props.page === 'speech_to_text' ? 'microphone' : 'tab')
 const analytics = computed(() => previewAnalytics(props.page, locale, source.value))
 const controller = createPreviewController({
@@ -255,7 +254,7 @@ async function submit() {
 }
 function formatSize(bytes) {return bytes<1024*1024?`${Math.ceil(bytes/1024)} ${ui.kb}`:`${(bytes/1024/1024).toFixed(1)} ${t.unit}`}
 async function copy() {const copiedResult=state.result;if(!copiedResult)return;copyError.value=false;actionStatus.value='';try {await navigator.clipboard.writeText(copiedResult.text);if(state.result!==copiedResult)return;clearTimeout(notificationTimer);actionStatus.value=t.success;notificationTimer=setTimeout(()=>{actionStatus.value=''},3000);track('preview_copy', 'full')}catch{if(state.result===copiedResult)copyError.value=true}}
-onMounted(() => { if (!props.previewConfig) void controller.init() })
+onMounted(()=>controller.init())
 onBeforeUnmount(()=>{controller.dispose();clearTimeout(notificationTimer)})
 </script>
 

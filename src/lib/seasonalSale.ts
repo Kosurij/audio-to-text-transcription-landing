@@ -39,7 +39,7 @@ export function saleClock(ms: number) {
   return {days: Math.floor(seconds / 86400), time: parts.map(n => String(n).padStart(2, '0')).join(':')};
 }
 
-// Before charging, verify the global campaign against this visitor’s paywall.
+// Only advertise fixed-expiry, paywall-wide offers verified for this visitor.
 export function acceptsSale(data: PaywallBootstrap, promotion: Promotion) {
   const offer = data.offers?.length === 1 ? data.offers[0] : null;
   return !!currentPromotion(promotion) && offer?.id === promotion.offerId &&
@@ -53,44 +53,60 @@ export function acceptsSale(data: PaywallBootstrap, promotion: Promotion) {
         price.amount === (period === 'year' ? plan.annualPrice : plan.monthlyPrice))));
 }
 
-export interface HomeSale {
-  promotion: Promotion;
-  remainingMs: number;
-}
-
-// Only mounted browser islands share mutable state. SSR and hydration both
-// start with the request's snapshot, even if pricing hydrates much later.
+const campaign = ref<Promotion>();
 const remaining = ref(0);
+let request: AbortController | undefined;
 let users = 0;
 let timer: ReturnType<typeof setInterval> | undefined;
 
 export function hideSale() {
   clearInterval(timer);
   timer = undefined;
+  campaign.value = undefined;
   remaining.value = 0;
 }
 
-export function useSeasonalSale(sale?: HomeSale) {
-  const mounted = ref(false);
-  if (sale) {
-    onMounted(() => {
-      mounted.value = true;
-      if (++users > 1) return;
-      const end = Date.parse(sale.promotion.endsAt);
-      function tick() {
-        remaining.value = Math.max(0, end - Date.now());
-        if (!remaining.value) hideSale();
-      }
-      timer = setInterval(tick, 1000);
-      tick();
-    });
-    onUnmounted(() => {
-      if (!--users) hideSale();
-    });
+async function loadSale(lifetime: AbortSignal) {
+  try {
+    const pending = window.__landingRequests?.promotion;
+    const data = await (pending ?? fetch(billingApi + '/transcribe/promotion', {
+      signal: AbortSignal.any([lifetime, AbortSignal.timeout(8000)]),
+      cache: 'no-store', credentials: 'omit',
+    }).then(response => response.ok ? response.json() : null));
+    const promotion = currentPromotion(data?.promotion);
+    if (lifetime.aborted || !promotion) return;
+    const end = Date.parse(promotion.endsAt);
+    campaign.value = promotion;
+    function tick() {
+      remaining.value = Math.max(0, end - Date.now());
+      if (!remaining.value) hideSale();
+    }
+    timer = setInterval(tick, 1000);
+    tick();
+  } catch {
+    // Missing metadata, offline and older backends keep the regular storefront.
   }
-  const ms = computed(() => mounted.value ? remaining.value : sale?.remainingMs ?? 0);
+}
+
+// Hero and pricing hydrate independently but share one request and clock.
+export function useSeasonalSale() {
+  const mounted = ref(false);
+  onMounted(() => {
+    mounted.value = true;
+    users++;
+    if (!request && import.meta.env.PUBLIC_WEB_BILLING_ENABLED !== 'false') {
+      request = new AbortController();
+      void loadSale(request.signal);
+    }
+  });
+  onUnmounted(() => {
+    if (--users) return;
+    request?.abort();
+    request = undefined;
+    hideSale();
+  });
   return {
-    active: computed(() => ms.value > 0 ? sale?.promotion : undefined),
-    clock: computed(() => saleClock(ms.value)),
+    active: computed(() => mounted.value ? campaign.value : undefined),
+    clock: computed(() => saleClock(remaining.value)),
   };
 }
