@@ -1,7 +1,7 @@
 <template>
   <div v-if="active && !hidden" class="sale" :class="{ compact: !hero }">
     <component :is="hero ? 'a' : 'div'" :href="hero ? '#pricing' : undefined" class="content">
-      <strong><span aria-hidden="true">✦</span> {{ ui.saleTitle }} <b>−{{ campaign.percent }}%</b></strong>
+      <strong><span aria-hidden="true">✦</span> {{ active.theme === 'new-year' ? ui.saleTitle : ui.specialOffer }} <b>−{{ active.percent }}%</b></strong>
       <span class="time">{{ ui.saleEnds }} <time role="timer" dir="ltr">{{ dayLabel.format(clock.days) }} {{ clock.time }}</time></span>
       <span v-if="hero" class="jump">{{ shared.pricing }} ↓</span>
     </component>
@@ -14,7 +14,7 @@ import {ref} from 'vue';
 import {useLocale} from '../i18n/useLocale';
 import {messages} from '../i18n/messages';
 import {languages} from '../i18n/locale';
-import {campaign, useSeasonalSale} from '../lib/seasonalSale';
+import {useSeasonalSale} from '../lib/seasonalSale';
 
 defineProps<{hero?: boolean}>();
 const locale = useLocale();

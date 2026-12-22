@@ -11,6 +11,10 @@ const catalog = offers.flatMap(([, name, minutes, month, year], i) =>
     amount: j ? year : month, currency: 'USD',
   })),
 );
+const winter = {offerId:'358',theme:'new-year',percent:10,
+  startsAt:'2026-12-22T00:00:00+03:00',endsAt:'2027-01-01T00:00:00+03:00'};
+const spring = {offerId:'701',theme:'sale',percent:20,
+  startsAt:'2027-03-01T00:00:00Z',endsAt:'2027-03-08T00:00:00Z'};
 const buyer = {id:'buyer', email:'buyer@example.com', is_anonymous:false};
 
 test('default Monetize success path leads to extension instructions without trusting the return fragment', async ({page}) => {
@@ -25,8 +29,10 @@ test('default Monetize success path leads to extension instructions without trus
 });
 
 // Use the real PaywallUI with an isolated provider and fresh browser context.
-async function fixture(page, {signed=false, active=false, visible=true, failOnce=false, plans=catalog, prices=catalog, sale=false, revoked=false} = {}) {
-  await page.clock.setFixedTime(new Date(sale ? '2026-12-23T12:00:00Z' : '2027-01-02T00:00:00Z'));
+async function fixture(page, {signed=false, active=false, visible=true, failOnce=false, plans=catalog, prices=catalog, sale=false, revoked=false,
+  campaign=sale ? winter : null, checkoutCampaign=campaign, providerCampaign=campaign,
+  metadataError=false, now=sale ? '2026-12-23T12:00:00Z' : '2027-01-02T00:00:00Z'} = {}) {
+  await page.clock.setFixedTime(new Date(now));
   const calls = [];
   const session = {access_token:'test',refresh_token:'mock',expires_at:Date.now()+3600000,user:buyer};
   if (signed) await page.addInitScript(value => {
@@ -45,18 +51,22 @@ async function fixture(page, {signed=false, active=false, visible=true, failOnce
     if (req.method() === 'OPTIONS') return route.fulfill({status:204, headers});
     calls.push({path:pathname,body:req.postDataJSON(),headers:req.headers()});
     const reply = json => route.fulfill({json,headers});
+    if (pathname === '/transcribe/promotion') {
+      if (metadataError) return route.fulfill({status:404,headers,json:{}});
+      return reply({promotion:campaign});
+    }
     if (pathname === '/transcribe/plan-prices') {
       if (failOnce) {
         failOnce = false;
         return route.fulfill({status:503,headers,json:{}});
       }
-      return reply({plans});
+      return reply({plans,promotion:checkoutCampaign});
     }
     const user = { ...buyer,has_active_subscription:active };
     if (pathname.endsWith('/bootstrap')) return reply({
       settings: {checkout_mode:'preauth', custom_domain:'platform.test',visibility:{visible}},
-      prices, layout:null, user:null, offers:sale && (!revoked || calls.filter(c => c.path.endsWith('/bootstrap')).length === 1)
-        ? [{id:'358',price_id:null,discount_percent:10,expires_at:'2026-12-31T21:00:00Z'}] : [],
+      prices, layout:null, user:null, offers:providerCampaign && (!revoked || calls.filter(c => c.path.endsWith('/bootstrap')).length === 1)
+        ? [{id:providerCampaign.offerId,price_id:null,discount_percent:providerCampaign.percent,expires_at:providerCampaign.endsAt}] : [],
     });
     if (pathname.endsWith('/user-state')) return reply({...user,has_active_subscription:active && req.headers()['x-user-email']===buyer.email});
     if (pathname.endsWith('/start-checkout') && active && req.postDataJSON().email === buyer.email) {
@@ -71,6 +81,7 @@ async function fixture(page, {signed=false, active=false, visible=true, failOnce
   const section = page.locator('#pricing');
   await expect(section).toBeVisible();
   await page.locator('astro-island:has(#pricing):not([ssr])').waitFor({state:'attached'});
+  await expect.poll(() => calls.filter(c => c.path === '/transcribe/promotion').length).toBe(1);
   return {
     calls,section,
     pick: async (name,email=buyer.email) => {
@@ -88,7 +99,7 @@ for (const [label,name] of offers) {
   for (const interval of ['month','year']) {
     test(label+' '+interval+' opens hosted payment with email only', async ({page}) => {
       const {section,pick,submits,calls} = await fixture(page);
-      expect(calls).toHaveLength(0);
+      expect(calls.map(c=>c.path)).toEqual(['/transcribe/promotion']);
       await section.getByRole('button',{name:interval === 'month' ? 'Monthly' : 'Yearly'}).click();
       const popup = page.waitForEvent('popup',{timeout:8500});
       await pick(label);
@@ -151,7 +162,7 @@ test('Free keeps installation attribution and a stale login cannot replace the e
   expect(calls.some(c=>c.headers.authorization || c.path.includes('/auth/'))).toBe(false);
 });
 
-test('email dialog validates locally, shows full price and closes on Escape without a request', async ({page}) => {
+test('email dialog validates locally, shows full price and closes on Escape without a checkout request', async ({page}) => {
   await page.setViewportSize({width:390,height:720});
   const {section,calls} = await fixture(page);
   await section.getByRole('button',{name:'Get Pro'}).click();
@@ -171,7 +182,7 @@ test('email dialog validates locally, shows full price and closes on Escape with
   await expect(dialog).toContainText('$6.99');
   await expect(email).toHaveValue('');
   await dialog.getByRole('button',{name:'Cancel'}).click();
-  expect(calls).toHaveLength(0);
+  expect(calls.map(c=>c.path)).toEqual(['/transcribe/promotion']);
 });
 
 test('existing subscription is restored without a payment popup and another email can buy', async ({page}) => {
@@ -266,3 +277,48 @@ test('first screen links to sale pricing on mobile and dismisses independently',
   await expect(banner).toBeHidden();
   await expect(section.getByRole('timer')).toBeVisible();
 });
+
+test('the same build renders a new generic promotion and checks out with its new ID', async ({page}) => {
+  const {section,pick,submits,calls} = await fixture(page,{campaign:spring,now:'2027-03-02T12:00:00Z'});
+  const banner = page.locator('a[href="#pricing"]').filter({hasText:'Special offer'});
+  await expect(banner).toContainText('−20%');
+  await expect(banner.getByRole('timer')).toContainText('12:00:00');
+  await expect(section.locator('.plan-charge').nth(2)).toContainText('$95.99');
+  expect(calls.filter(c=>c.path.endsWith('/promotion'))).toHaveLength(1);
+  expect(calls.filter(c=>c.path.endsWith('/bootstrap'))).toHaveLength(1);
+  await pick('Pro');
+  await expect.poll(()=>submits()[0]?.body.offerId).toBe('701');
+});
+
+for (const [label,options] of [
+  ['disabled', {campaign:null,providerCampaign:winter}],
+  ['old backend', {metadataError:true}],
+  ['invalid', {campaign:{...winter,percent:101}}],
+  ['future', {campaign:spring}],
+  ['expired', {now:'2026-12-31T21:00:00Z'}],
+]) {
+  test(label+' promotion keeps ordinary prices without loading the payment SDK', async ({page}) => {
+    const {section,calls} = await fixture(page,{sale:true,...options});
+    await expect(section.locator('.plan-charge').nth(2)).toContainText('$119.99');
+    await expect(page.getByRole('timer')).toHaveCount(0);
+    expect(calls.map(c=>c.path)).toEqual(['/transcribe/promotion']);
+  });
+}
+
+test('mismatched provider discount cannot activate a campaign', async ({page}) => {
+  const {section,calls} = await fixture(page,{sale:true,providerCampaign:{...winter,percent:15}});
+  await expect.poll(()=>calls.filter(c=>c.path.endsWith('/bootstrap')).length).toBe(1);
+  await expect(section.locator('s.previous')).toHaveCount(0);
+  await expect(page.getByRole('timer')).toHaveCount(0);
+});
+
+for (const checkoutCampaign of [null, {...winter,percent:25}, {...winter,offerId:'804'}]) {
+  test('backend change blocks a stale payment '+JSON.stringify(checkoutCampaign), async ({page}) => {
+    const {section,pick,submits} = await fixture(page,{sale:true,checkoutCampaign});
+    await expect(section.locator('s.previous')).toHaveCount(3);
+    await pick('Pro');
+    await expect(section.getByRole('status')).toContainText('offer has changed');
+    await expect(page.getByRole('timer')).toHaveCount(0);
+    expect(submits()).toHaveLength(0);
+  });
+}

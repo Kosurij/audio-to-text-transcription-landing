@@ -43,6 +43,7 @@
   "mpeg": "MPEG-Dateien dürfen bis zu {size} MB groß sein. Speichere das Video als MP4 und versuche es erneut.",
   "size": "Die Datei ist zu groß. Die Obergrenze liegt bei {size} MB.",
   "browser": "Versuche es mit einem anderen Browser oder einer kleineren Aufnahme.",
+  "specialOffer": "Sonderangebot",
   "saleTitle": "Neujahrsrabatt",
   "saleEnds": "Noch",
   "saleClose": "Angebot schließen",

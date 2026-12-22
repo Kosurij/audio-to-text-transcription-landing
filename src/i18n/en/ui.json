@@ -43,6 +43,7 @@
   "mpeg": "MPEG files can be up to {size} MB. Save as MP4 and try again.",
   "size": "This file is too large. Maximum size: {size} MB.",
   "browser": "Try another browser or a smaller recording.",
+  "specialOffer": "Special offer",
   "saleTitle": "New Year Sale",
   "saleEnds": "Ends in",
   "saleClose": "Close offer",

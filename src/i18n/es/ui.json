@@ -43,6 +43,7 @@
   "mpeg": "Los archivos MPEG pueden ocupar hasta {size} MB. Guarda el vídeo como MP4 e inténtalo de nuevo.",
   "size": "El archivo es demasiado grande. El tamaño máximo es de {size} MB.",
   "browser": "Prueba con otro navegador o una grabación más pequeña.",
+  "specialOffer": "Oferta especial",
   "saleTitle": "Oferta de Año Nuevo",
   "saleEnds": "Termina en",
   "saleClose": "Cerrar oferta",

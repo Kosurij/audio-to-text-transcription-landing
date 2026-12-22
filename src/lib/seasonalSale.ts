@@ -1,30 +1,36 @@
 import {computed, onMounted, onUnmounted, ref} from 'vue';
 import {plans} from '../data/pricing';
-import type {PaywallBootstrap, PaywallOffer} from '@monetize.software/sdk';
+import type {PaywallBootstrap} from '@monetize.software/sdk';
 
-export const campaign = {
-  id: '358',
-  percent: 10,
-  start: Date.parse('2026-12-22T00:00:00+03:00'),
-  end: Date.parse('2027-01-01T00:00:00+03:00'),
+export const billingApi = (import.meta.env.PUBLIC_BILLING_API_URL || 'https://api.audio-to-text-transcription.com').replace(/\/$/, '');
+export const provider = {
+  paywallId: import.meta.env.PUBLIC_MONETIZE_PAYWALL_ID || '860',
+  apiOrigin: import.meta.env.PUBLIC_MONETIZE_API_ORIGIN || 'https://platform.audio-to-text-transcription.com',
 };
 
-export function inSaleWindow(now = Date.now()) {
-  return now >= campaign.start && now < campaign.end;
+export interface Promotion {
+  offerId: string;
+  theme: 'new-year' | 'sale';
+  percent: number;
+  startsAt: string;
+  endsAt: string;
 }
 
-// Only advertise the reviewed site-wide promotion. Don't extrapolate terms
-// from other campaigns or a client-side countdown.
-export function activeSale(offers: PaywallOffer[] | undefined, now = Date.now()) {
-  const offer = offers?.length === 1 ? offers[0] : null;
-  return inSaleWindow(now) && offer?.id === campaign.id &&
-    offer.price_id === null && offer.discount_percent === campaign.percent &&
-    Date.parse(offer.expires_at ?? '') === campaign.end;
+export function currentPromotion(value: unknown, now = Date.now()): Promotion | undefined {
+  if (!value || typeof value !== 'object') return;
+  const {offerId, theme, percent, startsAt, endsAt} = value as Partial<Promotion>;
+  if (typeof offerId !== 'string' || !/^[1-9]\d*$/.test(offerId) ||
+      (theme !== 'new-year' && theme !== 'sale') ||
+      typeof percent !== 'number' || !Number.isInteger(percent) || percent < 1 || percent > 99 ||
+      typeof startsAt !== 'string' || typeof endsAt !== 'string' ||
+      !(Date.parse(startsAt) <= now && now < Date.parse(endsAt))) return;
+  return {offerId, theme, percent, startsAt, endsAt};
 }
 
-export function salePrice(amount: number) {
+export function salePrice(amount: number, promotion?: Promotion) {
+  if (!promotion) return amount;
   const cents = Math.round(amount * 100);
-  return Math.round(cents * (100 - campaign.percent) / 100) / 100;
+  return Math.round(cents * (100 - promotion.percent) / 100) / 100;
 }
 
 export function saleClock(ms: number) {
@@ -33,71 +39,79 @@ export function saleClock(ms: number) {
   return {days: Math.floor(seconds / 86400), time: parts.map(n => String(n).padStart(2, '0')).join(':')};
 }
 
-export const provider = {
-  paywallId: import.meta.env.PUBLIC_MONETIZE_PAYWALL_ID || '860',
-  apiOrigin: import.meta.env.PUBLIC_MONETIZE_API_ORIGIN || 'https://platform.audio-to-text-transcription.com',
-};
-
-const eligible = ref(false);
-const remaining = ref(0);
-let bootstrap: Promise<void> | undefined;
-let users = 0;
-let timer: ReturnType<typeof setInterval> | undefined;
-
-function tick() {
-  remaining.value = Math.max(0, campaign.end - Date.now());
-  if (!remaining.value) stop();
-}
-function stop() {
-  clearInterval(timer);
-  timer = undefined;
-  bootstrap = undefined;
-  eligible.value = false;
-}
-
-export function acceptsSale(data: PaywallBootstrap) {
-  return activeSale(data.offers) && data.settings.visibility?.visible === true &&
+// Only advertise fixed-expiry, paywall-wide offers verified for this visitor.
+export function acceptsSale(data: PaywallBootstrap, promotion: Promotion) {
+  const offer = data.offers?.length === 1 ? data.offers[0] : null;
+  return !!currentPromotion(promotion) && offer?.id === promotion.offerId &&
+    offer.price_id === null && offer.discount_percent === promotion.percent &&
+    Date.parse(offer.expires_at ?? '') === Date.parse(promotion.endsAt) &&
+    data.settings.visibility?.visible === true &&
     plans.filter(plan => plan.monthlyPrice).every(plan =>
       (['month', 'year'] as const).every(period => data.prices.some(price =>
         price.interval === period && (price.interval_count ?? 1) === 1 &&
-        price.currency.toUpperCase() === 'USD' &&
+        !price.local && price.currency.toUpperCase() === 'USD' &&
         price.amount === (period === 'year' ? plan.annualPrice : plan.monthlyPrice))));
 }
 
-async function loadSale() {
+const campaign = ref<Promotion>();
+const remaining = ref(0);
+let request: AbortController | undefined;
+let users = 0;
+let timer: ReturnType<typeof setInterval> | undefined;
+
+export function hideSale() {
+  clearInterval(timer);
+  timer = undefined;
+  campaign.value = undefined;
+  remaining.value = 0;
+}
+
+async function loadSale(lifetime: AbortSignal) {
   try {
+    const signal = AbortSignal.any([lifetime, AbortSignal.timeout(8000)]);
+    const response = await fetch(billingApi + '/transcribe/promotion', {
+      signal, cache: 'no-store', credentials: 'omit',
+    });
+    if (!response.ok) return;
+    const promotion = currentPromotion((await response.json()).promotion);
+    if (!promotion) return;
     const {BillingClient} = await import('@monetize.software/sdk/core');
+    signal.throwIfAborted();
     const billing = new BillingClient(provider);
-    const data = await billing.bootstrap({force:true, signal:AbortSignal.timeout(6000)});
-    if (!users || !acceptsSale(data)) return;
-    eligible.value = true;
-    tick();
+    const data = await billing.bootstrap({force:true, signal});
+    if (signal.aborted || !acceptsSale(data, promotion)) return;
+    const end = Date.parse(promotion.endsAt);
+    campaign.value = promotion;
+    function tick() {
+      remaining.value = Math.max(0, end - Date.now());
+      if (!remaining.value) hideSale();
+    }
     timer = setInterval(tick, 1000);
+    tick();
   } catch {
-    // An unavailable promotion must not break the regular storefront.
+    // Missing metadata, offline and older backends keep the regular storefront.
   }
 }
 
-export function hideSale() {
-  stop();
-}
-
-// The hero and pricing are separate Astro islands. Share one anonymous SDK
-// request and clock. No checkout identity or payment UI until the buyer clicks.
+// Hero and pricing hydrate independently but share one request and clock.
 export function useSeasonalSale() {
-  // An island may hydrate after the hero has already loaded the offer.
-  // Its first render must still match the static HTML.
   const mounted = ref(false);
   onMounted(() => {
     mounted.value = true;
     users++;
-    if (inSaleWindow() && import.meta.env.PUBLIC_WEB_BILLING_ENABLED !== 'false') {
-      bootstrap ??= loadSale();
+    if (!request && import.meta.env.PUBLIC_WEB_BILLING_ENABLED !== 'false') {
+      request = new AbortController();
+      void loadSale(request.signal);
     }
   });
-  onUnmounted(() => { if (--users === 0) stop(); });
+  onUnmounted(() => {
+    if (--users) return;
+    request?.abort();
+    request = undefined;
+    hideSale();
+  });
   return {
-    active: computed(() => mounted.value && eligible.value && remaining.value > 0),
+    active: computed(() => mounted.value ? campaign.value : undefined),
     clock: computed(() => saleClock(remaining.value)),
   };
 }
