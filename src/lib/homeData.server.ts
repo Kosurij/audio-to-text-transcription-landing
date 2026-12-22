@@ -25,6 +25,6 @@ export async function getHomeData(headers: Headers, origin: string) {
   headers.set('Cache-Control', 'public, max-age=0, must-revalidate');
   headers.set('Netlify-Vary', 'header=' + hint);
   headers.set('Netlify-CDN-Cache-Control', ttl > 0
-    ? `public, max-age=${ttl}, must-revalidate` : 'no-store');
+    ? `public, durable, max-age=${ttl}, must-revalidate` : 'no-store');
   return { sale, previewConfig, storeRating };
 }

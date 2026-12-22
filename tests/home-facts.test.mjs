@@ -27,7 +27,7 @@ test('each language serves matching FAQ, demo guide and offers, with bounded the
     assert.equal(response.status, 200, locale);
     assert.equal(response.headers.get('netlify-vary'), 'header=' + hint, locale);
     assert.ok(response.headers.get('vary').includes(hint));
-    assert.match(response.headers.get(cdn), /max-age=30,/);
+    assert.match(response.headers.get(cdn), /durable, max-age=30,/);
     assert.match(response.headers.get('cache-control'), /max-age=0,/);
     const html = await response.text();
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
