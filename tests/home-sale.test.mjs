@@ -2,6 +2,8 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { render } from './built.mjs';
 
+const saleRequests = api => api.mock.calls.filter(call => call.arguments[0].endsWith('/transcribe/promotion'));
+
 test('only localized home pages have a dynamic language route', async () => {
   assert.equal((await render('/unknown/')).status, 404);
   assert.equal((await render('/en/')).status, 404);
@@ -18,7 +20,7 @@ test('a failed API request falls back to regular prices without caching the fail
   assert.ok(!(await response.text()).includes('role="timer"'));
   const home = await (await render('/')).text();
   assert.ok(home.includes('$119.99 billed annually'));
-  assert.equal(api.mock.callCount(), process.env.PUBLIC_WEB_BILLING_ENABLED === 'false' ? 0 : 2);
+  assert.equal(saleRequests(api).length, process.env.PUBLIC_WEB_BILLING_ENABLED === 'false' ? 0 : 2);
 });
 
 test('SSR shares public metadata but checks campaign dates on each request', async t => {
@@ -29,12 +31,11 @@ test('SSR shares public metadata but checks campaign dates on each request', asy
   const api = t.mock.method(globalThis, 'fetch', async () => Response.json({ promotion }));
   const home = await (await render('/')).text();
   if (process.env.PUBLIC_WEB_BILLING_ENABLED === 'false') {
-    assert.equal(api.mock.callCount(), 0);
+    assert.equal(saleRequests(api).length, 0);
     assert.ok(!home.includes('role="timer"'));
     return;
   }
-  assert.equal(api.mock.callCount(), 1);
-  assert.match(api.mock.calls[0].arguments[0], /\/transcribe\/promotion$/);
+  assert.equal(saleRequests(api).length, 1);
   assert.equal(home.match(/role="timer"[^>]*>[^<]*00:00:30/g)?.length, 2);
   assert.ok(home.includes('$107.99 billed annually'));
   const graph = JSON.parse(home.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
@@ -48,8 +49,8 @@ test('SSR shares public metadata but checks campaign dates on each request', asy
   const expired = await (await render('/')).text();
   assert.ok(!expired.includes('role="timer"'));
   assert.ok(expired.includes('$119.99 billed annually'));
-  assert.equal(api.mock.callCount(), 1);
+  assert.equal(saleRequests(api).length, 1);
   t.mock.timers.tick(30_000);
   await (await render('/')).text();
-  assert.equal(api.mock.callCount(), 2);
+  assert.equal(saleRequests(api).length, 2);
 });

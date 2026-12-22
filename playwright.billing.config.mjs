@@ -10,6 +10,7 @@ export default defineConfig({
     reuseExistingServer: false,
     env: {
       PUBLIC_WEB_BILLING_ENABLED: 'true',
+      PUBLIC_PREVIEW_API_URL: 'http://127.0.0.1:4325',
       PUBLIC_BILLING_API_URL: 'http://127.0.0.1:4324',
       PUBLIC_MONETIZE_PAYWALL_ID: '912',
       PUBLIC_MONETIZE_API_ORIGIN: 'https://platform.test',

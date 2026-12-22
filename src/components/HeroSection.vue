@@ -36,7 +36,7 @@
             {{ uploader?.hasFile ? t.demo : upload.pick }}
           </component>
           <p id="hero-file-info">
-            {{ t.online }}
+            {{ (uploader?.available ?? previewConfig?.enabled) === false ? unavailable : t.online }}
             <span>{{ upload.max }} {{ uploader?.maxSize ?? defaultSize }} {{ upload.unit }}</span>
           </p>
         </div>
@@ -58,7 +58,7 @@
           </div>
           <div class="stat-divider"></div>
           <div class="stat">
-            <span class="stat-value">14</span>
+            <span class="stat-value">{{ uploader?.formatCount ?? (previewConfig ?? previewFileDefaults).supportedExtensions.length }}</span>
             <span class="stat-label">{{ t.formats }}</span>
           </div>
         </div>
@@ -78,13 +78,14 @@
 
     </div>
   </section>
-  <UploadRecordSection ref="uploader" :locale="locale" />
+  <UploadRecordSection ref="uploader" :locale="locale" :preview-config="previewConfig" />
 </template>
 
 <script setup lang="ts">
 import { computed, ref } from 'vue';
 import UploadRecordSection from './UploadRecordSection.vue';
-import { previewFileDefaults } from '../lib/transcriptionPreview.mjs';
+import { previewFileDefaults, type getPreviewConfig } from '../lib/transcriptionPreview.mjs';
+import { localizedError } from '../i18n/errors';
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
 import type { Locale } from '../i18n/locale';
@@ -95,16 +96,21 @@ import TranscriptIllustration from './TranscriptIllustration.vue';
 import { previewAnalytics } from '../lib/previewAnalytics';
 import { storeRating } from '../data/landingContent';
 
-const props = defineProps<{ locale: Locale; sale?: HomeSale }>();
+const props = defineProps<{
+  locale: Locale;
+  sale?: HomeSale;
+  previewConfig?: Awaited<ReturnType<typeof getPreviewConfig>>;
+}>();
 const locale = useLocale(props.locale);
 const { ui, upload } = messages[locale];
 const t = messages[locale].home;
+const unavailable = localizedError(locale, 'The online preview is temporarily unavailable. Please try again later.', 'PREVIEW_UNAVAILABLE');
 
 // Match the desktop preload and the mobile panel's 24px gutters and 600px cap.
 const heroSizes = '(max-width: 768px) min(600px, 100vw - 48px), 1536px';
 const analytics = previewAnalytics('home', locale, 'file');
 const uploader = ref<InstanceType<typeof UploadRecordSection> | null>(null);
-const defaultSize = Math.round(previewFileDefaults.maxFileBytes / 1024 / 1024);
+const defaultSize = Math.round((props.previewConfig ?? previewFileDefaults).maxFileBytes / 1024 / 1024);
 const canPick = computed(() => !!uploader.value && !uploader.value.hasFile);
 
 function trackPreview() {

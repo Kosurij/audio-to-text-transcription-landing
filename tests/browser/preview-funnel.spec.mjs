@@ -1,3 +1,5 @@
+import { createServer } from 'node:http';
+import { once } from 'node:events';
 import { test, expect } from '@playwright/test';
 
 const file = { name:'private.wav', mimeType:'audio/wav', buffer:Buffer.from('test') };
@@ -410,4 +412,26 @@ test('the sample plays locally and copying it is separate from preview conversio
   await expect(page.locator('#sample-status')).not.toBeEmpty();
   expect(await page.evaluate(() => window.copied)).toEqual(await page.locator('#sample-transcript').textContent());
   expect(await goals(page)).toEqual([]);
+});
+
+test('home hydrates the server demo limits without fetching them again', async ({page}) => {
+  const calls = [];
+  page.on('request', request => {
+    if (request.url().endsWith('/web/preview-config')) calls.push(request.url());
+  });
+  const server = createServer((req, res) => {
+    res.writeHead(200, {'Content-Type':'application/json'});
+    res.end(JSON.stringify({...config, maxFileBytes: 33554432, supportedExtensions: ['mp3', 'wav']}));
+  });
+  server.listen(4325, '127.0.0.1');
+  await once(server, 'listening');
+  try {
+    await open(page, '/');
+    await expect(page.locator('#hero-file-info')).toContainText('32 MB');
+    await expect(page.locator('#preview-file-limits')).toContainText('32 MB');
+    await expect(page.locator('#try-transcription input[type=file]')).toHaveAttribute('accept', '.mp3,.wav');
+    expect(calls).toEqual([]);
+  } finally {
+    server.close();
+  }
 });

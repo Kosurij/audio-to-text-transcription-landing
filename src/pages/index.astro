@@ -1,5 +1,6 @@
 ---
 export const prerender = false;
+import { getPreviewConfig } from '../lib/transcriptionPreview.mjs';
 import { getHomeSale } from '../lib/homeSale.server';
 import { getMeta } from '../i18n/pages';
 import { localeFromPath } from '../i18n/locale';
@@ -29,14 +30,18 @@ const theme = scheme === 'dark' || scheme === '"dark"' ? 'dark'
   : scheme === 'light' || scheme === '"light"' ? 'light' : undefined;
 
 const locale = localeFromPath(Astro.url.pathname);
-const sale = await getHomeSale();
+// The public demo API expects the configured site origin. Never forward visitor headers.
+const [sale, previewConfig] = await Promise.all([
+  getHomeSale(),
+  getPreviewConfig(AbortSignal.timeout(1200), Astro.site!.origin).catch(() => undefined),
+]);
 const { title, description } = getMeta(locale).home;
 ---
 
 <Layout {theme} title={title} description={description} promotion={sale?.promotion}>
   <NavigationBar {locale} path={Astro.url.pathname} page="home" client:load />
   <main class="landing-page">
-    <HeroSection {locale} {sale} client:load />
+    <HeroSection {locale} {sale} {previewConfig} client:load />
     <DemoGuideSection {theme} />
     <TranscriptionUsesSection {theme} />
     <BenefitsSection {locale} client:visible />

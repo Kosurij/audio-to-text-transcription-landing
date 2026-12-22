@@ -3,7 +3,7 @@
   "type": "module",
   "version": "1.0.0",
   "engines": {
-    "node": ">=22.19.0"
+    "node": ">=22.23.4"
   },
   "scripts": {
     "dev": "astro dev",
@@ -21,7 +21,7 @@
     "@fontsource-variable/google-sans": "5.3.5",
     "@monetize.software/sdk": "3.4.0",
     "@types/canvas-confetti": "^1.9.0",
-    "astro": "^7.2.0",
+    "astro": "^7.5.3",
     "canvas-confetti": "^1.9.4",
     "embla-carousel": "^8.6.0",
     "mediabunny": "^1.66.5",
