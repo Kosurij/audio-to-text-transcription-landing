@@ -1,8 +1,9 @@
 import type { APIRoute } from 'astro';
 import original from '../data/sitemap.xml?raw';
-import { locales, localPath, type Locale } from '../i18n/locale';
+import { locales, localPath, localeFromPath, type Locale } from '../i18n/locale';
 import { messages } from '../i18n/messages';
-import { getArticle, type ToolSlug } from '../i18n/pages';
+import { getArticle, articlePath, type ToolSlug } from '../i18n/pages';
+import { contentDates } from '../lib/contentDates.mjs';
 import { demoVideo } from '../data/demoVideo';
 
 function videoEntry(locale: Locale) {
@@ -30,6 +31,19 @@ async function screenshots(path: string, locale: Locale) {
     .filter(src => !src.endsWith('.mobile.webp'));
 }
 
+function contentFiles(path: string, locale: Locale) {
+  const folder = 'src/i18n/' + locale + '/';
+  if (path === '/') return [folder + 'copy.json', folder + 'articles.json', 'src/data/pricing.ts'];
+  if (path === '/demo/') return ['src/data/demoVideo.ts'];
+  if (path === '/company/about/') return [articlePath('about-us', locale)];
+  if (path === '/company/contact/') return ['src/components/ContactSection.vue'];
+  const article = path.match(/^\/tools\/([^/]+)\/$/);
+  if (article) return [articlePath(article[1], locale)];
+  const legal = path.match(/^\/legal\/(privacy|terms|refund)\/$/);
+  if (legal) return [folder + legal[1][0].toUpperCase() + legal[1].slice(1) + '.astro'];
+  return ['src/data/siteSections.ts'];
+}
+
 export const GET: APIRoute = async ({ site }) => {
   const localized = await Promise.all(locales.flatMap(locale =>
     (locale === 'en' ? ['/demo/'] : ['/', ...Object.keys(messages[locale].sections)]).map(async path => {
@@ -44,7 +58,18 @@ export const GET: APIRoute = async ({ site }) => {
   </url>`;
     })
   ));
-  return new Response(original.replace('</urlset>', localized.join('\n') + '\n</urlset>'), {
+  const dates = contentDates();
+  const sitemap = original.replace('</urlset>', localized.join('\n') + '\n</urlset>');
+  const xml = sitemap.replace(/<loc>(.*?)<\/loc>\s*<lastmod>([\d-]+)<\/lastmod>/g, (entry, url, baseline) => {
+    const path = new URL(url).pathname;
+    const files = contentFiles(localPath(path, 'en'), localeFromPath(path));
+    const lastmod = files.reduce((date, file) => {
+      const changed = dates.get(file);
+      return changed && changed > date ? changed : date;
+    }, baseline);
+    return entry.replace(baseline, lastmod);
+  });
+  return new Response(xml, {
     headers: { 'Content-Type': 'application/xml; charset=utf-8' },
   });
 };

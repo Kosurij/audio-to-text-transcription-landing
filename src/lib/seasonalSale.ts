@@ -68,18 +68,13 @@ export function hideSale() {
 
 async function loadSale(lifetime: AbortSignal) {
   try {
-    const signal = AbortSignal.any([lifetime, AbortSignal.timeout(8000)]);
-    const response = await fetch(billingApi + '/transcribe/promotion', {
-      signal, cache: 'no-store', credentials: 'omit',
-    });
-    if (!response.ok) return;
-    const promotion = currentPromotion((await response.json()).promotion);
-    if (!promotion) return;
-    const {BillingClient} = await import('@monetize.software/sdk/core');
-    signal.throwIfAborted();
-    const billing = new BillingClient(provider);
-    const data = await billing.bootstrap({force:true, signal});
-    if (signal.aborted || !acceptsSale(data, promotion)) return;
+    const pending = window.__landingRequests?.promotion;
+    const data = await (pending ?? fetch(billingApi + '/transcribe/promotion', {
+      signal: AbortSignal.any([lifetime, AbortSignal.timeout(8000)]),
+      cache: 'no-store', credentials: 'omit',
+    }).then(response => response.ok ? response.json() : null));
+    const promotion = currentPromotion(data?.promotion);
+    if (lifetime.aborted || !promotion) return;
     const end = Date.parse(promotion.endsAt);
     campaign.value = promotion;
     function tick() {

@@ -1,4 +1,7 @@
 ---
+import { getBuildRating } from '../lib/storeRating.mjs';
+import { storeRating as fallbackRating } from '../data/landingContent';
+import { homeFacts } from '../lib/homeFacts';
 import { getMeta } from '../i18n/pages';
 import { localeFromPath } from '../i18n/locale';
 import Layout from '../layouts/Layout.astro';
@@ -16,14 +19,15 @@ import CTASection from '../components/CTASection.vue';
 import AppFooter from '../components/AppFooter.vue';
 
 const locale = localeFromPath(Astro.url.pathname);
-
+const storeRating = await getBuildRating(fallbackRating);
+const facts = homeFacts(locale);
 const { title, description } = getMeta(locale).home;
 ---
 
-<Layout title={title} description={description}>
+<Layout title={title} description={description} {facts}>
   <NavigationBar {locale} path={Astro.url.pathname} page="home" client:load />
   <main class="landing-page">
-    <HeroSection {locale} client:load />
+    <HeroSection {locale} {storeRating} client:load />
     <DemoGuideSection />
     <TranscriptionUsesSection />
     <BenefitsSection {locale} client:visible />
@@ -31,9 +35,9 @@ const { title, description } = getMeta(locale).home;
     <DemoSection {locale} client:visible />
     <TestimonialsSection {locale} client:visible />
     <PricingSection {locale} client:visible />
-    <FAQSection {locale} client:visible />
+    <FAQSection {locale} faqs={facts.faqs} />
     <CTASection {locale} client:visible />
-    <AppFooter {locale} showNxGnBadge client:visible />
+    <AppFooter {locale} showNxGnBadge />
   </main>
 </Layout>
 

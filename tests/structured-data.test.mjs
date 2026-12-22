@@ -133,7 +133,7 @@ test('Video to Text connects its canonical page, web app, and social preview', a
 test('FAQ structured data exactly matches the rendered questions and answers', async () => {
   const { html, graph } = await readPage();
   const faq = graph.find(x => x['@type'] === 'FAQPage');
-  const questions = [...html.matchAll(/<button[^>]*class="faq-question"[^>]*>[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/g)].map(m => text(m[1]));
+  const questions = [...html.matchAll(/<summary[^>]*class="faq-question"[^>]*>[\s\S]*?<span[^>]*>([\s\S]*?)<\/span>/g)].map(m => text(m[1]));
   const answers = [...html.matchAll(/<div[^>]*class="faq-answer"[^>]*>\s*<p[^>]*>([\s\S]*?)<\/p>/g)].map(m => text(m[1]));
   assert.ok(questions.length > 0);
   assert.deepEqual(faq.mainEntity.map(x => x.name), questions);
@@ -166,7 +166,7 @@ test('store testimonials remain visible without imported review rich-result mark
   assert.equal(app.aggregateRating, undefined);
   assert.equal(app.review, undefined);
   const body = html.slice(html.indexOf('<body'));
-  assert.match(text(body), /★\s*4\.9\s*Chrome Store · 83 ratings/);
+  assert.match(text(body), /★\s*[1-5](?:\.\d+)?\s*Chrome Store · [1-9]\d* ratings/);
   assert.match(text(body), /Robert Edge/);
 });
 

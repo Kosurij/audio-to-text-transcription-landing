@@ -11,7 +11,7 @@
     "title": "How to use the online demo",
     "intro": "Try your recording and copy the transcript in three simple steps.",
     "file": "Choose a file",
-    "choose": "Drop an audio or video file into the demo above, or click the upload area to choose one. Files can be up to 100 MB.",
+    "choose": "Drop an audio or video file into the demo above, or click the upload area to choose one. Files can be up to {demoMB} MB. Supported demo formats: {demoFormats}.",
     "fileAlt": "The upload area highlighted for choosing an audio or video file.",
     "transcribe": "Click Transcribe",
     "wait": "Check the selected filename, then click <strong>Transcribe</strong>. Keep the page open while your recording is processed.",

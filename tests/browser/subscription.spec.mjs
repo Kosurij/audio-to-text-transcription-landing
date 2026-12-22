@@ -1,5 +1,11 @@
 import { test, expect } from '@playwright/test';
 
+async function annualProOffer(page) {
+  const script = await page.locator('script[type="application/ld+json"]').textContent();
+  const app = JSON.parse(script)['@graph'].find(node => node['@type'] === 'SoftwareApplication');
+  return app.offers.find(offer => offer.name === 'Pro — yearly');
+}
+
 const offers = [
   ['Basic', 'starter', 2400, 6.99, 74.99],
   ['Pro', 'pro', 7200, 12.99, 119.99],
@@ -11,10 +17,13 @@ const catalog = offers.flatMap(([, name, minutes, month, year], i) =>
     amount: j ? year : month, currency: 'USD',
   })),
 );
+const day = 86_400_000;
+const today = Math.floor(Date.now() / day) * day;
+const date = days => new Date(today + days * day).toISOString();
 const winter = {offerId:'358',theme:'new-year',percent:10,
-  startsAt:'2026-12-22T00:00:00+03:00',endsAt:'2027-01-01T00:00:00+03:00'};
+  startsAt:date(-1),endsAt:date(8).slice(0,10)+'T00:00:00+03:00'};
 const spring = {offerId:'701',theme:'sale',percent:20,
-  startsAt:'2027-03-01T00:00:00Z',endsAt:'2027-03-08T00:00:00Z'};
+  startsAt:date(-1),endsAt:date(6)};
 const buyer = {id:'buyer', email:'buyer@example.com', is_anonymous:false};
 
 test('default Monetize success path leads to extension instructions without trusting the return fragment', async ({page}) => {
@@ -29,11 +38,12 @@ test('default Monetize success path leads to extension instructions without trus
 });
 
 // Use the real PaywallUI with an isolated provider and fresh browser context.
-async function fixture(page, {signed=false, active=false, visible=true, failOnce=false, plans=catalog, prices=catalog, sale=false, revoked=false,
+async function fixture(page, {signed=false, active=false, visible=true, failOnce=false, plans=catalog, prices=catalog, sale=false,
   campaign=sale ? winter : null, checkoutCampaign=campaign, providerCampaign=campaign,
-  metadataError=false, now=sale ? '2026-12-23T12:00:00Z' : '2027-01-02T00:00:00Z'} = {}) {
+  metadataError=false, now=date(0.5)} = {}) {
   await page.clock.setFixedTime(new Date(now));
   const calls = [];
+  const requests = [];
   const session = {access_token:'test',refresh_token:'mock',expires_at:Date.now()+3600000,user:buyer};
   if (signed) await page.addInitScript(value => {
     localStorage.setItem('pw-912-auth-v1', JSON.stringify(value));
@@ -49,12 +59,12 @@ async function fixture(page, {signed=false, active=false, visible=true, failOnce
       'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
     };
     if (req.method() === 'OPTIONS') return route.fulfill({status:204, headers});
+    if (pathname === '/transcribe/promotion') {
+      requests.push(pathname);
+      return route.fulfill({ status: metadataError ? 404 : 200, headers, json:{promotion:campaign} });
+    }
     calls.push({path:pathname,body:req.postDataJSON(),headers:req.headers()});
     const reply = json => route.fulfill({json,headers});
-    if (pathname === '/transcribe/promotion') {
-      if (metadataError) return route.fulfill({status:404,headers,json:{}});
-      return reply({promotion:campaign});
-    }
     if (pathname === '/transcribe/plan-prices') {
       if (failOnce) {
         failOnce = false;
@@ -65,7 +75,7 @@ async function fixture(page, {signed=false, active=false, visible=true, failOnce
     const user = { ...buyer,has_active_subscription:active };
     if (pathname.endsWith('/bootstrap')) return reply({
       settings: {checkout_mode:'preauth', custom_domain:'platform.test',visibility:{visible}},
-      prices, layout:null, user:null, offers:providerCampaign && (!revoked || calls.filter(c => c.path.endsWith('/bootstrap')).length === 1)
+      prices, layout:null, user:null, offers:providerCampaign
         ? [{id:providerCampaign.offerId,price_id:null,discount_percent:providerCampaign.percent,expires_at:providerCampaign.endsAt}] : [],
     });
     if (pathname.endsWith('/user-state')) return reply({...user,has_active_subscription:active && req.headers()['x-user-email']===buyer.email});
@@ -81,7 +91,8 @@ async function fixture(page, {signed=false, active=false, visible=true, failOnce
   const section = page.locator('#pricing');
   await expect(section).toBeVisible();
   await page.locator('astro-island:has(#pricing):not([ssr])').waitFor({state:'attached'});
-  await expect.poll(() => calls.filter(c => c.path === '/transcribe/promotion').length).toBe(1);
+  expect(requests).toEqual(['/transcribe/promotion']);
+  expect(calls).toEqual([]);
   return {
     calls,section,
     pick: async (name,email=buyer.email) => {
@@ -99,7 +110,7 @@ for (const [label,name] of offers) {
   for (const interval of ['month','year']) {
     test(label+' '+interval+' opens hosted payment with email only', async ({page}) => {
       const {section,pick,submits,calls} = await fixture(page);
-      expect(calls.map(c=>c.path)).toEqual(['/transcribe/promotion']);
+      expect(calls).toEqual([]);
       await section.getByRole('button',{name:interval === 'month' ? 'Monthly' : 'Yearly'}).click();
       const popup = page.waitForEvent('popup',{timeout:8500});
       await pick(label);
@@ -182,7 +193,7 @@ test('email dialog validates locally, shows full price and closes on Escape with
   await expect(dialog).toContainText('$6.99');
   await expect(email).toHaveValue('');
   await dialog.getByRole('button',{name:'Cancel'}).click();
-  expect(calls.map(c=>c.path)).toEqual(['/transcribe/promotion']);
+  expect(calls).toEqual([]);
 });
 
 test('existing subscription is restored without a payment popup and another email can buy', async ({page}) => {
@@ -224,10 +235,17 @@ for (const [scenario,options,notice] of [
 }
 
 test('sale shows a timer, actual annual charge, monthly comparison and offer in checkout', async ({page}) => {
+  const mismatches = [];
+  page.on('console', message => {
+    if (/hydration.*mismatch/i.test(message.text())) mismatches.push(message.text());
+  });
   const {section, submits} = await fixture(page, {sale:true});
   const banner = page.locator('a[href="#pricing"]').filter({hasText:'New Year Sale'});
   await expect(banner).toContainText('−10%');
+  await expect(page.locator('#faq')).toContainText('$107.99');
+  await expect.poll(() => annualProOffer(page)).toMatchObject({ price:'107.99', validThrough:winter.endsAt });
   await expect(banner.getByRole('timer')).toContainText('09:00:00');
+  expect(mismatches).toEqual([]);
   await expect(section.locator('s.previous')).toHaveText(['$6.25','$10.00','$15.83']);
   await expect(section.locator('.plan-charge')).toContainText(['No payment', '$67.49', '$107.99', '$170.99']);
   await expect(section.locator('.plan-price')).toContainText(['$0','$5.62','$9.00','$14.25']);
@@ -244,11 +262,14 @@ test('sale shows a timer, actual annual charge, monthly comparison and offer in 
 });
 
 test('removed promotion stops checkout and reverts prices', async ({page}) => {
-  const {section,pick,submits} = await fixture(page,{sale:true,revoked:true});
+  const {section,pick,submits} = await fixture(page,{sale:true,providerCampaign:null});
   await expect(section.locator('s.previous')).toHaveCount(3);
   await pick('Pro');
   await expect(section.getByRole('status')).toContainText('offer has changed');
   await expect(section.locator('s.previous')).toHaveCount(0);
+  await expect(page.locator('#faq')).toContainText('$119.99', { useInnerText:false });
+  await expect.poll(() => annualProOffer(page)).toMatchObject({ price:'119.99' });
+  expect(await annualProOffer(page)).not.toHaveProperty('validThrough');
   expect(submits()).toHaveLength(0);
 });
 
@@ -257,11 +278,18 @@ test('the sale ends at midnight in Moscow even with a payment dialog open', asyn
   await expect(section.locator('s.previous')).toHaveCount(3);
   await section.getByRole('button',{name:'Get Pro'}).click();
   await expect(page.getByRole('dialog')).toContainText('$107.99');
-  await page.clock.setFixedTime(new Date('2026-12-31T21:00:00Z'));
+  const faq = page.locator('#faq details').filter({ hasText:'Basic costs' });
+  await expect(faq).toContainText('$107.99');
+  await page.clock.setFixedTime(new Date(winter.endsAt));
   await expect(page.getByRole('dialog')).toBeHidden();
   await expect(page.getByRole('timer')).toHaveCount(0);
   await expect(section.locator('s.previous')).toHaveCount(0);
   await expect(section.locator('.plan-charge').nth(2)).toContainText('$119.99');
+  await faq.locator('summary').click();
+  await expect(faq.locator('p')).toBeVisible();
+  await expect(faq).toContainText('$119.99');
+  await expect.poll(() => annualProOffer(page)).toMatchObject({ price:'119.99' });
+  expect(await annualProOffer(page)).not.toHaveProperty('validThrough');
   expect(submits()).toHaveLength(0);
 });
 
@@ -270,6 +298,7 @@ test('first screen links to sale pricing on mobile and dismisses independently',
   const {section} = await fixture(page,{sale:true});
   const banner = page.locator('a[href="#pricing"]').filter({hasText:'New Year Sale'});
   await expect(banner).toBeVisible();
+  await expect(banner).not.toContainText(/Pricing|↓/);
   await banner.click();
   await expect(section).toBeInViewport();
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth)).toBe(320);
@@ -279,13 +308,12 @@ test('first screen links to sale pricing on mobile and dismisses independently',
 });
 
 test('the same build renders a new generic promotion and checks out with its new ID', async ({page}) => {
-  const {section,pick,submits,calls} = await fixture(page,{campaign:spring,now:'2027-03-02T12:00:00Z'});
+  const {section,pick,submits,calls} = await fixture(page,{campaign:spring});
   const banner = page.locator('a[href="#pricing"]').filter({hasText:'Special offer'});
   await expect(banner).toContainText('−20%');
   await expect(banner.getByRole('timer')).toContainText('12:00:00');
   await expect(section.locator('.plan-charge').nth(2)).toContainText('$95.99');
-  expect(calls.filter(c=>c.path.endsWith('/promotion'))).toHaveLength(1);
-  expect(calls.filter(c=>c.path.endsWith('/bootstrap'))).toHaveLength(1);
+  expect(calls).toEqual([]);
   await pick('Pro');
   await expect.poll(()=>submits()[0]?.body.offerId).toBe('701');
 });
@@ -294,20 +322,23 @@ for (const [label,options] of [
   ['disabled', {campaign:null,providerCampaign:winter}],
   ['old backend', {metadataError:true}],
   ['invalid', {campaign:{...winter,percent:101}}],
-  ['future', {campaign:spring}],
-  ['expired', {now:'2026-12-31T21:00:00Z'}],
+  ['future', {campaign:{...spring,startsAt:date(1)}}],
+  ['expired', {campaign:{...winter,endsAt:date(0)}}],
 ]) {
   test(label+' promotion keeps ordinary prices without loading the payment SDK', async ({page}) => {
     const {section,calls} = await fixture(page,{sale:true,...options});
     await expect(section.locator('.plan-charge').nth(2)).toContainText('$119.99');
     await expect(page.getByRole('timer')).toHaveCount(0);
-    expect(calls.map(c=>c.path)).toEqual(['/transcribe/promotion']);
+    expect(calls).toEqual([]);
   });
 }
 
-test('mismatched provider discount cannot activate a campaign', async ({page}) => {
-  const {section,calls} = await fixture(page,{sale:true,providerCampaign:{...winter,percent:15}});
-  await expect.poll(()=>calls.filter(c=>c.path.endsWith('/bootstrap')).length).toBe(1);
+test('mismatched provider discount blocks payment and removes the public campaign', async ({page}) => {
+  const {section,pick,submits} = await fixture(page,{sale:true,providerCampaign:{...winter,percent:15}});
+  await expect(section.locator('s.previous')).toHaveCount(3);
+  await pick('Pro');
+  await expect(section.getByRole('status')).toContainText('offer has changed');
+  expect(submits()).toHaveLength(0);
   await expect(section.locator('s.previous')).toHaveCount(0);
   await expect(page.getByRole('timer')).toHaveCount(0);
 });

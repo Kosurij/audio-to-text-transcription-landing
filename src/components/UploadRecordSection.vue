@@ -217,7 +217,12 @@ function pickFromHero() {
   fromHero = true
   fileInput.value.click()
 }
-defineExpose({ pickFromHero, maxSize, hasFile: computed(() => !!state.file) })
+defineExpose({
+  pickFromHero, maxSize, hasFile: computed(() => !!state.file),
+  config: computed(() => state.config),
+  formatCount: computed(() => extensions.value.length),
+  available: computed(() => state.config?.enabled),
+})
 
 async function choose(event) {
   const file = event.target.files?.[0]

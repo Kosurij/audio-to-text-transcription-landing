@@ -66,12 +66,21 @@ export function validatePreviewFile(file, config = previewFileDefaults, mode = '
   }
   return '';
 }
-async function getConfig(signal) {
-  const response = await fetch(`${apiBase}/web/preview-config`, {signal: AbortSignal.any([signal, AbortSignal.timeout(10000)])});
-  if (!response.ok) throw new Error('The online preview is temporarily unavailable. Please try again later.');
-  const data = await response.json();
-  if (typeof data.enabled !== 'boolean' || !(data.maxFileBytes > 0) || !(data.dailySeconds > 0) || !Array.isArray(data.supportedExtensions)) throw new Error('The online preview is temporarily unavailable.');
-  return data;
+async function getPreviewConfig(signal) {
+  const pending = globalThis.window?.__landingRequests?.preview;
+  const data = await (pending ?? fetch(`${apiBase}/web/preview-config`, {
+    signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
+    credentials: 'omit',
+  }).then(response => response.ok ? response.json() : null));
+  signal.throwIfAborted();
+  const { enabled, maxFileBytes, dailySeconds, supportedExtensions } = data ?? {};
+  if (typeof enabled !== 'boolean' || !Number.isSafeInteger(maxFileBytes) || maxFileBytes <= 0 ||
+      !Number.isSafeInteger(dailySeconds) || dailySeconds <= 0 ||
+      !Array.isArray(supportedExtensions) || !supportedExtensions.length ||
+      !supportedExtensions.every(ext => typeof ext === 'string' && /^[a-z0-9]+$/i.test(ext))) {
+    throw new Error('The online preview is temporarily unavailable.');
+  }
+  return { enabled, maxFileBytes, dailySeconds, supportedExtensions };
 }
 export function uploadPreview(file, signal, onProgress, onUploaded) {
   return new Promise((resolve, reject) => {
@@ -123,7 +132,7 @@ export function initialPreviewState() {
 }
 export function createPreviewController(options = {}) {
   const state = options.state || initialPreviewState();
-  const configRequest = options.getConfig || getConfig;
+  const configRequest = options.getConfig || getPreviewConfig;
   const transcribe = options.transcribe || uploadPreview;
   const prepareVideo = options.prepareVideo || prepareLargeVideo;
   let current = null; let configController = null; let disposed = false;

@@ -11,7 +11,7 @@
     "title": "Cómo usar la demo online",
     "intro": "Prueba tu grabación y copia la transcripción en tres pasos.",
     "file": "Elige un archivo",
-    "choose": "Arrastra un archivo de audio o vídeo a la demo de arriba o pulsa la zona de carga para seleccionarlo. Puedes subir archivos de hasta 100 MB.",
+    "choose": "Arrastra un archivo de audio o vídeo a la demo de arriba o pulsa la zona de carga para seleccionarlo. Puedes subir archivos de hasta {demoMB} MB. Formatos de la demo: {demoFormats}.",
     "fileAlt": "La zona de carga aparece resaltada para elegir un archivo de audio o vídeo.",
     "transcribe": "Pulsa Transcribir",
     "wait": "Comprueba el nombre del archivo seleccionado y pulsa <strong>Transcribir</strong>. Deja la página abierta mientras se procesa la grabación.",

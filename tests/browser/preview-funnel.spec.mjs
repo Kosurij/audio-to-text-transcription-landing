@@ -29,6 +29,8 @@ test('invalid file, transient failure, retry and clipboard permission produce di
   ];
   await page.route('**/web/transcribe-preview', route => route.fulfill(replies.shift()));
   await open(page, '/ru/');
+  await expect(page.locator('#faq')).toContainText('MP3, WAV, MP4');
+  await expect(page.locator('.guide-steps').first()).toContainText('MP3, WAV, MP4');
   const picker = page.locator('#try-transcription input[type=file]');
   await picker.setInputFiles({...file, name:'bad.txt'});
   await expect(page.locator('.validation-error')).toBeVisible();
@@ -410,4 +412,34 @@ test('the sample plays locally and copying it is separate from preview conversio
   await expect(page.locator('#sample-status')).not.toBeEmpty();
   expect(await page.evaluate(() => window.copied)).toEqual(await page.locator('#sample-transcript').textContent());
   expect(await goals(page)).toEqual([]);
+});
+
+test('home starts both public requests in the head and reuses them after mount', async ({page}) => {
+  await page.addInitScript(() => {
+    const original = window.fetch;
+    window.earlyRequests = [];
+    window.fetch = (url, options) => {
+      if (typeof url === 'string' && /\/(?:preview-config|promotion)$/.test(url)) {
+        window.earlyRequests.push([new URL(url).pathname, !!document.body, options.credentials]);
+      }
+      return original(url, options);
+    };
+  });
+  await page.route('**/web/preview-config', route => route.fulfill({
+    json: {...config, maxFileBytes:33554432, supportedExtensions:['mp3','wav']},
+  }));
+  await page.route('**/transcribe/promotion', route => route.fulfill({json:{promotion:null}}));
+  await open(page, '/');
+  await expect(page.locator('#hero-file-info')).toContainText('32 MB');
+  await expect(page.locator('#preview-file-limits')).toContainText('32 MB');
+  await expect(page.locator('#try-transcription input[type=file]')).toHaveAttribute('accept', '.mp3,.wav');
+  await expect(page.locator('#faq')).toContainText('32 MB');
+  const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
+  const faq = graph.find(node => node['@type'] === 'FAQPage');
+  expect(faq.mainEntity.some(q => q.acceptedAnswer.text.includes('MP3, WAV') && q.acceptedAnswer.text.includes('32 MB'))).toBe(true);
+  await page.locator('#pricing').scrollIntoViewIfNeeded();
+  await page.locator('astro-island:has(#pricing):not([ssr])').waitFor({state:'attached'});
+  expect(await page.evaluate(() => window.earlyRequests)).toEqual([
+    ['/transcribe/promotion', false, 'omit'], ['/web/preview-config', false, 'omit'],
+  ]);
 });

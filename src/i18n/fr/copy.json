@@ -443,7 +443,7 @@
     },
     {
       "question": "Puis-je payer à l’année ?",
-      "answer": "Oui. Basic coûte 74,99 $ par an, Pro 119,99 $ et Max 189,99 $. Vous payez l’année entière à l’avance et l’abonnement est renouvelé chaque année. L’équivalent mensuel affiché pour chaque formule correspond au prix annuel divisé par 12. Avec la facturation mensuelle, les prix sont respectivement de 6,99 $, 12,99 $ et 19,99 $ par mois."
+      "answer": "Oui. Basic coûte {BasicYear} $ par an, Pro {ProYear} $ et Max {MaxYear} $. Vous payez l’année entière à l’avance et l’abonnement est renouvelé chaque année. L’équivalent mensuel affiché pour chaque formule correspond au prix annuel divisé par 12. Avec la facturation mensuelle, les prix sont respectivement de {BasicMonth} $, {ProMonth} $ et {MaxMonth} $ par mois."
     },
     {
       "question": "Que se passe-t-il si je passe à une formule payante ?",
@@ -455,7 +455,7 @@
     },
     {
       "question": "Comment acheter des minutes supplémentaires ?",
-      "answer": "Si votre abonnement est actif, ouvrez votre compte dans l’extension pour acheter en une fois 500 minutes supplémentaires pour 4,99 $ ou 1 500 minutes pour 9,99 $. Elles sont comptabilisées séparément du quota de l’abonnement."
+      "answer": "Si votre abonnement est actif, ouvrez votre compte dans l’extension pour acheter en une fois 500 minutes supplémentaires pour {pack500} $ ou 1 500 minutes pour {pack1500} $. Elles sont comptabilisées séparément du quota de l’abonnement."
     },
     {
       "question": "Puis-je résilier mon abonnement ?",
@@ -463,7 +463,7 @@
     },
     {
       "question": "Que puis-je transcrire sur cette page ?",
-      "answer": "Essayez la démo avec un fichier audio ou vidéo de 100 Mo maximum et copiez le texte obtenu. Aucun compte ni aucune installation ne sont nécessaires. Utilisez l’extension Chrome pour modifier ou télécharger les transcriptions et les retrouver dans votre historique."
+      "answer": "Essayez la démo avec un fichier audio ou vidéo de {demoMB} Mo maximum et copiez le texte obtenu. Aucun compte ni aucune installation ne sont nécessaires. Utilisez l’extension Chrome pour modifier ou télécharger les transcriptions et les retrouver dans votre historique. Formats de la démo : {demoFormats}."
     },
     {
       "question": "Que se passe-t-il si j’atteins la limite de la démo ?",

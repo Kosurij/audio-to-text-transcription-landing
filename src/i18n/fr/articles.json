@@ -11,7 +11,7 @@
     "title": "Comment utiliser la démo en ligne",
     "intro": "Trois étapes pour transcrire votre enregistrement et copier le texte.",
     "file": "Choisissez un fichier",
-    "choose": "Déposez un fichier audio ou vidéo dans la démo ci-dessus ou cliquez dans la zone de dépôt pour le sélectionner. La taille maximale est de 100 Mo.",
+    "choose": "Déposez un fichier audio ou vidéo dans la démo ci-dessus ou cliquez dans la zone de dépôt pour le sélectionner. La taille maximale est de {demoMB} Mo. Formats de la démo : {demoFormats}.",
     "fileAlt": "La zone de dépôt est en surbrillance pour sélectionner un fichier audio ou vidéo.",
     "transcribe": "Cliquez sur Transcrire",
     "wait": "Vérifiez le nom du fichier et cliquez sur <strong>Transcrire</strong>. Gardez la page ouverte pendant le traitement de votre enregistrement.",
