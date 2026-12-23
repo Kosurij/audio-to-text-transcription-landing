@@ -22,12 +22,12 @@ function getFileExtension(file) {
   return dot === -1 ? '' : file.name.slice(dot + 1).toLowerCase();
 }
 
-export function getMpegPreviewFileLimit(config = previewFileDefaults) {
-  return Math.min(config.maxFileBytes, previewFileDefaults.maxFileBytes);
+function directVideoLimit(config) {
+  return Math.min(config?.maxFileBytes ?? previewFileDefaults.maxFileBytes, previewFileDefaults.maxFileBytes);
 }
 
 function isOversizeMpeg(file, config) {
-  return getFileExtension(file) === 'mpeg' && file.size > getMpegPreviewFileLimit(config);
+  return getFileExtension(file) === 'mpeg' && file.size > directVideoLimit(config);
 }
 
 async function prepareLargeVideo(file, signal, config) {
@@ -50,16 +50,28 @@ export function getPreviewExtensions(config, mode = 'all') {
   return allowed.filter(extension => supported.includes(extension));
 }
 
+export function getVideoLimits(config) {
+  const extensions = getPreviewExtensions(config, 'video');
+  const directMB = Math.round(directVideoLimit(config) / 1024 / 1024);
+  return {
+    directMB,
+    formats: extensions.filter(ext => ext !== 'mpeg')
+      .map(ext => ext === 'webm' ? 'WebM' : ext.toUpperCase()).join(', '),
+    maxMB: videoPreviewMaxBytes / 1024 / 1024,
+    mpegMB: extensions.includes('mpeg') ? directMB : null,
+  };
+}
+
 export function validatePreviewFile(file, config = previewFileDefaults, mode = 'all') {
   const videoOnly = mode === 'video';
   const fileKind = mode === 'all' ? 'audio or video file' : videoOnly ? 'video file' : 'audio file';
   if (!file || !file.size) return `Choose a non-empty ${fileKind}.`;
   const extension = getFileExtension(file);
   if (videoOnly && isOversizeMpeg(file, config)) {
-    const maxMpegSize = Math.round(getMpegPreviewFileLimit(config) / 1024 / 1024);
+    const maxMpegSize = Math.round(directVideoLimit(config) / 1024 / 1024);
     return `MPEG files can be up to ${maxMpegSize} MB here. For a larger video, export it as MP4 and try again.`;
   }
-  const maxFileBytes = videoOnly && file.size > previewFileDefaults.maxFileBytes && largeVideoExtensions.includes(extension)
+  const maxFileBytes = videoOnly && largeVideoExtensions.includes(extension)
     ? videoPreviewMaxBytes
     : config.maxFileBytes;
   if (file.size > maxFileBytes) return `This file is too large. The preview limit is ${Math.round(maxFileBytes / 1024 / 1024)} MB.`;
@@ -190,7 +202,7 @@ export function createPreviewController(options = {}) {
       state.progress = 0;
       try {
         let uploadFile = state.file;
-        if (mode === 'video' && uploadFile.size > previewFileDefaults.maxFileBytes) {
+        if (mode === 'video' && uploadFile.size > directVideoLimit(config)) {
           state.status = 'preparing';
           uploadFile = await prepareVideo(uploadFile, signal, config);
           signal.throwIfAborted();

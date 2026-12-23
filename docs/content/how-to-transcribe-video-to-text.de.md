@@ -1,5 +1,3 @@
-Du brauchst den Text aus einem Video, etwa aus einer aufgezeichneten Vorlesung oder einem beruflichen Videogespräch? Mit unserem Online-Tool kannst du die gesprochene Sprache im Video in Text umwandeln und das Transkript kopieren.
-
 ## Kurzanleitung
 
 Wenn du einen [YouTube-Link](#ich-habe-nur-einen-videolink) hast, füge ihn oben ein und klicke auf „Transkribieren“. Liegt das Video schon als Datei vor, gehst du so vor.
@@ -27,7 +25,7 @@ Wenn du einen [YouTube-Link](#ich-habe-nur-einen-videolink) hast, füge ihn oben
 
 ## Welche Videos kann ich hochladen?
 
-Du kannst MP4-, MOV-, WebM- und M4V-Dateien bis **500 MB** sowie MPEG-Dateien bis **100 MB** hochladen. Bei unterstützten Videos über 100 MB extrahiert das Tool die Tonspur direkt im Browser und sendet sie zur Transkription.
+Die aktuellen Formate und Dateigrößen stehen oben unter „Videodatei“. Kleine Videos lädt der Browser vollständig auf unseren Server hoch. Bei größeren unterstützten Videos extrahiert er zuerst die Tonspur und sendet nur den Ton zur Transkription.
 
 Suchst du einen bestimmten Satz in einer Bildschirmaufnahme? Mit [MP4 in Text umwandeln](/de/tools/mp4-to-text/) kannst du nach einem Wort suchen, die Stelle erneut abspielen und nur diesen Satz kopieren.
 
@@ -59,7 +57,7 @@ Wenn der Lärm die Stimmen übertönt oder mehrere Personen gleichzeitig spreche
 
 ## Ist das kostenlos?
 
-Ja. Alle 24 Stunden kannst du insgesamt bis zu 60 Minuten Ton aus deinen Uploads und Aufnahmen transkribieren. Du brauchst weder ein Konto noch eine Erweiterung.
+Ja. Für die Webdemo brauchst du weder ein Konto noch eine Erweiterung. Die angezeigte Zeit gilt für alle Uploads und Aufnahmen zusammen. In einem gemeinsamen Netzwerk können mehrere Personen dasselbe Zeitkontingent nutzen. Die gesamte Aufnahme muss in die verbleibende Zeit passen.
 
 ## Was passiert mit meinen Dateien und dem Transkript?
 

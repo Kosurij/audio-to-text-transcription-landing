@@ -16,6 +16,7 @@ const image = { src: video.thumbnail, type: 'image/jpeg', width: 1280, height: 7
 const mainEntity = {
   '@type': 'VideoObject',
   '@id': url + '#video',
+  about: { '@id': new URL('/#software', Astro.site).href },
   mainEntityOfPage: { '@id': url + '#webpage' },
   name: heading,
   description,

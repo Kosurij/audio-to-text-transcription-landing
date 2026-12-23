@@ -167,6 +167,9 @@ for (const lang of localized) {
 }
 
 test('sitemap pages have distinct metadata and connect the localized entities in JSON-LD', async () => {
+  const home = await page('/');
+  const homeGraph = JSON.parse(home.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
+  const extensionId = homeGraph.find(node => node['@type'] === 'SoftwareApplication')['@id'];
   const titles = new Set();
   const descriptions = new Set();
   for (const path of paths) {
@@ -179,13 +182,23 @@ test('sitemap pages have distinct metadata and connect the localized entities in
     descriptions.add(description);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
     const ids = new Set(graph.map(item => item['@id']));
+    if (path.endsWith('/demo/')) {
+      const video = graph.find(item => item['@type'] === 'VideoObject');
+      assert.equal(video.about['@id'], extensionId, path);
+      // The video links to the extension entity on the homepage.
+      ids.add(extensionId);
+    }
     for (const [, id] of JSON.stringify(graph).matchAll(/"@id":"([^"]+)"/g)) {
       assert.ok(ids.has(id), path + ' missing ' + id);
     }
     const current = graph.find(item => item['@id'] === origin + path + '#webpage');
     assert.equal(current.image, html.match(/<meta property="og:image" content="([^"]+)"/)[1], path);
     for (const item of graph) {
-      if (['SoftwareApplication', 'WebApplication'].includes(item['@type'])) {
+      if (item['@type'] === 'WebApplication' && current.hasPart) {
+        assert.equal(current.hasPart['@id'], item['@id'], path);
+        assert.equal(item.url, origin + path + '#try-transcription', path);
+        assert.equal(current.mainEntity['@id'], origin + '/#software', path);
+      } else if (['SoftwareApplication', 'WebApplication'].includes(item['@type'])) {
         assert.equal(current.mainEntity['@id'], item['@id'], path);
         assert.equal(item.mainEntityOfPage['@id'], current['@id'], path);
         assert.equal(item.image, current.image, path);

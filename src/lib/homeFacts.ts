@@ -25,6 +25,11 @@ export function homeFacts(locale: Locale, preview?: Preview, promotion?: Promoti
     prices[plan.name + 'Month'] = price(plan.monthlyPrice);
   }
   return {
+    demoDescription: [
+      upload.intro,
+      demoText(`${upload.max} {demoMB} ${upload.unit}.`, preview),
+      allowance,
+    ].filter(Boolean).join(' '),
     faqs: faqs.map(({ question, answer }) => ({
       question,
       answer: demoText(answer, preview).replace('{demoAllowance}', allowance).trim().replace(/\{(\w+)\}/g, (token, key) => prices[key] ?? token),

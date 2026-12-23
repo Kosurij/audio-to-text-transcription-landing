@@ -7,6 +7,7 @@ import latinFont from '@fontsource-variable/google-sans/files/google-sans-latin-
 import cyrillicFont from '@fontsource-variable/google-sans/files/google-sans-cyrillic-wght-normal.woff2?url';
 import { messages } from '../i18n/messages';
 import { previewSample } from '../data/previewSample';
+import { listing } from '../lib/storeRating.mjs';
 import { getArticles } from '../i18n/pages';
 import { billingApi } from '../lib/seasonalSale';
 import { apiBase } from '../lib/transcriptionPreview.mjs';
@@ -37,7 +38,8 @@ interface Props {
   mainEntity?: { '@id': string; '@type': string; [property: string]: unknown };
 }
 
-const { steps, home } = messages[locale];
+const { steps, home, upload } = messages[locale];
+const installUrl = listing.split('?')[0];
 const tag = languages[locale].tag;
 const defaultImage = {
   src: locale === 'en' ? '/og-image-neutral.jpg' : `/social/${locale}/og-image-neutral.jpg`,
@@ -103,6 +105,7 @@ const jsonLd = {
       "inLanguage": tag,
       ...(isHome ? {
         "mainEntity": { "@id": `${siteUrl}/#software` },
+        "hasPart": { "@id": `${pageUrl}#web-demo` },
         "audio": {
           "@type": "AudioObject",
           "name": getArticles(locale).AudioSample.title,
@@ -128,10 +131,11 @@ const jsonLd = {
       "description": locale === 'en' ? "A Chrome extension for transcribing uploaded audio and video files, microphone recordings, and browser-tab audio, with background processing, email notifications when transcripts are ready, and optional AI-generated summaries." : home.intro,
       "url": `${siteUrl}/`,
       "applicationCategory": "BusinessApplication",
+      "installUrl": installUrl,
       "publisher": { "@id": `${siteUrl}/#organization` },
       "sameAs": [
         "https://www.producthunt.com/products/audio-to-text-transcription",
-        "https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd",
+        installUrl,
         "https://www.nxgntools.com/tools/audio-to-text-transcription"
       ],
       "offers": facts?.offers,
@@ -147,6 +151,19 @@ const jsonLd = {
         "Editable transcripts",
         "Local transcription history"
       ]
+    },
+    {
+      "@type": "WebApplication",
+      "@id": `${pageUrl}#web-demo`,
+      "url": `${pageUrl}#try-transcription`,
+      "name": upload.title,
+      "description": facts?.demoDescription,
+      "inLanguage": tag,
+      "publisher": { "@id": `${siteUrl}/#organization` },
+      "applicationCategory": "MultimediaApplication",
+      "browserRequirements": upload.js,
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": 0, "priceCurrency": "USD" }
     },
     {
       "@type": "HowTo",

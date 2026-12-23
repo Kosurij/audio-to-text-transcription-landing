@@ -21,9 +21,9 @@
                 <span class="drop-heading">{{ dropHeading }}</span>
                 <span class="primary-link choose-file">{{ filePickerLabel }}</span>
                 <span v-if="mode === 'video' && extensions.length" id="preview-file-limits" class="size-badge video-limits">
-                  <span v-if="videoFormats">{{ videoFormats }} {{ t.upTo }} {{ videoMaxSize }} {{ t.unit }}</span>
-                  <span v-if="extensions.includes('mpeg')" class="mpeg-limit" :class="{ 'mpeg-limit--active': mpegExtensionOption }">
-                    MPEG {{ t.upTo }} {{ mpegMaxSize }} {{ t.unit }}
+                  <span v-if="videoLimits.formats">{{ videoLimits.formats }} {{ t.upTo }} {{ videoLimits.maxMB }} {{ t.unit }}</span>
+                  <span v-if="videoLimits.mpegMB" class="mpeg-limit" :class="{ 'mpeg-limit--active': mpegExtensionOption }">
+                    MPEG {{ t.upTo }} {{ videoLimits.mpegMB }} {{ t.unit }}
                   </span>
                 </span>
                 <span v-else id="preview-file-limits" class="size-badge">
@@ -116,11 +116,12 @@ import TranscribeButton from './TranscribeButton.vue'
 import {computed,onMounted,onBeforeUnmount,reactive,ref,watch,nextTick} from 'vue'
 import ToolResultOffer from './ToolResultOffer.vue'
 import { previewAnalytics } from '../lib/previewAnalytics'
-import {demoAllowance,needsNewFile,createPreviewController,getMpegPreviewFileLimit,getPreviewExtensions,initialPreviewState,previewFileDefaults,videoPreviewMaxBytes} from '../lib/transcriptionPreview.mjs'
+import {demoAllowance,needsNewFile,createPreviewController,getVideoLimits,getPreviewExtensions,initialPreviewState,previewFileDefaults} from '../lib/transcriptionPreview.mjs'
 import {storeInstallLink} from '../lib/storeInstall'
 
 const props = defineProps({
   locale: String,
+  allowanceTemplate: String,
   mode: { type: String, default: 'all' },
   titleId: { type: String, default: 'preview-title' },
   page: { type: String, default: 'home' },
@@ -188,21 +189,17 @@ const processingMessage = computed(() => {
   return state.file && readingDuration.value ? t.reading : ''
 })
 const canChoose=computed(()=>!busy.value)
+const videoLimits = computed(() => getVideoLimits(state.config))
 // Caption and podcast lookups have separate rules. Show the quota only for audio processing.
 const allowance = computed(() => {
   if (state.status === 'disabled' || (props.mode === 'microphone' && props.page !== 'speech_to_text')) return ''
-  return demoAllowance(t.allowance, state.config, locale)
+  const template = props.allowanceTemplate?.replace('{directMB}', String(videoLimits.value.directMB)) || t.allowance
+  return demoAllowance(template, state.config, locale)
 })
 const maxSize=computed(()=>Math.round((state.config?.maxFileBytes||previewFileDefaults.maxFileBytes)/1024/1024))
 const extensions = computed(() => getPreviewExtensions(state.config, props.mode))
 const commonFormats = computed(() => extensions.value.slice(0, 3).join(', ').toUpperCase())
 const accept = computed(() => extensions.value.map(extension => `.${extension}`).join(','))
-const videoMaxSize = videoPreviewMaxBytes / 1024 / 1024
-const mpegMaxSize = computed(() => Math.round(getMpegPreviewFileLimit(state.config ?? undefined) / 1024 / 1024))
-const videoFormats = computed(() => extensions.value
-  .filter(extension => extension !== 'mpeg')
-  .map(extension => extension === 'webm' ? 'WebM' : extension.toUpperCase())
-  .join(', '))
 const fileLabels = {
   all: { dropHeading: t.all, filePickerLabel: t.pick },
   video: { dropHeading: t.video, filePickerLabel: t.pickVideo },

@@ -367,3 +367,24 @@ test('all homepages pair the English recording with its original, unedited trans
     assert.ok(html.includes('4:30 p.m.'));
   }
 });
+
+test('the two video pilots show file limits and a reproducible MP4 example in static HTML', async () => {
+  for (const [path, quota, action] of [
+    ['tools/mp4-to-text', /60 minutes.*24 hours/, 'click Transcribe'],
+    ['de/tools/video-to-text', /24 Stunden.*60 Minuten/, 'klicke auf „Transkribieren“'],
+  ]) {
+    const { html } = await readPage(path);
+    const form = text(html.split('id="try-transcription"')[1].split('</section>')[0]);
+    assert.match(form, /MP4, MOV, WebM, M4V .*500 MB.*MPEG .*100 MB/);
+    assert.match(form, quota);
+    const article = html.split('<article')[1].split('</article>')[0];
+    assert.ok(article.split('</p>')[0].includes(action));
+    assert.match(article, /href="\/demo-guide\/slides-review.mp4" download/);
+    assert.match(text(article), /Please send the revised slides by 4.30 this afternoon. We'll review them together on Friday./);
+    if (path.startsWith('de/')) assert.match(article, /Untertitel.*keine Transkriptionsminuten/);
+  }
+  await access(new URL('../dist/demo-guide/slides-review.mp4', import.meta.url));
+  for (const path of ['tools/video-to-text','de/tools/mp4-to-text','fr/tools/video-to-text','tools/podcast-transcript']) {
+    assert.ok(!(await readPage(path)).html.includes('/demo-guide/slides-review.mp4'), path);
+  }
+});

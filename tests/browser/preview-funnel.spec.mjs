@@ -443,6 +443,11 @@ test('home starts both public requests in the head and reuses them after mount',
   await expect(page.locator('#faq')).toContainText('32 MB');
   const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
   const faq = graph.find(node => node['@type'] === 'FAQPage');
+  const demo = graph.find(node => node['@type'] === 'WebApplication');
+  expect(demo.description).toContain('30 minutes every 12 hours');
+  expect(demo.description).toContain('32 MB');
+  expect(demo.offers.price).toBe(0);
+  expect(graph.find(node => node['@type'] === 'SoftwareApplication').offers).toHaveLength(7);
   expect(faq.mainEntity.some(q => q.acceptedAnswer.text.includes('30 minutes every 12 hours'))).toBe(true);
   expect(faq.mainEntity.some(q => q.acceptedAnswer.text.includes('MP3, WAV') && q.acceptedAnswer.text.includes('32 MB'))).toBe(true);
   await page.locator('#pricing').scrollIntoViewIfNeeded();
@@ -471,5 +476,39 @@ test('weekly user counts fit alongside the other hero stats across locales', asy
       });
       expect.soft(overflow, lang + ' at ' + width).toBeLessThanOrEqual(1);
     }
+  }
+});
+
+test('video pilots update file conditions without charging YouTube captions against the quota', async ({page}) => {
+  await page.route('**/web/preview-config', route => route.fulfill({ json:{
+    ...config, dailySeconds:1800, windowSeconds:43200, maxFileBytes:32 * 1024 * 1024,
+    supportedExtensions:['mp4','mpeg','ogg'],
+  }}));
+  for (const [path, quota] of [
+    ['/tools/mp4-to-text/', /30 minutes.*12 hours/],
+    ['/de/tools/video-to-text/', /12 Stunden.*30 Minuten/],
+  ]) {
+    await open(page, path);
+    if (path.startsWith('/de/')) {
+      await expect(page.locator('.file-option')).toContainText(quota);
+      await expect(page.locator('.file-option')).toContainText('MPEG bis 32 MB');
+      await expect(page.locator('.demo-allowance')).toHaveCount(0);
+      await page.locator('#clip-url').fill('https://youtu.be/P26AE7NLx4Q');
+      await expect(page.locator('.file-option')).toHaveCount(0);
+      await page.getByRole('button', {name:'Videodatei',exact:true}).click();
+    }
+    await expect(page.locator('.demo-allowance')).toContainText(quota);
+    await expect(page.locator('.demo-allowance')).toContainText('32 MB');
+    await expect(page.locator('#preview-file-limits')).toContainText(/MP4.*500 MB.*MPEG.*32 MB/);
+    await expect(page.locator('#preview-file-limits')).not.toContainText('MOV');
+    await expect(page.locator('.extension-banner a')).toHaveAttribute('data-cws-placement','tool_badge');
+    for (const width of [320, 390, 1024]) {
+      await page.setViewportSize({width, height:844});
+      const overflow = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+      expect(overflow, path + ' at ' + width).toBeLessThanOrEqual(1);
+    }
+    const downloading = page.waitForEvent('download');
+    await page.locator('.sample a[download]').click();
+    expect((await downloading).suggestedFilename()).toBe('slides-review.mp4');
   }
 });

@@ -1,6 +1,6 @@
-Sometimes you know exactly what you want to say in an email. You could say it in ten seconds. So why have you been staring at “Hi Maya,” for the last five minutes?
+Click Start recording, speak into your microphone, then stop the recording. Listen back if you like, then click Transcribe to turn your speech into text. No account or installation is required.
 
-Try saying the rest out loud. Record your reply at the top of this page, then copy the words into your email. Already recorded it on your phone? [Upload your voice memo](/tools/voice-memos-to-text/) to get the text.
+Stuck on “Hi Maya,” in an email? Say the rest out loud, then copy the transcript into your reply. Already recorded it on your phone? [Upload your voice memo](/tools/voice-memos-to-text/) to get the text.
 
 You can use the same trick for a few other things, too.
 
@@ -70,4 +70,4 @@ Yes. Click Save audio after you get the transcript. If you want to keep the word
 
 <h2 id="is-it-free">Is speech to text free?</h2>
 
-Yes. You can transcribe up to 60 minutes of audio every 24 hours on this site. You don’t need an account or a browser extension.
+Yes. The free time shown by the recorder covers all your recordings and uploads on this site. You don’t need an account or a browser extension.
