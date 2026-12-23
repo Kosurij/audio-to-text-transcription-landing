@@ -12,7 +12,7 @@ const pricing = pricingStart >= 0 && pricingEnd > pricingStart
 test('pricing section exposes every approved plan and benefit', () => {
   assert.notEqual(pricing, '', 'rendered pricing section is missing');
   assert.match(pricing, /Start free, then upgrade when your workflow grows/);
-  assert.match(pricing, /Free[\s\S]*\$0[\s\S]*100 minutes \/ day or week/);
+  assert.match(pricing, /Free[\s\S]*\$0[\s\S]*60 or 100 minutes/);
   assert.match(pricing, /Basic[\s\S]*\$6\.25[\s\S]* \/ month[\s\S]*2,400 minutes \/ 30 days[\s\S]*\$74\.99 billed annually/);
   assert.match(pricing, /Pro[\s\S]*\$10\.00[\s\S]* \/ month[\s\S]*7,200 minutes \/ 30 days[\s\S]*\$119\.99 billed annually/);
   assert.match(pricing, /Max[\s\S]*\$15\.83[\s\S]* \/ month[\s\S]*14,000 minutes \/ 30 days[\s\S]*\$189\.99 billed annually/);
@@ -23,7 +23,7 @@ test('pricing section exposes every approved plan and benefit', () => {
   for (const total of ['74.99', '119.99', '189.99']) {
     assert.equal(pricing.split(`$${total} billed annually`).length - 1, 1);
   }
-  assert.match(pricing, /Your refill schedule depends on your region/);
+  assert.match(pricing, /Daily or weekly refills depending on your region/);
   assert.doesNotMatch(pricing, /× the minutes|200 minutes \/ week/);
   assert.equal((pricing.match(/Full 30-day allowance upfront/g) ?? []).length, 3);
   const basicCard = pricing.slice(pricing.indexOf('Basic'), pricing.indexOf('Pro'));

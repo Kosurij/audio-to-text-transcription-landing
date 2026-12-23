@@ -128,6 +128,6 @@ Les formats M4A, MP3, WAV, AAC, FLAC, MPGA, OGG, Opus et WMA sont acceptés. Vou
 
 Oui. Sur ce site, vous pouvez transcrire gratuitement jusqu’à 60 minutes d’audio toutes les 24 heures, sans inscription ni extension à installer.
 
-Pour les enregistrements de plus de 100 Mo, essayez notre extension Chrome. Elle accepte les fichiers audio jusqu’à 500 Mo, soit cinq fois la limite de cette page. Vous bénéficiez de 100 minutes gratuites à la connexion.
+Pour les enregistrements de plus de 100 Mo, essayez notre extension Chrome. Elle accepte les fichiers audio jusqu’à 500 Mo, soit cinq fois la limite de cette page. Connectez-vous à l’extension pour consulter votre solde de minutes gratuites et la date de la prochaine recharge.
 
 L’extension transcrit vos enregistrements en arrière-plan. Vous pouvez importer un cours et reprendre vos activités. Nous vous enverrons un e-mail dès que la transcription sera prête. Au moment de réviser pour l’examen, l’extension pourra aussi vous fournir un résumé du cours.

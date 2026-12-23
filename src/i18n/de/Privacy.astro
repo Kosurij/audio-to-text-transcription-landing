@@ -1,6 +1,6 @@
 <header class="privacy-card-header">
   <h1>Datenschutzerklärung</h1>
-  <p class="updated">Zuletzt aktualisiert am 26. September 2026</p>
+  <p class="updated">Zuletzt aktualisiert am <time datetime="2026-12-23">23. Dezember 2026</time></p>
 </header>
 
 <section>
@@ -15,7 +15,8 @@
 
   <h3>Audio- und Videoinhalte sowie Transkripte</h3>
   <p>Wenn du eine Datei hochlädst oder Ton vom Mikrofon oder aus einem Browser-Tab aufnimmst, wird das ausgewählte Audiomaterial zur Transkription über eine verschlüsselte Verbindung an unsere Server gesendet. Der Text des Transkripts wird ebenfalls übermittelt, wenn du ausdrücklich eine KI-generierte Zusammenfassung anforderst.</p>
-  <p>Wir bewahren keine Aufnahmen oder fertigen Transkripte auf unseren Servern auf. Temporäre Audiodateien werden nach der Verarbeitung gelöscht. Eine automatische Bereinigung entfernt veraltete temporäre Uploads, die durch einen Abbruch der Verarbeitung zurückgeblieben sind. Fertige Transkripte und der Transkriptionsverlauf werden lokal in deinem Browser gespeichert. Sie bleiben unter deiner Kontrolle, bis du sie löschst oder die lokalen Daten der Erweiterung entfernst.</p>
+  <p>Wir löschen temporäre Audiodateien nach der Verarbeitung. Nach einem Abbruch werden verbliebene Dateien automatisch entfernt. Die Chrome-Erweiterung speichert deinen Transkriptverlauf im Browser, bis du ihn oder die lokalen Daten der Erweiterung löschst.</p>
+  <p id="background-jobs">Bei der Transkription im Hintergrund speichern wir das Ergebnis vorübergehend auf unserem Server, damit du es später abrufen kannst. Sobald die Erweiterung den Empfang bestätigt, löschen wir die Serverkopie. Bleibt die Bestätigung aus, wird das Ergebnis nach Ablauf der Aufbewahrungsfrist bei der planmäßigen Bereinigung entfernt.</p>
 
   <h3>Konto- und Kaufinformationen</h3>
   <p>Wenn du ein Konto erstellst oder nutzt, erhalten wir die Kontokennung, die E-Mail-Adresse, gegebenenfalls den Anzeigenamen, das Land oder die Ländergruppe, den Abonnementstatus und das verbleibende Guthaben. Diese Angaben benötigen wir zur Authentifizierung, zur Durchsetzung von Nutzungslimits und zur Bereitstellung kostenpflichtiger Funktionen. Unser Abrechnungsdienstleister wickelt die Zahlungen ab. Wir erhalten und speichern keine vollständigen Zahlungskartendaten.</p>
@@ -34,7 +35,8 @@
 
 <section id="web-preview">
   <h2>Kostenlose Transkriptionsdemo auf der Website</h2>
-  <p>Bei der Demo auf der Website wird die ausgewählte Datei auf unseren Server hochgeladen, sobald du auf „Transkribieren“ klickst. Unser Server extrahiert die Tonspur und sendet sie zur Transkription an Groq. Die Demo erfordert kein Konto und verbraucht keine Minuten aus dem Guthaben deiner Erweiterung.</p>
+  <p>Wenn du die Transkription startest, sendet die Website die ausgewählte Datei oder Aufnahme an unseren Server. Bei großen Videos in unterstützten Formaten extrahiert dein Browser die Tonspur und lädt nur diese hoch. Unser Server sendet den Ton zur Transkription an Groq. Die Demo benötigt kein Konto und verbraucht keine Minuten der Chrome-Erweiterung.</p>
+  <p>Wenn du einen Link übermittelst, suchen wir anhand der Adresse oder der Medien-ID nach öffentlichen Untertiteln oder einem veröffentlichten Transkript. Bei unterstützten Videos aus sozialen Netzwerken kann unser Server auch das Video abrufen und die Tonspur zur Transkription an Groq senden.</p>
   <p>Hochgeladene Demodateien werden nur vorübergehend gespeichert und nach Abschluss der Verarbeitung gelöscht. Eine Bereinigung entfernt Dateien, die nach einem Abbruch zurückbleiben. Die Transkripte der Demo werden an deinen Browser zurückgesendet und nicht in unserer Datenbank gespeichert. Das Ergebnis bleibt im Arbeitsspeicher der Seite, bis du sie verlässt oder neu lädst. Du kannst den Text selbst kopieren.</p>
   <p>Um Missbrauch einzuschränken, verwenden wir Nutzungszähler, die mit einem schlüsselbasierten Hashwert deiner IP-Adresse verknüpft sind. Sie laufen nach dem jeweiligen Nutzungszeitraum zuzüglich einer kurzen Bereinigungsfrist ab. Personen im selben Netzwerk teilen sich unter Umständen ein Demokontingent. Betriebsprotokolle enthalten Anfragekennungen, Zeitangaben und Fehlercodes. Sie enthalten weder das Transkript noch Audiodaten oder den ursprünglichen Dateinamen.</p>
   <p>Mit Yandex Metrica zählen wir Aktionen in der Demo, etwa den Start einer Transkription, den Erhalt eines Ergebnisses, das Kopieren oder Herunterladen von Text und Klicks auf den Link zur Erweiterung. Diese Ereignisse enthalten weder deinen Dateinamen noch Audiodaten oder Transkript. Der Inhalt des Demobereichs ist von Sitzungsaufzeichnungen ausgeschlossen.</p>
@@ -76,7 +78,7 @@
   <h2>Speicherdauer</h2>
   <ul>
     <li>Aufnahmen werden vorübergehend verarbeitet und nach der Verarbeitung nicht auf unseren Servern aufbewahrt.</li>
-    <li>Fertige Transkripte werden nicht auf unseren Servern gespeichert. Dein lokaler Verlauf bleibt im Browser, bis du ihn löschst.</li>
+    <li>Ergebnisse der Hintergrundtranskription bleiben bis zur Empfangsbestätigung der Erweiterung oder zur Bereinigung nach Fristablauf auf dem Server. Den lokalen Verlauf kannst du im Browser löschen.</li>
     <li>Konto-, Abonnement- und Nutzungsdaten werden aufbewahrt, solange dies zur Bereitstellung der Dienste und zur Erfüllung gesetzlicher Pflichten erforderlich ist.</li>
     <li>Analysedaten werden gemäß den beim Analysedienstleister festgelegten Speicherfristen aufbewahrt.</li>
     <li>Supportanfragen werden so lange aufbewahrt, wie dies zur Bearbeitung der Anfrage und zur Dokumentation des Supports angemessenerweise erforderlich ist.</li>

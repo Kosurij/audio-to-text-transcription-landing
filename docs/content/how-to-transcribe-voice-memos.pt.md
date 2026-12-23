@@ -128,6 +128,6 @@ Aceitamos ficheiros M4A, MP3, WAV, AAC, FLAC, MPGA, OGG, Opus e WMA. Se gravou a
 
 Sim. Neste site, pode transcrever gratuitamente até 60 minutos de áudio a cada 24 horas. Não precisa de criar uma conta nem de instalar uma extensão.
 
-Se a gravação tiver mais de 100 MB, experimente a nossa extensão para Chrome. Aceita ficheiros de áudio até 500 MB, cinco vezes o limite desta página. Ao iniciar sessão, recebe 100 minutos gratuitos.
+Se a gravação tiver mais de 100 MB, experimente a nossa extensão para Chrome. Aceita ficheiros de áudio até 500 MB, cinco vezes o limite desta página. Inicie sessão na extensão para consultar os seus minutos gratuitos e a data da próxima reposição.
 
 A extensão transcreve o áudio em segundo plano, pelo que pode carregar uma aula e continuar o seu dia. Enviamos-lhe um e-mail quando a transcrição estiver pronta. Quando chegar a altura de estudar para o exame, pode usar a extensão para fazer um pequeno resumo da aula.

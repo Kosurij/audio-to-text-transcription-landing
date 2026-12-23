@@ -1,6 +1,6 @@
 <header class="privacy-card-header">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last Updated: September 26, 2026</p>
+  <p class="updated">Last Updated: <time datetime="2026-12-23">December 23, 2026</time></p>
 </header>
 
 <section>
@@ -28,12 +28,8 @@
     servers over an encrypted connection so that we can provide transcription. Transcript text is also sent when you
     explicitly request an AI-generated summary.
   </p>
-  <p>
-    We do not retain recordings or completed transcripts on our servers. Temporary audio files are deleted after
-    processing; an automated cleanup process removes any stale temporary upload that remains because processing was
-    interrupted. Completed transcripts and transcription history are stored locally in your browser and remain under
-    your control until you delete them or remove the extension's local data.
-  </p>
+  <p>We delete temporary audio files after processing. An automated cleanup removes files left after interruptions. The Chrome extension keeps your transcript history in your browser until you delete it or clear the extension’s local data.</p>
+  <p id="background-jobs">For background transcription, we temporarily store the result on our server so you can retrieve it later. We clear the server copy when the extension confirms receipt. If we receive no confirmation, scheduled cleanup removes the result after it expires.</p>
 
   <h3>Account and purchase information</h3>
   <p>
@@ -76,11 +72,8 @@
 
 <section id="web-preview">
   <h2>Free Website Transcription Preview</h2>
-  <p>
-    If you use the website preview, the file you select is uploaded to our server when you press
-    “Transcribe.” Our server extracts the audio and sends it to Groq for transcription.
-    This preview does not require an account and does not use your extension's minute balance.
-  </p>
+  <p>When you start transcription, the website sends the selected file or recording to our server. For supported large videos, your browser extracts and uploads only the audio. Our server sends audio to Groq for transcription. The demo requires no account and uses a separate allowance from the Chrome extension.</p>
+  <p>When you submit a link, we use the address or media identifier to look for public captions or a published transcript. For supported social videos, our server may also retrieve the video and send its audio to Groq for transcription.</p>
   <p>
     Uploaded preview files are temporary and are deleted when processing ends. A cleanup process
     removes files left behind after an interruption. Preview transcripts are returned to your browser
@@ -151,7 +144,7 @@
   <h2>Data Retention</h2>
   <ul>
     <li>Recordings: processed temporarily and not retained on our servers after processing.</li>
-    <li>Completed transcripts: not stored on our servers; local history remains in your browser until you delete it.</li>
+    <li>Background transcripts are stored temporarily until the extension confirms receipt or an expired result is cleared. You can delete local history in your browser.</li>
     <li>Account, subscription, and usage records: retained while needed to provide the Services and satisfy legal obligations.</li>
     <li>Analytics: retained according to our analytics provider's configured retention settings.</li>
     <li>Support requests: retained as reasonably necessary to resolve the request and maintain support records.</li>

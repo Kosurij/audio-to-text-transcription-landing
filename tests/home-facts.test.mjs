@@ -30,6 +30,13 @@ test('localized HTML has regular offers, a native FAQ and early home-only reques
     assert.ok(!html.match(/<astro-island [^>]*(?:FAQSection|AppFooter)/));
     assert.ok(!answers.some(answer => /\{\w+\}/.test(answer)));
     assert.ok(answers.some(answer => answer.includes('100') && answer.includes('FLAC, MP3')));
+    assert.match(html, /class="stat-value extension-limit"[^>]*>500 (?:MB|МБ|Mo)</, locale);
+    assert.match(html, /id="hero-file-info"[^>]*>[^<]*<span[^>]*>[^<]*100 (?:MB|МБ|Mo)/, locale);
+    const quota = html.match(/<p class="demo-allowance"[^>]*>([^<]+)<\/p>/)?.[1];
+    assert.ok(quota?.includes('60') && quota.includes('24'), locale);
+    assert.ok(answers.some(answer => answer.includes(quota) && answer.includes('100') && answer.includes('Chrome')), locale);
+    assert.ok(html.indexOf('data-cws-placement="hero"') > 0);
+    assert.ok(html.indexOf('data-cws-placement="hero"') < html.indexOf('class="hero-preview-btn"'));
     for (const amount of ['119.99','74.99','189.99','6.99','12.99','19.99','4.99','9.99']) {
       const price = Number(amount).toLocaleString(locale);
       assert.ok(answers.some(answer => answer.includes(price)), locale + ' ' + price);

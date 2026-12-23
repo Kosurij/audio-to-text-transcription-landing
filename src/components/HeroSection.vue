@@ -43,8 +43,8 @@
 
         <div class="hero-stats">
           <div class="stat">
-            <span class="stat-value">{{ ui.users }}</span>
-            <span class="stat-label">{{ t.users }}</span>
+            <span class="stat-value extension-limit">500 {{ upload.unit }}</span>
+            <span class="stat-label">{{ t.extensionFileLimit }}</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat">
@@ -262,6 +262,8 @@ html[data-theme='dark'] .hero-badge {
   color: var(--color-text);
 }
 
+.extension-limit { white-space: nowrap; }
+
 .stat-label {
   font-size: 12px;
   color: var(--color-text-secondary);
@@ -335,6 +337,7 @@ html[data-theme='dark'] .hero-screenshot {
     overflow-wrap: anywhere;
   }
 
+  .stat-value.extension-limit,
   .stat-value:not(:lang(en)) {
     font-size: 1.4rem;
     width: auto;

@@ -64,6 +64,7 @@ test('bad audio offers file replacement, daily limit offers the extension withou
   await (await choose).setFiles({...file, name:'second.wav'});
   await page.locator('.transcribe-button').click();
   await expect(page.locator('.limit-cta')).toBeVisible();
+  await expect(page.locator('.demo-allowance')).toHaveCount(0);
   await expect(page.locator('.retry-button')).toHaveCount(0);
   expect((await goals(page)).filter(([goal]) => goal === 'preview_failed')
     .map(([,params]) => params.reason)).toEqual(['NO_AUDIO_TRACK','DAILY_PREVIEW_LIMIT']);
@@ -258,11 +259,14 @@ test('switching from a link to a file changes the demo and respects reduced moti
   await page.locator('.link-box .transcribe').click();
   const offer = page.locator('.result-offer');
   await expect(offer).toHaveAttribute('data-source','tab');
+  await expect(page.locator('.demo-allowance')).toHaveCount(0);
   await page.locator('.source button').last().click();
+  await expect(page.locator('.demo-allowance')).toContainText('60 minutes every 24 hours');
   await expect(offer).toHaveCount(0);
   await page.locator('#try-transcription input[type=file]').setInputFiles({...file,name:'test.mp4',mimeType:'video/mp4'});
   await page.locator('.transcribe-button').click();
   await expect(offer).toHaveAttribute('data-source','file');
+  await expect(page.locator('.demo-allowance')).toHaveCount(0);
   await expect(offer.locator('.bar')).toHaveText('Video file');
   await offer.scrollIntoViewIfNeeded();
   const panel = offer.locator('.panel');
@@ -426,20 +430,45 @@ test('home starts both public requests in the head and reuses them after mount',
     };
   });
   await page.route('**/web/preview-config', route => route.fulfill({
-    json: {...config, maxFileBytes:33554432, supportedExtensions:['mp3','wav']},
+    json: {...config, dailySeconds:1800, windowSeconds:43200, maxFileBytes:33554432, supportedExtensions:['mp3','wav']},
   }));
   await page.route('**/transcribe/promotion', route => route.fulfill({json:{promotion:null}}));
   await open(page, '/');
   await expect(page.locator('#hero-file-info')).toContainText('32 MB');
+  await expect(page.locator('.demo-allowance')).toContainText('30 minutes every 12 hours');
+  await expect(page.locator('#faq')).toContainText('30 minutes every 12 hours');
+  await expect(page.locator('.extension-limit')).toHaveText('500 MB');
   await expect(page.locator('#preview-file-limits')).toContainText('32 MB');
   await expect(page.locator('#try-transcription input[type=file]')).toHaveAttribute('accept', '.mp3,.wav');
   await expect(page.locator('#faq')).toContainText('32 MB');
   const graph = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent())['@graph'];
   const faq = graph.find(node => node['@type'] === 'FAQPage');
+  expect(faq.mainEntity.some(q => q.acceptedAnswer.text.includes('30 minutes every 12 hours'))).toBe(true);
   expect(faq.mainEntity.some(q => q.acceptedAnswer.text.includes('MP3, WAV') && q.acceptedAnswer.text.includes('32 MB'))).toBe(true);
   await page.locator('#pricing').scrollIntoViewIfNeeded();
   await page.locator('astro-island:has(#pricing):not([ssr])').waitFor({state:'attached'});
   expect(await page.evaluate(() => window.earlyRequests)).toEqual([
     ['/transcribe/promotion', false, 'omit'], ['/web/preview-config', false, 'omit'],
   ]);
+});
+
+test('extension benefits stay distinct from demo limits across locales', async ({page}) => {
+  for (const lang of ['en','ru','de','fr','es','pt','ja','ko']) {
+    await open(page, lang === 'en' ? '/' : '/' + lang + '/');
+    await expect(page.locator('.extension-limit')).toContainText('500');
+    await expect(page.locator('#hero-file-info')).toContainText('100');
+    await expect(page.locator('.hero-install-btn')).toHaveAttribute('href', /chromewebstore\.google\.com/);
+    await expect(page.locator('.demo-allowance')).toContainText('60');
+    await page.evaluate(() => document.fonts.ready);
+    for (const width of [320, 769, 1024, 1440]) {
+      await page.setViewportSize({width, height:844});
+      const overflow = await page.locator('.hero-stats').evaluate(stats => {
+        const value = stats.querySelector('.extension-limit').getBoundingClientRect();
+        const label = stats.querySelector('.stat-label').getBoundingClientRect();
+        return Math.max(stats.scrollWidth - stats.clientWidth,
+          value.bottom > label.top + 1 ? value.right - label.left : 0);
+      });
+      expect.soft(overflow, lang + ' at ' + width).toBeLessThanOrEqual(1);
+    }
+  }
 });

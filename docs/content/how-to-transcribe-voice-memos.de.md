@@ -128,6 +128,6 @@ Wir unterstützen M4A, MP3, WAV, AAC, FLAC, MPGA, OGG, Opus und WMA. Die M4A-Dat
 
 Ja. Auf dieser Website kannst du alle 24 Stunden bis zu 60 Minuten Audio kostenlos transkribieren. Du brauchst dich dafür weder zu registrieren noch eine Erweiterung zu installieren.
 
-Ist deine Aufnahme größer als 100 MB, probiere unsere Chrome-Erweiterung aus. Sie nimmt Audiodateien bis 500 MB an, also das Fünffache des Limits auf dieser Seite. Wenn du dich anmeldest, bekommst du 100 Freiminuten.
+Ist deine Aufnahme größer als 100 MB, probiere unsere Chrome-Erweiterung aus. Sie nimmt Audiodateien bis 500 MB an, also das Fünffache des Limits auf dieser Seite. Melde dich in der Erweiterung an, um deine Freiminuten und den nächsten Auffülltermin zu sehen.
 
 Die Erweiterung transkribiert deine Aufnahme im Hintergrund. So kannst du eine Vorlesung hochladen und dich anderen Dingen widmen. Sobald das Transkript fertig ist, bekommst du eine E-Mail. Zum Lernen für die Prüfung kannst du dir von der Erweiterung eine kurze Zusammenfassung der Vorlesung erstellen lassen.

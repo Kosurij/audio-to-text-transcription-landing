@@ -57,7 +57,10 @@ test('privacy page names Kobaltstack LLC as the operating entity', () => {
   assert.match(privacy, /California Residents \(CCPA\)/);
   assert.match(privacy, /Cookies and Similar Technologies/);
   assert.match(privacy, /Chrome Web Store Limited Use Disclosure/);
-  assert.match(privacy, /We do not retain recordings or completed transcripts on our servers/);
+  assert.doesNotMatch(privacy, /We do not retain recordings or completed transcripts on our servers|Completed transcripts: not stored/);
+  assert.match(privacy, /extension confirms receipt/);
+  assert.match(privacy, /only the audio/);
+  assert.match(privacy, /not saved in our database/);
   assert.doesNotMatch(privacy, /\S<a href="mailto:support@audio-to-text-transcription\.com"/);
 });
 
@@ -102,8 +105,23 @@ test('sitemap lists only canonical trailing-slash URLs for indexable pages', () 
     assert.ok(!sitemap.includes(`<loc>${origin}/${path.split('/').at(-1)}/</loc>`));
   }
 
-  const privacyBlock = sitemap.match(/<url>\s*<loc>https:\/\/audio-to-text-transcription\.com\/legal\/privacy\/<\/loc>[\s\S]*?<\/url>/)[0];
-  assert.match(privacyBlock, /<lastmod>2026-09-15<\/lastmod>/);
+  for (const lang of ['', 'ru/', 'de/', 'es/', 'fr/', 'pt/', 'ja/', 'ko/']) {
+    for (const [page, published] of Object.entries({ privacy: '2026-12-23', refund: '2026-10-27', terms: '2026-09-15' })) {
+      const url = origin + '/' + lang + 'legal/' + page + '/';
+      const entry = sitemap.split('<loc>' + url + '</loc>')[1]?.split('</url>')[0];
+      const date = entry?.match(/<lastmod>([0-9-]+)<\/lastmod>/)?.[1];
+      assert.ok(date >= published, url + ' lastmod ' + date);
+    }
+  }
+});
+
+test('each translation includes the revised background and website disclosures', async () => {
+  for (const lang of ['', 'ru/', 'de/', 'es/', 'fr/', 'pt/', 'ja/', 'ko/']) {
+    const page = await readFile(new URL('../dist/' + lang + 'legal/privacy/index.html', import.meta.url), 'utf8');
+    assert.match(page, /<time datetime="2026-12-23">/);
+    assert.match(page, /id="background-jobs"/);
+    assert.match(page, /id="web-preview"/);
+  }
 });
 
 test('rendered internal links do not advertise redirecting page URLs', () => {

@@ -1,6 +1,6 @@
 <header class="privacy-card-header">
   <h1>Política de privacidade</h1>
-  <p class="updated">Última atualização em 26 de setembro de 2026</p>
+  <p class="updated">Última atualização em <time datetime="2026-12-23">23 de dezembro de 2026</time></p>
 </header>
 
 <section>
@@ -15,7 +15,8 @@
 
   <h3>Conteúdo de áudio, vídeo e transcrições</h3>
   <p>Quando opta por carregar um ficheiro ou gravar o áudio do microfone ou de um separador do navegador, o áudio selecionado é enviado para os nossos servidores através de uma ligação encriptada para que possamos transcrevê-lo. O texto da transcrição também é enviado quando pede expressamente um resumo gerado por IA.</p>
-  <p>Não conservamos gravações nem transcrições concluídas nos nossos servidores. Os ficheiros de áudio temporários são eliminados após o processamento. Um processo automático de limpeza remove os ficheiros temporários que tenham ficado pendentes por interrupção do processamento. As transcrições concluídas e o respetivo histórico são guardados localmente no seu navegador e permanecem sob o seu controlo até os eliminar ou remover os dados locais da extensão.</p>
+  <p>Eliminamos os ficheiros de áudio temporários após o processamento. Se houver uma interrupção, os ficheiros restantes são eliminados automaticamente. A extensão do Chrome guarda o histórico de transcrições no navegador até eliminar o histórico ou os dados locais da extensão.</p>
+  <p id="background-jobs">Na transcrição em segundo plano, guardamos temporariamente o resultado no nosso servidor para que possa consultá-lo mais tarde. Eliminamos a cópia no servidor quando a extensão confirma a receção. Sem confirmação, a limpeza programada elimina o resultado após o fim do prazo de conservação.</p>
 
   <h3>Informações sobre a conta e as compras</h3>
   <p>Se criar ou utilizar uma conta, recebemos o identificador da conta, o endereço de e-mail, o nome a apresentar, se disponível, o país ou grupo de países, o estado da subscrição e o saldo de utilização necessários para verificar a sua identidade, aplicar limites de utilização e disponibilizar funcionalidades pagas. O nosso fornecedor de faturação processa os pagamentos. Não recebemos nem guardamos os dados completos dos cartões de pagamento.</p>
@@ -34,7 +35,8 @@
 
 <section id="web-preview">
   <h2>Demonstração gratuita de transcrição no site</h2>
-  <p>Se utilizar a demonstração do site, o ficheiro que selecionar é enviado para o nosso servidor quando clicar em «Transcrever». O servidor extrai o áudio e envia-o para a Groq para transcrição. A demonstração não exige uma conta nem utiliza o saldo de minutos da extensão.</p>
+  <p>Quando inicia a transcrição, o site envia o ficheiro ou a gravação que selecionou para o nosso servidor. Para vídeos grandes em formatos compatíveis, o navegador extrai e envia apenas o áudio. O servidor envia o áudio à Groq para transcrição. A demonstração dispensa conta e não consome minutos da extensão do Chrome.</p>
+  <p>Quando envia uma ligação, utilizamos o endereço ou o identificador do conteúdo para procurar legendas públicas ou uma transcrição publicada. No caso de alguns vídeos das redes sociais, o servidor também pode obter o vídeo e enviar o áudio à Groq para transcrição.</p>
   <p>Os ficheiros carregados para a demonstração são temporários e são eliminados quando termina o processamento. Um processo de limpeza remove os ficheiros que tenham ficado após uma interrupção. As transcrições da demonstração são devolvidas ao navegador e não ficam guardadas na nossa base de dados. O site mantém o resultado na memória da página até sair ou voltar a carregá-la. Pode copiar o texto se assim o entender.</p>
   <p>Para limitar os abusos, utilizamos contadores de utilização associados a um valor hash do seu endereço IP calculado com uma chave. Estes contadores expiram após o período do limite de utilização acrescido de um breve período de limpeza. As pessoas que partilham a mesma rede podem partilhar o limite da demonstração. Os registos operacionais contêm identificadores de pedidos, tempos e códigos de erro. Não incluem a transcrição, o áudio ou o nome original do ficheiro.</p>
   <p>Utilizamos o Yandex Metrica para contabilizar ações na demonstração, como iniciar uma transcrição, obter um resultado, copiar ou transferir texto e clicar na ligação da extensão. Estes eventos não contêm o nome do ficheiro, o áudio ou a transcrição. A área da demonstração é excluída do conteúdo das gravações de sessões.</p>
@@ -76,7 +78,7 @@
   <h2>Conservação de dados</h2>
   <ul>
     <li>As gravações são processadas temporariamente e não ficam nos nossos servidores após o processamento.</li>
-    <li>As transcrições concluídas não são guardadas nos nossos servidores. O histórico local permanece no navegador até o eliminar.</li>
+    <li>Os resultados em segundo plano ficam no servidor até a extensão confirmar a receção ou até à limpeza após o fim do prazo de conservação. Pode apagar o histórico local no navegador.</li>
     <li>Os registos de conta, subscrição e utilização são conservados enquanto forem necessários para prestar os Serviços e cumprir obrigações legais.</li>
     <li>Os dados de análise são conservados de acordo com os prazos configurados no fornecedor de análise.</li>
     <li>Os pedidos de apoio são conservados durante o tempo razoavelmente necessário para os resolver e manter os registos de apoio.</li>

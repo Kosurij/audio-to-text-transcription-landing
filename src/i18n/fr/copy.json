@@ -13,9 +13,9 @@
     "titleEnd": "en texte",
     "intro": "Transcrivez vos réunions, entretiens et cours avec l’extension Chrome. Importez un enregistrement ou captez le son du micro et du navigateur. Copiez ou enregistrez ensuite la transcription.",
     "install": "Ajouter à Chrome",
-    "online": "Transcription gratuite en ligne, sans compte ni installation.",
+    "online": "Essayez la démo en ligne sans inscription.",
     "demo": "Démo",
-    "users": "utilisateurs par semaine",
+    "extensionFileLimit": "Par fichier dans l’extension",
     "languages": "langues",
     "formats": "formats audio et vidéo",
     "screenshot": "Transcription dans la fenêtre de l’extension",
@@ -51,6 +51,7 @@
   "upload": {
     "title": "Convertissez votre audio en texte",
     "intro": "Essai gratuit, sans compte ni installation.",
+    "allowance": "La démo du site offre jusqu’à {minutes} minutes au total par période de {hours} heures, sans utiliser les minutes de votre extension Chrome.",
     "js": "Activez JavaScript pour utiliser cet outil.",
     "all": "Déposez un fichier audio ou vidéo ici",
     "video": "Déposez votre vidéo ici",
@@ -431,7 +432,7 @@
     },
     {
       "question": "Puis-je utiliser Audio To Text Transcription gratuitement ?",
-      "answer": "Oui. Connectez-vous à l’extension Chrome pour bénéficier de 100 minutes toutes les 24 heures ou tous les 7 jours selon votre région. Consultez votre solde et la date de la prochaine recharge dans votre compte dans l’extension. La démo gratuite du site dispose de son propre quota."
+      "answer": "Oui. Connectez-vous à l’extension Chrome pour consulter votre solde et la date de la prochaine recharge. Selon votre région, le forfait Free comprend généralement 60 ou 100 minutes par semaine, ou 100 minutes par jour. {demoAllowance}"
     },
     {
       "question": "Comment fonctionne le quota de minutes des formules payantes ?",

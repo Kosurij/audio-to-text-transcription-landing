@@ -1,7 +1,7 @@
 import { planOffers, plans } from '../data/pricing';
 import { languages, type Locale } from '../i18n/locale';
 import { messages } from '../i18n/messages';
-import { previewFileDefaults } from './transcriptionPreview.mjs';
+import { demoAllowance, previewFileDefaults } from './transcriptionPreview.mjs';
 import { salePrice, type Promotion } from './seasonalSale';
 
 type Preview = typeof previewFileDefaults;
@@ -12,7 +12,8 @@ export function demoText(template: string, preview: Preview = previewFileDefault
 }
 
 export function homeFacts(locale: Locale, preview?: Preview, promotion?: Promotion) {
-  const { faqs, ui } = messages[locale];
+  const { faqs, ui, upload } = messages[locale];
+  const allowance = demoAllowance(upload.allowance, preview, locale);
   const format = new Intl.NumberFormat(languages[locale].tag, {
     minimumFractionDigits: 2, maximumFractionDigits: 2,
   });
@@ -26,7 +27,7 @@ export function homeFacts(locale: Locale, preview?: Preview, promotion?: Promoti
   return {
     faqs: faqs.map(({ question, answer }) => ({
       question,
-      answer: demoText(answer, preview).replace(/\{(\w+)\}/g, (token, key) => prices[key] ?? token),
+      answer: demoText(answer, preview).replace('{demoAllowance}', allowance).trim().replace(/\{(\w+)\}/g, (token, key) => prices[key] ?? token),
     })),
     offers: planOffers.map(offer => {
       const name = locale === 'en' ? offer.name : offer.name.replace('monthly', ui.month).replace('yearly', ui.year);

@@ -33,9 +33,9 @@
     "titleEnd": "Transcription",
     "intro": "Chrome extension for meetings, interviews and lectures. Upload recordings or capture microphone and browser audio, then copy or save your transcript.",
     "install": "Add to Chrome",
-    "online": "Transcribe online for free. No sign-up or installation needed.",
+    "online": "Try the web demo without signing up.",
     "demo": "Demo",
-    "users": "People use it every week",
+    "extensionFileLimit": "Per file in the extension",
     "languages": "Languages supported",
     "formats": "Audio & video formats",
     "screenshot": "Extension popup with transcription",
@@ -214,6 +214,7 @@
   "upload": {
     "title": "Turn your audio into text",
     "intro": "Try it free. No account or installation needed.",
+    "allowance": "The web demo includes up to {minutes} minutes every {hours} hours, separate from your Chrome extension balance.",
     "js": "Enable JavaScript to use this tool.",
     "all": "Drop your audio or video here",
     "video": "Drop your video here",
@@ -304,7 +305,7 @@
     },
     {
       "question": "Is Audio To Text Transcription free to use?",
-      "answer": "Yes. Sign in to the Chrome extension to get 100 minutes every 24 hours or every 7 days, depending on your region. Check your account in the extension for your balance and next refill date. The free demo on this website has a separate limit."
+      "answer": "Yes. Sign in to the Chrome extension to see your balance and next refill. Depending on your region, the Free plan typically includes 60 or 100 minutes per week, or 100 minutes per day. {demoAllowance}"
     },
     {
       "question": "How do paid plan minute allowances work?",

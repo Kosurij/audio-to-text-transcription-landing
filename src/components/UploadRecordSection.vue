@@ -72,6 +72,8 @@
           <p v-else-if="state.error && !state.file" class="error-message validation-error" role="alert">{{ localizedError(locale, state.error, state.errorCode) }}</p>
         </form>
 
+        <p v-if="allowance && !state.result && !state.error" class="demo-allowance">{{ allowance }}</p>
+
         <div v-if="state.result" class="result" role="region" :aria-label="t.transcript">
           <div class="result-heading">
             <div class="result-actions"><button type="button" @click="copy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>{{ actionStatus ? t.copied : t.copy }}</button></div>
@@ -114,7 +116,7 @@ import TranscribeButton from './TranscribeButton.vue'
 import {computed,onMounted,onBeforeUnmount,reactive,ref,watch,nextTick} from 'vue'
 import ToolResultOffer from './ToolResultOffer.vue'
 import { previewAnalytics } from '../lib/previewAnalytics'
-import {needsNewFile,createPreviewController,getMpegPreviewFileLimit,getPreviewExtensions,initialPreviewState,previewFileDefaults,videoPreviewMaxBytes} from '../lib/transcriptionPreview.mjs'
+import {demoAllowance,needsNewFile,createPreviewController,getMpegPreviewFileLimit,getPreviewExtensions,initialPreviewState,previewFileDefaults,videoPreviewMaxBytes} from '../lib/transcriptionPreview.mjs'
 import {storeInstallLink} from '../lib/storeInstall'
 
 const props = defineProps({
@@ -186,6 +188,11 @@ const processingMessage = computed(() => {
   return state.file && readingDuration.value ? t.reading : ''
 })
 const canChoose=computed(()=>!busy.value)
+// Caption and podcast lookups have separate rules. Show the quota only for audio processing.
+const allowance = computed(() => {
+  if (state.status === 'disabled' || (props.mode === 'microphone' && props.page !== 'speech_to_text')) return ''
+  return demoAllowance(t.allowance, state.config, locale)
+})
 const maxSize=computed(()=>Math.round((state.config?.maxFileBytes||previewFileDefaults.maxFileBytes)/1024/1024))
 const extensions = computed(() => getPreviewExtensions(state.config, props.mode))
 const commonFormats = computed(() => extensions.value.slice(0, 3).join(', ').toUpperCase())
@@ -264,6 +271,7 @@ onBeforeUnmount(()=>{controller.dispose();clearTimeout(notificationTimer)})
 .section-heading{text-align:center;margin-bottom:var(--section-heading-gap)}
 h2{font-size:clamp(1.75rem,4vw,2.75rem);font-weight:800;letter-spacing:-.03em;line-height:1.2;color:var(--color-text);margin:12px 0}
 .section-heading p{font-size:1.125rem;line-height:1.6;color:var(--color-text-secondary);margin:0}
+.demo-allowance{margin:12px auto 0;text-align:center;font-size:.875rem;line-height:1.5;color:var(--color-text-secondary)}
 .preview-panel{max-width:740px;margin:0 auto}
 .preview-panel button,.preview-panel input{font-family:inherit}
 .has-source-switch { --source-panel-height: 15rem }

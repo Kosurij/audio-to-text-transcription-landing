@@ -128,6 +128,6 @@ We support M4A, MP3, WAV, AAC, FLAC, MPGA, OGG, Opus, and WMA. If you recorded y
 
 Yes. On this site, you can transcribe up to 60 minutes of audio for free every 24 hours. You don’t need to sign up or install an extension.
 
-If your recording is over 100 MB, try our Chrome extension. It accepts audio files up to 500 MB, five times the limit on this page. You get 100 free minutes when you sign in.
+If your recording is over 100 MB, try our Chrome extension. It accepts audio files up to 500 MB, five times the limit on this page. Sign in to the extension to see your free minutes and next refill.
 
 The extension transcribes your audio in the background, so you can upload a lecture and get on with your day. We’ll email you when the transcript is ready. And when it’s time to study for the exam, you can use the extension to turn that lecture into a short summary.

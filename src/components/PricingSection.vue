@@ -32,7 +32,7 @@
               </p>
             </Transition>
           </div>
-          <p class="plan-limit">{{ ui.minutes.replace('{count}', plan.displayMinutes) }} / {{ plan.minutesPeriod }}</p>
+          <p class="plan-limit">{{ plan.limit }}</p>
           <p class="plan-charge">
             <s v-if="plan.previous && billingInterval === 'year'">{{ amount(plan.annualPrice!) }}</s>
             {{ plan.charge || ui.noPayment }}
@@ -160,9 +160,10 @@ function submitCheckout() {
 watch(billingInterval, () => { feedback.value = ''; });
 const displayedPlans = computed(() => plans.map(plan => ({
   ...plan,
-  displayMinutes: Number(plan.minutes.replaceAll(',', '')).toLocaleString(numberLocale),
+  limit: plan.monthlyPrice
+    ? ui.minutes.replace('{count}', Number(plan.minutes.replaceAll(',', '')).toLocaleString(numberLocale)) + ' / ' + ui.paidPeriod
+    : ui.freeMinutes.replace('{count}', plan.minutes),
   description: ui[plan.name],
-  minutesPeriod: plan.monthlyPrice ? ui.paidPeriod : ui.freePeriod,
   benefitHeading: plan.monthlyPrice ? ui.paidHeading : ui.freeHeading,
   benefits: !plan.monthlyPrice ? ui.freeBenefits
     : plan.name === 'Basic' ? ui.paidBenefits.slice(0, 3) : ui.paidBenefits,
