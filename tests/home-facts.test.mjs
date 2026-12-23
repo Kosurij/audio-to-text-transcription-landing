@@ -30,7 +30,11 @@ test('localized HTML has regular offers, a native FAQ and early home-only reques
     assert.ok(!html.match(/<astro-island [^>]*(?:FAQSection|AppFooter)/));
     assert.ok(!answers.some(answer => /\{\w+\}/.test(answer)));
     assert.ok(answers.some(answer => answer.includes('100') && answer.includes('FLAC, MP3')));
-    assert.match(html, /class="stat-value extension-limit"[^>]*>500 (?:MB|МБ|Mo)</, locale);
+    const count = (5000).toLocaleString(locale === 'pt' ? 'pt-PT' : locale);
+    const weeklyUsers = html.match(/class="stat-value weekly-users"[^>]*>([^<]+)<\/span>\s*<span class="stat-label"[^>]*>([^<]+)</);
+    assert.equal(weeklyUsers?.[1], count + '+', locale);
+    const copy = JSON.parse(await readFile(new URL('../src/i18n/' + locale + '/copy.json', import.meta.url), 'utf8'));
+    assert.equal(weeklyUsers[2], copy.home.weeklyUsers, locale);
     assert.match(html, /id="hero-file-info"[^>]*>[^<]*<span[^>]*>[^<]*100 (?:MB|МБ|Mo)/, locale);
     const quota = html.match(/<p class="demo-allowance"[^>]*>([^<]+)<\/p>/)?.[1];
     assert.ok(quota?.includes('60') && quota.includes('24'), locale);

@@ -15,7 +15,7 @@
     "install": "Chromeに追加",
     "online": "ウェブ版のデモは登録不要です。",
     "demo": "デモ",
-    "extensionFileLimit": "拡張機能の1ファイルあたりの上限",
+    "weeklyUsers": "週間ユーザー数",
     "languages": "対応言語数",
     "formats": "音声・動画形式",
     "screenshot": "拡張機能に表示された文字起こし",

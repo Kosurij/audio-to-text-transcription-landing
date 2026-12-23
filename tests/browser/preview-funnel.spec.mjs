@@ -437,7 +437,7 @@ test('home starts both public requests in the head and reuses them after mount',
   await expect(page.locator('#hero-file-info')).toContainText('32 MB');
   await expect(page.locator('.demo-allowance')).toContainText('30 minutes every 12 hours');
   await expect(page.locator('#faq')).toContainText('30 minutes every 12 hours');
-  await expect(page.locator('.extension-limit')).toHaveText('500 MB');
+  await expect(page.locator('.weekly-users')).toHaveText('5,000+');
   await expect(page.locator('#preview-file-limits')).toContainText('32 MB');
   await expect(page.locator('#try-transcription input[type=file]')).toHaveAttribute('accept', '.mp3,.wav');
   await expect(page.locator('#faq')).toContainText('32 MB');
@@ -452,10 +452,11 @@ test('home starts both public requests in the head and reuses them after mount',
   ]);
 });
 
-test('extension benefits stay distinct from demo limits across locales', async ({page}) => {
+test('weekly user counts fit alongside the other hero stats across locales', async ({page}) => {
   for (const lang of ['en','ru','de','fr','es','pt','ja','ko']) {
     await open(page, lang === 'en' ? '/' : '/' + lang + '/');
-    await expect(page.locator('.extension-limit')).toContainText('500');
+    const count = (5000).toLocaleString(lang === 'pt' ? 'pt-PT' : lang);
+    await expect(page.locator('.weekly-users')).toHaveText(count + '+');
     await expect(page.locator('#hero-file-info')).toContainText('100');
     await expect(page.locator('.hero-install-btn')).toHaveAttribute('href', /chromewebstore\.google\.com/);
     await expect(page.locator('.demo-allowance')).toContainText('60');
@@ -463,7 +464,7 @@ test('extension benefits stay distinct from demo limits across locales', async (
     for (const width of [320, 769, 1024, 1440]) {
       await page.setViewportSize({width, height:844});
       const overflow = await page.locator('.hero-stats').evaluate(stats => {
-        const value = stats.querySelector('.extension-limit').getBoundingClientRect();
+        const value = stats.querySelector('.weekly-users').getBoundingClientRect();
         const label = stats.querySelector('.stat-label').getBoundingClientRect();
         return Math.max(stats.scrollWidth - stats.clientWidth,
           value.bottom > label.top + 1 ? value.right - label.left : 0);

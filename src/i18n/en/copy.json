@@ -35,7 +35,7 @@
     "install": "Add to Chrome",
     "online": "Try the web demo without signing up.",
     "demo": "Demo",
-    "extensionFileLimit": "Per file in the extension",
+    "weeklyUsers": "Weekly users",
     "languages": "Languages supported",
     "formats": "Audio & video formats",
     "screenshot": "Extension popup with transcription",
