@@ -128,6 +128,6 @@ Admitimos M4A, MP3, WAV, AAC, FLAC, MPGA, OGG, Opus y WMA. Si grabaste la nota e
 
 Sí. En esta web puedes transcribir gratis hasta 60 minutos de audio cada 24 horas. No necesitas registrarte ni instalar una extensión.
 
-Si la grabación supera los 100 MB, prueba nuestra extensión para Chrome. Admite archivos de audio de hasta 500 MB, cinco veces el límite de esta página. Al iniciar sesión recibes 100 minutos gratis.
+Si la grabación supera los 100 MB, prueba nuestra extensión para Chrome. Admite archivos de audio de hasta 500 MB, cinco veces el límite de esta página. Inicia sesión en la extensión para consultar tus minutos gratuitos y la fecha de la próxima recarga.
 
 La extensión transcribe el audio en segundo plano, así que puedes subir una clase y seguir con tu día. Te avisaremos por correo cuando la transcripción esté lista. Cuando toque preparar el examen, puedes usar la extensión para hacer un breve resumen de la clase.

@@ -43,8 +43,8 @@
 
         <div class="hero-stats">
           <div class="stat">
-            <span class="stat-value">{{ ui.users }}</span>
-            <span class="stat-label">{{ t.users }}</span>
+            <span class="stat-value weekly-users">{{ weeklyUserFloor.toLocaleString(languages[locale].tag) }}+</span>
+            <span class="stat-label">{{ t.weeklyUsers }}</span>
           </div>
           <div class="stat-divider"></div>
           <div class="stat">
@@ -88,13 +88,13 @@ import { previewFileDefaults } from '../lib/transcriptionPreview.mjs';
 import { localizedError } from '../i18n/errors';
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
-import type { Locale } from '../i18n/locale';
+import { languages, type Locale } from '../i18n/locale';
 import { useSeasonalSale } from '../lib/seasonalSale';
 import SaleBanner from './SaleBanner.vue';
 import InstallButton from './InstallButton.vue';
 import TranscriptIllustration from './TranscriptIllustration.vue';
 import { previewAnalytics } from '../lib/previewAnalytics';
-import type { storeRating } from '../data/landingContent';
+import { weeklyUserFloor, type storeRating } from '../data/landingContent';
 
 const props = defineProps<{
   locale: Locale;
@@ -262,6 +262,8 @@ html[data-theme='dark'] .hero-badge {
   color: var(--color-text);
 }
 
+.weekly-users { white-space: nowrap; }
+
 .stat-label {
   font-size: 12px;
   color: var(--color-text-secondary);
@@ -335,6 +337,7 @@ html[data-theme='dark'] .hero-screenshot {
     overflow-wrap: anywhere;
   }
 
+  .stat-value.weekly-users,
   .stat-value:not(:lang(en)) {
     font-size: 1.4rem;
     width: auto;

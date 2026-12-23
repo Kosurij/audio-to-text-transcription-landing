@@ -1,6 +1,6 @@
 <header class="privacy-card-header">
   <h1>Politique de confidentialité</h1>
-  <p class="updated">Dernière mise à jour le 26 septembre 2026</p>
+  <p class="updated">Dernière mise à jour le <time datetime="2026-12-23">23 décembre 2026</time></p>
 </header>
 
 <section>
@@ -15,7 +15,8 @@
 
   <h3>Contenus audio et vidéo et texte des transcriptions</h3>
   <p>Lorsque vous choisissez d’importer un fichier ou d’enregistrer le son du micro ou d’un onglet de navigateur, le son sélectionné est transmis à nos serveurs via une connexion chiffrée pour permettre sa transcription. Le texte de la transcription est également envoyé lorsque vous demandez expressément un résumé généré par IA.</p>
-  <p>Nous ne conservons sur nos serveurs ni les enregistrements ni les transcriptions terminées. Les fichiers audio temporaires sont supprimés après traitement. Un processus automatisé de nettoyage supprime les anciens fichiers temporaires qui subsistent à la suite d’une interruption du traitement. Les transcriptions terminées et leur historique sont stockés localement dans votre navigateur et restent sous votre contrôle jusqu’à ce que vous les supprimiez ou effaciez les données locales de l’extension.</p>
+  <p>Nous supprimons les fichiers audio temporaires après traitement. Un nettoyage automatique supprime les fichiers restants en cas d’interruption. L’extension Chrome conserve l’historique des transcriptions dans votre navigateur jusqu’à ce que vous effaciez cet historique ou les données locales de l’extension.</p>
+  <p id="background-jobs">Pour les transcriptions en arrière-plan, nous conservons temporairement le résultat sur notre serveur pour que vous puissiez le récupérer plus tard. Nous supprimons la copie du serveur dès que l’extension confirme la réception. Sans confirmation, le nettoyage programmé supprime le résultat après expiration du délai de conservation.</p>
 
   <h3>Informations relatives au compte et aux achats</h3>
   <p>Si vous créez ou utilisez un compte, nous recevons son identifiant, votre adresse e-mail, votre nom d’affichage s’il est disponible, votre pays ou groupe de pays, l’état de votre abonnement et votre solde d’utilisation. Ces informations nous permettent de vous authentifier, d’appliquer les limites d’utilisation et de fournir les fonctionnalités payantes. Notre prestataire de facturation traite les paiements. Nous ne recevons ni ne conservons les coordonnées complètes de votre carte de paiement.</p>
@@ -34,7 +35,8 @@
 
 <section id="web-preview">
   <h2>Démo gratuite de transcription sur le site</h2>
-  <p>Lorsque vous utilisez la démo du site, le fichier sélectionné est envoyé à notre serveur dès que vous cliquez sur « Transcrire ». Notre serveur extrait le son et l’envoie à Groq pour transcription. Cette démo ne nécessite aucun compte et ne consomme pas les minutes de votre extension.</p>
+  <p>Lorsque vous lancez la transcription, le site transmet le fichier ou l’enregistrement choisi à notre serveur. Pour les vidéos volumineuses de formats compatibles, votre navigateur extrait et envoie uniquement la piste audio. Notre serveur transmet le son à Groq pour transcription. La démo ne nécessite aucun compte et ne consomme pas les minutes de l’extension Chrome.</p>
+  <p>Lorsque vous envoyez un lien, nous utilisons l’adresse ou l’identifiant du contenu pour rechercher des sous-titres publics ou une transcription publiée. Pour certaines vidéos de réseaux sociaux, notre serveur peut aussi récupérer la vidéo et transmettre le son à Groq pour transcription.</p>
   <p>Les fichiers importés dans la démo sont temporaires et supprimés à la fin du traitement. Un processus de nettoyage supprime les fichiers restés sur le serveur après une interruption. Les transcriptions de la démo sont renvoyées à votre navigateur et ne sont pas enregistrées dans notre base de données. Le résultat reste en mémoire sur la page jusqu’à ce que vous la quittiez ou la rechargiez. Vous pouvez copier le texte vous-même.</p>
   <p>Pour limiter les abus, nous utilisons des compteurs d’utilisation associés à une empreinte de votre adresse IP produite par une fonction de hachage à clé. Ces compteurs expirent à la fin de la période de limitation augmentée d’un bref délai de nettoyage. Les personnes qui utilisent le même réseau peuvent partager un même quota de démonstration. Les journaux d’exploitation contiennent des identifiants de requêtes, des données temporelles et des codes d’erreur. Ils excluent votre transcription, le son et le nom du fichier d’origine.</p>
   <p>Nous utilisons Yandex Metrica pour comptabiliser les actions effectuées dans la démo, notamment le lancement d’une transcription, l’obtention d’un résultat, la copie ou le téléchargement du texte et les clics sur le lien de l’extension. Ces événements ne contiennent ni le nom du fichier, ni le son, ni la transcription. Le contenu de la zone de démonstration est exclu des enregistrements de session.</p>
@@ -76,7 +78,7 @@
   <h2>Durée de conservation</h2>
   <ul>
     <li>Les enregistrements sont traités temporairement et ne sont pas conservés sur nos serveurs après traitement.</li>
-    <li>Les transcriptions terminées ne sont pas stockées sur nos serveurs. L’historique local reste dans votre navigateur jusqu’à ce que vous le supprimiez.</li>
+    <li>Les transcriptions en arrière-plan restent sur le serveur jusqu’à confirmation de la réception par l’extension ou au nettoyage après expiration du délai. Vous pouvez effacer l’historique local dans votre navigateur.</li>
     <li>Les données relatives aux comptes, aux abonnements et à l’utilisation sont conservées aussi longtemps que nécessaire pour fournir les Services et satisfaire aux obligations légales.</li>
     <li>Les données d’analyse sont conservées selon les paramètres de conservation configurés auprès de notre prestataire d’analyse.</li>
     <li>Les demandes d’assistance sont conservées pendant la durée raisonnablement nécessaire à leur résolution et à la tenue des dossiers d’assistance.</li>

@@ -13,9 +13,9 @@
     "titleEnd": "transkribieren",
     "intro": "Mit der Chrome-Erweiterung transkribierst du Besprechungen, Interviews und Vorlesungen. Lade eine Aufnahme hoch oder nimm den Ton von Mikrofon und Browser auf. Kopiere oder speichere anschließend das Transkript.",
     "install": "Zu Chrome hinzufügen",
-    "online": "Kostenlos online transkribieren, ohne Anmeldung oder Installation.",
+    "online": "Webdemo ohne Anmeldung testen.",
     "demo": "Demo",
-    "users": "Nutzer pro Woche",
+    "weeklyUsers": "Nutzer pro Woche",
     "languages": "Sprachen",
     "formats": "Audio- und Videoformate",
     "screenshot": "Transkript im Fenster der Erweiterung",
@@ -51,6 +51,7 @@
   "upload": {
     "title": "Audio in Text umwandeln",
     "intro": "Kostenlos ausprobieren, ohne Anmeldung oder Installation.",
+    "allowance": "In der Webdemo kannst du in {hours} Stunden insgesamt bis zu {minutes} Minuten transkribieren. Dein Guthaben in der Chrome-Erweiterung bleibt erhalten.",
     "js": "Aktiviere JavaScript, um dieses Tool zu nutzen.",
     "all": "Audio oder Video hier ablegen",
     "video": "Video hier ablegen",
@@ -431,7 +432,7 @@
     },
     {
       "question": "Kann ich Audio To Text Transcription kostenlos nutzen?",
-      "answer": "Ja. Melde dich in der Chrome-Erweiterung an. Je nach Region erhältst du 100 Minuten alle 24 Stunden oder alle 7 Tage. Dein Guthaben und den nächsten Auffülltermin siehst du in deinem Konto in der Erweiterung. Für die kostenlose Website-Demo gilt ein eigenes Limit."
+      "answer": "Ja. In der Chrome-Erweiterung siehst du nach der Anmeldung dein Guthaben und den nächsten Auffülltermin. Im Free-Tarif erhältst du je nach Region in der Regel 60 oder 100 Minuten pro Woche oder 100 Minuten pro Tag. {demoAllowance}"
     },
     {
       "question": "Wie wird das Minutenkontingent bei kostenpflichtigen Tarifen berechnet?",

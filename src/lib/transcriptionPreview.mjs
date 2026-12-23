@@ -6,6 +6,16 @@ const microphoneExtensions = ['webm', 'm4a', 'ogg'];
 const videoExtensions = [...largeVideoExtensions, 'mpeg'];
 export const videoPreviewMaxBytes = 500 * 1024 * 1024;
 const previewDurationLimitSeconds = 3600;
+const previewWindowSeconds = 24 * 3600;
+
+// The public config reports a shared allowance, not an individual balance.
+export function demoAllowance(template, config, locale) {
+  if (config?.enabled === false) return '';
+  const format = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  return template
+    .replace('{minutes}', format.format((config?.dailySeconds ?? previewDurationLimitSeconds) / 60))
+    .replace('{hours}', format.format((config?.windowSeconds ?? previewWindowSeconds) / 3600));
+}
 
 function getFileExtension(file) {
   const dot = file.name.lastIndexOf('.');
@@ -80,7 +90,9 @@ async function getPreviewConfig(signal) {
       !supportedExtensions.every(ext => typeof ext === 'string' && /^[a-z0-9]+$/i.test(ext))) {
     throw new Error('The online preview is temporarily unavailable.');
   }
-  return { enabled, maxFileBytes, dailySeconds, supportedExtensions };
+  const windowSeconds = Number.isSafeInteger(data.windowSeconds) && data.windowSeconds > 0
+    ? data.windowSeconds : previewWindowSeconds;
+  return { enabled, maxFileBytes, dailySeconds, windowSeconds, supportedExtensions };
 }
 export function uploadPreview(file, signal, onProgress, onUploaded) {
   return new Promise((resolve, reject) => {

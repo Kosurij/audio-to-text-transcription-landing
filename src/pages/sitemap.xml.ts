@@ -45,13 +45,20 @@ function contentFiles(path: string, locale: Locale) {
 }
 
 export const GET: APIRoute = async ({ site }) => {
+  // Shared content revisions apply to translations as well, even in shallow clones.
+  const published = new Map(Array.from(
+    original.matchAll(/<loc>(.*?)<\/loc>\s*<lastmod>([\d-]+)<\/lastmod>/g),
+    ([, url, date]) => [new URL(url).pathname, date] as const,
+  ));
   const localized = await Promise.all(locales.flatMap(locale =>
     (locale === 'en' ? ['/demo/'] : ['/', ...Object.keys(messages[locale].sections)]).map(async path => {
       const url = new URL(localPath(path, locale), site);
       const images = await screenshots(path, locale);
+      const translated = ['/', '/demo/', '/company/about/'].includes(path) ? '2026-12-15' : '2026-12-13';
+      const revision = published.get(path) ?? translated;
       return `  <url>
     <loc>${url.href}</loc>
-    <lastmod>${['/', '/demo/', '/company/about/'].includes(path) ? '2026-12-15' : '2026-12-13'}</lastmod>${path === '/demo/' ? videoEntry(locale) : ''}${images.map(src => `
+    <lastmod>${revision > translated ? revision : translated}</lastmod>${path === '/demo/' ? videoEntry(locale) : ''}${images.map(src => `
     <image:image>
       <image:loc>${new URL(src, site).href}</image:loc>
     </image:image>`).join('')}

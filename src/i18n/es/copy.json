@@ -13,9 +13,9 @@
     "titleEnd": "audio a texto",
     "intro": "Convierte reuniones, entrevistas y clases en texto con la extensión para Chrome. Sube una grabación o graba el micrófono y el audio de una pestaña. Después, copia o descarga la transcripción.",
     "install": "Añadir a Chrome",
-    "online": "Transcribe gratis en línea, sin registrarte ni instalar nada.",
+    "online": "Prueba la demo web sin registrarte.",
     "demo": "Demo",
-    "users": "usuarios cada semana",
+    "weeklyUsers": "usuarios por semana",
     "languages": "idiomas compatibles",
     "formats": "formatos de audio y vídeo",
     "screenshot": "Transcripción en la ventana de la extensión",
@@ -51,6 +51,7 @@
   "upload": {
     "title": "Convierte tu audio en texto",
     "intro": "Pruébalo gratis, sin registrarte ni instalar nada.",
+    "allowance": "La demo web permite transcribir hasta {minutes} minutos en total cada {hours} horas sin gastar los minutos de la extensión de Chrome.",
     "js": "Activa JavaScript para usar esta herramienta.",
     "all": "Arrastra aquí tu audio o vídeo",
     "video": "Arrastra aquí tu vídeo",
@@ -318,7 +319,7 @@
     },
     {
       "question": "¿Es gratis usar Audio To Text Transcription?",
-      "answer": "Sí. Inicia sesión en la extensión para Chrome para recibir 100 minutos cada 24 horas o cada 7 días, según tu región. Consulta en tu cuenta de la extensión el saldo y la fecha de la próxima recarga. La demo gratuita de esta web tiene un límite independiente."
+      "answer": "Sí. Inicia sesión en la extensión de Chrome para ver tu saldo y la próxima recarga. Según tu región, el plan Free suele incluir 60 o 100 minutos semanales, o 100 minutos diarios. {demoAllowance}"
     },
     {
       "question": "¿Cómo se asignan los minutos de los planes de pago?",
