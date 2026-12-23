@@ -1,0 +1,41 @@
+---
+import type { videoPilot } from '../data/videoPilot';
+import { previewSample } from '../data/previewSample';
+
+interface Props {
+  pilot: NonNullable<ReturnType<typeof videoPilot>>;
+}
+const { pilot } = Astro.props;
+// The MP4 uses the same narration as the homepage MP3. Both API responses matched.
+---
+<p>{pilot.intro}</p>
+<aside class="sample" aria-labelledby="sample-heading">
+  <header>
+    <strong id="sample-heading">{pilot.example}</strong>
+    <a href="/demo-guide/slides-review.mp4" download>{pilot.download}</a>
+  </header>
+  <blockquote lang="en">{previewSample.transcript}</blockquote>
+  <p>{pilot.note}</p>
+  <small>{pilot.checked}</small>
+</aside>
+
+<style>
+  .sample {
+    margin: 1.25rem 0;
+    padding: clamp(1rem, 3vw, 1.5rem);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    font-size: 1rem;
+  }
+  header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: .25rem 1rem;
+    color: var(--color-text);
+  }
+  a { font-size: .9375rem; }
+  small { display: block; margin-top: .5rem; }
+</style>

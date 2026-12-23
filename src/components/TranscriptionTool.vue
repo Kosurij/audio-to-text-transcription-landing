@@ -1,5 +1,6 @@
 <template>
-  <UploadRecordSection :locale="locale" :mode="inputMode" :title-id="titleId" :page="page">
+  <UploadRecordSection :locale="locale" :mode="inputMode" :title-id="titleId" :page="page"
+    :allowance-template="videoForm && videoForm.allowance + ' ' + videoForm.processing">
     <template v-if="platform" #source="{ state, busy }">
       <div class="source" role="group" :aria-label="podcast ? t.podcastSource : t.videoSource">
         <button v-for="useLink in [true, false]" :key="String(useLink)" type="button"
@@ -9,7 +10,10 @@
     </template>
     <template v-if="inputMode === 'microphone'" #recorder="{ state, select, submit }">
       <PodcastFinder v-if="podcast" :page="page" />
-      <VideoLink v-else-if="platform" :page="page" :platform="platform" :locked="capturing || !!state.file || !!state.error">
+      <VideoLink v-else-if="platform" :page="page" :platform="platform" :link-hint="videoForm?.linkHint" :locked="capturing || !!state.file || !!state.error">
+        <template v-if="videoForm && state.status !== 'disabled'" #fileOption>
+          <p class="file-option">{{ fileOption(state.config) }}</p>
+        </template>
         <MicrophoneRecorder v-if="platform !== 'YouTube'" tab-audio :state="state" @recorded="select" @transcribe="submit" @capturing="capturing = $event" />
       </VideoLink>
       <MicrophoneRecorder v-else :state="state" @recorded="select" @transcribe="submit" />
@@ -45,21 +49,35 @@
 <script setup lang="ts">
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
+import type { VideoFormCopy } from '../data/videoPilot'
 import type { Locale } from '../i18n/locale';
 import { computed, defineAsyncComponent, ref } from 'vue'
 import InstallButton from './InstallButton.vue'
 import Logo from './Logo.vue'
 import UploadRecordSection from './UploadRecordSection.vue'
+import { demoAllowance, getVideoLimits } from '../lib/transcriptionPreview.mjs'
 import VideoLink from './VideoLink.vue'
 import PodcastFinder from './PodcastFinder.vue'
 import MicrophoneRecorder from './MicrophoneRecorder.vue'
 
 const TranscriptSearch = defineAsyncComponent(() => import('./TranscriptSearch.vue'))
 defineOptions({ inheritAttrs: false })
-const props = defineProps<{ locale: Locale; page: string; mode: 'audio' | 'video' | 'microphone'; titleId: string }>()
+const props = defineProps<{
+  locale: Locale
+  page: string
+  mode: 'audio' | 'video' | 'microphone'
+  titleId: string
+  videoForm?: VideoFormCopy
+}>()
 const locale = useLocale(props.locale);
-const { ui } = messages[locale];
-const t = messages[locale].tool;
+const { ui, upload, tool: t } = messages[locale]
+function fileOption(config: Parameters<typeof getVideoLimits>[0]) {
+  const { formats, maxMB, mpegMB } = getVideoLimits(config)
+  const size = (label: string, mb: number) => `${label} ${upload.upTo} ${mb} ${upload.unit}`
+  const sizes = [formats && size(formats, maxMB), mpegMB && size('MPEG', mpegMB)]
+    .filter(Boolean).join(' · ')
+  return sizes && props.videoForm ? `${t.video} · ${sizes}. ${demoAllowance(props.videoForm.allowance, config, locale)}` : ''
+}
 const platforms: Record<string, string> = {
   podcast_transcript: 'Podcast',
   instagram_transcript: 'Instagram',
@@ -82,6 +100,14 @@ function changeSource(useLink: boolean, file: File | null) {
 </script>
 
 <style scoped>
+  .file-option {
+    margin: 12px auto 0;
+    color: var(--color-text-secondary);
+    text-align: center;
+    font-size: .875rem;
+    line-height: 1.5;
+    text-wrap: pretty;
+  }
   .source {
     display:flex;
     width:fit-content;

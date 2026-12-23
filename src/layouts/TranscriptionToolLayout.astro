@@ -6,6 +6,8 @@ import NavigationBar from '../components/NavigationBar.vue';
 import TranscriptionTool from '../components/TranscriptionTool.vue';
 import CTASection from '../components/CTASection.vue';
 import AppFooter from '../components/AppFooter.vue';
+import VideoSample from '../components/VideoSample.astro';
+import { videoPilot } from '../data/videoPilot';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import { getBreadcrumbs } from '../data/siteSections';
 
@@ -36,6 +38,7 @@ const { mode, title, heading, description, image, sections } = Astro.props;
 const { name, href } = getBreadcrumbs(Astro.url.pathname).at(-1)!;
 const slug = href.split('/').at(-2)!;
 const page = slug.replaceAll('-', '_');
+const pilot = videoPilot(page, locale);
 const titleId = `${slug}-title`;
 const articleId = page === 'podcast_transcript' ? 'podcast-instructions' : { video: 'video-instructions', audio: 'voice-memo-instructions', microphone: 'speech-instructions' }[mode];
 const url = new URL(Astro.url.pathname, Astro.site).href;
@@ -61,11 +64,12 @@ const webApp = {
   <NavigationBar {locale} path={Astro.url.pathname} page={page} client:load />
   <main>
     <div class="tool">
-      <TranscriptionTool {locale} page={page} mode={mode} titleId={titleId} client:load />
+      <TranscriptionTool {locale} {page} {mode} {titleId} videoForm={pilot?.form} client:load />
     </div>
     <div class="article-layout" lang={tag}>
       <article class="instructions" id={articleId}>
         <h1 id={titleId}>{heading}</h1>
+        {pilot && <VideoSample {pilot} />}
         <slot />
       </article>
       <nav class="article-outline" aria-labelledby="article-outline-title">

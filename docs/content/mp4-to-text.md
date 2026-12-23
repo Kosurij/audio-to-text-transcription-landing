@@ -2,7 +2,7 @@
 
 <h2 id="mp4-to-text">Quick instructions</h2>
 
-You can upload the .mp4 file as it is. There’s no need to extract the audio or convert it to MP3 first.
+To answer your coworker, upload the original MP4. There’s no need to convert it to MP3 first.
 
 1. Click Choose a video at the top of this page and select the .mp4 file on your phone or computer. If someone sent you a link, download the video first.
 
@@ -24,7 +24,7 @@ You can upload the .mp4 file as it is. There’s no need to extract the audio or
 
 <h2 id="copy-a-sentence">How to find and copy one sentence</h2>
 
-Our ten-second screen recording shows how to email a report as a PDF.
+The screenshots below use a different example, a ten-second screen recording of the File menu.
 
 1. Type Export into Find in transcript.
 
@@ -44,10 +44,10 @@ If you can’t find Export, try searching for PDF. Sometimes the narrator just s
 
 <h2 id="mp4-limits">What are the limits for MP4 files?</h2>
 
-- You can choose an MP4 up to 500 MB. Your browser uploads the whole video if it’s 100 MB or smaller. For larger files, it extracts and uploads just the audio.
-- You can transcribe up to 60 minutes for free in a 24-hour period. That limit covers all your recordings combined.
+- Your browser sends smaller MP4 files to our server in full. For larger supported videos, it extracts the audio and sends only that track. We delete temporary files after processing.
+- The free time shown above is shared across uploads and recordings on your network. The entire clip must fit in the remaining time.
 
-If your file is over 500 MB or you don’t have enough minutes left for the whole recording, save a short clip of the part where the menu opens. Start a couple of seconds earlier so you don’t cut off the first few words.
+If your file exceeds the size or time limit, save a short clip of the part where the menu opens. Start a couple of seconds earlier so you don’t cut off the first few words.
 
 Did your screen recorder save a MOV or WebM file? You can upload it directly to [Video to Text](/tools/video-to-text/).
 

@@ -10,7 +10,7 @@
     <p v-if="input.trim() && !url" role="alert">{{ ui.fullLink.replace('{platform}', platform) }}</p>
     <div v-if="!opened" class="action-row">
       <p class="hint" role="status">
-        <span :class="{hidden:loading}">{{ youtube ? t.find : t.rights }}</span>
+        <span :class="{hidden:loading}">{{ youtube ? linkHint || t.find : t.rights }}</span>
         <span v-if="loading">{{ youtube ? t.loading : t.wait }}</span>
       </p>
       <TranscribeButton class="transcribe" type="button" :disabled="!url || locked" :busy="loading" @click="lookup" />
@@ -32,6 +32,7 @@
       <p v-else-if="offerRecording"><a :href="url" target="_blank" rel="noopener noreferrer" @click="opened = true">{{ ui.open.replace('{platform}', platform) }} ↗</a> {{ ui.anotherTab }}</p>
     </template>
   </div>
+  <slot v-if="!input.trim() && !result && !message" name="fileOption" />
   <slot v-if="!youtube && opened" />
 </template>
 
@@ -50,7 +51,7 @@ const locale = useLocale();
 const { ui } = messages[locale];
 const t = messages[locale].tool;
 const CaptionFinder = defineAsyncComponent(() => import('./CaptionFinder.vue'))
-const props = defineProps({ page: {type:String, required:true}, platform: {type:String, required:true}, locked:Boolean })
+const props = defineProps({ page: {type:String, required:true}, platform: {type:String, required:true}, linkHint:String, locked:Boolean })
 const analytics = previewAnalytics(props.page, locale, props.platform.toLowerCase())
 const manual = previewAnalytics(props.page, locale, 'manual')
 const input = ref('')

@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {createPreviewController,validatePreviewFile} from '../src/lib/transcriptionPreview.mjs';
+import {createPreviewController,validatePreviewFile,getVideoLimits} from '../src/lib/transcriptionPreview.mjs';
 const config={enabled:true,maxFileBytes:1024,previewSeconds:60,dailyAttempts:3,supportedExtensions:['wav','mp3']};
 const result={text:'<b>Actual transcript</b>',processedSeconds:60,hasMoreAudio:true};
 const file={name:'voice.wav',size:100};
@@ -296,4 +296,22 @@ test('only valid attempts start and only active attempts report an outcome', asy
   const pending = controller.submit();
   controller.dispose();
   assert.equal(await pending, undefined);
+});
+
+test('video upload uses the advertised audio extraction threshold when the API lowers its cap', async () => {
+  const mb = 1024 * 1024;
+  const settings = { ...config, maxFileBytes:32 * mb, supportedExtensions:['mp4','mpeg','ogg'] };
+  const mp4 = {name:'short.mp4', size:33 * mb, type:'video/mp4'};
+  const audio = {name:'track.ogg', size:mb};
+  assert.deepEqual(getVideoLimits(settings), {formats:'MP4', directMB:32, maxMB:500, mpegMB:32});
+  assert.match(validatePreviewFile({...mp4, name:'short.mpeg'}, settings, 'video'), /32 MB/);
+  const c = createPreviewController({
+    mode:'video', getConfig:async () => settings,
+    prepareVideo:async video => { assert.equal(video, mp4); return audio; },
+    transcribe:async file => { assert.equal(file, audio); return result; },
+  });
+  await c.init();
+  c.select(mp4);
+  await c.submit();
+  assert.equal(c.state.result, result);
 });
