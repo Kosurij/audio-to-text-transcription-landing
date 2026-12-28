@@ -1,6 +1,6 @@
 import type { APIRoute } from 'astro';
 import original from '../data/sitemap.xml?raw';
-import { locales, localPath, localeFromPath, type Locale } from '../i18n/locale';
+import { locales, localPath, localeFromPath, tabGuidePath, type Locale } from '../i18n/locale';
 import { messages } from '../i18n/messages';
 import { getArticle, articlePath, type ToolSlug } from '../i18n/pages';
 import { contentDates } from '../lib/contentDates.mjs';
@@ -33,8 +33,9 @@ async function screenshots(path: string, locale: Locale) {
 
 function contentFiles(path: string, locale: Locale) {
   const folder = 'src/i18n/' + locale + '/';
-  if (path === '/') return [folder + 'copy.json', folder + 'articles.json', 'src/data/pricing.ts'];
-  if (path === '/demo/') return ['src/data/demoVideo.ts'];
+  if (path === tabGuidePath) return ['src/pages/guides/transcribe-chrome-tab-audio.astro', 'src/data/previewSample.ts', folder + 'copy.json'];
+  if (path === '/') return [folder + 'copy.json', folder + 'ui.json', folder + 'articles.json', 'src/data/pricing.ts'];
+  if (path === '/demo/') return [folder + 'copy.json', 'src/data/demoVideo.ts'];
   if (path === '/company/about/') return [articlePath('about-us', locale)];
   if (path === '/company/contact/') return ['src/components/ContactSection.vue'];
   const article = path.match(/^\/tools\/([^/]+)\/$/);
@@ -54,7 +55,8 @@ export const GET: APIRoute = async ({ site }) => {
     (locale === 'en' ? ['/demo/'] : ['/', ...Object.keys(messages[locale].sections)]).map(async path => {
       const url = new URL(localPath(path, locale), site);
       const images = await screenshots(path, locale);
-      const translated = ['/', '/demo/', '/company/about/'].includes(path) ? '2026-12-15' : '2026-12-13';
+      const translated = path === '/demo/' ? '2026-12-28'
+        : ['/', '/company/about/'].includes(path) ? '2026-12-15' : '2026-12-13';
       const revision = published.get(path) ?? translated;
       return `  <url>
     <loc>${url.href}</loc>

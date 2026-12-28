@@ -29,8 +29,8 @@ test('robots.txt allows crawlers to read noindex on every onboarding and payment
 });
 
 test('llms.txt lists each canonical sitemap URL exactly once and every listed page points back', async () => {
-  assert.equal(new Set(urls).size, 144);
-  assert.equal(urls.length, 144);
+  assert.equal(new Set(urls).size, 145);
+  assert.equal(urls.length, 145);
   const internal = [...llms.matchAll(/\]\(([^)]+)\)/g)]
     .map(([, link]) => link)
     .filter(link => new URL(link, origin).origin === origin);

@@ -92,9 +92,9 @@
   "paidBenefits": [
     "Todos os minutos dos 30 dias disponíveis de imediato",
     "Processamento prioritário",
-    "Apoio prioritário",
-    "O modo Alta precisão consome menos 33 % de minutos"
+    "Apoio prioritário"
   ],
+  "highAccuracyBenefit": "O modo Alta precisão consome menos 33 % de minutos",
   "checkout": {
     "hint": "Após o pagamento, inicie sessão na extensão do Chrome com este endereço de e-mail para usar a sua subscrição.",
     "continue": "Avançar para o pagamento",

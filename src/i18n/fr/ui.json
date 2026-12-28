@@ -92,9 +92,9 @@
   "paidBenefits": [
     "Toutes les minutes des 30 jours disponibles immédiatement",
     "Traitement prioritaire",
-    "Assistance prioritaire",
-    "33 % de minutes en moins en mode Haute précision"
+    "Assistance prioritaire"
   ],
+  "highAccuracyBenefit": "33 % de minutes en moins en mode Haute précision",
   "checkout": {
     "hint": "Après le paiement, connectez-vous à l’extension Chrome avec cette adresse e-mail pour utiliser votre abonnement.",
     "continue": "Passer au paiement",

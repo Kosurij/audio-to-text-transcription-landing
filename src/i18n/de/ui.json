@@ -92,9 +92,9 @@
   "paidBenefits": [
     "Gesamtes Kontingent für 30 Tage sofort verfügbar",
     "Bevorzugte Verarbeitung",
-    "Bevorzugter Support",
-    "33 % weniger Minutenverbrauch im Modus „Hohe Genauigkeit“"
+    "Bevorzugter Support"
   ],
+  "highAccuracyBenefit": "33 % weniger Minutenverbrauch im Modus „Hohe Genauigkeit“",
   "checkout": {
     "hint": "Melde dich nach der Zahlung mit dieser E-Mail-Adresse in der Chrome-Erweiterung an, um dein Abo zu nutzen.",
     "continue": "Weiter zur Zahlung",

@@ -1,8 +1,9 @@
 # Audio To Text Transcription
 
-> Chrome extension that converts audio and video to text, powered by AI. Upload files or record from microphone/browser tab. Transcription runs in the background, with an email notification when the transcript is ready. Includes a free plan and supports 90+ transcription languages. Edit transcripts, copy text, or download as TXT.
+> Chrome extension for transcribing audio and video files in 90+ languages. Record your microphone, a Chrome tab or both. Follow a live transcript as you record or let the extension transcribe in the background and email you when the text is ready. Edit, copy or download the transcript as TXT.
 
 ## Product
+- [How to transcribe Chrome tab audio with or without your microphone](https://audio-to-text-transcription.com/guides/transcribe-chrome-tab-audio/) — Try both recording modes with a sample clip and learn how to follow a live transcript.
 - [Homepage](https://audio-to-text-transcription.com/): Features, how it works, FAQ, and demo
 - [How to transcribe audio to text in Chrome](https://audio-to-text-transcription.com/demo/): A 44-second video demo and steps for recording, uploading and saving a transcript.
 - [Chrome Web Store listing](https://chromewebstore.google.com/detail/audio-to-text-transcription/pkfoaaglghblmjjjpbniicjcpehfbmgd): Install the extension

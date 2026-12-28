@@ -12,6 +12,8 @@ Then I needed a transcript of a recording from a learning platform. It’s easie
 
 I wanted one tool that would work across services like Zoom, Google Meet, and YouTube. I wanted to be able to record whatever audio was playing on a website and get a transcript.
 
+You can now [follow a live transcript](/#live-transcription) in the Chrome extension. During a call, I can see what someone just said and bookmark a quote without interrupting the conversation.
+
 ## What’s next
 
-I have big plans for Audio to Text Transcription. I want to build a full live transcription mode so you can see the text almost as soon as someone speaks. I also want to build separate apps for macOS and Windows for quick voice-to-text notes, live transcription, and a lot more. You’ll still be able to use the features you’re used to. Stay tuned for updates. See you soon!
+I also want to build separate apps for macOS and Windows for quick voice-to-text notes, live transcription, and a lot more. You’ll still be able to use the features you’re used to. Stay tuned for updates. See you soon!

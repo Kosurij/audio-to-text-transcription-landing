@@ -12,6 +12,8 @@ Ensuite, il m’a fallu la transcription d’un enregistrement sur une plateform
 
 Je voulais un seul outil pour Zoom, Google Meet, YouTube et les autres services. Quel que soit le site, je voulais pouvoir enregistrer le son diffusé sur la page et en obtenir la transcription.
 
+L’extension Chrome permet désormais de [suivre la transcription en temps réel](/fr/#live-transcription). Pendant un appel, je peux relire ce que vient de dire mon interlocuteur et ajouter un signet sans interrompre la conversation.
+
 ## Et la suite ?
 
-J’ai de grands projets pour Audio To Text Transcription. J’aimerais créer un véritable mode de transcription en direct pour vous permettre de lire les mots presque à l’instant où la personne les prononce. Je veux aussi développer des applications pour macOS et Windows qui permettront de dicter rapidement des notes, de transcrire des conversations en direct et bien plus encore. Vous retrouverez toutes vos fonctions habituelles. Gardez un œil sur les nouveautés. À bientôt !
+Je veux aussi développer des applications pour macOS et Windows qui permettront de dicter rapidement des notes, de transcrire des conversations en direct et bien plus encore. Vous retrouverez toutes vos fonctions habituelles. Gardez un œil sur les nouveautés. À bientôt !

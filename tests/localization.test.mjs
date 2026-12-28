@@ -8,6 +8,7 @@ const sitemap = await readFile(new URL('sitemap.xml', dist), 'utf8');
 const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new URL(url).pathname);
 const tags = { en: 'en', ru: 'ru', de: 'de', fr: 'fr', es: 'es', pt: 'pt-PT', ja: 'ja', ko: 'ko' };
 const localized = Object.keys(tags).filter(key => key !== 'en');
+const tabGuide = '/guides/transcribe-chrome-tab-audio/';
 const english = paths.filter(path => /^\/(?:$|demo\/|tools\/|company\/|legal\/)/.test(path));
 const localPath = (lang, path) => lang === 'en' ? path : '/' + lang + path;
 const settings = async (lang, name) => JSON.parse(await readFile(new URL(`../src/i18n/${lang}/${name}.json`, import.meta.url), 'utf8'));
@@ -36,7 +37,11 @@ test('all translations preserve fields, list lengths and interpolation tokens', 
 
 test('all sitemap pages have self-canonicals and reciprocal language links', async () => {
   assert.equal(english.length, 18);
-  assert.deepEqual(paths.slice().sort(), Object.keys(tags).flatMap(lang => english.map(path => localPath(lang, path))).sort());
+  const translated = Object.keys(tags).flatMap(lang => english.map(path => localPath(lang, path)));
+  assert.deepEqual(paths.slice().sort(), [...translated, tabGuide].sort());
+  const guide = await page(tabGuide);
+  assert.ok(guide.includes(`<link rel="canonical" href="${origin}${tabGuide}">`));
+  assert.doesNotMatch(guide, /hreflang=|\/(ru|de|fr|es|pt|ja|ko)\/guides\//);
   for (const path of english) {
     const urls = Object.fromEntries(Object.entries(tags).map(([key, tag]) => [tag, origin + localPath(key, path)]));
     for (const [lang, url] of Object.entries(urls)) {
@@ -182,10 +187,10 @@ test('sitemap pages have distinct metadata and connect the localized entities in
     descriptions.add(description);
     const graph = JSON.parse(html.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
     const ids = new Set(graph.map(item => item['@id']));
-    if (path.endsWith('/demo/')) {
-      const video = graph.find(item => item['@type'] === 'VideoObject');
-      assert.equal(video.about['@id'], extensionId, path);
-      // The video links to the extension entity on the homepage.
+    if (path.endsWith('/demo/') || path === tabGuide) {
+      const entity = graph.find(item => item['@type'] === (path === tabGuide ? 'Article' : 'VideoObject'));
+      assert.equal(entity.about['@id'], extensionId, path);
+      // These pages link to the extension entity on the homepage.
       ids.add(extensionId);
     }
     for (const [, id] of JSON.stringify(graph).matchAll(/"@id":"([^"]+)"/g)) {
@@ -215,6 +220,7 @@ test('each language has short paths from home and links between tool guides', as
   for (const lang of Object.keys(tags)) {
     const root = localPath(lang, '/');
     const pages = english.map(path => localPath(lang, path));
+    if (lang === 'en') pages.push(tabGuide);
     const tools = pages.filter(path => /\/tools\/[^/]+\/$/.test(path));
     const incoming = new Set();
     const links = new Map();

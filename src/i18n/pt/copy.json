@@ -11,7 +11,7 @@
     "badge": "Reconhecimento de voz com IA",
     "title": "Transcrever",
     "titleEnd": "áudio para texto",
-    "intro": "Transcreva reuniões, entrevistas e aulas com a extensão para Chrome. Carregue uma gravação ou grave o som do microfone e de um separador. Depois, copie ou transfira a transcrição.",
+    "intro": "Carregue a gravação de uma reunião, entrevista ou aula. Com a extensão para Chrome, leia a transcrição em tempo real enquanto grava o som do microfone, de um separador ou de ambos.",
     "install": "Adicionar ao Chrome",
     "online": "Experimente a demonstração no site sem criar conta.",
     "demo": "Demonstração",
@@ -23,8 +23,11 @@
     "featureIntro": "Carregue ficheiros, grave áudio e trabalhe com as transcrições diretamente no Chrome.",
     "background": "Transcrição em segundo plano e aviso por e-mail",
     "backgroundText": "Continue a trabalhar enquanto a gravação é transcrita em segundo plano. Enviamos-lhe um e-mail quando a transcrição estiver pronta.",
-    "upload": "Carregue ficheiros ou grave em direto",
-    "uploadText": "Arraste um ficheiro de áudio ou vídeo, como MP3, WAV, M4A, OGG ou MP4, para a extensão. Também pode clicar em Gravar para captar o som do microfone ou de um separador em tempo real. A extensão deteta o idioma automaticamente e aceita mais de 90 idiomas.",
+    "upload": "Carregar ficheiros ou gravar áudio",
+    "uploadText": "Arraste um ficheiro de áudio ou vídeo para a extensão ou grave o som de um separador e do microfone em simultâneo. Ao carregar ficheiros, a extensão deteta automaticamente o idioma e suporta mais de 90 idiomas.",
+    "live": "Transcrição em tempo real",
+    "liveText": "Acompanhe a conversa no painel lateral do Chrome enquanto grava. Ative a opção de distinguir oradores para saber quem disse o quê e adicione marcadores para voltar às passagens importantes.",
+    "liveRate": "Por cada minuto de transcrição em tempo real são descontados 3 minutos do seu saldo.",
     "time": "Navegue pelas marcas temporais",
     "timeText": "Cada excerto da transcrição inclui uma marca temporal. Clique nela para ouvir a frase que procura sem ter de percorrer a gravação toda.",
     "summary": "Resumos com IA",
@@ -277,7 +280,7 @@
     },
     {
       "title": "Carregue ou grave áudio",
-      "description": "Escolha um ficheiro de áudio ou vídeo ou grave o som do microfone ou de um separador do navegador na extensão."
+      "description": "Carregue um ficheiro de áudio ou vídeo ou escolha o microfone, um separador ou ambos. Para ler o texto enquanto grava, ative «Em tempo real» antes de começar."
     },
     {
       "title": "Obtenha a transcrição",
@@ -292,6 +295,10 @@
     {
       "question": "Que modos de gravação estão disponíveis?",
       "answer": "Pode carregar um ficheiro de áudio, gravar o microfone, captar o som do separador atual ou gravar o microfone e o separador em simultâneo. Pode mudar de modo de imediato."
+    },
+    {
+      "question": "Como posso acompanhar a transcrição em tempo real no Chrome?",
+      "answer": "Inicie sessão na extensão para Chrome. Escolha o microfone, o áudio de um separador ou ambos e ative «Em tempo real». O texto aparece durante a gravação. Os planos Basic, Pro e Max incluem a transcrição em tempo real. {liveRate} A demonstração online transcreve os ficheiros que carregar."
     },
     {
       "question": "Como funciona a transcrição?",
@@ -335,7 +342,7 @@
     },
     {
       "question": "O que acontece se passar para um plano pago?",
-      "answer": "Os minutos da subscrição substituem os minutos gratuitos. Pode usar todos os minutos dos 30 dias assim que subscrever. Os planos pagos incluem processamento e apoio prioritários. Nos planos Pro e Max, o modo Alta precisão consome menos 33 % de minutos."
+      "answer": "Os minutos da subscrição substituem os minutos gratuitos. Pode usar todos os minutos dos 30 dias assim que subscrever. Os planos pagos incluem transcrição em tempo real, processamento prioritário e apoio prioritário. Nos planos Pro e Max, o modo Alta precisão consome menos 33 % de minutos."
     },
     {
       "question": "O que acontece se passar do pagamento mensal para o anual?",

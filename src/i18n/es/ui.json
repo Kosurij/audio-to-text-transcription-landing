@@ -92,9 +92,9 @@
   "paidBenefits": [
     "Todos los minutos de los 30 días desde el primer día",
     "Procesamiento prioritario",
-    "Asistencia prioritaria",
-    "El modo Alta precisión consume un 33 % menos de minutos"
+    "Asistencia prioritaria"
   ],
+  "highAccuracyBenefit": "El modo Alta precisión consume un 33 % menos de minutos",
   "checkout": {
     "hint": "Después del pago, inicia sesión en la extensión de Chrome con este correo para usar tu suscripción.",
     "continue": "Continuar al pago",

@@ -64,7 +64,7 @@
               </a>
             </div>
             <div class="nav-actions">
-              <details ref="language" class="language" @toggle="onLanguageToggle">
+              <details v-if="hasTranslations(path)" ref="language" class="language" @toggle="onLanguageToggle">
                 <summary class="nav-link" :aria-label="languages[locale].label" :title="languages[locale].label">
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
                     <circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4" ry="9.5"/><path d="M2.5 12h19"/>
@@ -93,7 +93,7 @@
 import { useLocale } from '../i18n/useLocale';
 import { messages } from '../i18n/messages';
 import { onBeforeUnmount, onMounted, ref } from 'vue';
-import { localPath, languages, locales, type Locale } from '../i18n/locale';
+import { localPath, languages, locales, hasTranslations, type Locale } from '../i18n/locale';
 import { getSections } from '../data/siteSections';
 import Logo from './Logo.vue';
 import InstallButton from './InstallButton.vue';

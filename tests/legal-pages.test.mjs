@@ -106,7 +106,7 @@ test('sitemap lists only canonical trailing-slash URLs for indexable pages', () 
   }
 
   for (const lang of ['', 'ru/', 'de/', 'es/', 'fr/', 'pt/', 'ja/', 'ko/']) {
-    for (const [page, published] of Object.entries({ privacy: '2026-12-23', refund: '2026-10-27', terms: '2026-09-15' })) {
+    for (const [page, published] of Object.entries({ privacy: '2026-12-28', refund: '2026-10-27', terms: '2026-09-15' })) {
       const url = origin + '/' + lang + 'legal/' + page + '/';
       const entry = sitemap.split('<loc>' + url + '</loc>')[1]?.split('</url>')[0];
       const date = entry?.match(/<lastmod>([0-9-]+)<\/lastmod>/)?.[1];
@@ -115,10 +115,12 @@ test('sitemap lists only canonical trailing-slash URLs for indexable pages', () 
   }
 });
 
-test('each translation includes the revised background and website disclosures', async () => {
+test('each translation covers live, background and website transcription separately', async () => {
   for (const lang of ['', 'ru/', 'de/', 'es/', 'fr/', 'pt/', 'ja/', 'ko/']) {
     const page = await readFile(new URL('../dist/' + lang + 'legal/privacy/index.html', import.meta.url), 'utf8');
-    assert.match(page, /<time datetime="2026-12-23">/);
+    assert.match(page, /<time datetime="2026-12-28">/);
+    assert.match(page, /id="live-transcription"/);
+    assert.match(page, /Soniox[^<]+ElevenLabs/);
     assert.match(page, /id="background-jobs"/);
     assert.match(page, /id="web-preview"/);
   }

@@ -12,7 +12,7 @@ export function demoText(template: string, preview: Preview = previewFileDefault
 }
 
 export function homeFacts(locale: Locale, preview?: Preview, promotion?: Promotion) {
-  const { faqs, ui, upload } = messages[locale];
+  const { faqs, home, ui, upload } = messages[locale];
   const allowance = demoAllowance(upload.allowance, preview, locale);
   const format = new Intl.NumberFormat(languages[locale].tag, {
     minimumFractionDigits: 2, maximumFractionDigits: 2,
@@ -32,14 +32,17 @@ export function homeFacts(locale: Locale, preview?: Preview, promotion?: Promoti
     ].filter(Boolean).join(' '),
     faqs: faqs.map(({ question, answer }) => ({
       question,
-      answer: demoText(answer, preview).replace('{demoAllowance}', allowance).trim().replace(/\{(\w+)\}/g, (token, key) => prices[key] ?? token),
+      answer: demoText(answer, preview).replace('{demoAllowance}', allowance).replace('{liveRate}', home.liveRate)
+        .trim().replace(/\{(\w+)\}/g, (token, key) => prices[key] ?? token),
     })),
     offers: planOffers.map(offer => {
       const name = locale === 'en' ? offer.name : offer.name.replace('monthly', ui.month).replace('yearly', ui.year);
-      if (!promotion || !offer.priceSpecification) return { ...offer, name };
+      if (!offer.priceSpecification) return { ...offer, name };
+      const paidOffer = { ...offer, name, description: home.liveRate };
+      if (!promotion) return paidOffer;
       const amount = salePrice(Number(offer.price), promotion).toFixed(2);
       return {
-        ...offer, name, price: amount, validThrough: promotion.endsAt,
+        ...paidOffer, price: amount, validThrough: promotion.endsAt,
         priceSpecification: { ...offer.priceSpecification, price: amount },
       };
     }),

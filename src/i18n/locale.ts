@@ -12,6 +12,13 @@ export const languages = {
 export type Locale = keyof typeof languages;
 export const locales = Object.keys(languages) as Locale[];
 
+// The recording guide is an English pilot. Only advertise translations that exist.
+export const tabGuidePath = '/guides/transcribe-chrome-tab-audio/';
+
+export function hasTranslations(path: string) {
+  return path !== tabGuidePath;
+}
+
 export function localeFromPath(path: string): Locale {
   return locales.find(key => key !== 'en' && (path === '/' + key || path.startsWith('/' + key + '/'))) ?? 'en';
 }

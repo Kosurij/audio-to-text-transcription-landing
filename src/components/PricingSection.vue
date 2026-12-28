@@ -71,6 +71,7 @@
           </div>
         </article>
       </div>
+      <p class="live-rate">{{ home.liveRate }}</p>
     </div>
     <dialog v-if="webCheckoutEnabled" ref="checkoutDialog" class="checkout-dialog ym-hide-content"
       aria-labelledby="checkout-title" aria-describedby="checkout-hint" @close="resetCheckout">
@@ -108,7 +109,7 @@ import { languages } from '../i18n/locale';
 const props = defineProps<{ locale: Locale }>();
 const locale = useLocale(props.locale);
 
-const { ui, shared, contact, record } = messages[locale];
+const { ui, home, shared, contact, record } = messages[locale];
 const { buy, pending, feedback, selected } = usePlanCheckout(locale);
 const numberLocale = languages[locale].tag;
 function amount(price: number) {
@@ -165,8 +166,11 @@ const displayedPlans = computed(() => plans.map(plan => ({
     : ui.freeMinutes.replace('{count}', plan.minutes),
   description: ui[plan.name],
   benefitHeading: plan.monthlyPrice ? ui.paidHeading : ui.freeHeading,
-  benefits: !plan.monthlyPrice ? ui.freeBenefits
-    : plan.name === 'Basic' ? ui.paidBenefits.slice(0, 3) : ui.paidBenefits,
+  benefits: !plan.monthlyPrice ? ui.freeBenefits : [
+    home.live,
+    ...ui.paidBenefits,
+    ...(plan.name === 'Pro' || plan.name === 'Max' ? [ui.highAccuracyBenefit] : []),
+  ],
   previous: active.value && plan.monthlyPrice ? monthly(total(plan)) : null,
   price: monthly(charge(total(plan))),
   charge: plan.annualPrice === undefined ? '' : billingInterval.value === 'year'
@@ -514,6 +518,14 @@ s { text-decoration-thickness: 1.5px; }
 .benefit-list li > span:first-child {
   color: var(--accent-primary);
   font-weight: 800;
+}
+
+.live-rate {
+  margin: 20px 0 0;
+  color: var(--color-text-secondary);
+  font-size: .95rem;
+  line-height: 1.5;
+  text-align: center;
 }
 
 .guarantee {

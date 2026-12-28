@@ -64,6 +64,8 @@ Ein letzter Gedanke vor dem Absenden. Hat Maya die Entwürfe als separate Anhän
 - Die Zeit läuft, aber bei der Wiedergabe hörst du nichts. Prüfe, welches Mikrofon dein Gerät verwendet. Vielleicht ist dein Laptop noch mit dem Headset im Nebenzimmer verbunden.
 - Du hörst deine Stimme, aber der Text fehlt. Mit „Aufnahme stoppen“ kannst du die Aufnahme erst noch einmal anhören. Klicke auf „Transkribieren“, um sie zur Transkription zu senden.
 
+Möchtest du beim Diktieren mitlesen? Melde dich in der Chrome-Erweiterung an und aktiviere vor der Aufnahme [„In Echtzeit“](/de/#live-transcription). Auf dieser Seite beginnt die Transkription, sobald du auf „Transkribieren“ klickst.
+
 <h2 id="save">Kann ich die Audiodatei behalten?</h2>
 
 Ja. Klicke nach Erhalt des Transkripts auf „Audio speichern“. Wenn du auch den Text behalten möchtest, füge ihn an einem sicheren Ort ein, bevor du die Seite schließt oder eine neue Aufnahme startest.

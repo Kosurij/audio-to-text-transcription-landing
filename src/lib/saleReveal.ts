@@ -25,12 +25,13 @@ export function revealSale(banner: HTMLElement, hero: boolean) {
     banner.style.removeProperty('--shape');
   }
 
-  // Wait for the anchor scroll to bring the offer below the sticky navigation.
+  // The pricing link scrolls up from the bottom edge. Wait for the whole banner.
+  const threshold = hero ? 0.9 : 1;
   const nav = document.querySelector('.navbar')?.getBoundingClientRect().height ?? 0;
   const observer = new IntersectionObserver(([entry]) => {
     // At high zoom the full banner may never fit below the header.
     if (entry.rootBounds && entry.rootBounds.height < entry.boundingClientRect.height) return finish();
-    if (entry.intersectionRatio < 0.9) return;
+    if (entry.intersectionRatio < threshold) return;
     observer.disconnect();
     banner.dataset.reveal = 'playing';
     banner.append(canvas);
@@ -47,7 +48,7 @@ export function revealSale(banner: HTMLElement, hero: boolean) {
       frame = requestAnimationFrame(tick);
     };
     frame = requestAnimationFrame(tick);
-  }, {threshold: 0.9, rootMargin: `-${nav}px 0px 0px`});
+  }, {threshold, rootMargin: `-${nav}px 0px 0px`});
 
   banner.dataset.reveal = 'waiting';
   motion.addEventListener('change', finish);

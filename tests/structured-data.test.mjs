@@ -157,7 +157,51 @@ test('entity graph uses a real logo and does not invent ownership or search feat
   assert.equal(app.datePublished, undefined);
   assert.ok(app.sameAs.length >= 3);
   await access(new URL(`../dist${new URL(org.logo.url).pathname}`, import.meta.url));
-  assert.doesNotMatch(JSON.stringify(graph), /no data collection|we don't store or share your data|Offline Functionality|Real-time Transcription|above 95%/);
+  assert.doesNotMatch(JSON.stringify(graph), /no data collection|we don't store or share your data|Offline Functionality|above 95%/);
+});
+
+test('live transcription matches the paid cards, extension markup and guides in all languages', async () => {
+  const llms = await readFile(new URL('../dist/llms.txt', import.meta.url), 'utf8');
+  for (const locale of ['en', 'ru', 'de', 'fr', 'es', 'pt', 'ja', 'ko']) {
+    const root = locale === 'en' ? '' : locale;
+    const prefix = root && root + '/';
+    const { html, graph } = await readPage(root);
+    const { home, steps, faqs } = JSON.parse(await readFile(new URL(`../src/i18n/${locale}/copy.json`, import.meta.url), 'utf8'));
+    const ui = JSON.parse(await readFile(new URL(`../src/i18n/${locale}/ui.json`, import.meta.url), 'utf8'));
+    const node = type => graph.find(item => item['@type'] === type);
+    const app = node('SoftwareApplication');
+    assert.ok(app.featureList.includes(home.live), locale);
+    assert.ok(!JSON.stringify(node('WebApplication')).includes(home.live), locale);
+    assert.ok(html.includes('id="live-transcription"') && html.includes(home.liveText), locale);
+    assert.ok(llms.includes(`${home.live} (Basic, Pro, Max)`) && llms.includes(home.liveRate), locale);
+    const cards = [...html.matchAll(/<article class="pricing-card"[^>]*>(.*?)<\/article>/gs)];
+    assert.equal(cards.length, 4, locale);
+    for (const [, card] of cards) {
+      const plan = card.match(/class="plan-name"[^>]*>(\w+)/)[1];
+      const benefits = [...card.matchAll(/<li\b[^>]*>(.*?)<\/li>/gs)].map(m => text(m[1]).replace(/^✓\s*/, ''));
+      if (plan === 'Free') {
+        assert.ok(!card.includes(home.live), locale);
+        assert.deepEqual(benefits, ui.freeBenefits, locale);
+      } else {
+        const expected = [home.live, ...ui.paidBenefits];
+        if (plan !== 'Basic') expected.push(ui.highAccuracyBenefit);
+        assert.deepEqual(benefits, expected, locale + ' ' + plan);
+      }
+    }
+    for (const offer of app.offers) {
+      assert.equal(offer.description, offer.name === 'Free' ? undefined : home.liveRate, locale + ' ' + offer.name);
+    }
+    const liveFaq = faqs.find(item => item.answer.includes('{liveRate}'));
+    const answer = node('FAQPage').mainEntity.find(item => item.name === liveFaq.question).acceptedAnswer.text;
+    assert.ok(answer.includes(home.liveRate) && html.split('id="faq"')[1].includes(answer), locale);
+    assert.match(answer, /Basic.*Pro.*Max/);
+    assert.ok(!answer.includes('Free'), locale);
+    assert.equal(node('HowTo').step[1].text, steps[1].description);
+    assert.ok((await readPage(prefix + 'demo')).html.includes(steps[1].description), locale);
+    for (const path of ['company/about', 'tools/speech-to-text']) {
+      assert.ok((await readPage(prefix + path)).html.includes(`href="/${prefix}#live-transcription"`), locale + ' ' + path);
+    }
+  }
 });
 
 test('store testimonials remain visible without imported review rich-result markup', async () => {

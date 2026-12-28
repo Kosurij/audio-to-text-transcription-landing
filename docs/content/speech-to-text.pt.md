@@ -64,6 +64,8 @@ Um último pormenor antes de clicar em Enviar. Se a Maya tiver enviado as propos
 - O contador avança, mas não se ouve nada ao reproduzir. Verifique que microfone está a ser usado pelo dispositivo. O portátil pode continuar ligado aos auscultadores que deixou noutra divisão.
 - Ouve a sua voz, mas não aparece texto. A opção Parar gravação permite ouvir o que gravou. Clique em Transcrever para enviar a gravação para transcrição.
 
+Quer ver o texto enquanto dita? Inicie sessão na extensão para Chrome e ative [«Em tempo real»](/pt/#live-transcription) antes de gravar. Nesta página, a transcrição começa quando clica em «Transcrever».
+
 <h2 id="save">Posso guardar o áudio?</h2>
 
 Sim. Clique em Guardar áudio depois de obter a transcrição. Se também quiser guardar o texto, cole-o noutro local antes de fechar a página ou iniciar uma nova gravação.

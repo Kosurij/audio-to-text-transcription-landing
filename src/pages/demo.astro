@@ -48,6 +48,7 @@ const mainEntity = {
           referrerpolicy="strict-origin-when-cross-origin"></iframe>
         <figcaption>
           <p>{description}</p>
+          {locale === 'en' && <p><a href="/guides/transcribe-chrome-tab-audio/">Try recording a Chrome tab with and without your microphone</a></p>}
           <a href={video.watchUrl} target="_blank" rel="noopener">
             {videoDemo.watch} <span aria-hidden="true">↗</span>
           </a>

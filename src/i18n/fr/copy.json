@@ -11,7 +11,7 @@
     "badge": "Reconnaissance vocale par IA",
     "title": "Transcription audio",
     "titleEnd": "en texte",
-    "intro": "Transcrivez vos réunions, entretiens et cours avec l’extension Chrome. Importez un enregistrement ou captez le son du micro et du navigateur. Copiez ou enregistrez ensuite la transcription.",
+    "intro": "Importez un enregistrement de réunion, d’entretien ou de cours. Dans l’extension Chrome, suivez la transcription en temps réel du son du micro, d’un onglet ou des deux.",
     "install": "Ajouter à Chrome",
     "online": "Essayez la démo en ligne sans inscription.",
     "demo": "Démo",
@@ -23,8 +23,11 @@
     "featureIntro": "Importez des fichiers, enregistrez le son et travaillez sur vos transcriptions directement dans Chrome.",
     "background": "Transcription en arrière-plan",
     "backgroundText": "Poursuivez votre travail pendant la transcription de votre enregistrement. Nous vous enverrons un e-mail dès que le texte sera prêt.",
-    "upload": "Importation de fichiers et enregistrement en direct",
-    "uploadText": "Glissez un fichier audio ou vidéo, par exemple MP3, WAV, M4A, OGG ou MP4, dans l’extension. Vous pouvez aussi enregistrer en direct le micro ou le son d’un onglet. L’extension détecte automatiquement plus de 90 langues.",
+    "upload": "Importer des fichiers ou enregistrer le son",
+    "uploadText": "Glissez un fichier audio ou vidéo dans l’extension ou enregistrez le son d’un onglet et du micro en même temps. Pour les fichiers importés, l’extension détecte automatiquement la langue parmi plus de 90 langues.",
+    "live": "Transcription en temps réel",
+    "liveText": "Suivez la conversation dans le panneau latéral de Chrome pendant l’enregistrement. Distinguez les intervenants pour savoir qui a dit quoi et ajoutez des signets pour retrouver les passages importants.",
+    "liveRate": "Pour 1 minute de transcription en temps réel, 3 minutes sont déduites de votre solde.",
     "time": "Navigation par repères temporels",
     "timeText": "Chaque passage de la transcription est associé à un repère temporel précis. Accédez directement à une citation sans parcourir tout l’enregistrement.",
     "summary": "Résumé par IA",
@@ -347,7 +350,7 @@
     },
     {
       "title": "Importez ou enregistrez le son",
-      "description": "Choisissez un fichier audio ou vidéo ou enregistrez le son du micro ou d’un onglet dans l’extension."
+      "description": "Importez un fichier audio ou vidéo ou choisissez le micro, un onglet ou les deux. Pour lire le texte au fil de la conversation, activez « En temps réel » avant d’enregistrer."
     },
     {
       "title": "Récupérez votre transcription",
@@ -407,6 +410,10 @@
       "answer": "Vous pouvez importer un fichier audio, enregistrer le micro, l’onglet actif du navigateur ou les deux en même temps. Vous pouvez passer directement d’un mode à l’autre."
     },
     {
+      "question": "Comment suivre la transcription en temps réel dans Chrome ?",
+      "answer": "Connectez-vous à l’extension Chrome. Choisissez le micro, le son d’un onglet ou les deux et activez « En temps réel ». Le texte apparaît pendant l’enregistrement. Les formules Basic, Pro et Max incluent la transcription en temps réel. {liveRate} La démo en ligne transcrit les fichiers importés."
+    },
+    {
       "question": "Comment fonctionne la transcription ?",
       "answer": "Notre IA reconnaît les paroles et les convertit rapidement en texte. Elle peut aussi traiter les enregistrements longs et les accents variés."
     },
@@ -448,7 +455,7 @@
     },
     {
       "question": "Que se passe-t-il si je passe à une formule payante ?",
-      "answer": "L’abonnement remplace votre quota gratuit. Vous pouvez utiliser immédiatement la totalité des minutes prévues pour 30 jours. Les formules payantes bénéficient d’un traitement et d’une assistance prioritaires. Avec Pro et Max, le mode Haute précision consomme également 33 % de minutes en moins."
+      "answer": "L’abonnement remplace votre quota gratuit. Vous pouvez utiliser immédiatement la totalité des minutes prévues pour 30 jours. Les formules payantes incluent la transcription en temps réel, un traitement prioritaire et une assistance prioritaire. Avec Pro et Max, le mode Haute précision consomme également 33 % de minutes en moins."
     },
     {
       "question": "Que se passe-t-il si je passe du paiement mensuel au paiement annuel ?",

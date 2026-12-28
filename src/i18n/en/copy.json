@@ -31,7 +31,7 @@
     "badge": "Powered by AI",
     "title": "Audio to Text",
     "titleEnd": "Transcription",
-    "intro": "Chrome extension for meetings, interviews and lectures. Upload recordings or capture microphone and browser audio, then copy or save your transcript.",
+    "intro": "Upload a recording of a meeting, interview or lecture. With the Chrome extension, follow a live transcript as you record your microphone, a tab or both.",
     "install": "Add to Chrome",
     "online": "Try the web demo without signing up.",
     "demo": "Demo",
@@ -43,8 +43,11 @@
     "featureIntro": "Upload, record and work with your transcripts right in Chrome.",
     "background": "Background Processing & Email Notification",
     "backgroundText": "Keep working while your recording is being transcribed in the background. We’ll email you when your transcript is ready.",
-    "upload": "Upload Files or Record Live",
-    "uploadText": "Drag and drop any audio or video file — MP3, WAV, M4A, OGG, MP4. Or click Record to capture your microphone or any browser tab in real time. Supports 90+ languages, detected automatically.",
+    "upload": "Upload files or record audio",
+    "uploadText": "Drop an audio or video file into the extension. It automatically detects the language of your file from over 90 supported languages. You can also record a browser tab and your microphone together.",
+    "live": "Live transcription",
+    "liveText": "Follow a conversation in the Chrome side panel as people speak. Turn on speaker labels to see who said what, and bookmark a quote to find it later.",
+    "liveRate": "Each minute of live transcription uses 3 minutes from your balance.",
     "time": "Navigate by Timestamps",
     "timeText": "Every transcript is split into segments with precise timestamps. Jump to any moment instantly — no more scrubbing through audio to find a quote.",
     "summary": "AI-Powered Summary",
@@ -280,6 +283,10 @@
       "answer": "You can upload an audio file, capture audio from your microphone, record the current browser tab, or combine microphone + tab recording. Switch between modes instantly."
     },
     {
+      "question": "How do I get a live transcript in Chrome?",
+      "answer": "Sign in to the Chrome extension and choose your microphone, tab audio or both. Turn on “Live transcription” before you start recording. The text appears as people speak. Basic, Pro and Max include live transcription. {liveRate} The web demo transcribes uploaded files."
+    },
+    {
       "question": "How does the transcription work?",
       "answer": "We use advanced AI to deliver fast, high-quality transcripts—even for long sessions and diverse accents."
     },
@@ -321,7 +328,7 @@
     },
     {
       "question": "What happens when I upgrade?",
-      "answer": "Your subscription replaces your free allowance. You can use your full 30-day allowance as soon as you upgrade. Paid plans include priority processing and priority support. Pro and Max also use 33% fewer minutes in High Accuracy mode."
+      "answer": "Your subscription replaces your free allowance. You can use your full 30-day allowance as soon as you upgrade. Paid plans include live transcription, priority processing and priority support. Pro and Max also use 33% fewer minutes in High Accuracy mode."
     },
     {
       "question": "What happens when I switch from monthly to yearly?",
@@ -359,7 +366,7 @@
     },
     {
       "title": "Upload or record audio",
-      "description": "Choose an audio or video file, or record your microphone or a browser tab in the extension."
+      "description": "Upload an audio or video file, or choose your microphone, a tab or both. To read along, turn on “Live transcription” before you start recording."
     },
     {
       "title": "Get your transcript",

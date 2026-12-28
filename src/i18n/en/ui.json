@@ -92,9 +92,9 @@
   "paidBenefits": [
     "Full 30-day allowance upfront",
     "Priority processing",
-    "Priority support",
-    "High Accuracy uses 33% fewer minutes"
+    "Priority support"
   ],
+  "highAccuracyBenefit": "High Accuracy uses 33% fewer minutes",
   "checkout": {
     "hint": "After payment, sign in to the Chrome extension with this email to use your subscription.",
     "continue": "Continue to payment",

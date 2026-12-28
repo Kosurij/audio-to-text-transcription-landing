@@ -137,6 +137,9 @@ test('pricing cards have equal borders and shadows, with aligned buttons and onl
     await page.setViewportSize({width, height:900});
     for (const name of ['Monthly', 'Yearly']) {
       await section.getByRole('button', {name}).click();
+      await expect(section.locator('.pricing-card .benefit-list li:first-child')).toHaveText([
+        /Balanced and High Accuracy/, /Live transcription/, /Live transcription/, /Live transcription/,
+      ]);
       const cards = await section.locator('.pricing-card').evaluateAll(items => items.map(card => {
         const button = card.querySelector('.plan-button');
         const style = getComputedStyle(card);
@@ -243,7 +246,9 @@ test('sale shows a timer, actual annual charge, monthly comparison and offer in 
   const banner = page.locator('a[href="#pricing"]').filter({hasText:'New Year Sale'});
   await expect(banner).toContainText('−10%');
   await expect(page.locator('#faq')).toContainText('$107.99');
-  await expect.poll(() => annualProOffer(page)).toMatchObject({ price:'107.99', validThrough:winter.endsAt });
+  await expect.poll(() => annualProOffer(page)).toMatchObject({
+    price:'107.99', validThrough:winter.endsAt, description:expect.stringContaining('live transcription'),
+  });
   await expect(banner.getByRole('timer')).toContainText('09:00:00');
   expect(mismatches).toEqual([]);
   await expect(section.locator('s.previous')).toHaveText(['$6.25','$10.00','$15.83']);

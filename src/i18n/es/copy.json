@@ -11,7 +11,7 @@
     "badge": "Reconocimiento de voz con IA",
     "title": "Transcribir",
     "titleEnd": "audio a texto",
-    "intro": "Convierte reuniones, entrevistas y clases en texto con la extensión para Chrome. Sube una grabación o graba el micrófono y el audio de una pestaña. Después, copia o descarga la transcripción.",
+    "intro": "Sube la grabación de una reunión, entrevista o clase. Con la extensión de Chrome, lee la transcripción en tiempo real mientras grabas el micrófono, una pestaña o ambos.",
     "install": "Añadir a Chrome",
     "online": "Prueba la demo web sin registrarte.",
     "demo": "Demo",
@@ -23,8 +23,11 @@
     "featureIntro": "Sube archivos, graba audio y trabaja con las transcripciones desde Chrome.",
     "background": "Transcripción en segundo plano y aviso por correo",
     "backgroundText": "Sigue con tus tareas mientras se transcribe la grabación. Te avisaremos por correo cuando esté lista.",
-    "upload": "Sube archivos o graba en directo",
-    "uploadText": "Arrastra a la extensión un archivo de audio o vídeo, como MP3, WAV, M4A, OGG o MP4. También puedes pulsar Grabar para capturar el sonido del micrófono o de una pestaña en tiempo real. La extensión reconoce el idioma automáticamente y admite más de 90 idiomas.",
+    "upload": "Sube archivos o graba audio",
+    "uploadText": "Arrastra un archivo de audio o vídeo a la extensión o graba el sonido de una pestaña y del micrófono a la vez. Al subir archivos, la extensión detecta el idioma automáticamente y admite más de 90 idiomas.",
+    "live": "Transcripción en tiempo real",
+    "liveText": "Sigue la conversación en el panel lateral de Chrome mientras grabas. Activa la opción de distinguir hablantes para saber quién dijo qué y añade marcadores para volver a las frases que te interesan.",
+    "liveRate": "Por cada minuto de transcripción en tiempo real se descuentan 3 minutos de tu saldo.",
     "time": "Ve al momento exacto con las marcas de tiempo",
     "timeText": "Cada fragmento de la transcripción lleva una marca de tiempo. Púlsala para ir directamente a la frase que buscas sin recorrer todo el audio.",
     "summary": "Resúmenes con IA",
@@ -277,7 +280,7 @@
     },
     {
       "title": "Sube o graba audio",
-      "description": "Elige un archivo de audio o vídeo, o graba el sonido del micrófono o de una pestaña del navegador desde la extensión."
+      "description": "Sube un archivo de audio o vídeo o elige el micrófono, una pestaña o ambos. Para leer el texto mientras grabas, activa «En tiempo real» antes de empezar."
     },
     {
       "title": "Obtén la transcripción",
@@ -292,6 +295,10 @@
     {
       "question": "¿Qué modos de grabación hay?",
       "answer": "Puedes subir un archivo de audio, grabar con el micrófono, capturar el sonido de la pestaña actual o grabar el micrófono y la pestaña a la vez. Puedes cambiar de modo al instante."
+    },
+    {
+      "question": "¿Cómo puedo ver la transcripción en tiempo real en Chrome?",
+      "answer": "Inicia sesión en la extensión de Chrome. Elige el micrófono, el audio de una pestaña o ambos y activa «En tiempo real». El texto aparece mientras grabas. Los planes Basic, Pro y Max incluyen la transcripción en tiempo real. {liveRate} La demo web transcribe los archivos que subes."
     },
     {
       "question": "¿Cómo funciona la transcripción?",
@@ -335,7 +342,7 @@
     },
     {
       "question": "¿Qué pasa si contrato un plan de pago?",
-      "answer": "Los minutos de la suscripción sustituyen a los gratuitos. Puedes usar todos los minutos de los 30 días desde el momento de la contratación. Los planes de pago incluyen procesamiento y asistencia prioritarios. Además, los planes Pro y Max consumen un 33 % menos de minutos en el modo Alta precisión."
+      "answer": "Los minutos de la suscripción sustituyen a los gratuitos. Puedes usar todos los minutos de los 30 días desde el momento de la contratación. Los planes de pago incluyen transcripción en tiempo real, procesamiento prioritario y asistencia prioritaria. Además, los planes Pro y Max consumen un 33 % menos de minutos en el modo Alta precisión."
     },
     {
       "question": "¿Qué pasa si cambio del pago mensual al anual?",

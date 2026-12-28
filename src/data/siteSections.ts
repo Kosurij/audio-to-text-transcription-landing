@@ -1,4 +1,4 @@
-import { localPath, localeFromPath, type Locale } from '../i18n/locale';
+import { localPath, localeFromPath, tabGuidePath, type Locale } from '../i18n/locale';
 import { messages } from '../i18n/messages';
 
 export function getSections(locale: Locale) {
@@ -43,6 +43,7 @@ export function getBreadcrumbs(pathname: string, fallbackName?: string) {
   const href = pathname.endsWith('/') ? pathname : pathname + '/';
   const locale = localeFromPath(href);
   const home = { name: messages[locale].ui.home, href: localPath('/', locale) };
+  if (href === tabGuidePath) return [home, { name: 'Chrome tab audio', href }];
   if (href === localPath('/demo/', locale)) {
     return [home, { name: messages[locale].videoDemo.label, href }];
   }

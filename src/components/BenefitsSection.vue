@@ -18,6 +18,10 @@
 
             <h3 class="feature-title">{{ feature.title }}</h3>
             <p class="feature-description">{{ feature.description }}</p>
+            <template v-if="feature.live">
+              <h4 id="live-transcription">{{ t.live }}</h4>
+              <p class="feature-description">{{ t.liveText }}</p>
+            </template>
           </div>
 
           <!-- Media -->
@@ -85,6 +89,7 @@ const features = [
   {
     title: t.upload,
     description: t.uploadText,
+    live: true,
     media: '/videos/feature-upload.mp4',
     width: 500,
     height: 1080,
@@ -187,6 +192,14 @@ const features = [
   color: var(--color-text);
   margin: 0;
   text-align: left; /* explicit — protection against RTL inheritance */
+}
+
+#live-transcription {
+  margin: 8px 0 -8px;
+  scroll-margin-top: 100px;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--color-text);
 }
 
 .feature-description {

@@ -12,6 +12,9 @@
           <p>{{ step.description }}</p>
         </li>
       </ol>
+      <a v-if="locale === 'en'" class="tab-guide" href="/guides/transcribe-chrome-tab-audio/">
+        How to record a Chrome tab with or without your microphone <span aria-hidden="true">→</span>
+      </a>
     </div>
   </section>
 </template>
@@ -31,6 +34,7 @@ const steps = messages[locale].steps;
 .how-it-works { padding: var(--section-padding) 0; background: var(--color-surface); scroll-margin-top: 100px; }
 .how-it-works-container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 .section-header { text-align: center; margin-bottom: var(--section-heading-gap); }
+.tab-guide { display: block; margin-top: 24px; text-align: center; color: var(--accent-primary-hover); text-underline-offset: 4px; line-height: 1.5; }
 h2 { font-size: clamp(1.75rem, 4vw, 2.75rem); font-weight: 800; letter-spacing: -.03em; color: var(--color-text); margin: 0 0 12px; }
 .section-header p, .step p { color: var(--color-text-secondary); line-height: 1.7; margin: 0; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; padding: 0; margin: 0; }

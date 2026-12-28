@@ -64,6 +64,8 @@ Un dernier détail avant de cliquer sur Envoyer. Si Maya a joint les deux maquet
 - Le compteur tourne, mais la lecture reste silencieuse. Vérifiez le micro utilisé par votre appareil. Votre ordinateur portable est peut-être encore connecté au casque resté dans la pièce voisine.
 - Vous entendez votre voix, mais le texte manque. Le bouton Arrêter l’enregistrement vous permet de vous réécouter. Cliquez sur Transcrire pour envoyer l’enregistrement au service de transcription.
 
+Vous souhaitez lire le texte pendant la dictée ? Connectez-vous à l’extension Chrome et activez [« En temps réel »](/fr/#live-transcription) avant d’enregistrer. Sur cette page, la transcription commence quand vous cliquez sur « Transcrire ».
+
 <h2 id="save">Puis-je conserver le fichier audio ?</h2>
 
 Oui. Cliquez sur Enregistrer l’audio après avoir obtenu la transcription. Si vous souhaitez aussi conserver le texte, collez-le dans un document avant de fermer la page ou de commencer un autre enregistrement.

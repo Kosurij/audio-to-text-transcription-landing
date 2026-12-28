@@ -11,7 +11,7 @@
     "badge": "Spracherkennung mit KI",
     "title": "Audio",
     "titleEnd": "transkribieren",
-    "intro": "Mit der Chrome-Erweiterung transkribierst du Besprechungen, Interviews und Vorlesungen. Lade eine Aufnahme hoch oder nimm den Ton von Mikrofon und Browser auf. Kopiere oder speichere anschließend das Transkript.",
+    "intro": "Lade eine Aufnahme von einem Gespräch oder einer Vorlesung hoch. Mit der Chrome-Erweiterung kannst du live mitlesen, während du den Ton von Mikrofon und Tab aufnimmst.",
     "install": "Zu Chrome hinzufügen",
     "online": "Webdemo ohne Anmeldung testen.",
     "demo": "Demo",
@@ -23,8 +23,11 @@
     "featureIntro": "Lade Dateien hoch, nimm Ton auf und bearbeite Transkripte direkt in Chrome.",
     "background": "Im Hintergrund transkribieren",
     "backgroundText": "Arbeite weiter, während die Erweiterung deine Aufnahme im Hintergrund transkribiert. Sobald das Transkript fertig ist, bekommst du eine E-Mail.",
-    "upload": "Dateien hochladen oder live aufnehmen",
-    "uploadText": "Ziehe eine Audio- oder Videodatei wie MP3, WAV, M4A, OGG oder MP4 in die Erweiterung. Oder starte eine Aufnahme über das Mikrofon oder einen Browser-Tab. Die Erweiterung erkennt automatisch mehr als 90 Sprachen.",
+    "upload": "Dateien hochladen oder Ton aufnehmen",
+    "uploadText": "Ziehe eine Audio- oder Videodatei in die Erweiterung oder nimm den Ton von Tab und Mikrofon zusammen auf. Bei Dateien erkennt die Erweiterung die Sprache automatisch und unterstützt über 90 Sprachen.",
+    "live": "Echtzeit-Transkription",
+    "liveText": "Lies das Gespräch während der Aufnahme in der Chrome-Seitenleiste mit. Lass dir anzeigen, wer was sagt, und setze Lesezeichen, um wichtige Stellen später wiederzufinden.",
+    "liveRate": "Für 1 Minute Echtzeit-Transkription werden 3 Minuten von deinem Guthaben abgezogen.",
     "time": "Mit Zeitmarken navigieren",
     "timeText": "Jeder Abschnitt des Transkripts hat eine genaue Zeitmarke. So springst du direkt zu einem Zitat, ohne die Aufnahme durchsuchen zu müssen.",
     "summary": "KI-Zusammenfassung",
@@ -347,7 +350,7 @@
     },
     {
       "title": "Datei hochladen oder Ton aufnehmen",
-      "description": "Wähle eine Audio- oder Videodatei aus oder nimm in der Erweiterung den Ton deines Mikrofons oder eines Browser-Tabs auf."
+      "description": "Lade eine Audio- oder Videodatei hoch oder wähle Mikrofon, Tab oder beides aus. Um live mitzulesen, aktiviere vor der Aufnahme „In Echtzeit“."
     },
     {
       "title": "Transkript abrufen",
@@ -407,6 +410,10 @@
       "answer": "Lade eine Audiodatei hoch oder nimm das Mikrofon, den aktuellen Browser-Tab oder beides gleichzeitig auf. Du kannst direkt zwischen den Modi wechseln."
     },
     {
+      "question": "Wie kann ich in Chrome ein Gespräch in Echtzeit mitlesen?",
+      "answer": "Melde dich in der Chrome-Erweiterung an. Wähle Mikrofon, Tab-Ton oder beides und aktiviere „In Echtzeit“. Der Text erscheint während der Aufnahme. Die Echtzeit-Transkription ist in Basic, Pro und Max enthalten. {liveRate} In der Webdemo kannst du Dateien hochladen und transkribieren."
+    },
+    {
       "question": "Wie funktioniert die Transkription?",
       "answer": "Unsere KI erkennt gesprochene Sprache und wandelt sie schnell in Text um. Sie verarbeitet auch lange Aufnahmen und unterschiedliche Akzente."
     },
@@ -448,7 +455,7 @@
     },
     {
       "question": "Was passiert bei einem Upgrade?",
-      "answer": "Das Abonnement ersetzt dein kostenloses Kontingent. Du kannst das gesamte 30-Tage-Kontingent sofort nutzen. Bezahlte Tarife bieten bevorzugte Verarbeitung und bevorzugten Support. Bei Pro und Max verbraucht der Modus „Hohe Genauigkeit“ außerdem 33 % weniger Minuten."
+      "answer": "Das Abonnement ersetzt dein kostenloses Kontingent. Du kannst das gesamte 30-Tage-Kontingent sofort nutzen. Bezahlte Tarife bieten Echtzeit-Transkription, bevorzugte Verarbeitung und bevorzugten Support. Bei Pro und Max verbraucht der Modus „Hohe Genauigkeit“ außerdem 33 % weniger Minuten."
     },
     {
       "question": "Was passiert beim Wechsel von monatlicher zu jährlicher Zahlung?",

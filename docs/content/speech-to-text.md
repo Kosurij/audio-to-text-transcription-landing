@@ -1,5 +1,7 @@
 Click Start recording, speak into your microphone, then stop the recording. Listen back if you like, then click Transcribe to turn your speech into text. No account or installation is required.
 
+Need the sound from a video or a call as well as your voice? [Record a Chrome tab with your microphone](/guides/transcribe-chrome-tab-audio/) using the extension.
+
 Stuck on “Hi Maya,” in an email? Say the rest out loud, then copy the transcript into your reply. Already recorded it on your phone? [Upload your voice memo](/tools/voice-memos-to-text/) to get the text.
 
 You can use the same trick for a few other things, too.
@@ -63,6 +65,8 @@ One last thought before you hit Send. If Maya sent the designs as two separate a
 - The timer won’t start. Open the site settings next to the web address and allow microphone access.
 - The timer runs, but playback is silent. Check which microphone your device is using. Your laptop might still be connected to the headset you left in the other room.
 - You can hear your voice, but there’s no text. Stop recording gives you a chance to listen back. Click Transcribe to send the recording for transcription.
+
+Want to read along as you dictate? Sign in to the Chrome extension and turn on [live transcription](/#live-transcription) before you start recording. On this page, transcription starts when you click Transcribe.
 
 <h2 id="save">Can I keep the audio?</h2>
 

@@ -1,0 +1,71 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import NavigationBar from '../../components/NavigationBar.vue';
+import InstallButton from '../../components/InstallButton.vue';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import AppFooter from '../../components/AppFooter.vue';
+import { previewSample } from '../../data/previewSample';
+import { messages } from '../../i18n/messages';
+
+const page = 'transcribe_chrome_tab_audio';
+const title = 'How to transcribe Chrome tab audio with or without your microphone';
+const description = 'Record a Chrome tab, include your own voice on a call and follow a live transcript. Try both settings with a six-second audio clip.';
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const publisher = { '@id': new URL('/#organization', Astro.site).href };
+const mainEntity = {
+  '@type': 'Article',
+  '@id': url + '#article',
+  mainEntityOfPage: { '@id': url + '#webpage' },
+  about: { '@id': new URL('/#software', Astro.site).href },
+  headline: title, description, inLanguage: 'en',
+  author: publisher, publisher,
+  image: new URL('/transcription-guide/recording-source-choice.webp', Astro.site).href,
+};
+---
+<Layout {title} {description} {mainEntity}>
+  <NavigationBar locale="en" path={Astro.url.pathname} {page} client:load />
+  <main>
+    <article>
+      <h1>{title}</h1>
+      <p>For a lecture or podcast, record the sound playing in your Chrome tab. For a call, include your microphone so your replies appear in the transcript too. You can read along as you record or get the text when you finish.</p>
+      <InstallButton locale="en" {page} placement="guide" />
+
+      <h2>Choose what to record</h2>
+      <ol>
+        <li>Install Audio To Text Transcription on your computer. Open the tab you want to record and click the extension icon in the Chrome toolbar.</li>
+        <li>Choose <strong>Tab audio only</strong> or <strong>Tab + microphone</strong>. If you include your voice, allow microphone access when Chrome asks. Get permission from the other participants before recording a call.</li>
+        <li>For a <a href="/#live-transcription">live transcript</a>, sign in and turn on <strong>Live transcription</strong> before you click <strong>Start recording</strong>. Text appears in the side panel. With the switch off, transcription starts when you finish recording.</li>
+        <li>Play the audio, then click the check mark when you’re done. You can edit the text, copy it or download a TXT file.</li>
+      </ol>
+      <p><a href="/#pricing">Basic, Pro and Max</a> include live transcription. {messages.en.home.liveRate}</p>
+
+      <h2 id="sample">Try both settings in this tab</h2>
+      <p>Put on headphones and record this tab while you play the sample. When the voice stops, say “I’ll send them by four.” Then finish the recording.</p>
+      <figure>
+        <audio controls preload="none" src={previewSample.src} aria-labelledby="sample" aria-describedby="sample-text"></audio>
+        <figcaption id="sample-text">{previewSample.transcript}</figcaption>
+      </figure>
+      <p>With <strong>Tab audio only</strong>, look for the request about the slides. Repeat with <strong>Tab + microphone</strong> and look for your reply after it.</p>
+      <h2>What if part of the conversation is missing?</h2>
+      <p>If only your voice appears, check that the call is playing in a Chrome tab and open the extension from that tab. If only the other person appears, check the selected microphone and its permissions. A call in a separate desktop app won’t play through the tab.</p>
+      <p>For a voice note, try the <a href="/tools/speech-to-text/">microphone recorder</a>. For an existing recording, <a href="/#try-transcription">upload a file</a> or <a href="/demo/">watch the extension demo</a>.</p>
+    </article>
+    <Breadcrumbs />
+  </main>
+  <AppFooter locale="en" />
+</Layout>
+
+<style>
+  main { width: min(740px, 100% - 32px); margin: 0 auto; padding: clamp(32px, 6vw, 72px) 0 24px; }
+  article { margin-bottom: 48px; font-size: 1.0625rem; line-height: 1.65; }
+  h1, h2 { text-wrap: balance; font-weight: 700; line-height: 1.15; letter-spacing: -.025em; }
+  h1 { font-size: clamp(2rem, 5vw, 3.25rem); }
+  h2 { margin: 2rem 0 1rem; font-size: clamp(1.375rem, 4vw, 1.75rem); }
+  p, ol { margin: 1rem 0; }
+  ol { padding-left: 1.5rem; }
+  li + li { margin-top: .75rem; }
+  a { color: var(--accent-primary-hover); text-underline-offset: .18em; }
+  figure { margin: 1.25rem 0; padding: 1.25rem; border-radius: 12px; background: var(--color-surface); }
+  audio { display: block; width: 100%; }
+  figcaption { margin-top: .75rem; color: var(--color-text-secondary); }
+</style>

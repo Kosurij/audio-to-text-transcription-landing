@@ -7,7 +7,7 @@ export function contentDates() {
   try {
     const history = execFileSync('git', [
       'log', '--format=@%cs', '--name-only', '--diff-filter=M', '--',
-      'docs/content', 'src/i18n', 'src/data', 'src/components/ContactSection.vue',
+      'docs/content', 'src/i18n', 'src/data', 'src/pages/guides', 'src/components/ContactSection.vue',
     ], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] });
     let date;
     for (const line of history.split('\n')) {

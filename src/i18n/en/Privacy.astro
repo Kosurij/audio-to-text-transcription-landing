@@ -1,6 +1,6 @@
 <header class="privacy-card-header">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last Updated: <time datetime="2026-12-23">December 23, 2026</time></p>
+  <p class="updated">Last Updated: <time datetime="2026-12-28">December 28, 2026</time></p>
 </header>
 
 <section>
@@ -30,6 +30,7 @@
   </p>
   <p>We delete temporary audio files after processing. An automated cleanup removes files left after interruptions. The Chrome extension keeps your transcript history in your browser until you delete it or clear the extension’s local data.</p>
   <p id="background-jobs">For background transcription, we temporarily store the result on our server so you can retrieve it later. We clear the server copy when the extension confirms receipt. If we receive no confirmation, scheduled cleanup removes the result after it expires.</p>
+  <p id="live-transcription">When you enable live transcription, the extension streams the selected audio through our servers to a speech recognition provider while you record. Our servers do not save the live audio stream or the resulting transcript. The extension saves the transcript and any bookmarks locally in your browser.</p>
 
   <h3>Account and purchase information</h3>
   <p>
@@ -114,6 +115,7 @@
   </p>
   <ul>
     <li>Groq and, where configured as a transcription fallback, OpenAI process audio to produce transcripts.</li>
+    <li>Depending on our configuration, Soniox or ElevenLabs processes audio for live transcription.</li>
     <li>Groq processes transcript text when you request an AI-generated summary.</li>
     <li>Amplitude processes pseudonymous product-usage analytics.</li>
     <li>Monetize.software provides account authentication, subscription management, and payment processing.</li>

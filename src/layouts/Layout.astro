@@ -1,5 +1,5 @@
 ---
-import { localeFromPath, languages, locales, localPath } from '../i18n/locale';
+import { localeFromPath, languages, locales, localPath, hasTranslations } from '../i18n/locale';
 import 'modern-normalize/modern-normalize.css';
 import ranges from '@fontsource-variable/google-sans/unicode.json';
 import latinExtFont from '@fontsource-variable/google-sans/files/google-sans-latin-ext-wght-normal.woff2?url';
@@ -128,7 +128,7 @@ const jsonLd = {
       "name": "Audio To Text Transcription",
       "mainEntityOfPage": { "@id": `${pageUrl}#webpage` },
       "image": imageURL.href,
-      "description": locale === 'en' ? "A Chrome extension for transcribing uploaded audio and video files, microphone recordings, and browser-tab audio, with background processing, email notifications when transcripts are ready, and optional AI-generated summaries." : home.intro,
+      "description": home.intro,
       "url": `${siteUrl}/`,
       "applicationCategory": "BusinessApplication",
       "installUrl": installUrl,
@@ -140,8 +140,9 @@ const jsonLd = {
       ],
       "offers": facts?.offers,
       "featureList": locale !== 'en' ? [
-        home.background, home.upload, home.time, home.summary, home.history
+        home.live, home.background, home.upload, home.time, home.summary, home.history
       ] : [
+        home.live,
         "Background transcription processing",
         "Email notification when a transcript is ready",
         "Audio and video file transcription",
@@ -263,7 +264,7 @@ const jsonLd = {
     <link rel="canonical" href={canonicalURL} />
     {!noindex && <link rel="describedby" type="text/plain" href={new URL('/llms.txt', Astro.site)} />}
     
-    {!noindex && [...locales, 'x-default' as const].map(lang => (
+    {!noindex && hasTranslations(path) && [...locales, 'x-default' as const].map(lang => (
       <link rel="alternate" hreflang={lang === 'x-default' ? lang : languages[lang].tag} href={new URL(localPath(path, lang === 'x-default' ? 'en' : lang), Astro.site)} />
     ))}
 

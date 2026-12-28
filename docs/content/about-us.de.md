@@ -12,6 +12,8 @@ Dann brauchte ich das Transkript einer Aufnahme auf einer Lernplattform. Mir fä
 
 Ich wollte ein einziges Werkzeug für Zoom, Google Meet, YouTube und andere Dienste. Egal, welche Website ich gerade geöffnet hatte, ich wollte dort den Ton aufnehmen und als Text lesen können.
 
+In der Chrome-Erweiterung kannst du jetzt [in Echtzeit mitlesen](/de/#live-transcription). So kann ich während eines Anrufs direkt nachlesen, was gerade gesagt wurde, und ein Lesezeichen setzen, ohne das Gespräch zu unterbrechen.
+
 ## Was als Nächstes kommt
 
-Mit Audio To Text Transcription habe ich noch viel vor. Geplant ist eine komplette Live-Transkription, bei der du das Gesagte fast ohne Verzögerung mitlesen kannst. Außerdem möchte ich eigene Apps für macOS und Windows entwickeln, mit denen du schnell Notizen diktieren, Gespräche live transkribieren und vieles mehr machen kannst. Die vertrauten Funktionen bleiben dir natürlich erhalten. Schau bald wieder vorbei. Bis dann!
+Außerdem möchte ich eigene Apps für macOS und Windows entwickeln, mit denen du schnell Notizen diktieren, Gespräche live transkribieren und vieles mehr machen kannst. Die vertrauten Funktionen bleiben dir natürlich erhalten. Schau bald wieder vorbei. Bis dann!

@@ -64,6 +64,8 @@ Un último detalle antes de pulsar Enviar. Si Maya te ha mandado los diseños en
 - El contador avanza, pero al reproducir no se oye nada. Comprueba qué micrófono está usando el dispositivo. Puede que el portátil siga conectado a los auriculares que dejaste en otra habitación.
 - Oyes tu voz, pero no aparece el texto. Al pulsar Detener grabación puedes escuchar lo que has grabado. Pulsa Transcribir para enviarlo a transcribir.
 
+¿Quieres ver el texto mientras dictas? Inicia sesión en la extensión de Chrome y activa [«En tiempo real»](/es/#live-transcription) antes de grabar. En esta página, la transcripción empieza al pulsar «Transcribir».
+
 <h2 id="save">¿Puedo conservar el audio?</h2>
 
 Sí. Pulsa Guardar audio cuando tengas la transcripción. Si también quieres conservar el texto, pégalo en otro sitio antes de cerrar la página o empezar una grabación nueva.
