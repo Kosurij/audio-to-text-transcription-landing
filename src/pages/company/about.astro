@@ -10,7 +10,8 @@ import CTASection from '../../components/CTASection.vue';
 const locale = localeFromPath(Astro.url.pathname);
 const { Content } = await getArticle('about-us', locale);
 
-const { title, description, interviewAlt } = getMeta(locale).about;
+const { title, description, interviewAlt, whatsNewTodayAlt } = getMeta(locale).about;
+const badgeUrl = 'https://whatisnew.today/badge/audio-to-text-transcription.svg';
 ---
 
 <Layout title={title} description={description}>
@@ -18,21 +19,38 @@ const { title, description, interviewAlt } = getMeta(locale).about;
   <main>
     <article class="about-story">
       <Content />
-      <a
-        class="interview-badge"
-        href="https://startup.talk/usa/audiototext/"
-        hreflang="en"
-        target="_blank"
-        rel="noopener"
-      >
-        <img
-          src="https://startup.talk/assets/spotlight/9nwx9g0p3k456ws0.png?v=2e1d7cd2"
-          alt={interviewAlt}
-          width="340"
-          height="102"
-          loading="lazy"
-        />
-      </a>
+      <div class="about-badges">
+        <a
+          href="https://startup.talk/usa/audiototext/"
+          hreflang="en"
+          target="_blank"
+          rel="noopener"
+        >
+          <img
+            src="https://startup.talk/assets/spotlight/9nwx9g0p3k456ws0.png?v=2e1d7cd2"
+            alt={interviewAlt}
+            width="340"
+            height="102"
+            loading="lazy"
+          />
+        </a>
+        <a
+          href="https://whatisnew.today/p/audio-to-text-transcription?ref=badge"
+          hreflang="en"
+          target="_blank"
+          rel="noopener"
+        >
+          <img
+            src={`${badgeUrl}?theme=light`}
+            data-light-src={`${badgeUrl}?theme=light`}
+            data-dark-src={`${badgeUrl}?theme=dark`}
+            alt={whatsNewTodayAlt}
+            width="172"
+            height="40"
+            loading="lazy"
+          />
+        </a>
+      </div>
     </article>
     <div class="about-breadcrumbs"><Breadcrumbs /></div>
     <CTASection {locale} page="about" sectionId="about-cta" client:visible />
@@ -48,7 +66,7 @@ const { title, description, interviewAlt } = getMeta(locale).about;
   }
 
   .about-story {
-    padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(2.25rem, 6vw, 3.5rem);
+    padding: clamp(2rem, 6vw, 4.5rem) 0 2rem;
     font-size: 1.0625rem;
     line-height: 1.65;
   }
@@ -71,13 +89,15 @@ const { title, description, interviewAlt } = getMeta(locale).about;
     margin-top: 1rem;
   }
 
-  .interview-badge {
-    display: block;
-    width: min(100%, 340px);
+  .about-badges {
+    display: flex;
+    flex-direction: column;
+    width: min(100%, 240px);
+    gap: 0.75rem;
     margin-top: 2rem;
   }
 
-  .interview-badge img {
+  .about-badges img {
     display: block;
     width: 100%;
     height: auto;

@@ -55,6 +55,18 @@ test('all sitemap pages have self-canonicals and reciprocal language links', asy
   }
 });
 
+test('only About pages include the What’s New Today badge in the initial HTML', async () => {
+  const listing = 'https://whatisnew.today/p/audio-to-text-transcription?ref=badge';
+  const image = 'https://whatisnew.today/badge/audio-to-text-transcription.svg';
+  for (const path of paths) {
+    const html = await page(path);
+    const isAbout = path.endsWith('/company/about/');
+    assert.equal(html.includes(`href="${listing}"`), isAbout, path);
+    assert.equal(html.includes(` src="${image}?theme=light"`), isAbout, path);
+    assert.equal(html.includes(`data-dark-src="${image}?theme=dark"`), isAbout, path);
+  }
+});
+
 test('only homepages show the NxGn Tools footer badge in every language', async () => {
   const homes = new Set(Object.keys(tags).map(lang => localPath(lang, '/')));
   for (const path of paths) {
