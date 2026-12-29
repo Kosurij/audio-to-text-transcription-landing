@@ -1,6 +1,6 @@
 <header class="privacy-card-header">
   <h1>Privacy Policy</h1>
-  <p class="updated">Last Updated: <time datetime="2026-12-28">December 28, 2026</time></p>
+  <p class="updated">Last Updated: <time datetime="2026-12-29">December 29, 2026</time></p>
 </header>
 
 <section>
@@ -28,9 +28,9 @@
     servers over an encrypted connection so that we can provide transcription. Transcript text is also sent when you
     explicitly request an AI-generated summary.
   </p>
-  <p>We delete temporary audio files after processing. An automated cleanup removes files left after interruptions. The Chrome extension keeps your transcript history in your browser until you delete it or clear the extension’s local data.</p>
+  <p>We delete temporary audio files after processing. An automated cleanup removes files left after interruptions. By default, the extension keeps the latest 10 transcripts in your Chrome profile. Other people who use this profile can see that local history.</p>
   <p id="background-jobs">For background transcription, we temporarily store the result on our server so you can retrieve it later. We clear the server copy when the extension confirms receipt. If we receive no confirmation, scheduled cleanup removes the result after it expires.</p>
-  <p id="live-transcription">When you enable live transcription, the extension streams the selected audio through our servers to a speech recognition provider while you record. Our servers do not save the live audio stream or the resulting transcript. The extension saves the transcript and any bookmarks locally in your browser.</p>
+  <p id="live-transcription">When you enable live transcription, the extension streams the selected audio through our servers to a speech recognition provider while you record. Our servers do not retain the live audio stream or interim text. The finished transcript and bookmarks follow your history settings, including optional cloud sync.</p>
 
   <h3>Account and purchase information</h3>
   <p>
@@ -71,6 +71,17 @@
   </p>
 </section>
 
+<section id="cloud-history">
+  <h2>Optional cloud sync for transcript history</h2>
+  <p>With an active paid subscription, you can open your transcripts on multiple computers. Sign in and select “Cloud” under “Transcript storage” in the extension settings. You confirm separately for each account and Chrome profile. Signing in or paying does not enable sync. Incognito history stays local.</p>
+  <p>Once enabled, sync sends new completed transcripts and their edits to your account. You choose which earlier entries to transfer. We store titles, dates, durations, timestamps, text, summaries, final live transcript segments, speaker names and bookmarks. The archive excludes audio, drafts and source URLs.</p>
+  <p>Our hosting and backup providers process the archive on our behalf. Our servers and authorized database administrators can read its contents. Cloud history is not end-to-end encrypted. The extension searches downloaded titles and text on your device without sending your search terms. The latest 10 synced transcripts are available offline while you’re signed in.</p>
+  <h3>Managing and deleting your archive</h3>
+  <p>Select “On device” to stop syncing this profile. Turning sync off, signing out or removing the extension leaves the cloud archive intact. You can delete individual entries in history. Open the “…” menu next to “Transcript storage” to export or delete the entire archive. Deletion applies across synced devices.</p>
+  <p>Unless you delete it sooner, we keep the archive during your subscription. After paid access ends, new transcripts stay on the device. You have 90 days to read, export or delete the archive. We send an email warning at least 7 days before automatic deletion. If we cannot send the warning or confirm that your subscription has ended, we postpone deletion. Renewing before deletion keeps the archive.</p>
+  <p>Deletion removes the content from our active database. Backup copies may remain until they rotate out. Devices that are offline may retain copies, and files you exported remain under your control.</p>
+</section>
+
 <section id="web-preview">
   <h2>Free Website Transcription Preview</h2>
   <p>When you start transcription, the website sends the selected file or recording to our server. For supported large videos, your browser extracts and uploads only the audio. Our server sends audio to Groq for transcription. The demo requires no account and uses a separate allowance from the Chrome extension.</p>
@@ -99,7 +110,7 @@
   <ul>
     <li>Provide audio and video transcription and AI-generated summaries requested by you.</li>
     <li>Maintain accounts, subscriptions, purchased minutes, and usage limits.</li>
-    <li>Store your preferences and transcription history locally in your browser.</li>
+    <li>Save your preferences and recent history in your browser and sync your transcripts across devices if you enable cloud sync.</li>
     <li>Measure feature usage and diagnose errors so we can improve performance, reliability, and usability.</li>
     <li>Respond to support requests and investigate technical or security issues.</li>
     <li>Send service-related communications about your account, purchases, or the Services.</li>
@@ -147,6 +158,7 @@
   <ul>
     <li>Recordings: processed temporarily and not retained on our servers after processing.</li>
     <li>Background transcripts are stored temporarily until the extension confirms receipt or an expired result is cleared. You can delete local history in your browser.</li>
+    <li><a href="#cloud-history">Cloud history</a> has its own retention period, separate from temporary transcription results.</li>
     <li>Account, subscription, and usage records: retained while needed to provide the Services and satisfy legal obligations.</li>
     <li>Analytics: retained according to our analytics provider's configured retention settings.</li>
     <li>Support requests: retained as reasonably necessary to resolve the request and maintain support records.</li>

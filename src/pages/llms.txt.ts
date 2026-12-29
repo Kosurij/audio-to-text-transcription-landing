@@ -4,11 +4,14 @@ import { languages, locales, localPath, type Locale } from '../i18n/locale';
 import { messages } from '../i18n/messages';
 
 export const GET: APIRoute = ({ site }) => {
-  const liveDetails = (locale: Locale) => {
+  const subscriptionDetails = (locale: Locale) => {
     const { home } = messages[locale];
-    return `- ${home.live} (Basic, Pro, Max) — ${home.liveText} ${home.liveRate}`;
+    return [
+      `- ${home.live} (Basic, Pro, Max) — ${home.liveText} ${home.liveRate}`,
+      `- ${home.cloudSync} (Basic, Pro, Max) — ${home.cloudText}`,
+    ].join('\n');
   };
-  const english = original.replace('## Product', '## Product\n' + liveDetails('en'));
+  const english = original.replace('## Product', '## Product\n' + subscriptionDetails('en'));
   const localized = locales.filter(locale => locale !== 'en').map(locale => {
     const { home, sections } = messages[locale];
     const link = (name: string, path: string, description: string) =>
@@ -16,7 +19,7 @@ export const GET: APIRoute = ({ site }) => {
     return [
       '## ' + languages[locale].label,
       link([home.title, home.titleEnd].join(locale === 'ja' ? '' : ' '), '/', home.intro),
-      liveDetails(locale),
+      subscriptionDetails(locale),
       ...Object.entries(sections).map(([path, [name, description]]) => link(name, path, description)),
     ].join('\n');
   });

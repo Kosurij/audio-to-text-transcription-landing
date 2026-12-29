@@ -38,7 +38,7 @@ export function homeFacts(locale: Locale, preview?: Preview, promotion?: Promoti
     offers: planOffers.map(offer => {
       const name = locale === 'en' ? offer.name : offer.name.replace('monthly', ui.month).replace('yearly', ui.year);
       if (!offer.priceSpecification) return { ...offer, name };
-      const paidOffer = { ...offer, name, description: home.liveRate };
+      const paidOffer = { ...offer, name, description: `${home.liveRate} ${home.cloudText}` };
       if (!promotion) return paidOffer;
       const amount = salePrice(Number(offer.price), promotion).toFixed(2);
       return {

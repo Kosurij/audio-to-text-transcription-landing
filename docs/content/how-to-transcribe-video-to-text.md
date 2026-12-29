@@ -63,4 +63,4 @@ Yes. You can transcribe up to 60 minutes of audio across all your uploads and re
 
 ## What happens to my files and transcript?
 
-We delete uploaded videos and temporary audio files after processing. The finished transcript is returned to your browser and is not stored on our servers.
+We delete uploaded videos and temporary audio files after processing. This web tool returns the transcript to your browser without saving it on our servers. [Cloud sync](/#cloud-sync) is an option for subscribers using the Chrome extension. It doesn’t import results from this page.

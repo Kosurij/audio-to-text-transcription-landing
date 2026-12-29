@@ -18,9 +18,10 @@
 
             <h3 class="feature-title">{{ feature.title }}</h3>
             <p class="feature-description">{{ feature.description }}</p>
-            <template v-if="feature.live">
-              <h4 id="live-transcription">{{ t.live }}</h4>
-              <p class="feature-description">{{ t.liveText }}</p>
+            <template v-if="feature.detail">
+              <h4 :id="feature.detail.id">{{ feature.detail.title }}</h4>
+              <p class="feature-description">{{ feature.detail.text }}</p>
+              <a v-if="feature.detail.link" :href="feature.detail.link">{{ t.cloudDetails }}</a>
             </template>
           </div>
 
@@ -49,7 +50,7 @@
 import { onBeforeUnmount, onMounted, ref } from 'vue';
 import { messages } from '../i18n/messages';
 import { useLocale } from '../i18n/useLocale';
-import type { Locale } from '../i18n/locale';
+import { localPath, type Locale } from '../i18n/locale';
 
 const props = defineProps<{ locale: Locale }>();
 const locale = useLocale(props.locale);
@@ -89,7 +90,7 @@ const features = [
   {
     title: t.upload,
     description: t.uploadText,
-    live: true,
+    detail: { id: 'live-transcription', title: t.live, text: t.liveText },
     media: '/videos/feature-upload.mp4',
     width: 500,
     height: 1080,
@@ -114,6 +115,10 @@ const features = [
   {
     title: t.history,
     description: t.historyText,
+    detail: {
+      id: 'cloud-sync', title: t.cloudSync, text: t.cloudText,
+      link: localPath('/legal/privacy/', locale) + '#cloud-history',
+    },
     media: '/videos/feature-history.mp4',
     width: 500,
     height: 1080,
@@ -194,12 +199,18 @@ const features = [
   text-align: left; /* explicit — protection against RTL inheritance */
 }
 
-#live-transcription {
+.feature-text h4 {
   margin: 8px 0 -8px;
   scroll-margin-top: 100px;
   font-size: 1.375rem;
   font-weight: 700;
   color: var(--color-text);
+}
+
+.feature-text a {
+  align-self: flex-start;
+  color: var(--accent-primary-hover);
+  text-underline-offset: 4px;
 }
 
 .feature-description {

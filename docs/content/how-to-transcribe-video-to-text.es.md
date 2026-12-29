@@ -63,4 +63,4 @@ Sí. Cada 24 horas puedes transcribir hasta 60 minutos de audio en total entre l
 
 ## ¿Qué pasa con mis archivos y la transcripción?
 
-Borramos los vídeos que subes y los archivos de audio temporales una vez procesados. Enviamos la transcripción a tu navegador y no la guardamos en nuestros servidores.
+Borramos los vídeos que subes y los archivos de audio temporales tras procesarlos. Esta herramienta web envía la transcripción a tu navegador sin guardarla en nuestros servidores. La [sincronización en la nube](/es/#cloud-sync) es opcional para los suscriptores de la extensión de Chrome y no importa los resultados de esta página.

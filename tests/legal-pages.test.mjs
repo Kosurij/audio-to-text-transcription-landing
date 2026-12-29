@@ -68,7 +68,7 @@ const terms = await readFile(new URL('../dist/legal/terms/index.html', import.me
 
 test('terms page covers the Kobaltstack LLC entity, service description, and drops Promotions', () => {
   assert.match(terms, /<h1[^>]*>Terms of Service<\/h1>/);
-  assert.match(terms, /Last Updated: September 15, 2026/);
+  assert.match(terms, /Last Updated: <time datetime="2026-12-29">December 29, 2026<\/time>/);
   assert.match(terms, /operated under Kobaltstack LLC/);
   assert.match(terms, /Chrome extension, which convert uploaded or recorded audio and video into text/);
   assert.match(terms, /governed by the laws applicable to Kobaltstack LLC/);
@@ -106,7 +106,7 @@ test('sitemap lists only canonical trailing-slash URLs for indexable pages', () 
   }
 
   for (const lang of ['', 'ru/', 'de/', 'es/', 'fr/', 'pt/', 'ja/', 'ko/']) {
-    for (const [page, published] of Object.entries({ privacy: '2026-12-28', refund: '2026-10-27', terms: '2026-09-15' })) {
+    for (const [page, published] of Object.entries({ privacy: '2026-12-29', refund: '2026-10-27', terms: '2026-12-29' })) {
       const url = origin + '/' + lang + 'legal/' + page + '/';
       const entry = sitemap.split('<loc>' + url + '</loc>')[1]?.split('</url>')[0];
       const date = entry?.match(/<lastmod>([0-9-]+)<\/lastmod>/)?.[1];
@@ -115,10 +115,16 @@ test('sitemap lists only canonical trailing-slash URLs for indexable pages', () 
   }
 });
 
-test('each translation covers live, background and website transcription separately', async () => {
+test('all translations distinguish cloud history from live, background and website transcription', async () => {
   for (const lang of ['', 'ru/', 'de/', 'es/', 'fr/', 'pt/', 'ja/', 'ko/']) {
     const page = await readFile(new URL('../dist/' + lang + 'legal/privacy/index.html', import.meta.url), 'utf8');
-    assert.match(page, /<time datetime="2026-12-28">/);
+    assert.match(page, /<time datetime="2026-12-29">/);
+    const cloud = page.split('id="cloud-history"')[1]?.split('</section>')[0];
+    assert.ok(cloud, lang);
+    for (const value of ['Chrome', '10', '90', '7']) assert.ok(cloud.includes(value), lang + ' ' + value);
+    const conditions = await readFile(new URL('../dist/' + lang + 'legal/terms/index.html', import.meta.url), 'utf8');
+    assert.match(conditions, /<time datetime="2026-12-29">/);
+    assert.ok(conditions.includes(`href="/${lang}legal/privacy/#cloud-history"`), lang);
     assert.match(page, /id="live-transcription"/);
     assert.match(page, /Soniox[^<]+ElevenLabs/);
     assert.match(page, /id="background-jobs"/);

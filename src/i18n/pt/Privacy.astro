@@ -1,6 +1,6 @@
 <header class="privacy-card-header">
   <h1>Política de privacidade</h1>
-  <p class="updated">Última atualização em <time datetime="2026-12-28">28 de dezembro de 2026</time></p>
+  <p class="updated">Última atualização em <time datetime="2026-12-29">29 de dezembro de 2026</time></p>
 </header>
 
 <section>
@@ -15,9 +15,9 @@
 
   <h3>Conteúdo de áudio, vídeo e transcrições</h3>
   <p>Quando opta por carregar um ficheiro ou gravar o áudio do microfone ou de um separador do navegador, o áudio selecionado é enviado para os nossos servidores através de uma ligação encriptada para que possamos transcrevê-lo. O texto da transcrição também é enviado quando pede expressamente um resumo gerado por IA.</p>
-  <p>Eliminamos os ficheiros de áudio temporários após o processamento. Se houver uma interrupção, os ficheiros restantes são eliminados automaticamente. A extensão do Chrome guarda o histórico de transcrições no navegador até eliminar o histórico ou os dados locais da extensão.</p>
+  <p>Eliminamos os ficheiros de áudio temporários após o processamento. Se houver uma interrupção, os ficheiros restantes são eliminados automaticamente. Por predefinição, a extensão guarda as 10 transcrições mais recentes no seu perfil do Chrome. Quem utilizar este perfil pode consultar o histórico local.</p>
   <p id="background-jobs">Na transcrição em segundo plano, guardamos temporariamente o resultado no nosso servidor para que possa consultá-lo mais tarde. Eliminamos a cópia no servidor quando a extensão confirma a receção. Sem confirmação, a limpeza programada elimina o resultado após o fim do prazo de conservação.</p>
-  <p id="live-transcription">Se ativar a transcrição em tempo real, a extensão transmite o áudio selecionado a um prestador de serviços de reconhecimento de voz através dos nossos servidores durante a gravação. Os nossos servidores não guardam o fluxo de áudio nem a transcrição resultante. A extensão guarda a transcrição e os marcadores localmente no seu navegador.</p>
+  <p id="live-transcription">Se ativar a transcrição em tempo real, a extensão transmite o áudio selecionado a um prestador de serviços de reconhecimento de voz através dos nossos servidores durante a gravação. Os nossos servidores não guardam o fluxo de áudio nem o texto provisório. As suas definições de sincronização determinam se a transcrição final e os marcadores também ficam guardados na nuvem.</p>
 
   <h3>Informações sobre a conta e as compras</h3>
   <p>Se criar ou utilizar uma conta, recebemos o identificador da conta, o endereço de e-mail, o nome a apresentar, se disponível, o país ou grupo de países, o estado da subscrição e o saldo de utilização necessários para verificar a sua identidade, aplicar limites de utilização e disponibilizar funcionalidades pagas. O nosso fornecedor de faturação processa os pagamentos. Não recebemos nem guardamos os dados completos dos cartões de pagamento.</p>
@@ -34,6 +34,17 @@
   <p>Os nossos servidores e prestadores de serviços podem tratar as informações técnicas habituais necessárias ao funcionamento e à segurança dos Serviços, como o endereço IP, a hora do pedido, as informações do navegador ou dispositivo e os registos de erros. Utilizamos também um identificador pseudonimizado gerado pelo navegador para aplicar limites de utilização a quem não tenha sessão iniciada.</p>
 </section>
 
+<section id="cloud-history">
+  <h2>Sincronização opcional do histórico na nuvem</h2>
+  <p>Com uma subscrição paga, pode abrir as transcrições em vários computadores. Inicie sessão e, nas definições da extensão, selecione «Na nuvem» em «Armazenamento de transcrições». Confirme a escolha separadamente para cada conta e perfil do Chrome. Nem o início de sessão nem o pagamento ativam a sincronização. No modo de navegação anónima, o histórico fica no dispositivo.</p>
+  <p>Depois de ativar a sincronização, a extensão envia as novas transcrições concluídas e as respetivas alterações para o arquivo da sua conta. Pode escolher os registos anteriores que pretende transferir. Guardamos títulos, datas, durações, marcas temporais, texto, resumos, segmentos finais da transcrição em tempo real, nomes dos intervenientes e marcadores. O áudio, os rascunhos e os endereços de origem ficam fora do arquivo.</p>
+  <p>Os prestadores de serviços de alojamento e cópias de segurança tratam o arquivo por nossa conta. Os nossos servidores e os administradores autorizados da base de dados podem ler o conteúdo. O arquivo não tem encriptação ponto a ponto. A extensão pesquisa os títulos e os textos já carregados no dispositivo sem enviar os termos de pesquisa ao servidor. Enquanto tiver sessão iniciada, pode consultar as 10 transcrições sincronizadas mais recentes sem ligação à Internet.</p>
+  <h3>Gestão e eliminação do arquivo</h3>
+  <p>Selecione «No dispositivo» para parar a sincronização neste perfil. O arquivo mantém-se se desativar a sincronização, terminar a sessão ou desinstalar a extensão. Pode eliminar registos individuais no histórico. Para exportar ou eliminar todo o arquivo, abra o menu «…» junto a «Armazenamento de transcrições». A eliminação aplica-se a todos os dispositivos sincronizados.</p>
+  <p>Conservamos o arquivo durante a subscrição, salvo se o eliminar antes. No fim do período pago, as novas transcrições ficam guardadas no dispositivo. Dispõe de 90 dias para consultar, exportar ou eliminar o arquivo. Enviamos um aviso por e-mail pelo menos 7 dias antes da eliminação automática. Se não conseguirmos enviar o aviso ou confirmar o fim da subscrição, adiamos a eliminação. Se renovar a subscrição antes da eliminação, o arquivo mantém-se.</p>
+  <p>Quando elimina um registo, removemos o conteúdo da base de dados ativa. O conteúdo pode permanecer nas cópias de segurança até à respetiva substituição e em dispositivos sem ligação à Internet. Os ficheiros exportados ficam sob o seu controlo.</p>
+</section>
+
 <section id="web-preview">
   <h2>Demonstração gratuita de transcrição no site</h2>
   <p>Quando inicia a transcrição, o site envia o ficheiro ou a gravação que selecionou para o nosso servidor. Para vídeos grandes em formatos compatíveis, o navegador extrai e envia apenas o áudio. O servidor envia o áudio à Groq para transcrição. A demonstração dispensa conta e não consome minutos da extensão do Chrome.</p>
@@ -48,7 +59,7 @@
   <ul>
     <li>Transcrever áudio e vídeo e gerar os resumos com IA que nos solicitar.</li>
     <li>Gerir contas, subscrições, minutos comprados e limites de utilização.</li>
-    <li>Guardar as suas preferências e o histórico de transcrições localmente no navegador.</li>
+    <li>Guardar as suas preferências e o histórico recente no navegador e sincronizar as transcrições entre dispositivos se ativar essa opção.</li>
     <li>Medir a utilização de funcionalidades e diagnosticar erros para melhorar o desempenho, a fiabilidade e a facilidade de utilização.</li>
     <li>Responder aos pedidos de apoio e investigar problemas técnicos ou de segurança.</li>
     <li>Enviar comunicações de serviço relacionadas com a sua conta, as suas compras ou os Serviços.</li>
@@ -81,6 +92,7 @@
   <ul>
     <li>As gravações são processadas temporariamente e não ficam nos nossos servidores após o processamento.</li>
     <li>Os resultados em segundo plano ficam no servidor até a extensão confirmar a receção ou até à limpeza após o fim do prazo de conservação. Pode apagar o histórico local no navegador.</li>
+    <li>O <a href="#cloud-history">histórico na nuvem</a> tem um prazo de conservação próprio. A eliminação dos resultados temporários não afeta o arquivo.</li>
     <li>Os registos de conta, subscrição e utilização são conservados enquanto forem necessários para prestar os Serviços e cumprir obrigações legais.</li>
     <li>Os dados de análise são conservados de acordo com os prazos configurados no fornecedor de análise.</li>
     <li>Os pedidos de apoio são conservados durante o tempo razoavelmente necessário para os resolver e manter os registos de apoio.</li>

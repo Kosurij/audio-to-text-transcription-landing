@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Audio to Text Converter",
-    "description": "Convert audio and video to text online. Try a free transcription preview or use our Chrome extension for live transcription from your microphone, a tab or both."
+    "description": "Convert audio and video to text online with a free preview. The Chrome extension offers live transcription and optional cloud sync on all paid plans."
   },
   "welcome": {
     "title": "Welcome - Audio To Text Transcription",
@@ -65,7 +65,7 @@
   },
   "privacy": {
     "title": "Privacy Policy - Audio To Text Transcription",
-    "description": "Learn how Audio To Text Transcription collects, uses, and protects your data."
+    "description": "How the website and Chrome extension handle recordings and transcripts, including cloud sync, storage periods, export and deletion."
   },
   "refund": {
     "title": "Refund Policy - Audio To Text Transcription",

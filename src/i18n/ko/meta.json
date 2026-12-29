@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "음성 텍스트 변환 | 무료 온라인 받아쓰기",
-    "description": "오디오와 동영상 파일을 온라인에서 무료로 텍스트로 변환하세요. Chrome 확장 프로그램에서는 마이크와 브라우저 탭의 소리를 실시간으로 텍스트로 변환할 수 있습니다."
+    "description": "오디오와 동영상 파일을 온라인에서 무료로 텍스트로 변환하세요. Chrome 확장 프로그램의 모든 유료 플랜에서 실시간 음성 텍스트 변환과 클라우드 동기화를 이용할 수 있습니다."
   },
   "welcome": {
     "title": "시작하기 - Audio To Text Transcription",
@@ -65,7 +65,7 @@
   },
   "privacy": {
     "title": "개인정보 처리방침 - Audio To Text Transcription",
-    "description": "Audio To Text Transcription이 이용자의 정보를 수집하고 사용하고 보호하는 방법을 안내합니다."
+    "description": "웹사이트와 Chrome 확장 프로그램의 녹음 및 변환 기록 처리 방식, 클라우드 동기화 대상, 보관 기간, 기록 내보내기 및 삭제 방법을 안내합니다."
   },
   "refund": {
     "title": "환불 정책 - Audio To Text Transcription",

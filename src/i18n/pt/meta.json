@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Transcrever áudio para texto online",
-    "description": "Transcreva ficheiros de áudio e vídeo online gratuitamente. A extensão para Chrome transcreve em tempo real o som do microfone e de um separador."
+    "description": "Transcreva áudio e vídeo online gratuitamente. Todos os planos pagos da extensão para Chrome incluem transcrição em tempo real e sincronização na nuvem."
   },
   "welcome": {
     "title": "Boas-vindas - Audio To Text Transcription",
@@ -65,7 +65,7 @@
   },
   "privacy": {
     "title": "Política de privacidade - Audio To Text Transcription",
-    "description": "Saiba como o Audio To Text Transcription recolhe, utiliza e protege os seus dados."
+    "description": "Como o site e a extensão para Chrome tratam as gravações e transcrições, o que se sincroniza na nuvem e como exportar ou eliminar o histórico."
   },
   "refund": {
     "title": "Política de reembolso - Audio To Text Transcription",

@@ -46,6 +46,7 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
+  scroll-margin-top: 100px;
 }
 
 .privacy-card h2 {

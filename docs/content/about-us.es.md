@@ -14,6 +14,8 @@ Quería una sola herramienta que funcionase en servicios como Zoom, Google Meet 
 
 Ya puedes [leer la transcripción en tiempo real](/es/#live-transcription) en la extensión de Chrome. Durante una llamada puedo releer lo que acaba de decir la otra persona y añadir un marcador sin interrumpir la conversación.
 
+Si cambias de ordenador tras la llamada, la [sincronización en la nube](/es/#cloud-sync) te permite volver al mismo marcador. Con una suscripción, tú eliges en qué dispositivos la activas.
+
 ## Próximos pasos
 
 También quiero desarrollar aplicaciones independientes para macOS y Windows que permitan dictar notas rápidas, transcribir en directo y mucho más. Podrás seguir usando las funciones de siempre. ¡Estate pendiente de las novedades! Hasta pronto.

@@ -33,7 +33,10 @@
     "summary": "Résumé par IA",
     "summaryText": "Une fois la transcription terminée, demandez un résumé des points clés. Vous retrouvez ainsi l’essentiel sans relire un long entretien.",
     "history": "Historique, modification et export",
-    "historyText": "Retrouvez vos transcriptions dans l’historique, modifiez le texte dans l’extension et téléchargez-le au format TXT ou copiez-le dans le presse-papiers.",
+    "historyText": "Par défaut, l’extension conserve vos 10 dernières transcriptions sur cet appareil. Ouvrez une transcription pour la modifier, la copier ou la télécharger au format TXT.",
+    "cloudSync": "Synchronisation dans le cloud",
+    "cloudText": "Avec tout abonnement payant, vous pouvez activer la synchronisation dans le cloud pour retrouver vos transcriptions, modifications, signets et résumés sur un autre ordinateur. Les archives cloud ne contiennent aucun fichier audio.",
+    "cloudDetails": "Conservation et suppression des données dans le cloud",
     "how": "Comment utiliser l’extension Chrome",
     "howText": "De l’enregistrement au texte en trois étapes",
     "watch": "Découvrez l’extension en vidéo",
@@ -119,7 +122,7 @@
       },
       "file": {
         "title": "Transcrivez des fichiers jusqu’à 500 Mo",
-        "details": "Importez vos fichiers audio et vidéo dans l’extension. Les nouvelles transcriptions restent dans votre historique sur cet appareil.",
+        "details": "Importez vos fichiers audio ou vidéo dans l’extension. Par défaut, la transcription est enregistrée dans l’historique de cet appareil.",
         "label": "Fichier audio"
       },
       "microphone": {
@@ -328,7 +331,7 @@
     ],
     "/legal/privacy/": [
       "Politique de confidentialité",
-      "Traitement de vos informations sur le site et dans l’extension."
+      "Comment le site et l’extension Chrome traitent vos transcriptions, de la synchronisation dans le cloud à l’export et à la suppression de vos données."
     ],
     "/legal/terms/": [
       "Conditions d’utilisation",
@@ -354,7 +357,7 @@
     },
     {
       "title": "Récupérez votre transcription",
-      "description": "Relisez et modifiez le texte, copiez-le ou téléchargez-le au format TXT. Vos transcriptions restent accessibles dans l’historique de l’extension."
+      "description": "Modifiez le texte, copiez-le ou téléchargez-le au format TXT. Si vous avez un abonnement, activez la synchronisation dans le cloud dans les paramètres pour continuer sur un autre ordinateur."
     }
   ],
   "errors": {
@@ -434,6 +437,14 @@
       "answer": "Oui. Vous pouvez modifier le texte et consulter côte à côte la version originale et la version modifiée."
     },
     {
+      "question": "Comment synchroniser mes transcriptions entre plusieurs ordinateurs ?",
+      "answer": "Avec Basic, Pro ou Max, connectez-vous au même compte sur chaque ordinateur. Dans les paramètres de l’extension, ouvrez « Stockage des transcriptions », choisissez « Dans le cloud » et confirmez dans chaque profil Chrome. Les nouvelles transcriptions se synchronisent automatiquement. Vous choisissez les anciennes à transférer. Tant que vous restez connecté, les 10 dernières transcriptions synchronisées sont disponibles hors connexion."
+    },
+    {
+      "question": "Que deviennent mes archives cloud à la fin de mon abonnement ?",
+      "answer": "La synchronisation s’arrête à la fin de la période payée. Vous disposez de 90 jours pour consulter, exporter ou supprimer vos archives. Dans l’extension, ouvrez « Paramètres » → « Stockage des transcriptions » → « … » (« Gérer les archives »). Les nouvelles transcriptions restent sur cet appareil. L’achat de minutes supplémentaires ne suffit pas à réactiver la synchronisation."
+    },
+    {
       "question": "Quelle est la précision de la transcription ?",
       "answer": "Elle dépend de la qualité de l’enregistrement. Notre modèle d’IA donne les meilleurs résultats lorsque la voix est claire et le bruit de fond faible."
     },
@@ -455,7 +466,7 @@
     },
     {
       "question": "Que se passe-t-il si je passe à une formule payante ?",
-      "answer": "L’abonnement remplace votre quota gratuit. Vous pouvez utiliser immédiatement la totalité des minutes prévues pour 30 jours. Les formules payantes incluent la transcription en temps réel, un traitement prioritaire et une assistance prioritaire. Avec Pro et Max, le mode Haute précision consomme également 33 % de minutes en moins."
+      "answer": "L’abonnement remplace votre quota gratuit. Vous pouvez utiliser immédiatement la totalité des minutes prévues pour 30 jours. Les formules payantes incluent la transcription en temps réel, la synchronisation facultative dans le cloud, un traitement prioritaire et une assistance prioritaire. Avec Pro et Max, le mode Haute précision consomme également 33 % de minutes en moins."
     },
     {
       "question": "Que se passe-t-il si je passe du paiement mensuel au paiement annuel ?",

@@ -63,4 +63,4 @@ Sim. A cada 24 horas, pode transcrever até 60 minutos de áudio no total, inclu
 
 ## O que acontece aos meus ficheiros e à transcrição?
 
-Eliminamos os vídeos carregados e os ficheiros de áudio temporários após o processamento. A transcrição é devolvida ao navegador e não fica guardada nos nossos servidores.
+Eliminamos os vídeos carregados e os ficheiros de áudio temporários após o processamento. Esta ferramenta online envia a transcrição para o navegador sem a guardar nos nossos servidores. A [sincronização na nuvem](/pt/#cloud-sync) é opcional para quem tem uma subscrição da extensão para Chrome e não importa os resultados desta página.

@@ -21,7 +21,7 @@
 
 ## Legal
 - [Legal](https://audio-to-text-transcription.com/legal/): Privacy, terms, and refund information
-- [Privacy Policy](https://audio-to-text-transcription.com/legal/privacy/): Data handling and privacy practices
+- [Privacy Policy](https://audio-to-text-transcription.com/legal/privacy/): How the web demo and extension handle data, including optional cloud history, retention, export and deletion.
 - [Terms of Service](https://audio-to-text-transcription.com/legal/terms/): Terms governing use of the service
 - [Refund Policy](https://audio-to-text-transcription.com/legal/refund/): 14-day money-back guarantee details
 

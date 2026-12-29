@@ -63,4 +63,4 @@ Oui. Vous pouvez transcrire jusqu’à 60 minutes de son toutes les 24 heures, t
 
 ## Que deviennent mes fichiers et la transcription ?
 
-Nous supprimons les vidéos importées et les fichiers audio temporaires après traitement. La transcription terminée est renvoyée à votre navigateur. Elle n’est pas conservée sur nos serveurs.
+Nous supprimons les vidéos importées et les fichiers audio temporaires après traitement. Cet outil en ligne renvoie la transcription à votre navigateur sans la conserver sur nos serveurs. La [synchronisation dans le cloud](/fr/#cloud-sync), proposée en option aux abonnés de l’extension Chrome, ne reprend pas les résultats de cette page.

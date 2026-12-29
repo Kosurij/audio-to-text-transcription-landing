@@ -38,6 +38,7 @@ test('llms.txt lists each canonical sitemap URL exactly once and every listed pa
   assert.equal(llms.split(origin + '/').length - 1, urls.length, 'Unexpected bare internal URL');
   for (const url of urls) {
     const html = await built(new URL(url).pathname.slice(1) + 'index.html');
+    assert.ok(html.includes('<meta name="robots" content="index, follow">'), url);
     assert.ok(html.includes(`<link rel="describedby" type="text/plain" href="${origin}/llms.txt">`), url);
   }
 });

@@ -140,6 +140,8 @@ test('pricing cards have equal borders and shadows, with aligned buttons and onl
       await expect(section.locator('.pricing-card .benefit-list li:first-child')).toHaveText([
         /Balanced and High Accuracy/, /Live transcription/, /Live transcription/, /Live transcription/,
       ]);
+      await expect(section.locator('.pricing-card').filter({ hasText: 'Cloud sync' }).locator('.plan-name'))
+        .toHaveText(['Basic', 'Pro', 'Max']);
       const cards = await section.locator('.pricing-card').evaluateAll(items => items.map(card => {
         const button = card.querySelector('.plan-button');
         const style = getComputedStyle(card);
@@ -247,7 +249,7 @@ test('sale shows a timer, actual annual charge, monthly comparison and offer in 
   await expect(banner).toContainText('−10%');
   await expect(page.locator('#faq')).toContainText('$107.99');
   await expect.poll(() => annualProOffer(page)).toMatchObject({
-    price:'107.99', validThrough:winter.endsAt, description:expect.stringContaining('live transcription'),
+    price:'107.99', validThrough:winter.endsAt, description:expect.stringMatching(/live transcription.*cloud sync/i),
   });
   await expect(banner.getByRole('timer')).toContainText('09:00:00');
   expect(mismatches).toEqual([]);

@@ -55,7 +55,7 @@ export const GET: APIRoute = async ({ site }) => {
     (locale === 'en' ? ['/demo/'] : ['/', ...Object.keys(messages[locale].sections)]).map(async path => {
       const url = new URL(localPath(path, locale), site);
       const images = await screenshots(path, locale);
-      const translated = path === '/demo/' ? '2026-12-28'
+      const translated = path === '/demo/' ? '2026-12-29'
         : ['/', '/company/about/'].includes(path) ? '2026-12-15' : '2026-12-13';
       const revision = published.get(path) ?? translated;
       return `  <url>

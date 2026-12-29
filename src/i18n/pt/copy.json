@@ -33,7 +33,10 @@
     "summary": "Resumos com IA",
     "summaryText": "Depois da transcrição, obtenha um resumo automático dos pontos principais. Reveja as ideias mais importantes sem ter de ler a conversa toda.",
     "history": "Histórico, edição e exportação",
-    "historyText": "Abra as suas transcrições no histórico, edite o texto na própria extensão e transfira-o como ficheiro TXT ou copie-o para a área de transferência.",
+    "historyText": "Por predefinição, a extensão guarda as 10 transcrições mais recentes neste dispositivo. Abra uma transcrição para editar o texto, copiá-lo ou transferi-lo em formato TXT.",
+    "cloudSync": "Sincronização na nuvem",
+    "cloudText": "Com qualquer plano pago, pode ativar a sincronização na nuvem e abrir as suas transcrições com as alterações, os marcadores e os resumos noutro computador. O áudio fica fora do arquivo na nuvem.",
+    "cloudDetails": "Como guardamos e eliminamos os dados na nuvem",
     "how": "Como usar a extensão para Chrome",
     "howText": "Da gravação à transcrição em três passos",
     "watch": "Veja como funciona",
@@ -119,7 +122,7 @@
       },
       "file": {
         "title": "Transcreva ficheiros até 500 MB",
-        "details": "Carregue ficheiros de áudio e vídeo na extensão. As novas transcrições ficam guardadas no histórico deste dispositivo.",
+        "details": "Carregue ficheiros de áudio ou vídeo na extensão. Por predefinição, a transcrição fica guardada no histórico deste dispositivo.",
         "label": "Ficheiro de áudio"
       },
       "microphone": {
@@ -284,7 +287,7 @@
     },
     {
       "title": "Obtenha a transcrição",
-      "description": "Leia e edite o texto, copie-o ou transfira-o como ficheiro TXT. As suas transcrições ficam disponíveis no histórico da extensão."
+      "description": "Edite o texto, copie-o ou transfira-o como ficheiro TXT. Se tiver uma subscrição, pode ativar a sincronização na nuvem nas definições para continuar noutro computador."
     }
   ],
   "faqs": [
@@ -321,6 +324,14 @@
       "answer": "Sim. Pode editar o texto e ver a versão original e a versão editada lado a lado."
     },
     {
+      "question": "Como sincronizo as transcrições entre computadores?",
+      "answer": "Com o plano Basic, Pro ou Max, inicie sessão na mesma conta em cada computador. Nas definições da extensão, abra «Armazenamento de transcrições», selecione «Na nuvem» e confirme a escolha em cada perfil do Chrome. As novas transcrições são sincronizadas automaticamente. Pode escolher quais das anteriores quer transferir. Enquanto tiver sessão iniciada, pode consultar as 10 últimas transcrições sincronizadas sem ligação à Internet."
+    },
+    {
+      "question": "O que acontece ao histórico na nuvem quando a subscrição termina?",
+      "answer": "A sincronização é interrompida no fim do período pago. Tem 90 dias para consultar, exportar ou eliminar o arquivo. Na extensão, abra «Definições» → «Armazenamento de transcrições» → «…» («Gerir arquivo»). As novas transcrições ficam guardadas neste dispositivo. A compra de um pacote de minutos sem subscrição não reativa a sincronização."
+    },
+    {
       "question": "Qual é a precisão dos resultados?",
       "answer": "A precisão depende da qualidade da gravação. O nosso modelo de IA obtém os melhores resultados quando a voz é clara e há pouco ruído de fundo."
     },
@@ -342,7 +353,7 @@
     },
     {
       "question": "O que acontece se passar para um plano pago?",
-      "answer": "Os minutos da subscrição substituem os minutos gratuitos. Pode usar todos os minutos dos 30 dias assim que subscrever. Os planos pagos incluem transcrição em tempo real, processamento prioritário e apoio prioritário. Nos planos Pro e Max, o modo Alta precisão consome menos 33 % de minutos."
+      "answer": "Os minutos da subscrição substituem os minutos gratuitos. Pode usar todos os minutos dos 30 dias assim que subscrever. Os planos pagos incluem transcrição em tempo real, sincronização opcional na nuvem, processamento prioritário e apoio prioritário. Nos planos Pro e Max, o modo Alta precisão consome menos 33 % de minutos."
     },
     {
       "question": "O que acontece se passar do pagamento mensal para o anual?",
@@ -428,7 +439,7 @@
     ],
     "/legal/privacy/": [
       "Política de privacidade",
-      "Como tratamos os seus dados quando utiliza o site e a extensão."
+      "Como o site e a extensão para Chrome tratam as gravações e transcrições, o que se sincroniza na nuvem e como exportar ou eliminar o histórico."
     ],
     "/legal/terms/": [
       "Termos de utilização",

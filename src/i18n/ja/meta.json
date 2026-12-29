@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "音声の文字起こし｜無料で使えるオンラインツール",
-    "description": "音声や動画ファイルをオンラインで無料で文字起こし。Chrome拡張機能では、マイクやブラウザのタブの音声をリアルタイムで文字に起こせます。"
+    "description": "音声や動画をオンラインで無料で文字起こし。Chrome拡張機能のすべての有料プランで、リアルタイム文字起こしとクラウド同期が使えます。"
   },
   "welcome": {
     "title": "Audio To Text Transcriptionへようこそ",
@@ -65,7 +65,7 @@
   },
   "privacy": {
     "title": "プライバシーポリシー - Audio To Text Transcription",
-    "description": "Audio To Text Transcriptionがお客様の情報を収集、利用、保護する方法について説明します。"
+    "description": "サイトとChrome拡張機能での録音や文字起こしの取り扱い、クラウド同期の対象、保存期間、履歴の書き出しと削除について説明します。"
   },
   "refund": {
     "title": "返金ポリシー - Audio To Text Transcription",

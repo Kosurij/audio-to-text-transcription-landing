@@ -53,7 +53,10 @@
     "summary": "AI-Powered Summary",
     "summaryText": "After transcription, get an automatic summary of key points. No more reading through long transcripts — the important parts are extracted for you instantly.",
     "history": "History, Edit & Export",
-    "historyText": "All your transcriptions are saved. Edit the text directly in the extension, then download as TXT or copy to clipboard. Your history is always one click away.",
+    "historyText": "By default, the extension keeps your 10 most recent transcripts on this device. Open one to edit the text, copy it or download a TXT file.",
+    "cloudSync": "Cloud sync",
+    "cloudText": "On any paid plan, turn on cloud sync to open your transcripts, edits, bookmarks and summaries on another computer. Audio is never added to your cloud history.",
+    "cloudDetails": "How cloud history is stored and deleted",
     "how": "How to use the Chrome extension",
     "howText": "From recording to transcript in the Chrome extension",
     "watch": "See it in action",
@@ -160,7 +163,7 @@
       },
       "file": {
         "title": "Transcribe files up to 500 MB",
-        "details": "Upload audio and video in the extension. New transcripts stay in your history on this device.",
+        "details": "Upload audio or video in the extension. By default, the transcript goes into this device’s history.",
         "label": "Audio file"
       },
       "microphone": {
@@ -307,6 +310,14 @@
       "answer": "Yes, users can edit transcripts. You will see both the original and edited versions side by side."
     },
     {
+      "question": "How do I sync my transcripts between computers?",
+      "answer": "With Basic, Pro or Max, sign in to the same account on each computer. In the extension settings, open “Transcript storage”, select “Cloud” and confirm in each Chrome profile. New transcripts sync automatically. You can move older transcripts by selecting them in “Manage archive”. The latest 10 synced transcripts are available offline while you’re signed in."
+    },
+    {
+      "question": "What happens to my cloud history when my subscription ends?",
+      "answer": "Sync stops at the end of your paid period. You have 90 days to read, export or delete your archive. In the extension, open Settings → Transcript storage → … (Manage archive). New transcripts are saved on this device. Buying extra minutes alone doesn’t turn sync back on."
+    },
+    {
       "question": "How accurate are the results?",
       "answer": "Accuracy depends on the recording quality. Our AI model delivers excellent results for clear speech with minimal background noise."
     },
@@ -328,7 +339,7 @@
     },
     {
       "question": "What happens when I upgrade?",
-      "answer": "Your subscription replaces your free allowance. You can use your full 30-day allowance as soon as you upgrade. Paid plans include live transcription, priority processing and priority support. Pro and Max also use 33% fewer minutes in High Accuracy mode."
+      "answer": "Your subscription replaces your free allowance. You can use your full 30-day allowance as soon as you upgrade. Paid plans include live transcription, optional cloud sync, priority processing and priority support. Pro and Max also use 33% fewer minutes in High Accuracy mode."
     },
     {
       "question": "What happens when I switch from monthly to yearly?",
@@ -370,7 +381,7 @@
     },
     {
       "title": "Get your transcript",
-      "description": "Read and edit the text, copy it or download a TXT file. Your transcripts stay available in the extension history."
+      "description": "Edit the text, copy it or download a TXT file. To pick up on another computer, subscribers can turn on cloud sync in the extension settings."
     }
   ],
   "sections": {
@@ -428,7 +439,7 @@
     ],
     "/legal/privacy/": [
       "Privacy Policy",
-      "Learn what information we handle when you use the website and extension."
+      "How the website and Chrome extension handle recordings and transcripts, including cloud sync, storage periods, export and deletion."
     ],
     "/legal/terms/": [
       "Terms of Service",

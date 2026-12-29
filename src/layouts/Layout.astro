@@ -140,7 +140,7 @@ const jsonLd = {
       ],
       "offers": facts?.offers,
       "featureList": locale !== 'en' ? [
-        home.live, home.background, home.upload, home.time, home.summary, home.history
+        home.live, home.background, home.upload, home.time, home.summary, home.history, home.cloudSync
       ] : [
         home.live,
         "Background transcription processing",
@@ -150,7 +150,8 @@ const jsonLd = {
         "AI-generated summaries",
         "Multilingual transcription",
         "Editable transcripts",
-        "Local transcription history"
+        "Local transcription history",
+        home.cloudSync
       ]
     },
     {

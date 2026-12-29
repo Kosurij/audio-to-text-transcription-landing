@@ -14,6 +14,8 @@ I wanted one tool that would work across services like Zoom, Google Meet, and Yo
 
 You can now [follow a live transcript](/#live-transcription) in the Chrome extension. During a call, I can see what someone just said and bookmark a quote without interrupting the conversation.
 
+If you switch computers after the call, [cloud sync](/#cloud-sync) on a paid plan lets you pick up at the same bookmark. You choose which computers to sync.
+
 ## What’s next
 
 I also want to build separate apps for macOS and Windows for quick voice-to-text notes, live transcription, and a lot more. You’ll still be able to use the features you’re used to. Stay tuned for updates. See you soon!

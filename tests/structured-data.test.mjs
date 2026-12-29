@@ -160,7 +160,7 @@ test('entity graph uses a real logo and does not invent ownership or search feat
   assert.doesNotMatch(JSON.stringify(graph), /no data collection|we don't store or share your data|Offline Functionality|above 95%/);
 });
 
-test('live transcription matches the paid cards, extension markup and guides in all languages', async () => {
+test('live transcription and cloud sync match the paid cards, extension markup and guides in all languages', async () => {
   const llms = await readFile(new URL('../dist/llms.txt', import.meta.url), 'utf8');
   for (const locale of ['en', 'ru', 'de', 'fr', 'es', 'pt', 'ja', 'ko']) {
     const root = locale === 'en' ? '' : locale;
@@ -170,36 +170,57 @@ test('live transcription matches the paid cards, extension markup and guides in 
     const ui = JSON.parse(await readFile(new URL(`../src/i18n/${locale}/ui.json`, import.meta.url), 'utf8'));
     const node = type => graph.find(item => item['@type'] === type);
     const app = node('SoftwareApplication');
-    assert.ok(app.featureList.includes(home.live), locale);
-    assert.ok(!JSON.stringify(node('WebApplication')).includes(home.live), locale);
-    assert.ok(html.includes('id="live-transcription"') && html.includes(home.liveText), locale);
-    assert.ok(llms.includes(`${home.live} (Basic, Pro, Max)`) && llms.includes(home.liveRate), locale);
+    const features = html.split('id="features"')[1].split('</section>')[0];
+    for (const [id, label, description] of [
+      ['live-transcription', home.live, home.liveText],
+      ['cloud-sync', home.cloudSync, home.cloudText],
+    ]) {
+      assert.ok(label && app.featureList.includes(label), locale + ' ' + id);
+      assert.ok(!JSON.stringify(node('WebApplication')).includes(label), locale);
+      assert.ok(features.includes(`id="${id}"`) && text(features).includes(description), locale);
+      assert.ok(llms.includes(`${label} (Basic, Pro, Max) — ${description}`), locale);
+    }
+    assert.ok(llms.includes(home.liveRate), locale);
+    assert.ok(html.includes(`href="/${prefix}legal/privacy/#cloud-history"`), locale);
     const cards = [...html.matchAll(/<article class="pricing-card"[^>]*>(.*?)<\/article>/gs)];
     assert.equal(cards.length, 4, locale);
     for (const [, card] of cards) {
       const plan = card.match(/class="plan-name"[^>]*>(\w+)/)[1];
       const benefits = [...card.matchAll(/<li\b[^>]*>(.*?)<\/li>/gs)].map(m => text(m[1]).replace(/^✓\s*/, ''));
       if (plan === 'Free') {
-        assert.ok(!card.includes(home.live), locale);
+        assert.ok(!card.includes(home.live) && !card.includes(home.cloudSync), locale);
         assert.deepEqual(benefits, ui.freeBenefits, locale);
       } else {
-        const expected = [home.live, ...ui.paidBenefits];
+        const expected = [home.live, home.cloudSync, ...ui.paidBenefits];
         if (plan !== 'Basic') expected.push(ui.highAccuracyBenefit);
         assert.deepEqual(benefits, expected, locale + ' ' + plan);
       }
     }
     for (const offer of app.offers) {
-      assert.equal(offer.description, offer.name === 'Free' ? undefined : home.liveRate, locale + ' ' + offer.name);
+      const description = offer.name === 'Free' ? undefined : `${home.liveRate} ${home.cloudText}`;
+      assert.equal(offer.description, description, locale + ' ' + offer.name);
     }
     const liveFaq = faqs.find(item => item.answer.includes('{liveRate}'));
     const answer = node('FAQPage').mainEntity.find(item => item.name === liveFaq.question).acceptedAnswer.text;
     assert.ok(answer.includes(home.liveRate) && html.split('id="faq"')[1].includes(answer), locale);
     assert.match(answer, /Basic.*Pro.*Max/);
     assert.ok(!answer.includes('Free'), locale);
-    assert.equal(node('HowTo').step[1].text, steps[1].description);
-    assert.ok((await readPage(prefix + 'demo')).html.includes(steps[1].description), locale);
+    const faqText = text(html.split('id="faq"')[1]);
+    const answers = node('FAQPage').mainEntity.map(item => item.acceptedAnswer.text);
+    for (const pattern of [/Basic.*Pro.*Max.*Chrome.*10/, /90.*→/]) {
+      const cloudAnswer = answers.find(value => pattern.test(value));
+      assert.ok(cloudAnswer && faqText.includes(cloudAnswer), locale + ' ' + pattern);
+    }
+    const demo = await readPage(prefix + 'demo');
+    for (const index of [1, 2]) {
+      assert.equal(node('HowTo').step[index].text, steps[index].description);
+      assert.ok(text(demo.html).includes(steps[index].description), locale);
+    }
     for (const path of ['company/about', 'tools/speech-to-text']) {
       assert.ok((await readPage(prefix + path)).html.includes(`href="/${prefix}#live-transcription"`), locale + ' ' + path);
+    }
+    for (const path of ['company/about', 'tools/video-to-text']) {
+      assert.ok((await readPage(prefix + path)).html.includes(`href="/${prefix}#cloud-sync"`), locale + ' ' + path);
     }
   }
 });

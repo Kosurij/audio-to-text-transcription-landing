@@ -61,4 +61,4 @@ Ja. Für die Webdemo brauchst du weder ein Konto noch eine Erweiterung. Die ange
 
 ## Was passiert mit meinen Dateien und dem Transkript?
 
-Nach der Verarbeitung löschen wir die hochgeladenen Videos und temporären Audiodateien. Das fertige Transkript senden wir an deinen Browser zurück. Auf unseren Servern wird es nicht gespeichert.
+Nach der Verarbeitung löschen wir die hochgeladenen Videos und temporären Audiodateien. Dieses Webtool sendet das Transkript an deinen Browser zurück, ohne es auf unseren Servern zu speichern. Die optionale [Cloud-Synchronisierung](/de/#cloud-sync) für Abonnenten der Chrome-Erweiterung übernimmt keine Ergebnisse von dieser Seite.

@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Audio transkribieren – Audio in Text umwandeln",
-    "description": "Wandle Audio und Video online kostenlos in Text um. Die Chrome-Erweiterung transkribiert den Ton von Mikrofon und Browser-Tab in Echtzeit."
+    "description": "Wandle Audio und Video online kostenlos in Text um. Alle Abos der Chrome-Erweiterung bieten Echtzeit-Transkription und optionale Cloud-Synchronisierung."
   },
   "welcome": {
     "title": "Willkommen – Audio To Text Transcription",
@@ -65,7 +65,7 @@
   },
   "privacy": {
     "title": "Datenschutzerklärung – Audio To Text Transcription",
-    "description": "So erhebt, verwendet und schützt Audio To Text Transcription deine Daten."
+    "description": "Wie Website und Chrome-Erweiterung Aufnahmen und Transkripte verarbeiten und wie du deinen Cloud-Verlauf synchronisierst, exportierst und löschst."
   },
   "refund": {
     "title": "Erstattungsbedingungen – Audio To Text Transcription",

@@ -1,6 +1,6 @@
 <header class="privacy-card-header">
   <h1>Politique de confidentialité</h1>
-  <p class="updated">Dernière mise à jour le <time datetime="2026-12-28">28 décembre 2026</time></p>
+  <p class="updated">Dernière mise à jour le <time datetime="2026-12-29">29 décembre 2026</time></p>
 </header>
 
 <section>
@@ -15,9 +15,9 @@
 
   <h3>Contenus audio et vidéo et texte des transcriptions</h3>
   <p>Lorsque vous choisissez d’importer un fichier ou d’enregistrer le son du micro ou d’un onglet de navigateur, le son sélectionné est transmis à nos serveurs via une connexion chiffrée pour permettre sa transcription. Le texte de la transcription est également envoyé lorsque vous demandez expressément un résumé généré par IA.</p>
-  <p>Nous supprimons les fichiers audio temporaires après traitement. Un nettoyage automatique supprime les fichiers restants en cas d’interruption. L’extension Chrome conserve l’historique des transcriptions dans votre navigateur jusqu’à ce que vous effaciez cet historique ou les données locales de l’extension.</p>
+  <p>Nous supprimons les fichiers audio temporaires après traitement. Un nettoyage automatique supprime les fichiers restants en cas d’interruption. Par défaut, l’extension conserve les 10 dernières transcriptions dans votre profil Chrome. Toute personne utilisant ce profil peut consulter cet historique local.</p>
   <p id="background-jobs">Pour les transcriptions en arrière-plan, nous conservons temporairement le résultat sur notre serveur pour que vous puissiez le récupérer plus tard. Nous supprimons la copie du serveur dès que l’extension confirme la réception. Sans confirmation, le nettoyage programmé supprime le résultat après expiration du délai de conservation.</p>
-  <p id="live-transcription">Lorsque vous activez la transcription en temps réel, l’extension transmet le son sélectionné pendant l’enregistrement à un prestataire de reconnaissance vocale via nos serveurs. Nos serveurs ne conservent ni le flux audio ni la transcription obtenue. L’extension enregistre la transcription et vos signets localement dans votre navigateur.</p>
+  <p id="live-transcription">Lorsque vous activez la transcription en temps réel, l’extension transmet le son sélectionné pendant l’enregistrement à un prestataire de reconnaissance vocale via nos serveurs. Nos serveurs ne conservent ni le flux audio ni le texte provisoire. Vos choix de synchronisation déterminent si la transcription finale et les signets sont aussi enregistrés dans le cloud.</p>
 
   <h3>Informations relatives au compte et aux achats</h3>
   <p>Si vous créez ou utilisez un compte, nous recevons son identifiant, votre adresse e-mail, votre nom d’affichage s’il est disponible, votre pays ou groupe de pays, l’état de votre abonnement et votre solde d’utilisation. Ces informations nous permettent de vous authentifier, d’appliquer les limites d’utilisation et de fournir les fonctionnalités payantes. Notre prestataire de facturation traite les paiements. Nous ne recevons ni ne conservons les coordonnées complètes de votre carte de paiement.</p>
@@ -34,6 +34,17 @@
   <p>Nos serveurs et prestataires peuvent traiter les informations techniques usuelles nécessaires au fonctionnement et à la sécurité des Services, par exemple l’adresse IP, l’heure des requêtes, les informations sur le navigateur ou l’appareil et les journaux d’erreurs. Nous utilisons aussi un identifiant pseudonyme généré par le navigateur pour appliquer les limites d’utilisation aux personnes qui ne sont pas connectées.</p>
 </section>
 
+<section id="cloud-history">
+  <h2>Synchronisation facultative de l’historique dans le cloud</h2>
+  <p>Avec un abonnement payant, vous pouvez retrouver vos transcriptions sur plusieurs ordinateurs. Connectez-vous et choisissez « Dans le cloud » sous « Stockage des transcriptions » dans les paramètres de l’extension. Vous confirmez ce choix pour chaque compte et chaque profil Chrome. La connexion ou le paiement n’active pas la synchronisation. En navigation privée, l’historique reste sur l’appareil.</p>
+  <p>Une fois la synchronisation activée, l’extension envoie les nouvelles transcriptions terminées et leurs modifications à vos archives. Vous choisissez les anciens éléments à transférer. Nous conservons les titres, dates, durées, repères temporels, textes, résumés, passages définitifs des transcriptions en temps réel, noms des intervenants et signets. Les archives excluent l’audio, les brouillons et les URL sources.</p>
+  <p>Nos prestataires d’hébergement et de sauvegarde traitent les archives pour notre compte. Nos serveurs et les administrateurs autorisés de la base de données peuvent en lire le contenu. Les archives ne sont pas chiffrées de bout en bout. L’extension recherche les titres et les textes déjà chargés sur votre appareil sans transmettre vos termes de recherche. Tant que vous restez connecté, les 10 dernières transcriptions synchronisées sont disponibles hors connexion.</p>
+  <h3>Gestion et suppression des archives</h3>
+  <p>Choisissez « Sur cet appareil » pour arrêter la synchronisation dans ce profil. Les archives restent dans votre compte si vous désactivez la synchronisation, vous déconnectez ou désinstallez l’extension. Vous pouvez supprimer une transcription dans l’historique. Pour exporter ou supprimer toutes les archives, ouvrez le menu « … » à côté de « Stockage des transcriptions ». La suppression s’applique à tous les appareils synchronisés.</p>
+  <p>Nous conservons les archives pendant votre abonnement, sauf si vous les supprimez avant son terme. À la fin de la période payée, les nouvelles transcriptions restent sur l’appareil. Vous avez encore 90 jours pour consulter, exporter ou supprimer vos archives. Nous envoyons un e-mail d’avertissement au moins 7 jours avant la suppression automatique. Si nous ne pouvons pas envoyer cet e-mail ou confirmer la fin de l’abonnement, nous reportons la suppression. Un renouvellement avant la suppression préserve les archives.</p>
+  <p>La suppression efface le contenu de la base de données active. Des copies peuvent subsister dans les sauvegardes jusqu’à leur renouvellement et sur les appareils hors connexion. Vous gardez la maîtrise des fichiers exportés.</p>
+</section>
+
 <section id="web-preview">
   <h2>Démo gratuite de transcription sur le site</h2>
   <p>Lorsque vous lancez la transcription, le site transmet le fichier ou l’enregistrement choisi à notre serveur. Pour les vidéos volumineuses de formats compatibles, votre navigateur extrait et envoie uniquement la piste audio. Notre serveur transmet le son à Groq pour transcription. La démo ne nécessite aucun compte et ne consomme pas les minutes de l’extension Chrome.</p>
@@ -48,7 +59,7 @@
   <ul>
     <li>Fournir les transcriptions audio et vidéo et les résumés générés par IA que vous demandez.</li>
     <li>Gérer les comptes, les abonnements, les minutes achetées et les limites d’utilisation.</li>
-    <li>Conserver vos préférences et votre historique de transcription localement dans votre navigateur.</li>
+    <li>Conserver vos préférences et votre historique récent dans votre navigateur et synchroniser vos transcriptions entre appareils à votre demande.</li>
     <li>Mesurer l’utilisation des fonctionnalités et diagnostiquer les erreurs pour améliorer les performances, la fiabilité et la facilité d’utilisation.</li>
     <li>Répondre aux demandes d’assistance et examiner les problèmes techniques ou de sécurité.</li>
     <li>Vous envoyer des communications de service concernant votre compte, vos achats ou les Services.</li>
@@ -81,6 +92,7 @@
   <ul>
     <li>Les enregistrements sont traités temporairement et ne sont pas conservés sur nos serveurs après traitement.</li>
     <li>Les transcriptions en arrière-plan restent sur le serveur jusqu’à confirmation de la réception par l’extension ou au nettoyage après expiration du délai. Vous pouvez effacer l’historique local dans votre navigateur.</li>
+    <li>L’<a href="#cloud-history">historique dans le cloud</a> a sa propre durée de conservation. L’effacement des résultats temporaires ne touche pas les archives.</li>
     <li>Les données relatives aux comptes, aux abonnements et à l’utilisation sont conservées aussi longtemps que nécessaire pour fournir les Services et satisfaire aux obligations légales.</li>
     <li>Les données d’analyse sont conservées selon les paramètres de conservation configurés auprès de notre prestataire d’analyse.</li>
     <li>Les demandes d’assistance sont conservées pendant la durée raisonnablement nécessaire à leur résolution et à la tenue des dossiers d’assistance.</li>

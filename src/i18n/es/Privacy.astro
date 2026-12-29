@@ -1,6 +1,6 @@
 <header class="privacy-card-header">
   <h1>Política de privacidad</h1>
-  <p class="updated">Última actualización el <time datetime="2026-12-28">28 de diciembre de 2026</time></p>
+  <p class="updated">Última actualización el <time datetime="2026-12-29">29 de diciembre de 2026</time></p>
 </header>
 
 <section>
@@ -15,9 +15,9 @@
 
   <h3>Contenido de audio, vídeo y transcripciones</h3>
   <p>Cuando decides subir un archivo o grabar audio del micrófono o de una pestaña del navegador, el audio seleccionado se envía a nuestros servidores mediante una conexión cifrada para poder transcribirlo. También se envía el texto de la transcripción cuando solicitas expresamente un resumen generado por IA.</p>
-  <p>Eliminamos los archivos de audio temporales tras procesarlos. Si se interrumpe el proceso, los archivos restantes se eliminan automáticamente. La extensión de Chrome guarda el historial de transcripciones en tu navegador hasta que borres el historial o los datos locales de la extensión.</p>
+  <p>Eliminamos los archivos de audio temporales tras procesarlos. Si se interrumpe el proceso, los archivos restantes se eliminan automáticamente. Por defecto, la extensión guarda las 10 últimas transcripciones en tu perfil de Chrome. Cualquier persona que use ese perfil puede ver el historial local.</p>
   <p id="background-jobs">Para las transcripciones en segundo plano, guardamos temporalmente el resultado en el servidor para que puedas recuperarlo más tarde. Eliminamos la copia del servidor cuando la extensión confirma la recepción. Si no recibimos confirmación, la limpieza programada elimina el resultado una vez vencido el plazo de conservación.</p>
-  <p id="live-transcription">Si activas la transcripción en tiempo real, la extensión transmite el audio seleccionado a través de nuestros servidores a un proveedor de reconocimiento de voz mientras grabas. Nuestros servidores no guardan el flujo de audio ni la transcripción resultante. La extensión guarda la transcripción y los marcadores de forma local en tu navegador.</p>
+  <p id="live-transcription">Si activas la transcripción en tiempo real, la extensión transmite el audio seleccionado a través de nuestros servidores a un proveedor de reconocimiento de voz mientras grabas. Nuestros servidores no conservan el flujo de audio ni el texto provisional. La configuración de sincronización determina si guardamos también la transcripción final y los marcadores en la nube.</p>
 
   <h3>Información de cuenta y compras</h3>
   <p>Si creas o utilizas una cuenta, recibimos el identificador de cuenta, la dirección de correo electrónico, el nombre visible si está disponible, el país o grupo de países, el estado de la suscripción y el saldo de uso necesarios para verificar tu identidad, aplicar límites de uso y ofrecer funciones de pago. Nuestro proveedor de facturación procesa los pagos. No recibimos ni almacenamos los datos completos de las tarjetas de pago.</p>
@@ -34,6 +34,17 @@
   <p>Nuestros servidores y proveedores de servicios pueden tratar la información técnica habitual necesaria para el funcionamiento y la seguridad de los Servicios, como la dirección IP, la hora de la solicitud, los datos del navegador o dispositivo y los registros de errores. También utilizamos un identificador seudónimo generado por el navegador para aplicar límites de uso a quienes no han iniciado sesión.</p>
 </section>
 
+<section id="cloud-history">
+  <h2>Sincronización opcional del historial en la nube</h2>
+  <p>Si tienes una suscripción de pago, puedes abrir tus transcripciones en varios ordenadores. Inicia sesión y selecciona «En la nube» en «Almacenamiento de transcripciones», en la configuración de la extensión. Confirma la selección por separado en cada cuenta y perfil de Chrome. Ni el inicio de sesión ni el pago activan la sincronización. En el modo de incógnito, el historial se queda en el dispositivo.</p>
+  <p>Una vez activada la sincronización, la extensión envía al archivo de tu cuenta las nuevas transcripciones terminadas y los cambios que hagas. Tú eliges qué entradas anteriores quieres trasladar. Guardamos títulos, fechas, duraciones, marcas de tiempo, texto, resúmenes, segmentos definitivos de las transcripciones en tiempo real, nombres de los hablantes y marcadores. El archivo excluye el audio, los borradores y las URL de origen.</p>
+  <p>Nuestros proveedores de alojamiento y copias de seguridad tratan el archivo por cuenta nuestra. Nuestros servidores y los administradores autorizados de la base de datos pueden leer su contenido. El archivo no tiene cifrado de extremo a extremo. La extensión busca en los títulos y textos cargados en tu dispositivo sin enviar los términos de búsqueda al servidor. Mientras tengas la sesión iniciada, puedes consultar las 10 últimas transcripciones sincronizadas sin conexión.</p>
+  <h3>Gestión y eliminación del archivo</h3>
+  <p>Selecciona «En el dispositivo» para detener la sincronización en este perfil. El archivo se conserva si desactivas la sincronización, cierras sesión o desinstalas la extensión. Puedes borrar entradas individuales en el historial. Para exportar o borrar todo el archivo, abre el menú «…» junto a «Almacenamiento de transcripciones». La eliminación se aplica a todos los dispositivos sincronizados.</p>
+  <p>Conservamos el archivo durante tu suscripción, salvo que lo borres antes. Al final del periodo pagado, las transcripciones nuevas se guardan en el dispositivo. Dispones de 90 días para consultar, exportar o eliminar el archivo. Te enviamos un aviso por correo electrónico al menos 7 días antes de la eliminación automática. Si no podemos enviar el aviso o confirmar el fin de la suscripción, aplazamos la eliminación. Si renuevas antes de que se borre el archivo, lo conservas.</p>
+  <p>Al eliminar una entrada, borramos su contenido de la base de datos activa. Puede quedar en las copias de seguridad hasta su renovación y en dispositivos sin conexión. Tú controlas los archivos que hayas exportado.</p>
+</section>
+
 <section id="web-preview">
   <h2>Demostración gratuita de transcripción en la web</h2>
   <p>Al iniciar la transcripción, el sitio envía el archivo o la grabación que hayas elegido a nuestro servidor. Para vídeos grandes de formatos compatibles, el navegador extrae y envía solo el audio. Nuestro servidor envía el audio a Groq para su transcripción. La demo no requiere cuenta ni consume minutos de la extensión de Chrome.</p>
@@ -48,7 +59,7 @@
   <ul>
     <li>Transcribir audio y vídeo y generar los resúmenes con IA que solicites.</li>
     <li>Gestionar cuentas, suscripciones, minutos comprados y límites de uso.</li>
-    <li>Guardar tus preferencias y el historial de transcripciones de forma local en tu navegador.</li>
+    <li>Guardar tus preferencias y el historial reciente en el navegador y sincronizar las transcripciones entre dispositivos si eliges esa opción.</li>
     <li>Medir el uso de las funciones y diagnosticar errores para mejorar el rendimiento, la fiabilidad y la facilidad de uso.</li>
     <li>Responder a las solicitudes de asistencia e investigar problemas técnicos o de seguridad.</li>
     <li>Enviarte comunicaciones de servicio sobre tu cuenta, tus compras o los Servicios.</li>
@@ -81,6 +92,7 @@
   <ul>
     <li>Las grabaciones se procesan temporalmente y no se conservan en nuestros servidores una vez procesadas.</li>
     <li>Las transcripciones en segundo plano se guardan en el servidor hasta la confirmación de recepción por la extensión o la limpieza tras el vencimiento. Puedes borrar el historial local en el navegador.</li>
+    <li>El <a href="#cloud-history">historial en la nube</a> tiene su propio plazo de conservación. La eliminación de los resultados temporales no afecta al archivo.</li>
     <li>Los registros de cuenta, suscripción y uso se conservan mientras sean necesarios para prestar los Servicios y cumplir las obligaciones legales.</li>
     <li>Los datos de análisis se conservan según los plazos configurados en el proveedor de análisis.</li>
     <li>Las solicitudes de asistencia se conservan durante el tiempo razonablemente necesario para resolverlas y mantener los registros de asistencia.</li>

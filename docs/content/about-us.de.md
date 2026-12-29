@@ -14,6 +14,8 @@ Ich wollte ein einziges Werkzeug für Zoom, Google Meet, YouTube und andere Dien
 
 In der Chrome-Erweiterung kannst du jetzt [in Echtzeit mitlesen](/de/#live-transcription). So kann ich während eines Anrufs direkt nachlesen, was gerade gesagt wurde, und ein Lesezeichen setzen, ohne das Gespräch zu unterbrechen.
 
+Wenn du nach dem Anruf den Computer wechselst, findest du das Lesezeichen mit der [Cloud-Synchronisierung](/de/#cloud-sync) auch dort wieder. Mit einem Abo entscheidest du selbst, auf welchen Geräten du sie aktivierst.
+
 ## Was als Nächstes kommt
 
 Außerdem möchte ich eigene Apps für macOS und Windows entwickeln, mit denen du schnell Notizen diktieren, Gespräche live transkribieren und vieles mehr machen kannst. Die vertrauten Funktionen bleiben dir natürlich erhalten. Schau bald wieder vorbei. Bis dann!

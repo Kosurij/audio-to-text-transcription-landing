@@ -33,7 +33,10 @@
     "summary": "KI-Zusammenfassung",
     "summaryText": "Lass dir nach der Transkription die wichtigsten Punkte zusammenfassen. So findest du schnell heraus, worum es in einer langen Aufnahme geht.",
     "history": "Verlauf, Bearbeitung und Export",
-    "historyText": "Öffne frühere Transkripte im Verlauf, bearbeite den Text direkt in der Erweiterung und lade ihn als TXT-Datei herunter oder kopiere ihn in die Zwischenablage.",
+    "historyText": "Standardmäßig speichert die Erweiterung die letzten 10 Transkripte auf diesem Gerät. Öffne ein Transkript, um den Text zu bearbeiten, zu kopieren oder als TXT-Datei herunterzuladen.",
+    "cloudSync": "Cloud-Synchronisierung",
+    "cloudText": "Mit jedem kostenpflichtigen Abo kannst du die Cloud-Synchronisierung einschalten und deine Transkripte samt Änderungen, Lesezeichen und Zusammenfassungen auf einem anderen Computer öffnen. Audiodateien gelangen nicht ins Cloud-Archiv.",
+    "cloudDetails": "So werden deine Daten in der Cloud gespeichert und gelöscht",
     "how": "So funktioniert die Chrome-Erweiterung",
     "howText": "In drei Schritten von der Aufnahme zum Transkript",
     "watch": "Die Erweiterung in Aktion",
@@ -119,7 +122,7 @@
       },
       "file": {
         "title": "Dateien bis 500 MB transkribieren",
-        "details": "Lade Audio- und Videodateien in der Erweiterung hoch. Neue Transkripte bleiben auf diesem Gerät im Verlauf gespeichert.",
+        "details": "Lade Audio- oder Videodateien in der Erweiterung hoch. Standardmäßig bleibt das Transkript im Verlauf auf diesem Gerät.",
         "label": "Audiodatei"
       },
       "microphone": {
@@ -328,7 +331,7 @@
     ],
     "/legal/privacy/": [
       "Datenschutzerklärung",
-      "Wie wir Daten auf der Website und in der Erweiterung verarbeiten."
+      "Wie Website und Chrome-Erweiterung Aufnahmen und Transkripte verarbeiten und wie du deinen Cloud-Verlauf synchronisierst, exportierst und löschst."
     ],
     "/legal/terms/": [
       "Nutzungsbedingungen",
@@ -354,7 +357,7 @@
     },
     {
       "title": "Transkript abrufen",
-      "description": "Lies und bearbeite den Text, kopiere ihn oder lade ihn als TXT-Datei herunter. Du findest deine Transkripte im Verlauf der Erweiterung wieder."
+      "description": "Bearbeite den Text, kopiere ihn oder lade ihn als TXT-Datei herunter. Mit einem Abo kannst du in den Einstellungen die Cloud-Synchronisierung aktivieren und auf einem anderen Computer weiterarbeiten."
     }
   ],
   "errors": {
@@ -434,6 +437,14 @@
       "answer": "Ja. Du kannst den Text bearbeiten und die ursprüngliche und die bearbeitete Fassung nebeneinander ansehen."
     },
     {
+      "question": "Wie synchronisiere ich Transkripte zwischen Computern?",
+      "answer": "Melde dich mit Basic, Pro oder Max auf jedem Computer mit demselben Konto an. Wähle in den Einstellungen der Erweiterung unter „Speicherort für Transkripte“ die Option „In der Cloud“. Bestätige die Auswahl in jedem Chrome-Profil. Neue Transkripte werden automatisch synchronisiert. Welche älteren du überträgst, entscheidest du selbst. Solange du angemeldet bist, kannst du die letzten 10 synchronisierten Transkripte offline lesen."
+    },
+    {
+      "question": "Was passiert mit meinem Cloud-Archiv, wenn mein Abo endet?",
+      "answer": "Die Synchronisierung endet mit dem bezahlten Zeitraum. Du kannst dein Archiv noch 90 Tage lang lesen, exportieren oder löschen. Öffne dazu in der Erweiterung „Einstellungen“ → „Speicherort für Transkripte“ → „…“ („Archiv verwalten“). Neue Transkripte bleiben auf dem Gerät. Ein Minutenpaket allein aktiviert die Synchronisierung nicht."
+    },
+    {
       "question": "Wie genau sind die Ergebnisse?",
       "answer": "Die Genauigkeit hängt von der Qualität der Aufnahme ab. Die besten Ergebnisse liefert unser KI-Modell bei deutlicher Sprache mit wenig Hintergrundgeräuschen."
     },
@@ -455,7 +466,7 @@
     },
     {
       "question": "Was passiert bei einem Upgrade?",
-      "answer": "Das Abonnement ersetzt dein kostenloses Kontingent. Du kannst das gesamte 30-Tage-Kontingent sofort nutzen. Bezahlte Tarife bieten Echtzeit-Transkription, bevorzugte Verarbeitung und bevorzugten Support. Bei Pro und Max verbraucht der Modus „Hohe Genauigkeit“ außerdem 33 % weniger Minuten."
+      "answer": "Das Abonnement ersetzt dein kostenloses Kontingent. Du kannst das gesamte 30-Tage-Kontingent sofort nutzen. Bezahlte Tarife bieten Echtzeit-Transkription, optionale Cloud-Synchronisierung, bevorzugte Verarbeitung und bevorzugten Support. Bei Pro und Max verbraucht der Modus „Hohe Genauigkeit“ außerdem 33 % weniger Minuten."
     },
     {
       "question": "Was passiert beim Wechsel von monatlicher zu jährlicher Zahlung?",

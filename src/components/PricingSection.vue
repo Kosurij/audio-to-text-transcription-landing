@@ -168,6 +168,7 @@ const displayedPlans = computed(() => plans.map(plan => ({
   benefitHeading: plan.monthlyPrice ? ui.paidHeading : ui.freeHeading,
   benefits: !plan.monthlyPrice ? ui.freeBenefits : [
     home.live,
+    home.cloudSync,
     ...ui.paidBenefits,
     ...(plan.name === 'Pro' || plan.name === 'Max' ? [ui.highAccuracyBenefit] : []),
   ],

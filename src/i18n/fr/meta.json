@@ -1,7 +1,7 @@
 {
   "home": {
     "title": "Transcription audio en texte en ligne",
-    "description": "Transcrivez gratuitement vos fichiers audio et vidéo en ligne. L’extension Chrome transcrit en temps réel le son du micro et des onglets."
+    "description": "Transcrivez vos fichiers audio et vidéo en ligne gratuitement. L’extension Chrome propose la transcription en direct et la synchronisation cloud sur abonnement."
   },
   "welcome": {
     "title": "Bienvenue – Audio To Text Transcription",
@@ -65,7 +65,7 @@
   },
   "privacy": {
     "title": "Politique de confidentialité – Audio To Text Transcription",
-    "description": "Découvrez comment Audio To Text Transcription recueille, utilise et protège vos données."
+    "description": "Comment le site et l’extension Chrome traitent vos transcriptions, de la synchronisation dans le cloud à l’export et à la suppression de vos données."
   },
   "refund": {
     "title": "Politique de remboursement – Audio To Text Transcription",

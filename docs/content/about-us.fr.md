@@ -14,6 +14,8 @@ Je voulais un seul outil pour Zoom, Google Meet, YouTube et les autres services.
 
 L’extension Chrome permet désormais de [suivre la transcription en temps réel](/fr/#live-transcription). Pendant un appel, je peux relire ce que vient de dire mon interlocuteur et ajouter un signet sans interrompre la conversation.
 
+Si vous changez d’ordinateur après l’appel, la [synchronisation dans le cloud](/fr/#cloud-sync) vous permet de retrouver ce signet. Avec un abonnement, vous choisissez sur quels appareils l’activer.
+
 ## Et la suite ?
 
 Je veux aussi développer des applications pour macOS et Windows qui permettront de dicter rapidement des notes, de transcrire des conversations en direct et bien plus encore. Vous retrouverez toutes vos fonctions habituelles. Gardez un œil sur les nouveautés. À bientôt !
