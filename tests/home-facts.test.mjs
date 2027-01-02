@@ -56,7 +56,10 @@ test('localized HTML has regular offers, a native FAQ and early home-only reques
     assert.ok(demo.description.includes(quota), locale);
     assert.match(demo.description, /100 (?:MB|МБ|Mo)/, locale);
     assert.ok(quota?.includes('60') && quota.includes('24'), locale);
-    assert.ok(answers.some(answer => answer.includes(quota) && answer.includes('100') && answer.includes('Chrome')), locale);
+    const freeAnswer = answers.find(answer => answer.includes(quota) && answer.includes('Chrome'));
+    assert.ok(freeAnswer, locale);
+    assert.match(freeAnswer.replace(quota, ''), /60/, locale);
+    assert.doesNotMatch(freeAnswer.replace(quota, ''), /100/, locale);
     assert.ok(html.indexOf('data-cws-placement="hero"') > 0);
     assert.ok(html.indexOf('data-cws-placement="hero"') < html.indexOf('class="hero-preview-btn"'));
     for (const amount of ['119.99','74.99','189.99','6.99','12.99','19.99','4.99','9.99']) {

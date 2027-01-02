@@ -337,7 +337,7 @@
     },
     {
       "question": "Audio To Text Transcriptionは無料ですか？",
-      "answer": "はい。Chrome拡張機能にログインすると、残り時間と次の補充日を確認できます。Freeプランでは、地域に応じて通常は週60分、週100分、または1日100分を利用できます。{demoAllowance}"
+      "answer": "はい。Freeプランでは{freeMinutes}の文字起こしができます。Chrome拡張機能にログインすると、残り時間と次の補充日を確認できます。{demoAllowance}"
     },
     {
       "billing": true,

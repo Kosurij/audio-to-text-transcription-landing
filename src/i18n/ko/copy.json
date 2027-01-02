@@ -337,7 +337,7 @@
     },
     {
       "question": "Audio To Text Transcription을 무료로 사용할 수 있나요?",
-      "answer": "네. Chrome 확장 프로그램에 로그인하면 남은 시간과 다음 충전일을 확인할 수 있습니다. Free 요금제는 지역에 따라 일반적으로 주 60분, 주 100분 또는 하루 100분을 제공합니다. {demoAllowance}"
+      "answer": "네. Free 요금제에서는 {freeMinutes} 동안 음성을 텍스트로 변환할 수 있습니다. Chrome 확장 프로그램에 로그인하면 남은 시간과 다음 충전일을 확인할 수 있습니다. {demoAllowance}"
     },
     {
       "billing": true,

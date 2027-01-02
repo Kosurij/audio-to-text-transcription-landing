@@ -155,6 +155,7 @@ test('pricing cards have equal borders and shadows, with aligned buttons and onl
     await page.setViewportSize({width, height:900});
     for (const name of ['Monthly', 'Yearly']) {
       await section.getByRole('button', {name}).click();
+      await expect(section.locator('.plan-limit').first()).toHaveText('60 minutes per week');
       await expect(section.locator('.pricing-card .benefit-list li:first-child')).toHaveText([
         /Balanced and High Accuracy/, /Live transcription/, /Live transcription/, /Live transcription/,
       ]);

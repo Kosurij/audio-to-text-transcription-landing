@@ -454,7 +454,7 @@
     },
     {
       "question": "Puis-je utiliser Audio To Text Transcription gratuitement ?",
-      "answer": "Oui. Connectez-vous à l’extension Chrome pour consulter votre solde et la date de la prochaine recharge. Selon votre région, le forfait Free comprend généralement 60 ou 100 minutes par semaine, ou 100 minutes par jour. {demoAllowance}"
+      "answer": "Oui. Le forfait Free comprend {freeMinutes}. Connectez-vous à l’extension Chrome pour consulter votre solde et la date de la prochaine recharge. {demoAllowance}"
     },
     {
       "billing": true,

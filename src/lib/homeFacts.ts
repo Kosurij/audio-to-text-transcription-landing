@@ -25,11 +25,12 @@ export function homeFacts(locale: Locale, { preview, promotion, page = 'home' }:
     minimumFractionDigits: 2, maximumFractionDigits: 2,
   });
   const price = (amount: number) => format.format(salePrice(amount, promotion));
-  const prices: Record<string, string> = { pack500: price(4.99), pack1500: price(9.99) };
+  const values: Record<string, string> = { pack500: price(4.99), pack1500: price(9.99) };
   for (const plan of plans) {
+    if (plan.name === 'Free') values.freeMinutes = ui.freeMinutes.replace('{count}', plan.minutes);
     if (!plan.annualPrice) continue;
-    prices[plan.name + 'Year'] = price(plan.annualPrice);
-    prices[plan.name + 'Month'] = price(plan.monthlyPrice);
+    values[plan.name + 'Year'] = price(plan.annualPrice);
+    values[plan.name + 'Month'] = price(plan.monthlyPrice);
   }
   return {
     demoDescription: [
@@ -40,7 +41,7 @@ export function homeFacts(locale: Locale, { preview, promotion, page = 'home' }:
     faqs: faqs.map(({ question, answer }) => ({
       question,
       answer: demoText(answer, preview).replace('{demoAllowance}', allowance).replace('{liveRate}', home.liveRate)
-        .trim().replace(/\{(\w+)\}/g, (token, key) => prices[key] ?? token),
+        .trim().replace(/\{(\w+)\}/g, (token, key) => values[key] ?? token),
     })),
     offers: planOffers.map(offer => {
       const name = locale === 'en' ? offer.name : offer.name.replace('monthly', ui.month).replace('yearly', ui.year);

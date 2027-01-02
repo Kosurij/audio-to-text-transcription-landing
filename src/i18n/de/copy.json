@@ -454,7 +454,7 @@
     },
     {
       "question": "Kann ich Audio To Text Transcription kostenlos nutzen?",
-      "answer": "Ja. In der Chrome-Erweiterung siehst du nach der Anmeldung dein Guthaben und den nächsten Auffülltermin. Im Free-Tarif erhältst du je nach Region in der Regel 60 oder 100 Minuten pro Woche oder 100 Minuten pro Tag. {demoAllowance}"
+      "answer": "Ja. Im Free-Tarif erhältst du {freeMinutes}. Melde dich in der Chrome-Erweiterung an, um dein Guthaben und den nächsten Auffülltermin zu sehen. {demoAllowance}"
     },
     {
       "billing": true,

@@ -337,7 +337,7 @@
     },
     {
       "question": "¿Es gratis usar Audio To Text Transcription?",
-      "answer": "Sí. Inicia sesión en la extensión de Chrome para ver tu saldo y la próxima recarga. Según tu región, el plan Free suele incluir 60 o 100 minutos semanales, o 100 minutos diarios. {demoAllowance}"
+      "answer": "Sí. El plan Free incluye {freeMinutes}. Inicia sesión en la extensión de Chrome para ver tu saldo y la fecha de la próxima recarga. {demoAllowance}"
     },
     {
       "billing": true,

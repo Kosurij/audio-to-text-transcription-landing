@@ -10,7 +10,7 @@ export const plans: Plan[] = [
   {
     name: 'Free',
     monthlyPrice: 0,
-    minutes: '100',
+    minutes: '60',
   },
   {
     name: 'Basic',

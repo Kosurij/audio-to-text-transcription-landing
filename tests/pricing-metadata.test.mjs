@@ -6,7 +6,7 @@ const html = await readFile(new URL('../dist/index.html', import.meta.url), 'utf
 
 test('visible FAQ explains billing periods, quota refills, upgrades and cancellation', () => {
   assert.match(html, /Is Audio To Text Transcription free to use\?/);
-  assert.match(html, /60 or 100 minutes per week, or 100 minutes per day/);
+  assert.match(html, /The Free plan includes 60 minutes per week\./);
   assert.match(html, /With an active subscription, open your account/);
   assert.match(html, /replaces your free allowance/);
   assert.doesNotMatch(html, /200 minutes per week|larger monthly minute allowance/);
@@ -48,7 +48,8 @@ test('JSON-LD publishes both billing periods with full annual charge amounts', (
   }
   const faqText = JSON.stringify(faq);
   assert.match(faqText, /Is Audio To Text Transcription free to use\?/);
-  assert.match(faqText, /60 or 100 minutes per week, or 100 minutes per day/);
+  assert.match(faqText, /The Free plan includes 60 minutes per week\./);
+  assert.doesNotMatch(faqText, /100 minutes per (week|day)|\{freeMinutes\}/);
   assert.match(faqText, /With an active subscription, open your account/);
   assert.match(faqText, /replaces your free allowance/);
   assert.doesNotMatch(faqText, /200 minutes per week|larger monthly minute allowance/);
