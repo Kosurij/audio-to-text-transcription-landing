@@ -131,7 +131,7 @@ for (const [label,name] of offers) {
 
 test('dedicated pricing page applies one offer to the catalog, FAQ and hosted checkout', async ({page}) => {
   const {section, pick, submits} = await fixture(page, {path:'/pricing/', sale:true});
-  await expect(page.getByRole('heading', {level:1})).toHaveText('Chrome extension pricing');
+  await expect(page.getByRole('heading', {level:1})).toHaveText('Pricing');
   await expect(section.locator('.plan-charge')).toContainText(['No payment', '$67.49', '$107.99', '$170.99']);
   await expect(page.locator('#faq')).toContainText('$107.99');
   await expect.poll(async () => {
