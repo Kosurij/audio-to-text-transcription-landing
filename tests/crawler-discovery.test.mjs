@@ -29,8 +29,8 @@ test('robots.txt allows crawlers to read noindex on every onboarding and payment
 });
 
 test('llms.txt lists each canonical sitemap URL exactly once and every listed page points back', async () => {
-  assert.equal(new Set(urls).size, 145);
-  assert.equal(urls.length, 145);
+  assert.equal(new Set(urls).size, 153);
+  assert.equal(urls.length, 153);
   const internal = [...llms.matchAll(/\]\(([^)]+)\)/g)]
     .map(([, link]) => link)
     .filter(link => new URL(link, origin).origin === origin);
@@ -51,7 +51,7 @@ test('translated llms.txt entries contain local titles and descriptions as plain
     const { home, sections } = JSON.parse(await readFile(file, 'utf8'));
     const title = [home.title, home.titleEnd].join(lang === 'ja' ? '' : ' ');
     const pages = { '/': [title, home.intro], ...sections };
-    assert.equal(Object.keys(pages).length, 18, lang);
+    assert.equal(Object.keys(pages).length, 19, lang);
     for (const [path, [name, description]] of Object.entries(pages)) {
       const url = origin + '/' + lang + path;
       assert.ok(name.trim() && description.trim() && description !== name, url);

@@ -56,7 +56,8 @@
               </div>
             </div>
             <div class="page-links">
-              <a v-for="link in links" :key="link.href" :href="link.href" :title="link.label" class="nav-link" @click="close">
+              <a v-for="link in links" :key="link.href" :href="link.href" :title="link.label" class="nav-link"
+                 :aria-current="path === link.href ? 'page' : undefined" @click="close">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path :d="link.icon" />
                 </svg>
@@ -108,8 +109,8 @@ const links = [
   { href: '#try-transcription', icon: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM10 8l6 4-6 4Z' },
   { href: '#features', icon: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z' },
   { href: '#how-it-works', icon: 'M3 6l1.5 1.5L7 4.5M3 12l1.5 1.5L7 10.5M3 18l1.5 1.5L7 16.5M11 6h10M11 12h10M11 18h10' },
-  { href: '#pricing', icon: 'M3 3h9l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9zM8 8h.1' },
-  { href: '#faq', icon: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01' },
+  { href: 'pricing/', icon: 'M3 3h9l9 9a1.5 1.5 0 0 1 0 2l-7 7a1.5 1.5 0 0 1-2 0l-9-9zM8 8h.1' },
+  { href: page === 'pricing' ? 'pricing/#faq' : '#faq', icon: 'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0ZM9 9a3 3 0 1 1 4.5 2.6Q12 12.5 12 14m0 3h.01' },
 ].map((item, index) => ({ ...item, label: ui.nav[index], href: home + item.href }));
 
 const currentHref = page === 'tools'
@@ -263,6 +264,7 @@ button {
 }
 
 .nav-link:hover,
+.page-links [aria-current='page'],
 .menu-button:hover,
 button[aria-expanded='true'],
 .tools-button.current {

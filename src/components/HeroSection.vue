@@ -116,7 +116,7 @@ const { active } = useSeasonalSale();
 const config = computed(() => uploader.value?.config ?? undefined);
 watch([active, config], async () => {
   const { updateHomeFacts } = await import('../lib/updateHomeFacts');
-  updateHomeFacts(locale, config.value, active.value);
+  updateHomeFacts(locale, { preview: config.value, promotion: active.value });
 });
 
 function trackPreview() {

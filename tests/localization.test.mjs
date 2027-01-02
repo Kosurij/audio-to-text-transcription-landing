@@ -9,7 +9,7 @@ const paths = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(([, url]) => new
 const tags = { en: 'en', ru: 'ru', de: 'de', fr: 'fr', es: 'es', pt: 'pt-PT', ja: 'ja', ko: 'ko' };
 const localized = Object.keys(tags).filter(key => key !== 'en');
 const tabGuide = '/guides/transcribe-chrome-tab-audio/';
-const english = paths.filter(path => /^\/(?:$|demo\/|tools\/|company\/|legal\/)/.test(path));
+const english = paths.filter(path => /^\/(?:$|demo\/|pricing\/|tools\/|company\/|legal\/)/.test(path));
 const localPath = (lang, path) => lang === 'en' ? path : '/' + lang + path;
 const settings = async (lang, name) => JSON.parse(await readFile(new URL(`../src/i18n/${lang}/${name}.json`, import.meta.url), 'utf8'));
 const page = path => readFile(new URL(path.slice(1) + 'index.html', dist), 'utf8');
@@ -36,7 +36,7 @@ test('all translations preserve fields, list lengths and interpolation tokens', 
 });
 
 test('all sitemap pages have self-canonicals and reciprocal language links', async () => {
-  assert.equal(english.length, 18);
+  assert.equal(english.length, 19);
   const translated = Object.keys(tags).flatMap(lang => english.map(path => localPath(lang, path)));
   assert.deepEqual(paths.slice().sort(), [...translated, tabGuide].sort());
   const guide = await page(tabGuide);

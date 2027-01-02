@@ -340,30 +340,37 @@
       "answer": "Sí. Inicia sesión en la extensión de Chrome para ver tu saldo y la próxima recarga. Según tu región, el plan Free suele incluir 60 o 100 minutos semanales, o 100 minutos diarios. {demoAllowance}"
     },
     {
+      "billing": true,
       "question": "¿Cómo se asignan los minutos de los planes de pago?",
       "answer": "Con la facturación mensual y la anual recibes los mismos minutos. Basic incluye 2400 minutos, Pro 7200 y Max 14 000. Los minutos se renuevan cada 30 días mientras la suscripción esté activa. Con el pago anual no recibes de golpe los minutos de todo el año. Los minutos no utilizados no se acumulan para el siguiente periodo de 30 días. Los minutos adicionales se contabilizan aparte."
     },
     {
+      "billing": true,
       "question": "¿Cómo uso una suscripción comprada en esta web?",
-      "answer": "Elige Basic, Pro o Max, inicia sesión si se te solicita y completa el pago en la nueva pestaña. Instala la extensión para Chrome en el ordenador e inicia sesión con la misma cuenta. Verás tu plan y tus minutos en la cuenta. La demo de la web conserva su límite independiente."
+      "answer": "Elige Basic, Pro o Max, introduce tu correo electrónico y completa el pago en la nueva pestaña. Instala la extensión de Chrome en el ordenador e inicia sesión con el mismo correo para ver tu plan y tus minutos. La demo de la web tiene un límite independiente."
     },
     {
+      "billing": true,
       "question": "¿Puedo pagar por año?",
       "answer": "Sí. Basic cuesta {BasicYear} $ al año, Pro {ProYear} $ y Max {MaxYear} $. Pagas el año completo por adelantado y la suscripción se renueva cada año. El precio mensual equivalente de las tarjetas de precios es el importe anual dividido entre 12. También puedes optar por el pago mensual de {BasicMonth} $, {ProMonth} $ y {MaxMonth} $, respectivamente."
     },
     {
+      "billing": true,
       "question": "¿Qué pasa si contrato un plan de pago?",
       "answer": "Los minutos de la suscripción sustituyen a los gratuitos. Puedes usar todos los minutos de los 30 días desde el momento de la contratación. Los planes de pago incluyen transcripción en tiempo real, sincronización opcional en la nube, procesamiento prioritario y asistencia prioritaria. Además, los planes Pro y Max consumen un 33 % menos de minutos en el modo Alta precisión."
     },
     {
+      "billing": true,
       "question": "¿Qué pasa si cambio del pago mensual al anual?",
       "answer": "Puedes pasar a una suscripción anual del mismo plan o de uno superior. Se cobra de inmediato el año completo, se cancela la suscripción mensual y los minutos de pago mensuales que te quedaban se suman por una sola vez a los minutos adicionales. Los minutos del nuevo plan están disponibles de inmediato y se renuevan cada 30 días."
     },
     {
+      "billing": true,
       "question": "¿Cómo compro minutos adicionales?",
       "answer": "Si tienes una suscripción activa, abre tu cuenta en la extensión para comprar 500 minutos adicionales por {pack500} $ o 1500 por {pack1500} $ en un pago único. Estos minutos se contabilizan por separado de los de la suscripción."
     },
     {
+      "billing": true,
       "question": "¿Puedo cancelar mi suscripción?",
       "answer": "Sí. Puedes cancelar la suscripción mensual o anual en cualquier momento para evitar la siguiente renovación. Conservarás el acceso hasta que termine el periodo pagado. Todos los planes de pago incluyen una garantía de devolución de 14 días."
     },
@@ -448,6 +455,10 @@
     "/legal/refund/": [
       "Política de reembolsos",
       "Cómo funciona la garantía de devolución y cómo pedir un reembolso."
+    ],
+    "/pricing/": [
+      "Precios de la extensión de Chrome",
+      "Compara Free, Basic, Pro y Max. En los planes de pago, los minutos de transcripción se renuevan cada 30 días, tanto si pagas al mes como si pagas al año."
     ],
     "/demo/": [
       "Cómo transcribir audio a texto en Chrome",

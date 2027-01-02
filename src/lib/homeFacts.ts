@@ -11,8 +11,15 @@ export function demoText(template: string, preview: Preview = previewFileDefault
     .replace('{demoFormats}', preview.supportedExtensions.join(', ').toUpperCase());
 }
 
-export function homeFacts(locale: Locale, preview?: Preview, promotion?: Promotion) {
-  const { faqs, home, ui, upload } = messages[locale];
+interface FactOptions {
+  preview?: Preview;
+  promotion?: Promotion;
+  page?: 'home' | 'pricing';
+}
+
+export function homeFacts(locale: Locale, { preview, promotion, page = 'home' }: FactOptions = {}) {
+  const { faqs: questions, home, ui, upload } = messages[locale];
+  const faqs = page === 'pricing' ? questions.filter(item => item.billing) : questions;
   const allowance = demoAllowance(upload.allowance, preview, locale);
   const format = new Intl.NumberFormat(languages[locale].tag, {
     minimumFractionDigits: 2, maximumFractionDigits: 2,

@@ -46,6 +46,24 @@ test('Russian demo validation and billing controls stay translated after hydrati
   await expect(pricing.getByText('при оплате за год')).toHaveCount(3);
 });
 
+test('localized pricing keeps the cards readable and the right language on small phones', async ({page}) => {
+  await page.setViewportSize({width:320, height:640});
+  for (const locale of ['en', 'ru', 'de', 'es', 'fr', 'pt', 'ja', 'ko']) {
+    const prefix = locale === 'en' ? '' : '/' + locale;
+    await page.goto(prefix + '/pricing/');
+    await expect(page.locator('astro-island:not([ssr]) #pricing')).toBeVisible();
+    await expect(page.locator('.navbar .page-links [aria-current]')).toHaveAttribute('href', prefix + '/pricing/');
+    await expect(page.locator('#pricing .pricing-card')).toHaveCount(4);
+    await page.evaluate(() => document.fonts.ready);
+    const overflow = await page.locator('h1, .pricing-card, .billing-control, .faq-question').evaluateAll(elements =>
+      elements.filter(el => el.scrollWidth > el.clientWidth + 1 || el.getBoundingClientRect().right > innerWidth + 1)
+        .map(el => el.textContent.slice(0, 50)));
+    expect.soft(overflow, locale).toEqual([]);
+    await page.locator('#pricing .billing-control button').first().click();
+    await expect(page.locator('#pricing .billing-control')).toHaveAttribute('data-interval', 'month');
+  }
+});
+
 test('Russian titles and navigation fit on small phones', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 640 });
   await page.goto('/ru/');

@@ -35,6 +35,7 @@ function contentFiles(path: string, locale: Locale) {
   const folder = 'src/i18n/' + locale + '/';
   if (path === tabGuidePath) return ['src/pages/guides/transcribe-chrome-tab-audio.astro', 'src/data/previewSample.ts', folder + 'copy.json'];
   if (path === '/') return [folder + 'copy.json', folder + 'ui.json', folder + 'articles.json', 'src/data/pricing.ts'];
+  if (path === '/pricing/') return [folder + 'copy.json', folder + 'ui.json', 'src/data/pricing.ts', 'src/pages/pricing.astro', 'src/components/PricingSection.vue'];
   if (path === '/demo/') return [folder + 'copy.json', 'src/data/demoVideo.ts'];
   if (path === '/company/about/') return [articlePath('about-us', locale)];
   if (path === '/company/contact/') return ['src/components/ContactSection.vue'];
@@ -52,10 +53,11 @@ export const GET: APIRoute = async ({ site }) => {
     ([, url, date]) => [new URL(url).pathname, date] as const,
   ));
   const localized = await Promise.all(locales.flatMap(locale =>
-    (locale === 'en' ? ['/demo/'] : ['/', ...Object.keys(messages[locale].sections)]).map(async path => {
+    (locale === 'en' ? ['/demo/', '/pricing/'] : ['/', ...Object.keys(messages[locale].sections)]).map(async path => {
       const url = new URL(localPath(path, locale), site);
       const images = await screenshots(path, locale);
-      const translated = path === '/demo/' ? '2026-12-29'
+      const translated = path === '/pricing/' ? '2027-01-02'
+        : path === '/demo/' ? '2026-12-29'
         : ['/', '/company/about/'].includes(path) ? '2026-12-15' : '2026-12-13';
       const revision = published.get(path) ?? translated;
       return `  <url>

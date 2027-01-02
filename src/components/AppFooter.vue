@@ -63,7 +63,7 @@
             <li><a :href="home + '#features'">{{ t.features }}</a></li>
             <li><a :href="home + '#how-it-works'">{{ t.how }}</a></li>
             <li><a :href="home + '#testimonials'">{{ t.reviews }}</a></li>
-            <li><a :href="home + '#pricing'">{{ t.pricing }}</a></li>
+            <li><a :href="localPath('/pricing/', locale)">{{ t.pricing }}</a></li>
             <li><a :href="home + '#faq'">{{ t.faq }}</a></li>
           </ul>
         </div>

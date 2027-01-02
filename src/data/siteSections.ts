@@ -44,6 +44,9 @@ export function getBreadcrumbs(pathname: string, fallbackName?: string) {
   const locale = localeFromPath(href);
   const home = { name: messages[locale].ui.home, href: localPath('/', locale) };
   if (href === tabGuidePath) return [home, { name: 'Chrome tab audio', href }];
+  if (href === localPath('/pricing/', locale)) {
+    return [home, { name: messages[locale].shared.pricing, href }];
+  }
   if (href === localPath('/demo/', locale)) {
     return [home, { name: messages[locale].videoDemo.label, href }];
   }

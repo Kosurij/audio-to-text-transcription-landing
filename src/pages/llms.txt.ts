@@ -11,7 +11,11 @@ export const GET: APIRoute = ({ site }) => {
       `- ${home.cloudSync} (Basic, Pro, Max) — ${home.cloudText}`,
     ].join('\n');
   };
-  const english = original.replace('## Product', '## Product\n' + subscriptionDetails('en'));
+  const [title, description] = messages.en.sections['/pricing/'];
+  const english = original.replace('## Product', [
+    '## Product', subscriptionDetails('en'),
+    `- [${title}](${new URL('/pricing/', site)}) — ${description}`,
+  ].join('\n'));
   const localized = locales.filter(locale => locale !== 'en').map(locale => {
     const { home, sections } = messages[locale];
     const link = (name: string, path: string, description: string) =>

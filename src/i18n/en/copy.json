@@ -326,30 +326,37 @@
       "answer": "Yes. Sign in to the Chrome extension to see your balance and next refill. Depending on your region, the Free plan typically includes 60 or 100 minutes per week, or 100 minutes per day. {demoAllowance}"
     },
     {
+      "billing": true,
       "question": "How do paid plan minute allowances work?",
       "answer": "Both monthly and yearly plans include the same allowance: Basic gives you 2,400 minutes, Pro 7,200 and Max 14,000. Your allowance resets every 30 days while your subscription is active. Annual billing does not give you a full year of minutes at once. Unused minutes do not roll over into the next 30-day period; Extra Minutes are kept separately."
     },
     {
+      "billing": true,
       "question": "How do I use a subscription purchased on this website?",
-      "answer": "Choose Basic, Pro or Max, then sign in if prompted and complete payment in the new tab. Install the Chrome extension on your computer and sign in with the same account. Your plan and minutes will appear in your account. The website demo keeps its separate limit."
+      "answer": "Choose Basic, Pro or Max, enter your email address and complete payment in the new tab. Install the Chrome extension on your computer and sign in with the same email address to see your plan and minutes. The web demo has a separate limit."
     },
     {
+      "billing": true,
       "question": "Can I pay yearly?",
       "answer": "Yes. Basic costs ${BasicYear} per year, Pro ${ProYear} and Max ${MaxYear}. You pay for the full year upfront, and the subscription renews yearly. The monthly equivalent shown in the pricing cards is the yearly price divided by 12. Monthly billing is also available at ${BasicMonth}, ${ProMonth} and ${MaxMonth} respectively."
     },
     {
+      "billing": true,
       "question": "What happens when I upgrade?",
       "answer": "Your subscription replaces your free allowance. You can use your full 30-day allowance as soon as you upgrade. Paid plans include live transcription, optional cloud sync, priority processing and priority support. Pro and Max also use 33% fewer minutes in High Accuracy mode."
     },
     {
+      "billing": true,
       "question": "What happens when I switch from monthly to yearly?",
       "answer": "You can switch to a yearly subscription for the same plan or a higher tier. The full annual payment is charged immediately, your old monthly subscription is cancelled, and your unused paid monthly minutes are added to Extra Minutes once. Your new plan allowance starts immediately and resets every 30 days."
     },
     {
+      "billing": true,
       "question": "How can I buy extra minutes?",
       "answer": "With an active subscription, open your account in the extension to buy 500 Extra Minutes for ${pack500} or 1,500 for ${pack1500} as a one-time purchase. These minutes are kept separately from your subscription allowance."
     },
     {
+      "billing": true,
       "question": "Can I cancel my subscription?",
       "answer": "Yes. You can cancel a monthly or yearly subscription at any time to stop its next renewal. You retain access until the end of the paid billing period. Every paid plan includes a 14-day money-back guarantee."
     },
@@ -448,6 +455,10 @@
     "/legal/refund/": [
       "Refund Policy",
       "See how our money-back guarantee works and how to request a refund."
+    ],
+    "/pricing/": [
+      "Chrome extension pricing",
+      "Compare Free, Basic, Pro and Max. Your transcription minutes reset every 30 days on paid plans, even when you pay yearly."
     ],
     "/demo/": [
       "How to transcribe audio to text in Chrome",

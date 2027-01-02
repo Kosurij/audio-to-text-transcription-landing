@@ -13,6 +13,8 @@ test('every rendered install link identifies the page and placement', async () =
     '': ['header', 'hero', 'pricing_free',
       ...(process.env.PUBLIC_WEB_BILLING_ENABLED === 'false' ? ['pricing_basic', 'pricing_pro', 'pricing_max'] : []), 'bottom'],
     'demo/': ['header', 'video'],
+    'pricing/': ['header', 'pricing_free',
+      ...(process.env.PUBLIC_WEB_BILLING_ENABLED === 'false' ? ['pricing_basic', 'pricing_pro', 'pricing_max'] : [])],
     'company/': ['header', 'bottom'],
     'company/about/': ['header', 'bottom'],
     'company/contact/': ['header', 'bottom'],
@@ -32,6 +34,7 @@ test('every rendered install link identifies the page and placement', async () =
   };
 
   for (const locale of ['ru', 'de', 'fr', 'es', 'pt', 'ja', 'ko']) {
+    pages[locale + '/pricing/'] = pages['pricing/'];
     pages[locale + '/tools/video-to-text/'] = pages['tools/video-to-text/'];
   }
   for (const [path, expectedPlacements] of Object.entries(pages)) {

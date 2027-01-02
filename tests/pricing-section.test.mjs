@@ -55,14 +55,37 @@ test('rendered home page exposes pricing in the approved order and navigation', 
   assert.ok(testimonialsIndex >= 0 && testimonialsIndex < pricingIndex);
   assert.ok(pricingIndex < faqIndex);
   const nav = html.match(/<nav\b[^>]*aria-label="Main"[^>]*>([\s\S]*?)<\/nav>/)[1];
-  assert.equal((nav.match(/href="\/#pricing"/g) ?? []).length, 1);
+  assert.equal((nav.match(/href="\/pricing\/"/g) ?? []).length, 1);
 });
 
 test('Product in the footer links to every landing page menu item and reviews', () => {
   const product = html.match(/<footer\b[\s\S]*?>Product<\/h3>\s*<ul[^>]*>([\s\S]*?)<\/ul>/)[1];
   const links = [...product.matchAll(/href="\/#([^"]+)"/g)].map(match => match[1]);
-  assert.deepEqual(links, ['try-transcription', 'features', 'how-it-works', 'testimonials', 'pricing', 'faq']);
+  assert.deepEqual(links, ['try-transcription', 'features', 'how-it-works', 'testimonials', 'faq']);
+  assert.match(product, /href="\/pricing\/"/);
   for (const id of links) assert.ok(html.includes(`id="${id}"`), `Missing target #${id}`);
+});
+
+test('each localized pricing page shares the homepage offers and billing answers', async () => {
+  const graph = source => JSON.parse(source.match(/<script type="application\/ld\+json">(.+?)<\/script>/s)[1])['@graph'];
+  const built = path => readFile(new URL('../dist/' + path + 'index.html', import.meta.url), 'utf8');
+  for (const locale of ['en','ru','de','fr','es','pt','ja','ko']) {
+    const prefix = locale === 'en' ? '' : locale + '/';
+    const home = await built(prefix);
+    const pricing = await built(prefix + 'pricing/');
+    const url = '/' + prefix + 'pricing/';
+    assert.ok(home.match(/<nav\b.*?<\/nav>/s)[0].includes(`href="${url}"`), locale);
+    assert.ok(home.split('<footer')[1].includes(`href="${url}"`), locale);
+    assert.equal(pricing.match(/<h1\b/g)?.length, 1);
+    assert.deepEqual([...pricing.matchAll(/<h2 class="plan-name"[^>]*>(\w+)/g)].map(m => m[1]), ['Free','Basic','Pro','Max']);
+    const catalog = graph(pricing).find(item => item['@type'] === 'OfferCatalog');
+    assert.equal(catalog['@id'], graph(pricing).find(item => item['@type'] === 'WebPage').mainEntity['@id']);
+    assert.deepEqual(catalog.itemListElement, graph(home).find(item => item['@type'] === 'SoftwareApplication').offers);
+    const answers = source => [...source.matchAll(/class="faq-answer"[^>]*>\s*<p[^>]*>(.*?)<\/p>/gs)].map(m => m[1]);
+    const billing = answers(pricing);
+    assert.equal(billing.length, 7, locale);
+    assert.ok(billing.every(answer => answers(home).includes(answer) && !/\{\w+\}/.test(answer)), locale);
+  }
 });
 
 test('the public payment return explains sign-in without claiming payment confirmation', async () => {

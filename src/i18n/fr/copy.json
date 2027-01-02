@@ -341,6 +341,10 @@
       "Politique de remboursement",
       "Fonctionnement de la garantie et procédure de remboursement."
     ],
+    "/pricing/": [
+      "Tarifs de l’extension Chrome",
+      "Comparez les offres Free, Basic, Pro et Max. Avec un abonnement mensuel ou annuel, vos minutes de transcription se renouvellent tous les 30 jours."
+    ],
     "/demo/": [
       "Comment transcrire un audio en texte dans Chrome",
       "En 44 secondes, découvrez comment enregistrer le son d’un onglet ou importer un fichier dans Audio To Text Transcription, puis copier le texte ou le télécharger au format TXT."
@@ -453,30 +457,37 @@
       "answer": "Oui. Connectez-vous à l’extension Chrome pour consulter votre solde et la date de la prochaine recharge. Selon votre région, le forfait Free comprend généralement 60 ou 100 minutes par semaine, ou 100 minutes par jour. {demoAllowance}"
     },
     {
+      "billing": true,
       "question": "Comment fonctionne le quota de minutes des formules payantes ?",
       "answer": "Le quota est le même avec une facturation mensuelle ou annuelle. Basic comprend 2 400 minutes, Pro 7 200 et Max 14 000. Ce quota est renouvelé tous les 30 jours tant que l’abonnement est actif. Même en cas de règlement annuel, les minutes sont attribuées par périodes de 30 jours. Les minutes inutilisées ne sont pas reportées à la période suivante. Les minutes supplémentaires sont comptabilisées à part."
     },
     {
+      "billing": true,
       "question": "Comment utiliser un abonnement acheté sur ce site ?",
-      "answer": "Choisissez Basic, Pro ou Max, connectez-vous si nécessaire et terminez le paiement dans le nouvel onglet. Installez l’extension Chrome sur votre ordinateur et connectez-vous avec le même compte. Votre formule et vos minutes y apparaîtront. La démo du site conserve son propre quota."
+      "answer": "Choisissez Basic, Pro ou Max, indiquez votre adresse e-mail et terminez le paiement dans le nouvel onglet. Installez l’extension Chrome sur votre ordinateur et connectez-vous avec cette même adresse pour voir votre formule et vos minutes. La démo du site conserve son propre quota."
     },
     {
+      "billing": true,
       "question": "Puis-je payer à l’année ?",
       "answer": "Oui. Basic coûte {BasicYear} $ par an, Pro {ProYear} $ et Max {MaxYear} $. Vous payez l’année entière à l’avance et l’abonnement est renouvelé chaque année. L’équivalent mensuel affiché pour chaque formule correspond au prix annuel divisé par 12. Avec la facturation mensuelle, les prix sont respectivement de {BasicMonth} $, {ProMonth} $ et {MaxMonth} $ par mois."
     },
     {
+      "billing": true,
       "question": "Que se passe-t-il si je passe à une formule payante ?",
       "answer": "L’abonnement remplace votre quota gratuit. Vous pouvez utiliser immédiatement la totalité des minutes prévues pour 30 jours. Les formules payantes incluent la transcription en temps réel, la synchronisation facultative dans le cloud, un traitement prioritaire et une assistance prioritaire. Avec Pro et Max, le mode Haute précision consomme également 33 % de minutes en moins."
     },
     {
+      "billing": true,
       "question": "Que se passe-t-il si je passe du paiement mensuel au paiement annuel ?",
       "answer": "Vous pouvez passer à un abonnement annuel pour la même formule ou une formule supérieure. Le montant annuel est prélevé immédiatement, l’ancien abonnement mensuel est résilié et les minutes mensuelles payées non utilisées sont ajoutées une seule fois à vos minutes supplémentaires. Votre nouveau quota est disponible immédiatement et se renouvelle tous les 30 jours."
     },
     {
+      "billing": true,
       "question": "Comment acheter des minutes supplémentaires ?",
       "answer": "Si votre abonnement est actif, ouvrez votre compte dans l’extension pour acheter en une fois 500 minutes supplémentaires pour {pack500} $ ou 1 500 minutes pour {pack1500} $. Elles sont comptabilisées séparément du quota de l’abonnement."
     },
     {
+      "billing": true,
       "question": "Puis-je résilier mon abonnement ?",
       "answer": "Oui. Vous pouvez résilier un abonnement mensuel ou annuel à tout moment pour empêcher son prochain renouvellement. Votre accès reste valable jusqu’à la fin de la période payée. Chaque formule payante bénéficie d’une garantie de remboursement de 14 jours."
     },

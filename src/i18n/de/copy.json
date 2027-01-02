@@ -341,6 +341,10 @@
       "Erstattungsbedingungen",
       "Wie die Geld-zurück-Garantie funktioniert und wie du eine Erstattung beantragst."
     ],
+    "/pricing/": [
+      "Preise für die Chrome-Erweiterung",
+      "Vergleiche Free, Basic, Pro und Max. Bei allen kostenpflichtigen Tarifen erhältst du alle 30 Tage neue Transkriptionsminuten, auch bei jährlicher Zahlung."
+    ],
     "/demo/": [
       "Audio in Chrome in Text umwandeln",
       "Die 44-sekündige Demo zeigt, wie du mit Audio To Text Transcription einen Tab aufnimmst oder eine Datei hochlädst und das Transkript kopierst oder als TXT speicherst."
@@ -453,30 +457,37 @@
       "answer": "Ja. In der Chrome-Erweiterung siehst du nach der Anmeldung dein Guthaben und den nächsten Auffülltermin. Im Free-Tarif erhältst du je nach Region in der Regel 60 oder 100 Minuten pro Woche oder 100 Minuten pro Tag. {demoAllowance}"
     },
     {
+      "billing": true,
       "question": "Wie wird das Minutenkontingent bei kostenpflichtigen Tarifen berechnet?",
       "answer": "Bei monatlicher und jährlicher Zahlung erhältst du gleich viele Minuten. Basic umfasst 2.400, Pro 7.200 und Max 14.000 Minuten. Bei aktivem Abo wird das Kontingent alle 30 Tage zurückgesetzt. Auch beim Jahresabo erhältst du die Minuten in diesen Abständen. Ungenutzte Tarifminuten verfallen nach 30 Tagen. Zusatzminuten werden getrennt geführt."
     },
     {
+      "billing": true,
       "question": "Wie nutze ich ein auf dieser Website gekauftes Abo?",
-      "answer": "Wähle Basic, Pro oder Max, melde dich bei Aufforderung an und schließe die Zahlung im neuen Tab ab. Installiere die Chrome-Erweiterung auf dem Computer und melde dich mit demselben Konto an. Dort siehst du deinen Tarif und deine Minuten. Die Website-Demo behält ihr eigenes Limit."
+      "answer": "Wähle Basic, Pro oder Max, gib deine E-Mail-Adresse ein und schließe die Zahlung im neuen Tab ab. Installiere die Chrome-Erweiterung auf deinem Computer und melde dich mit derselben E-Mail-Adresse an. Dort siehst du deinen Tarif und deine Minuten. Für die Webdemo gilt ein eigenes Limit."
     },
     {
+      "billing": true,
       "question": "Kann ich jährlich zahlen?",
       "answer": "Ja. Basic kostet {BasicYear} $ pro Jahr, Pro {ProYear} $ und Max {MaxYear} $. Du zahlst das gesamte Jahr im Voraus und das Abo verlängert sich jährlich. Die Monatsbeträge in der Tarifübersicht entsprechen einem Zwölftel des Jahrespreises. Bei monatlicher Zahlung kosten die Tarife jeweils {BasicMonth} $, {ProMonth} $ und {MaxMonth} $."
     },
     {
+      "billing": true,
       "question": "Was passiert bei einem Upgrade?",
       "answer": "Das Abonnement ersetzt dein kostenloses Kontingent. Du kannst das gesamte 30-Tage-Kontingent sofort nutzen. Bezahlte Tarife bieten Echtzeit-Transkription, optionale Cloud-Synchronisierung, bevorzugte Verarbeitung und bevorzugten Support. Bei Pro und Max verbraucht der Modus „Hohe Genauigkeit“ außerdem 33 % weniger Minuten."
     },
     {
+      "billing": true,
       "question": "Was passiert beim Wechsel von monatlicher zu jährlicher Zahlung?",
       "answer": "Du kannst ein Jahresabo im selben oder einem höheren Tarif wählen. Der gesamte Jahresbetrag wird sofort berechnet und dein bisheriges Monatsabo gekündigt. Übrige bezahlte Monatsminuten werden einmalig den Zusatzminuten gutgeschrieben. Das neue Kontingent steht sofort zur Verfügung und wird alle 30 Tage zurückgesetzt."
     },
     {
+      "billing": true,
       "question": "Wie kaufe ich zusätzliche Minuten?",
       "answer": "Bei aktivem Abo kannst du in deinem Konto in der Erweiterung einmalig 500 Zusatzminuten für {pack500} $ oder 1.500 für {pack1500} $ kaufen. Diese Minuten werden getrennt von deinem Abokontingent geführt."
     },
     {
+      "billing": true,
       "question": "Kann ich mein Abo kündigen?",
       "answer": "Ja. Du kannst ein Monats- oder Jahresabo jederzeit kündigen, um die nächste Verlängerung zu verhindern. Dein Zugang bleibt bis zum Ende des bezahlten Zeitraums bestehen. Für alle kostenpflichtigen Tarife gilt eine 14-tägige Geld-zurück-Garantie."
     },

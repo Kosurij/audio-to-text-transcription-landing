@@ -1,0 +1,38 @@
+---
+import Layout from '../layouts/Layout.astro';
+import NavigationBar from '../components/NavigationBar.vue';
+import PricingSection from '../components/PricingSection.vue';
+import FAQSection from '../components/FAQSection.vue';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
+import AppFooter from '../components/AppFooter.vue';
+import { localeFromPath } from '../i18n/locale';
+import { messages } from '../i18n/messages';
+import { homeFacts } from '../lib/homeFacts';
+
+const locale = localeFromPath(Astro.url.pathname);
+const [name, description] = messages[locale].sections['/pricing/'];
+const { offers, faqs } = homeFacts(locale, { page: 'pricing' });
+const url = new URL(Astro.url.pathname, Astro.site).href;
+const mainEntity = {
+  '@type': 'OfferCatalog',
+  '@id': url + '#pricing',
+  name, url,
+  mainEntityOfPage: { '@id': url + '#webpage' },
+  itemListElement: offers,
+};
+---
+
+<Layout title={`${name} - Audio To Text Transcription`} {description} {mainEntity}>
+  <NavigationBar {locale} path={Astro.url.pathname} page="pricing" client:load />
+  <main>
+    <PricingSection {locale} standalone client:load />
+    <FAQSection {locale} {faqs} />
+    <Breadcrumbs />
+  </main>
+  <AppFooter {locale} />
+</Layout>
+
+<style>
+  main :global(#faq) { scroll-margin-top: 76px; }
+  main :global(.breadcrumbs) { width: min(100% - 32px, 740px); margin-block: 24px; }
+</style>

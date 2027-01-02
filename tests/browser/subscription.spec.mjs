@@ -40,7 +40,7 @@ test('default Monetize success path leads to extension instructions without trus
 // Use the real PaywallUI with an isolated provider and fresh browser context.
 async function fixture(page, {signed=false, active=false, visible=true, failOnce=false, plans=catalog, prices=catalog, sale=false,
   campaign=sale ? winter : null, checkoutCampaign=campaign, providerCampaign=campaign,
-  metadataError=false, now=date(0.5)} = {}) {
+  metadataError=false, now=date(0.5), path='/#pricing'} = {}) {
   await page.clock.setFixedTime(new Date(now));
   const calls = [];
   const requests = [];
@@ -87,7 +87,7 @@ async function fixture(page, {signed=false, active=false, visible=true, failOnce
     });
     return reply({});
   });
-  await page.goto('/#pricing');
+  await page.goto(path);
   const section = page.locator('#pricing');
   await expect(section).toBeVisible();
   await page.locator('astro-island:has(#pricing):not([ssr])').waitFor({state:'attached'});
@@ -128,6 +128,24 @@ for (const [label,name] of offers) {
     });
   }
 }
+
+test('dedicated pricing page applies one offer to the catalog, FAQ and hosted checkout', async ({page}) => {
+  const {section, pick, submits} = await fixture(page, {path:'/pricing/', sale:true});
+  await expect(page.getByRole('heading', {level:1})).toHaveText('Chrome extension pricing');
+  await expect(section.locator('.plan-charge')).toContainText(['No payment', '$67.49', '$107.99', '$170.99']);
+  await expect(page.locator('#faq')).toContainText('$107.99');
+  await expect.poll(async () => {
+    const data = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    const catalog = data['@graph'].find(item => item['@type'] === 'OfferCatalog');
+    return catalog.itemListElement.find(offer => offer.name === 'Pro — yearly');
+  }).toMatchObject({price:'107.99', validThrough:winter.endsAt, priceSpecification:{price:'107.99'}});
+  await section.getByRole('button', {name:'Monthly'}).click();
+  await expect(section.locator('.plan-price')).toContainText(['$0','$6.29','$11.69','$17.99']);
+  const popup = page.waitForEvent('popup');
+  await pick('Pro');
+  await expect(await popup).toHaveURL('https://checkout.test/payment');
+  expect(submits()[0].body).toMatchObject({offerId:winter.offerId, priceId:8002});
+});
 
 test('pricing cards have equal borders and shadows, with aligned buttons and only Free outlined', async ({page}) => {
   await page.emulateMedia({reducedMotion:'reduce'});

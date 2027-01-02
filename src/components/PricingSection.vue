@@ -1,9 +1,10 @@
 <template>
   <section id="pricing" class="pricing" aria-labelledby="pricing-title">
     <div class="pricing-container">
-      <header class="section-header">
-        <h2 id="pricing-title" class="section-title">{{ shared.pricing }}</h2>
-        <p class="section-subtitle">{{ ui.billingIntro }}</p>
+      <header class="section-header" :class="{ standalone }">
+        <h1 v-if="standalone" id="pricing-title" class="section-title">{{ title }}</h1>
+        <h2 v-else id="pricing-title" class="section-title">{{ shared.pricing }}</h2>
+        <p class="section-subtitle">{{ standalone ? description : ui.billingIntro }}</p>
       </header>
 
       <SaleBanner />
@@ -22,7 +23,7 @@
           <Transition name="savings">
             <span v-if="plan.savings !== null" class="savings-badge">{{ ui.save }} {{ plan.savings }}%</span>
           </Transition>
-          <h3 class="plan-name">{{ plan.name }}</h3>
+          <component :is="standalone ? 'h2' : 'h3'" class="plan-name">{{ plan.name }}</component>
           <p class="plan-description">{{ plan.description }}</p>
           <div class="plan-price-slot">
             <s v-if="plan.previous" class="previous">{{ plan.previous }}</s>
@@ -48,6 +49,7 @@
           >{{ pending === plan.name ? ui.opening : ui.getPlan.replace('{plan}', plan.name) }}</AppButton>
           <InstallButton
             v-else
+            :page="standalone ? 'pricing' : 'home'"
             :placement="`pricing_${plan.name.toLowerCase()}`"
             :variant="plan.monthlyPrice ? 'primary' : 'outline'"
             :show-icon="false"
@@ -106,10 +108,11 @@ import { usePlanCheckout } from '../lib/subscriptionBilling';
 import { messages } from '../i18n/messages';
 import { languages } from '../i18n/locale';
 
-const props = defineProps<{ locale: Locale }>();
+const props = defineProps<{ locale: Locale; standalone?: boolean }>();
 const locale = useLocale(props.locale);
 
 const { ui, home, shared, contact, record } = messages[locale];
+const [title, description] = messages[locale].sections['/pricing/'];
 const { buy, pending, feedback, selected } = usePlanCheckout(locale);
 const numberLocale = languages[locale].tag;
 function amount(price: number) {
@@ -126,6 +129,13 @@ const checkoutDialog = ref<HTMLDialogElement>();
 const emailField = ref<HTMLInputElement>();
 const order = ref<Plan>();
 const { active } = useSeasonalSale();
+// On the homepage the hero also supplies the demo configuration.
+if (props.standalone) {
+  watch(active, async () => {
+    const { updateHomeFacts } = await import('../lib/updateHomeFacts');
+    updateHomeFacts(locale, { page: 'pricing', promotion: active.value });
+  });
+}
 const quotedSale = ref<Promotion>();
 const total = (plan: Plan) => billingInterval.value === 'year' ? plan.annualPrice ?? 0 : plan.monthlyPrice;
 const charge = (price: number) => salePrice(price, active.value);
@@ -265,6 +275,24 @@ s { text-decoration-thickness: 1.5px; }
   font-size: clamp(2.5rem, 5vw, 4rem);
   font-weight: 800;
   letter-spacing: -0.04em;
+}
+
+.section-header.standalone {
+  max-width: 960px;
+}
+
+.standalone .section-title {
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  line-height: 1.1;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+
+.standalone .section-subtitle {
+  max-width: 720px;
+  margin-inline: auto;
+  font-size: 1.0625rem;
+  text-wrap: balance;
 }
 
 .section-subtitle {

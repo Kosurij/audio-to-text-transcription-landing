@@ -189,15 +189,21 @@ test.describe('compact navigation', () => {
     await expect(menu).toBeFocused();
   });
 
-  test('following a section link closes the menu and leaves the target visible', async ({ page }) => {
+  test('mobile pricing link opens the dedicated page and its FAQ stays below the sticky header', async ({ page }) => {
     const { menu, pricing, nav } = await openPage(page);
     await menu.tap();
     await pricing.tap();
-    await expect(page).toHaveURL(/\/#pricing$/);
+    await expect(page).toHaveURL(/\/pricing\/$/);
     await expect(menu).toHaveAttribute('aria-expanded', 'false');
     await expect(pricing).toBeHidden();
-    await expect(page.locator('#pricing h2')).toBeInViewport();
+    await expect(page.locator('#pricing h1')).toBeInViewport();
     await expect.poll(async () => (await page.locator('#pricing').boundingBox()).y).toBeLessThan(100);
-    expect((await page.locator('#pricing h2').boundingBox()).y).toBeGreaterThan((await nav.boundingBox()).height);
+    expect((await page.locator('#pricing h1').boundingBox()).y).toBeGreaterThan((await nav.boundingBox()).height);
+    await page.locator('astro-island:not([ssr]) .menu-button').tap();
+    await nav.getByRole('link', { name: 'FAQ' }).tap();
+    await expect(page).toHaveURL(/\/pricing\/#faq$/);
+    await expect(menu).toHaveAttribute('aria-expanded', 'false');
+    await expect.poll(async () => (await page.locator('#faq').boundingBox()).y).toBeLessThan(100);
+    expect((await page.locator('#faq h2').boundingBox()).y).toBeGreaterThan((await nav.boundingBox()).height);
   });
 });
